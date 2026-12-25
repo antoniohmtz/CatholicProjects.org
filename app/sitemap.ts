@@ -1,12 +1,22 @@
 import type { MetadataRoute } from "next";
 import { SITE, PATHS } from "./catholic-saint-stories/_lib/seo";
+import { SAINTS, SAINT_PATHS, saintPath } from "./catholic-saint-stories/_lib/saints";
 
-/* If app/sitemap.ts already exists, merge these two entries into it. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
-  const languages = { en: `${SITE}${PATHS.en}`, es: `${SITE}${PATHS.es}` };
+  const supportLanguages = { en: `${SITE}${PATHS.en}`, es: `${SITE}${PATHS.es}` };
+  const indexLanguages = { en: `${SITE}${SAINT_PATHS.en}`, es: `${SITE}${SAINT_PATHS.es}` };
   return [
-    { url: `${SITE}${PATHS.en}`, lastModified, changeFrequency: "weekly", priority: 0.9, alternates: { languages } },
-    { url: `${SITE}${PATHS.es}`, lastModified, changeFrequency: "weekly", priority: 0.9, alternates: { languages } },
+    { url: `${SITE}${PATHS.en}`, lastModified, changeFrequency: "weekly", priority: 0.9, alternates: { languages: supportLanguages } },
+    { url: `${SITE}${PATHS.es}`, lastModified, changeFrequency: "weekly", priority: 0.9, alternates: { languages: supportLanguages } },
+    { url: `${SITE}${SAINT_PATHS.en}`, lastModified, changeFrequency: "weekly", priority: 0.8, alternates: { languages: indexLanguages } },
+    { url: `${SITE}${SAINT_PATHS.es}`, lastModified, changeFrequency: "weekly", priority: 0.8, alternates: { languages: indexLanguages } },
+    ...SAINTS.flatMap((saint) => {
+      const languages = { en: `${SITE}${saintPath("en", saint.slug)}`, es: `${SITE}${saintPath("es", saint.slug)}` };
+      return [
+        { url: languages.en, lastModified, changeFrequency: "monthly" as const, priority: 0.7, alternates: { languages } },
+        { url: languages.es, lastModified, changeFrequency: "monthly" as const, priority: 0.7, alternates: { languages } },
+      ];
+    }),
   ];
 }

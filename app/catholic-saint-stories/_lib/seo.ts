@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 
-/* ─────────────────────────────────────────────────────────────
-   Catholic Saint Stories — SEO source of truth
-   Shared by both language routes, the OG images, sitemap and robots.
-   ───────────────────────────────────────────────────────────── */
+/* Catholic Saint Stories SEO source of truth.
+   Shared by both language routes, the OG images, sitemap, and robots. */
 
 export type Lang = "en" | "es";
 
@@ -26,24 +24,85 @@ export const SOCIAL = {
   youtube: "https://youtube.com/@catholicsaintstories2",
 };
 
+export const FAQ = {
+  en: [
+    {
+      q: "What is Catholic Saint Stories?",
+      a: "Short, faithful films about the saints, shared free on Instagram, Facebook, TikTok, and YouTube. The same work also supports the free Catholic tools and parish resources at CatholicProjects.org.",
+    },
+    {
+      q: "Why do you need support?",
+      a: "The films and the free tools are paid for out of pocket by an independent Catholic creator. There is no parish, diocese, or foundation behind this work. Viewer support is what keeps it going.",
+    },
+    {
+      q: "How does a gift help?",
+      a: "It keeps the saint stories free and running, and it helps fund longer films, Saint Stories for Kids, more languages, and free resources for parishes and families.",
+    },
+    {
+      q: "Are gifts tax-deductible?",
+      a: "No. CatholicProjects is not a 501(c)(3) organization, and contributions are not tax-deductible.",
+    },
+    {
+      q: "Can I cancel monthly support?",
+      a: "Yes. Monthly gifts renew until you cancel. You can cancel anytime. One-time gifts are charged once.",
+    },
+    {
+      q: "Do the films stay free?",
+      a: "Yes. Every film is free to watch, and it will stay that way.",
+    },
+  ],
+  es: [
+    {
+      q: "¿Qué es Catholic Saint Stories?",
+      a: "Películas breves y fieles sobre los santos, compartidas gratis en Instagram, Facebook, TikTok y YouTube. El mismo trabajo también sostiene las herramientas católicas y los recursos parroquiales gratuitos de CatholicProjects.org.",
+    },
+    {
+      q: "¿Por qué necesitan apoyo?",
+      a: "Las películas y las herramientas gratuitas las paga de su bolsillo un creador católico independiente. No hay parroquia, diócesis ni fundación detrás. El apoyo de quienes miran es lo que permite seguir.",
+    },
+    {
+      q: "¿En qué ayuda un aporte?",
+      a: "Mantiene las historias de los santos gratis y en marcha, y ayuda a financiar películas más largas, Historias de Santos para Niños, más idiomas y recursos gratuitos para parroquias y familias.",
+    },
+    {
+      q: "¿Los aportes son deducibles de impuestos?",
+      a: "No. CatholicProjects no es una organización 501(c)(3), y los aportes no son deducibles de impuestos.",
+    },
+    {
+      q: "¿Puedo cancelar el apoyo mensual?",
+      a: "Sí. Los aportes mensuales se renuevan hasta que canceles. Puedes cancelar cuando quieras. Las donaciones únicas se cobran una sola vez.",
+    },
+    {
+      q: "¿Las películas siguen siendo gratis?",
+      a: "Sí. Cada película es gratis, y así seguirá.",
+    },
+  ],
+} as const;
+
 export const SEO = {
   en: {
-    title: "Support Catholic Saint Stories — Free Films of the Saints",
+    title: "Support Catholic Saint Stories | Keep the Saint Films Free",
     description:
-      "Cinematic short films about the saints, faithfully sourced and free for everyone in English and Spanish. Help carry the saints to the world from $5 a month.",
-    ogTitle: "Stories of the Saints. Made for a new generation.",
-    ogSub: "Free cinematic films · English & Español",
+      "Faithful Catholic saint stories, free where people already scroll. Support an independent Catholic creator so the films stay free and the free work at CatholicProjects.org can continue. Give once or monthly.",
+    ogTitle: "Keep the saints' stories free.",
+    ogSub: "Faithful films · English & Español · Give once or monthly",
     locale: "en_US",
     breadcrumb: "Support",
+    donateName: "Support Catholic Saint Stories",
+    donateDescription:
+      "A voluntary gift that keeps free Catholic saint films running and helps fund free Catholic projects at CatholicProjects.org.",
   },
   es: {
-    title: "Apoya Catholic Saint Stories — Películas de los santos, gratis",
+    title: "Apoya Catholic Saint Stories | Mantén gratis las películas de los santos",
     description:
-      "Cortometrajes cinematográficos sobre los santos, fieles a las fuentes y gratis para todos, en español e inglés. Ayuda a llevar a los santos al mundo desde $5 al mes.",
-    ogTitle: "Historias de los Santos. Hechas para una nueva generación.",
-    ogSub: "Películas gratuitas · Español e inglés",
+      "Historias católicas de los santos, fieles y gratis donde la gente ya pasa el tiempo. Apoya a un creador católico independiente para que las películas sigan gratis y continúe el trabajo gratuito de CatholicProjects.org. Dona una vez o cada mes.",
+    ogTitle: "Que las historias de los santos sigan gratis.",
+    ogSub: "Películas fieles · Español e inglés · Dona una vez o cada mes",
     locale: "es_LA",
     breadcrumb: "Apoyar",
+    donateName: "Apoyar Catholic Saint Stories",
+    donateDescription:
+      "Un aporte voluntario que mantiene en marcha las películas gratuitas de los santos y ayuda a sostener los proyectos católicos gratuitos de CatholicProjects.org.",
   },
 } as const;
 
@@ -55,19 +114,23 @@ export function buildMetadata(lang: Lang): Metadata {
     metadataBase: new URL(SITE),
     title: { absolute: s.title },
     description: s.description,
+    applicationName: BRAND,
+    authors: [{ name: PARENT, url: PARENT_URL }],
+    creator: PARENT,
+    publisher: PARENT,
+    category: "religion",
     alternates: {
       canonical: PATHS[lang],
       languages: { en: PATHS.en, es: PATHS.es, "x-default": PATHS.en },
     },
     openGraph: {
       type: "website",
-      siteName: PARENT,
+      siteName: BRAND,
       url: PATHS[lang],
       title: s.title,
       description: s.description,
       locale: s.locale,
       alternateLocale: [SEO[other].locale],
-      // images: supplied automatically by opengraph-image.tsx in each route folder
     },
     twitter: {
       card: "summary_large_image",
@@ -83,10 +146,11 @@ export function buildMetadata(lang: Lang): Metadata {
   };
 }
 
-/* JSON-LD: the brand as an Organization under CatholicProjects, the page, and breadcrumbs. */
+/* JSON-LD: Organization, Project, WebPage, DonateAction, FAQ, breadcrumbs. */
 export function buildJsonLd(lang: Lang) {
   const s = SEO[lang];
   const url = `${SITE}${PATHS[lang]}`;
+  const faq = FAQ[lang];
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -108,8 +172,17 @@ export function buildJsonLd(lang: Lang) {
         sameAs: Object.values(SOCIAL),
         description:
           lang === "en"
-            ? "Cinematic short films about the saints, grounded in Catholic primary sources and released free in English and Spanish."
-            : "Cortometrajes cinematográficos sobre los santos, basados en fuentes católicas primarias y publicados gratis en español e inglés.",
+            ? "Faithful short films about the saints, released free in English and Spanish."
+            : "Películas breves y fieles sobre los santos, publicadas gratis en español e inglés.",
+      },
+      {
+        "@type": "Project",
+        "@id": `${SITE}/catholic-saint-stories/#project`,
+        name: BRAND,
+        url: `${SITE}${PATHS[lang]}`,
+        description: s.description,
+        parentOrganization: { "@id": `${PARENT_URL}/#organization` },
+        sponsor: { "@id": `${SITE}/catholic-saint-stories/#brand` },
       },
       {
         "@type": "WebSite",
@@ -126,7 +199,36 @@ export function buildJsonLd(lang: Lang) {
         description: s.description,
         inLanguage: lang,
         isPartOf: { "@id": `${SITE}/#website` },
-        about: { "@id": `${SITE}/catholic-saint-stories/#brand` },
+        about: { "@id": `${SITE}/catholic-saint-stories/#project` },
+        primaryImageOfPage: { "@type": "ImageObject", url: `${url}/opengraph-image` },
+        potentialAction: { "@id": `${url}#donate` },
+      },
+      {
+        "@type": "DonateAction",
+        "@id": `${url}#donate`,
+        name: s.donateName,
+        description: s.donateDescription,
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: url,
+          actionPlatform: [
+            "https://schema.org/DesktopWebPlatform",
+            "https://schema.org/MobileWebPlatform",
+          ],
+        },
+        recipient: { "@id": `${SITE}/catholic-saint-stories/#brand` },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        url,
+        inLanguage: lang,
+        isPartOf: { "@id": url },
+        mainEntity: faq.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
       },
       {
         "@type": "BreadcrumbList",
