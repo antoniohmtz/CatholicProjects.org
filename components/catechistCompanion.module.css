@@ -1,0 +1,145 @@
+.companion {
+  border: 1px solid rgba(182, 141, 62, 0.45);
+  background: #fbf7ee;
+  color: #2a241c;
+  padding: 22px 22px 20px;
+}
+
+.kicker {
+  margin: 0 0 8px;
+  color: #6e1d1d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0 0 8px;
+  color: #1a1410;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.lede {
+  margin: 0 0 18px;
+  color: #5f5348;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.toggle {
+  display: none;
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(26, 20, 16, 0.16);
+  background: transparent;
+  color: #1a1410;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.block {
+  padding: 14px 0;
+  border-top: 1px solid rgba(26, 20, 16, 0.1);
+}
+
+.block h3 {
+  margin: 0 0 10px;
+  color: #1a1410;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.glance {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.glance div {
+  display: grid;
+  gap: 2px;
+}
+
+.glance dt {
+  color: #6e1d1d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.glance dd {
+  margin: 0;
+  color: #2a241c;
+  line-height: 1.45;
+}
+
+.prayer {
+  margin: 0 0 10px;
+  color: #2a241c;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.12rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.prayer strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #6e1d1d;
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.questions {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 8px;
+  color: #2a241c;
+  line-height: 1.5;
+}
+
+.verse {
+  margin: 0;
+  color: #1a1410;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.cite,
+.ccc {
+  margin: 8px 0 0;
+  color: #5f5348;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.cite {
+  color: #6e1d1d;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 860px) {
+  .toggle { display: inline-flex; align-items: center; justify-content: center; }
+  .bodyClosed { display: none; }
+}
+
+@media print {
+  .companion,
+  .toggle { display: none !important; }
+}

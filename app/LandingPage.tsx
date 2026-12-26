@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import SiteNav from "../components/SiteNav";
+import ParishPrepCard from "../components/ParishPrepCard";
 import styles from "./landing.module.css";
 import { LibraryEmblem, SaintStoriesEmblem } from "./landingMarks";
 import {
@@ -531,6 +532,8 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
             </div>
           </div>
         </section>
+
+        <ParishPrepCard variant="band" />
       </main>
 
       <footer className={styles.footer}>
