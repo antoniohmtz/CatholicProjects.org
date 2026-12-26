@@ -37,6 +37,76 @@ const sans = DM_Sans({
   variable: "--rh-sans",
 });
 
+const CATEGORIES = [
+  {
+    title: { en: "The Mass", es: "La Santa Misa" },
+    text: {
+      en: "Help children follow Holy Mass, from the Sign of the Cross to the dismissal.",
+      es: "Ayuda a los niños a seguir la Santa Misa, desde la Señal de la Cruz hasta la despedida.",
+    },
+    image: "/editorial/cat-icon-mass.jpg",
+    alt: { en: "Chalice, host, and Missal for Holy Mass", es: "Cáliz, hostia y Misal para la Santa Misa" },
+    topic: "mass" as const,
+    href: "/resources?category=the-mass",
+  },
+  {
+    title: { en: "The Sacraments", es: "Los Sacramentos" },
+    text: {
+      en: "Pages for First Reconciliation, First Holy Communion, and Confirmation.",
+      es: "Páginas para la Primera Reconciliación, la Primera Comunión y la Confirmación.",
+    },
+    image: "/editorial/cat-icon-sacraments.jpg",
+    alt: { en: "Baptismal shell, candle, and stole for the sacraments", es: "Concha bautismal, cirio y estola para los sacramentos" },
+    topic: "all" as const,
+    sacraments: true,
+    href: "/resources?category=sacraments",
+  },
+  {
+    title: { en: "The Saints", es: "Los Santos" },
+    text: {
+      en: "Short saint stories for class, the home, and family viewing.",
+      es: "Historias breves de los santos para la clase, el hogar y la familia.",
+    },
+    image: "/editorial/cat-icon-saints.jpg",
+    alt: { en: "Stand-up saint, coloring page, and pencils", es: "Santo para armar, hoja para colorear y lápices" },
+    topic: "saints" as const,
+    href: "/resources?category=saints",
+  },
+  {
+    title: { en: "Advent & Christmas", es: "Adviento y Navidad" },
+    text: {
+      en: "Pages for Advent, Christmas, and the feast days that follow.",
+      es: "Páginas para Adviento, Navidad y las fiestas que siguen.",
+    },
+    image: "/editorial/cat-icon-advent-christmas.jpg",
+    alt: { en: "Star of Bethlehem, manger, and Advent wreath", es: "Estrella de Belén, pesebre y corona de Adviento" },
+    topic: "year" as const,
+    href: "/resources?category=advent-christmas",
+  },
+  {
+    title: { en: "Lent & Easter", es: "Cuaresma y Pascua" },
+    text: {
+      en: "Pages for Lent, Holy Week, and Easter.",
+      es: "Páginas para la Cuaresma, la Semana Santa y la Pascua.",
+    },
+    image: "/editorial/cat-icon-lent-easter.jpg",
+    alt: { en: "Lenten cross, palm branches, and Easter lilies", es: "Cruz de Cuaresma, palmas y azucenas de Pascua" },
+    topic: "year" as const,
+    href: "/resources?category=lent-easter",
+  },
+  {
+    title: { en: "Liturgical Year", es: "Año Litúrgico" },
+    text: {
+      en: "Pages that follow the whole Church year.",
+      es: "Páginas que siguen todo el año de la Iglesia.",
+    },
+    image: "/editorial/cat-icon-liturgical-year.jpg",
+    alt: { en: "Church year wheel with Advent, Christmas, Lent, and Easter", es: "Rueda del año de la Iglesia con Adviento, Navidad, Cuaresma y Pascua" },
+    topic: "year" as const,
+    href: "/resources?category=liturgical-year",
+  },
+];
+
 const COPY = {
   en: {
     kicker: "For catechists, parish directors, and families",
@@ -65,6 +135,8 @@ const COPY = {
       "Ask for it below. We will make it free for every parish.",
     emptyCta: "Ask for a sheet for your parish",
     saintsNote: "Saint stories already published",
+    categoriesTitle: "Browse by Category",
+    categoryCta: "See the sheets →",
     footer: "Free Catholic resources for every parish and home.",
     footerNote:
       "CatholicProjects is an independent Catholic apostolate and does not claim parish, diocesan, or ecclesial endorsement unless specifically stated.",
@@ -98,6 +170,8 @@ const COPY = {
       "Pídela abajo. La haremos gratis para cada parroquia.",
     emptyCta: "Pedir una hoja para tu parroquia",
     saintsNote: "Historias de santos ya publicadas",
+    categoriesTitle: "Buscar por categoría",
+    categoryCta: "Ver las hojas →",
     footer: "Recursos católicos gratuitos para cada parroquia y hogar.",
     footerNote:
       "CatholicProjects es un apostolado católico independiente y no afirma el respaldo de una parroquia, diócesis u otra autoridad eclesial, salvo que se indique expresamente.",
@@ -274,6 +348,37 @@ export default function ResourcesHub({ spotlight }: { spotlight: CatechistSpotli
       </header>
 
       <main>
+        <section className={styles.section} aria-labelledby="categories-title">
+          <h2 id="categories-title">{t.categoriesTitle}</h2>
+          <ul className={styles.categoryGrid}>
+            {CATEGORIES.map((item) => (
+              <li key={item.image}>
+                <Link
+                  href={item.href}
+                  className={styles.categoryCard}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    const category = new URL(item.href, window.location.origin).searchParams.get("category");
+                    const sacraments = sacramentsFromQuery(category);
+                    setTopic(topicFromQuery(category));
+                    setGrade("all");
+                    setSacramentsOnly(sacraments);
+                    window.history.replaceState(null, "", item.href);
+                    jumpToFinder();
+                  }}
+                >
+                  <span className={styles.categoryIcon}>
+                    <Image src={item.image} alt={item.alt[lang]} width={1024} height={1024} sizes="144px" />
+                  </span>
+                  <h3>{item.title[lang]}</h3>
+                  <p>{item.text[lang]}</p>
+                  <em>{t.categoryCta}</em>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section className={styles.section} aria-labelledby="spotlight-title">
           <h2 id="spotlight-title">{t.spotlightTitle}</h2>
           <p className={styles.sectionLead}>{t.spotlightLead}</p>

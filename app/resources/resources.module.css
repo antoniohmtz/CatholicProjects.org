@@ -206,6 +206,69 @@
 
 .section { padding-top: 48px; padding-bottom: 12px; scroll-margin-top: 96px; }
 
+.categoryGrid {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.categoryCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: 18px 16px 16px;
+  border: 1px solid #e6e0d4;
+  background: #ffffff;
+  text-align: center;
+}
+
+.categoryIcon {
+  display: grid;
+  place-items: center;
+  width: 144px;
+  height: 144px;
+  margin-bottom: 8px;
+  background: #ffffff;
+}
+
+.categoryIcon img {
+  display: block;
+  width: 144px;
+  height: 144px;
+  object-fit: contain;
+  background: #ffffff;
+}
+
+.categoryCard h3 {
+  margin: 0;
+  color: #1a1410;
+  font-family: var(--rh-serif), Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+
+.categoryCard p {
+  margin: 8px 0 0;
+  color: #5f5348;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.categoryCard em {
+  margin-top: auto;
+  padding-top: 12px;
+  color: #6e1926;
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.categoryCard:hover { border-color: #6e1926; }
+
 .section h2 {
   margin: 0 0 10px;
   color: var(--charcoal);
@@ -541,6 +604,13 @@
   .grid,
   .tools,
   .utilityStrip { grid-template-columns: 1fr; }
+
+  .categoryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .categoryIcon,
+  .categoryIcon img {
+    width: 112px;
+    height: 112px;
+  }
 
   .utilityStrip { padding-left: 18px; padding-right: 18px; }
   .utilityStrip p + p { padding-left: 0; border-left: 0; }

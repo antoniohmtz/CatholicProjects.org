@@ -119,6 +119,51 @@ const PRINTABLES = [
   },
 ] as const;
 
+const CATEGORIES = [
+  {
+    title: "catMassTitle",
+    text: "catMassText",
+    image: "/editorial/cat-icon-mass.jpg",
+    alt: { en: "Chalice, host, and Missal for Holy Mass", es: "Cáliz, hostia y Misal para la Santa Misa" },
+    href: { en: "/resources?category=the-mass", es: "/resources?category=the-mass" },
+  },
+  {
+    title: "catSacramentTitle",
+    text: "catSacramentText",
+    image: "/editorial/cat-icon-sacraments.jpg",
+    alt: { en: "Baptismal shell, candle, and stole for the sacraments", es: "Concha bautismal, cirio y estola para los sacramentos" },
+    href: { en: "/resources?category=sacraments", es: "/resources?category=sacraments" },
+  },
+  {
+    title: "catSaintsTitle",
+    text: "catSaintsText",
+    image: "/editorial/cat-icon-saints.jpg",
+    alt: { en: "Stand-up saint, coloring page, and pencils", es: "Santo para armar, hoja para colorear y lápices" },
+    href: { en: "/resources?category=saints", es: "/resources?category=saints" },
+  },
+  {
+    title: "catAdventTitle",
+    text: "catAdventText",
+    image: "/editorial/cat-icon-advent-christmas.jpg",
+    alt: { en: "Star of Bethlehem, manger, and Advent wreath", es: "Estrella de Belén, pesebre y corona de Adviento" },
+    href: { en: "/resources?category=advent-christmas", es: "/resources?category=advent-christmas" },
+  },
+  {
+    title: "catLentTitle",
+    text: "catLentText",
+    image: "/editorial/cat-icon-lent-easter.jpg",
+    alt: { en: "Lenten cross, palm branches, and Easter lilies", es: "Cruz de Cuaresma, palmas y azucenas de Pascua" },
+    href: { en: "/resources?category=lent-easter", es: "/resources?category=lent-easter" },
+  },
+  {
+    title: "catYearTitle",
+    text: "catYearText",
+    image: "/editorial/cat-icon-liturgical-year.jpg",
+    alt: { en: "Church year wheel with Advent, Christmas, Lent, and Easter", es: "Rueda del año de la Iglesia con Adviento, Navidad, Cuaresma y Pascua" },
+    href: { en: "/resources?category=liturgical-year", es: "/resources?category=liturgical-year" },
+  },
+] as const;
+
 const LIBRARY = [
   {
     title: "libAugustineTitle",
@@ -323,43 +368,19 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
             <h2 className={styles.directionKicker}>{t.directionKicker}</h2>
             <div className={styles.directionGrid}>
               <Link href="/resources" className={styles.directionCard}>
-                <div className={styles.directionArt}>
-                  <Image
-                    src="/editorial/cat-dre-catechists.jpg"
-                    alt={lang === "es" ? "Mesa de catequesis con hojas, crucifijo, libro abierto y lápices de colores" : "Catechist table with classroom sheets, a crucifix, an open book, and colored pencils"}
-                    width={1280}
-                    height={720}
-                    sizes="(max-width: 980px) 100vw, 360px"
-                  />
-                </div>
+                <span className={styles.directionBadge} aria-hidden="true">✠</span>
                 <strong>{t.dirCatechistTitle}</strong>
                 <span>{t.dirCatechistText}</span>
                 <em>{t.dirCatechistCta}</em>
               </Link>
               <Link href={t.familyHref} className={styles.directionCard}>
-                <div className={styles.directionArt}>
-                  <Image
-                    src="/editorial/cat-parishioners-families.jpg"
-                    alt={lang === "es" ? "Biblia abierta, cirio, rosario y azucenas en una mesa de oración" : "Open Bible, beeswax candle, rosary, and white lilies on a family prayer table"}
-                    width={1280}
-                    height={720}
-                    sizes="(max-width: 980px) 100vw, 360px"
-                  />
-                </div>
+                <span className={styles.directionBadge} aria-hidden="true">✠</span>
                 <strong>{t.dirFamilyTitle}</strong>
                 <span>{t.dirFamilyText}</span>
                 <em>{t.dirFamilyCta}</em>
               </Link>
               <Link href={t.supportHref} className={styles.directionCard}>
-                <div className={styles.directionArt}>
-                  <Image
-                    src="/editorial/cat-parish-supporters.jpg"
-                    alt={lang === "es" ? "Santuario parroquial con cirio, azucenas y la imagen de Nuestra Señora" : "Parish sanctuary with a candle, white lilies, and the statue of Our Lady"}
-                    width={1280}
-                    height={720}
-                    sizes="(max-width: 980px) 100vw, 360px"
-                  />
-                </div>
+                <span className={styles.directionBadge} aria-hidden="true">✠</span>
                 <strong>{t.dirSupportTitle}</strong>
                 <span>{t.dirSupportText}</span>
                 <em>{t.dirSupportCta}</em>
@@ -437,6 +458,37 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
                 ))}
               </div>
             </div>
+          </div>
+        </section>
+
+        <section className={styles.categories} id="categories">
+          <div className={styles.categoriesInner}>
+            <div className={styles.sectionHead}>
+              <div>
+                <p className={styles.eyebrow}>{t.categoriesEyebrow}</p>
+                <h2>{t.categoriesTitle}</h2>
+              </div>
+            </div>
+            <ul className={styles.categoryGrid}>
+              {CATEGORIES.map((item) => (
+                <li key={item.image}>
+                  <Link href={item.href[lang]} className={styles.categoryCard}>
+                    <span className={styles.categoryIcon}>
+                      <Image
+                        src={item.image}
+                        alt={item.alt[lang]}
+                        width={1024}
+                        height={1024}
+                        sizes="144px"
+                      />
+                    </span>
+                    <h3>{t[item.title]}</h3>
+                    <span>{t[item.text]}</span>
+                    <em>{t.categoryCta}</em>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -535,9 +587,9 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
                 <div className={styles.plaqueArt}>
                   <Image
                     src="/editorial/two-works-saint-stories.jpg"
-                    alt={lang === "es" ? "Libro rojo, cirio, azucena y rosario sobre un mantel de lino" : "Red book, candle, white lily, and rosary on a linen cloth"}
-                    width={1280}
-                    height={720}
+                    alt={lang === "es" ? "San Domingo Savio en oración ante el altar" : "Saint Dominic Savio praying before the altar"}
+                    width={1200}
+                    height={749}
                     sizes="(max-width: 980px) 100vw, 560px"
                     className={styles.plaqueImage}
                   />

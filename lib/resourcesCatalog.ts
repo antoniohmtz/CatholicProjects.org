@@ -157,6 +157,8 @@ const CATEGORY_TO_TOPIC: Record<string, TopicId> = {
   "saint-stories": "saints",
   "liturgical-seasons": "year",
   "liturgical-year": "year",
+  "advent-christmas": "year",
+  "lent-easter": "year",
   year: "year",
   "bible-stories": "year",
 };

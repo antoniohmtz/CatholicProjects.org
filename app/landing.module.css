@@ -383,30 +383,28 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 0 0 16px;
+  padding: 18px 18px 16px;
   border: 1px solid #e6e0d4;
   border-top: 3px solid #6e1926;
   background: #ffffff;
   box-shadow: 0 10px 24px -22px rgba(26, 20, 16, 0.35);
-  overflow: hidden;
 }
 
-.directionArt {
-  display: block;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: #ffffff;
-}
-
-.directionArt img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.directionBadge {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 12px;
+  border: 1px solid #e6e0d4;
+  background: #faf8f4;
+  color: #6e1926;
+  font-family: var(--lp-serif), Georgia, serif;
+  font-size: 1.05rem;
+  line-height: 1;
 }
 
 .directionCard strong {
-  margin: 16px 18px 0;
   font-family: var(--lp-serif), Georgia, serif;
   font-size: 1.28rem;
   font-weight: 600;
@@ -414,14 +412,14 @@
   color: #1a1410;
 }
 
-.directionCard span {
-  margin: 8px 18px 0;
+.directionCard span:not(.directionBadge) {
+  margin-top: 8px;
   color: #3d342e;
   font-size: 14.5px;
   line-height: 1.5;
 }
 .directionCard em {
-  margin: auto 18px 0;
+  margin-top: auto;
   padding-top: 12px;
   color: #6e1926;
   font-style: normal;
@@ -580,6 +578,68 @@
   font-weight: 700;
   font-size: 13px;
 }
+
+.categories { background: #ffffff; scroll-margin-top: 96px; border-bottom: 1px solid #e6e0d4; }
+.categoriesInner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 56px 28px 52px;
+}
+.categoryGrid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.categoryCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: 18px 16px 16px;
+  border: 1px solid #e6e0d4;
+  background: #ffffff;
+  text-align: center;
+}
+.categoryIcon {
+  display: grid;
+  place-items: center;
+  width: 144px;
+  height: 144px;
+  margin-bottom: 8px;
+  background: #ffffff;
+}
+.categoryIcon img {
+  display: block;
+  width: 144px;
+  height: 144px;
+  object-fit: contain;
+  background: #ffffff;
+}
+.categoryCard h3 {
+  margin: 0;
+  color: #1a1410;
+  font-family: var(--lp-serif), Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+.categoryCard span:not(.categoryIcon) {
+  margin-top: 8px;
+  color: #5f5348;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.categoryCard em {
+  margin-top: auto;
+  padding-top: 12px;
+  color: #6e1926;
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 700;
+}
+.categoryCard:hover { border-color: #6e1926; }
 
 .library { background: var(--vellum); scroll-margin-top: 96px; }
 .gallery { background: var(--parchment); scroll-margin-top: 96px; }
@@ -788,6 +848,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top;
 }
 
 .projectCard .plaqueCaption {
@@ -996,7 +1057,7 @@
   .directionGrid,
   .utilityStrip { grid-template-columns: 1fr; }
   .utilityStrip div + div { padding-left: 0; border-left: 0; }
-  .libraryGrid, .saintGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .libraryGrid, .saintGrid, .categoryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sectionHead, .weekHead, .gallerySocial { flex-direction: column; align-items: flex-start; }
   .footerBase { flex-direction: column; }
   .heroInner { padding: 36px 20px 28px; gap: 32px; }
@@ -1006,11 +1067,20 @@
   .hero h1 { font-size: clamp(1.85rem, 7.4vw, 2.2rem); }
   .hero h1 span { white-space: normal; }
   .libraryGrid, .saintGrid { grid-template-columns: 1fr; }
-  .libraryInner, .galleryInner, .projectsInner, .missionInner, .weekInner, .footerInner, .footerPrayer, .footerBase, .directionGrid, .directionKicker, .utilityStrip, .heroInner {
+  .libraryInner, .galleryInner, .projectsInner, .missionInner, .weekInner, .footerInner, .footerPrayer, .footerBase, .directionGrid, .directionKicker, .utilityStrip, .heroInner, .categoriesInner {
     padding-left: 18px;
     padding-right: 18px;
   }
   .goldBtn, .heroPrimary, .heroSecondary { width: 100%; }
+  .projectCard .goldBtn {
+    width: calc(100% - 44px);
+    max-width: calc(100% - 44px);
+  }
+  .categoryIcon,
+  .categoryIcon img {
+    width: 112px;
+    height: 112px;
+  }
   .heroCrucifix { width: 64px; height: 64px; }
   .projectLogo { height: 64px; }
   .footerLogo { height: 60px; }
