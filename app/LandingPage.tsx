@@ -326,9 +326,10 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
                 <div className={styles.directionArt}>
                   <Image
                     src="/editorial/cat-dre-catechists.jpg"
-                    alt={lang === "es" ? "Misal romano, Catecismo, crucifijo y hojas para el aula" : "Roman Missal, Catechism, standing crucifix, and classroom sheets"}
-                    width={1152}
-                    height={864}
+                    alt={lang === "es" ? "Mesa de catequesis con hojas, crucifijo, libro abierto y lápices de colores" : "Catechist table with classroom sheets, a crucifix, an open book, and colored pencils"}
+                    width={1280}
+                    height={720}
+                    sizes="(max-width: 980px) 100vw, 360px"
                   />
                 </div>
                 <strong>{t.dirCatechistTitle}</strong>
@@ -339,9 +340,10 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
                 <div className={styles.directionArt}>
                   <Image
                     src="/editorial/cat-parishioners-families.jpg"
-                    alt={lang === "es" ? "Iglesia parroquial detrás de una mesa de oración familiar" : "Parish church behind a family prayer table"}
-                    width={1152}
-                    height={864}
+                    alt={lang === "es" ? "Biblia abierta, cirio, rosario y azucenas en una mesa de oración" : "Open Bible, beeswax candle, rosary, and white lilies on a family prayer table"}
+                    width={1280}
+                    height={720}
+                    sizes="(max-width: 980px) 100vw, 360px"
                   />
                 </div>
                 <strong>{t.dirFamilyTitle}</strong>
@@ -352,9 +354,10 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
                 <div className={styles.directionArt}>
                   <Image
                     src="/editorial/cat-parish-supporters.jpg"
-                    alt={lang === "es" ? "Cáliz eucarístico con trigo, vid y azucena" : "Eucharistic chalice with wheat, grapevine, and lily"}
-                    width={1152}
-                    height={864}
+                    alt={lang === "es" ? "Santuario parroquial con cirio, azucenas y la imagen de Nuestra Señora" : "Parish sanctuary with a candle, white lilies, and the statue of Our Lady"}
+                    width={1280}
+                    height={720}
+                    sizes="(max-width: 980px) 100vw, 360px"
                   />
                 </div>
                 <strong>{t.dirSupportTitle}</strong>
@@ -532,9 +535,10 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
                 <div className={styles.plaqueArt}>
                   <Image
                     src="/editorial/two-works-saint-stories.jpg"
-                    alt={lang === "es" ? "Volumen iluminado de Vidas de los santos, con cirio, palma y azucena" : "Illuminated Lives of the Saints volume with sanctuary candle, palm, and lily"}
+                    alt={lang === "es" ? "Libro rojo, cirio, azucena y rosario sobre un mantel de lino" : "Red book, candle, white lily, and rosary on a linen cloth"}
                     width={1280}
                     height={720}
+                    sizes="(max-width: 980px) 100vw, 560px"
                     className={styles.plaqueImage}
                   />
                 </div>

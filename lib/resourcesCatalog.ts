@@ -29,10 +29,10 @@ export const TOPICS: { id: TopicId; label: Localized }[] = [
 ];
 
 export const GRADES: { id: GradeId; label: Localized }[] = [
-  { id: "all", label: { en: "All Grades", es: "Todos los grados" } },
-  { id: "k2", label: { en: "K–2 (Early Elementary)", es: "K–2 (Primaria inicial)" } },
-  { id: "g35", label: { en: "3–5 (Upper Elementary)", es: "3–5 (Primaria superior)" } },
-  { id: "g68", label: { en: "6–8 (Middle School)", es: "6–8 (Secundaria)" } },
+  { id: "all", label: { en: "All grades", es: "Todos los grados" } },
+  { id: "k2", label: { en: "K–2", es: "K–2" } },
+  { id: "g35", label: { en: "3–5", es: "3–5" } },
+  { id: "g68", label: { en: "6–8", es: "6–8" } },
 ];
 
 export const CATALOG: CatalogItem[] = [

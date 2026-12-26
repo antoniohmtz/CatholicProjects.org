@@ -393,17 +393,16 @@
 
 .directionArt {
   display: block;
-  background: #f7f4ed;
-  border-bottom: 1px solid #e6e0d4;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #ffffff;
 }
 
 .directionArt img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  background: #f7f4ed;
+  object-fit: cover;
 }
 
 .directionCard strong {
@@ -745,12 +744,18 @@
 }
 
 .projectCard {
-  padding: 22px;
+  padding: 0 0 22px;
   border: 1px solid #e4dccf;
   background: #ffffff;
   display: grid;
   gap: 10px;
   justify-items: start;
+  overflow: hidden;
+}
+
+.projectCard > :not(.plaqueArt) {
+  margin-left: 22px;
+  margin-right: 22px;
 }
 
 .plaque,
@@ -762,12 +767,11 @@
   place-items: center;
   padding: 0;
   overflow: hidden;
-  background: #f7f4ed;
-  border: 1px solid #e4dccf;
+  background: #faf8f4;
 }
 
 .plaqueArt {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   min-height: 0;
 }
 
@@ -784,11 +788,10 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  background: #f7f4ed;
 }
 
 .projectCard .plaqueCaption {
-  margin: 2px 0 0;
+  margin: 12px 22px 0;
   color: #6e1926;
   font-size: 12px;
   font-weight: 700;
@@ -816,9 +819,10 @@
 .projectLogo { height: 76px; width: auto; }
 .saintEmblem { width: min(280px, 100%); height: auto; }
 
-.projectKicker { margin: 8px 0 0; color: #6e1926; }
-.projectCard h3 { margin: 0; color: var(--charcoal); font-size: 2rem; }
-.projectCard p { margin: 0; color: var(--sub); }
+.projectKicker { margin: 8px 22px 0; color: #6e1926; }
+.projectCard h3 { margin: 0 22px; color: var(--charcoal); font-size: 2rem; }
+.projectCard > p { margin: 0 22px; color: var(--sub); }
+.projectCard .goldBtn { margin: 4px 22px 0; }
 .handle { color: #9e7328 !important; font-weight: 700; }
 
 .benefitList {
