@@ -27,8 +27,8 @@ export function buildSaintIndexMetadata(lang: Lang): Metadata {
 export function buildSaintMetadata(lang: Lang, saint: Saint): Metadata {
   const c = saint[lang];
   const other: Lang = lang === "en" ? "es" : "en";
-  const title = `${c.name} | Catholic Saint Stories`;
-  const description = c.summary;
+  const title = c.seoTitle;
+  const description = c.seoDescription;
   return {
     metadataBase: new URL(SITE),
     title: { absolute: title },
@@ -87,14 +87,26 @@ export function buildSaintJsonLd(lang: Lang, saint: Saint) {
   const url = `${SITE}${saintPath(lang, saint.slug)}`;
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "@id": url,
-    url,
-    headline: c.name,
-    description: c.summary,
-    inLanguage: lang,
-    about: { "@type": "Person", name: c.name },
-    publisher: { "@type": "Organization", name: BRAND, url: `${SITE}${SAINT_PATHS.en}` },
-    citation: saint.sources.map((s) => s.href ?? s.name),
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": url,
+        url,
+        headline: c.seoTitle,
+        description: c.seoDescription,
+        inLanguage: lang,
+        about: { "@type": "Person", name: c.name },
+        publisher: { "@type": "Organization", name: BRAND, url: `${SITE}${SAINT_PATHS.en}` },
+        citation: saint.sources.map((s) => s.href ?? s.name),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: PARENT, item: PARENT_URL },
+          { "@type": "ListItem", position: 2, name: lang === "en" ? "Saint Stories" : "Historias de santos", item: `${SITE}${SAINT_PATHS[lang]}` },
+          { "@type": "ListItem", position: 3, name: c.name, item: url },
+        ],
+      },
+    ],
   };
 }

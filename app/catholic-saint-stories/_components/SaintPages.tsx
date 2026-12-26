@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Inter, Cormorant_Garamond } from "next/font/google";
 import type { ReactNode } from "react";
-import { SAINTS, SAINT_PATHS, saintPath, type Saint } from "../_lib/saints";
-import { PATHS, type Lang } from "../_lib/seo";
+import { SAINTS, SAINT_PATHS, saintPath, getSaint, type Saint } from "../_lib/saints";
+import { PATHS, SITE, type Lang } from "../_lib/seo";
+import { ShareBar } from "./ShareBar";
 
 const ui = Inter({ subsets: ["latin"], variable: "--cst-ui", display: "swap" });
 const serif = Cormorant_Garamond({
@@ -19,7 +20,19 @@ const COPY = {
     support: "Support",
     kicker: "Catholic Saint Stories",
     indexH1: "The saints, told from Catholic sources.",
-    indexLede: "Each page has the film and a short life drawn from the Roman Martyrology, the Holy See, and other Catholic sources.",
+    indexLede: "Fourteen lives from the litany of this work. Each page gives the feast day, patronage, and a short life drawn from Catholic sources.",
+    patronage: "Patronage",
+    prayer: "Prayer",
+    quote: "Words remembered",
+    share: "Share this saint",
+    shareNative: "Share",
+    copyLink: "Copy link",
+    copied: "Link copied",
+    whatsapp: "WhatsApp",
+    x: "X",
+    supportCta: "This story is free because of supporters. Help fund the next saint and the free CatholicProjects.org tools.",
+    supportBtn: "Support this work",
+    noFilm: "A film for this saint is not on this page yet. The life below is drawn from Catholic sources.",
     watch: "Watch the film",
     instagram: "Instagram",
     facebook: "Facebook",
@@ -37,7 +50,19 @@ const COPY = {
     support: "Apoyar",
     kicker: "Catholic Saint Stories",
     indexH1: "Los santos, contados desde fuentes católicas.",
-    indexLede: "Cada página tiene la película y una vida breve tomada del Martirologio Romano, de la Santa Sede y de otras fuentes católicas.",
+    indexLede: "Catorce vidas de la letanía de este trabajo. Cada página da la fiesta, el patrocinio y una vida breve tomada de fuentes católicas.",
+    patronage: "Patrocinio",
+    prayer: "Oración",
+    quote: "Palabras recordadas",
+    share: "Comparte este santo",
+    shareNative: "Compartir",
+    copyLink: "Copiar enlace",
+    copied: "Enlace copiado",
+    whatsapp: "WhatsApp",
+    x: "X",
+    supportCta: "Esta historia es gratis gracias a quienes apoyan. Ayuda a financiar el próximo santo y las herramientas gratuitas de CatholicProjects.org.",
+    supportBtn: "Apoya este trabajo",
+    noFilm: "Todavía no hay una película de este santo en esta página. La vida de abajo está tomada de fuentes católicas.",
     watch: "Ver la película",
     instagram: "Instagram",
     facebook: "Facebook",
@@ -99,7 +124,7 @@ export function SaintIndexPage({ lang }: { lang: Lang }) {
               <li key={saint.slug}>
                 <Link className="cst-item" href={saintPath(lang, saint.slug)}>
                   <span className="cst-itemName">{c.name}</span>
-                  <span className="cst-itemMeta">{c.title} · {c.feast}</span>
+                  <span className="cst-itemMeta">{c.feast} · {c.patronage}</span>
                   <span className="cst-itemSum">{c.summary}</span>
                 </Link>
               </li>
@@ -124,20 +149,34 @@ export function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Saint }) {
         <h1 className="cst-h1">{c.name}</h1>
         <p className="cst-title">{c.title}</p>
         <p className="cst-lede">{c.summary}</p>
+        <p className="cst-patron"><strong>{t.patronage}.</strong> {c.patronage}</p>
 
-        <section className="cst-block">
-          <h2>{t.watch}</h2>
-          <div className="cst-videos">
-            {saint.videos.map((v) => (
-              <a key={v.href} className="cst-video" href={v.href} target="_blank" rel="noopener noreferrer">
-                {v.kind === "instagram" ? t.instagram : t.facebook}
-              </a>
-            ))}
-          </div>
-        </section>
+        {saint.videos.length > 0 && (
+          <section className="cst-block">
+            <h2>{t.watch}</h2>
+            <div className="cst-videos">
+              {saint.videos.map((v) => (
+                <a key={v.href} className="cst-video" href={v.href} target="_blank" rel="noopener noreferrer">
+                  {v.kind === "instagram" ? t.instagram : t.facebook}
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section className="cst-block">
           {c.bio.map((p) => <p key={p}>{p}</p>)}
+        </section>
+
+        {c.quote && (
+          <blockquote className="cst-quote">
+            <p>{c.quote}</p>
+          </blockquote>
+        )}
+
+        <section className="cst-block">
+          <h2>{t.prayer}</h2>
+          <p className="cst-prayer">{c.prayer}</p>
         </section>
 
         <section className="cst-block">
@@ -150,15 +189,25 @@ export function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Saint }) {
           </ul>
         </section>
 
-        <p className="cst-support">{t.supportLine} <Link href={PATHS[lang]}>{t.support}</Link></p>
+        <section className="cst-block">
+          <h2>{t.share}</h2>
+          <ShareBar
+            url={`${SITE}${saintPath(lang, saint.slug)}`}
+            text={`${c.name}. ${c.summary}`}
+            labels={{ share: t.shareNative, copy: t.copyLink, copied: t.copied, whatsapp: t.whatsapp, facebook: t.facebook, x: t.x }}
+          />
+        </section>
+
+        <p className="cst-support">{t.supportCta} <Link href={PATHS[lang]}>{t.supportBtn}</Link></p>
 
         <section className="cst-block">
           <h2>{t.more}</h2>
           <ul className="cst-more">
-            {others.map((s) => (
+            {(saint.related.map(getSaint).filter(Boolean) as Saint[]).map((s) => (
               <li key={s.slug}><Link href={saintPath(lang, s.slug)}>{s[lang].name}</Link></li>
             ))}
           </ul>
+          <p className="cst-all"><Link href={SAINT_PATHS[lang]}>{t.back}</Link> · <Link href={PATHS[lang]}>{t.support}</Link></p>
         </section>
       </main>
     </Shell>
@@ -199,6 +248,16 @@ const CSS = `
 .cst-h1{margin:0 0 12px;font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.08;}
 .cst-title{margin:0 0 14px;color:var(--gold-bright);font-family:var(--serif);font-style:italic;font-size:1.25rem;}
 .cst-lede{margin:0;color:var(--muted);font-size:1.05rem;line-height:1.7;}
+.cst-patron{margin:14px 0 0;color:var(--muted);font-size:15px;line-height:1.6;}
+.cst-patron strong{color:var(--gold-bright);font-weight:700;}
+.cst-quote{margin:28px 0 0;padding:18px 0 0;border-top:1px solid var(--hair);}
+.cst-quote p{margin:0;font-family:var(--serif);font-style:italic;font-size:1.45rem;line-height:1.4;color:var(--gold-bright);}
+.cst-prayer{font-family:var(--serif);font-style:italic;font-size:1.25rem!important;color:var(--text)!important;}
+.cst-share{display:flex;flex-wrap:wrap;gap:10px;}
+.cst-shareBtn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 16px;border:1px solid var(--gold-dim);border-radius:999px;color:var(--gold-bright);font:inherit;font-size:13.5px;font-weight:700;background:none;cursor:pointer;}
+.cst-shareBtn:hover{background:var(--gold);color:#17110A;}
+.cst-all{margin:16px 0 0;}
+.cst-all a{color:var(--gold-bright);font-weight:700;}
 .cst-back{margin:0 0 22px;}
 .cst-back a{color:var(--gold-bright);font-size:13px;font-weight:700;}
 .cst-list{margin:32px 0 0;padding:0;list-style:none;border-top:1px solid var(--hair);}

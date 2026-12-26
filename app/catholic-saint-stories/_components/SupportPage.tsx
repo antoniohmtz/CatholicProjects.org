@@ -162,8 +162,12 @@ const COPY = {
     nextEyebrow: "What's next", nextH2: "Where the mission is going",
     next: [["From 60 seconds to five minutes", "Our films today are a minute or less. Next: five-minute films that tell a saint's whole story — childhood, conversion, mission, death — with the care each life deserves."], ["Saint Stories for Kids", "Age-appropriate films for families, classrooms, and parish programs — so children meet the saints the way they meet everything else: with wonder."], ["More languages", "English and Spanish today. As support grows, the saints in more languages — so no one is left out because of the language they pray in."]],
     cpEyebrow: "A project of CatholicProjects.org", cpH2: "Built to give back to parishes",
-    cpText: "Catholic Saint Stories is one of two projects at CatholicProjects.org. The other builds free tools and classroom resources for parishes — registration software, worksheets, saint activities — so that no parish is held back by cost. Everything we make is free, and stays free. Your support here keeps both alive.",
-    cpLink: "Explore the free resource hub",
+    cpText: "Support for these films also keeps the other free work on this site going: the Catholic worksheet library, with pages for saints, Bible stories, the Mass, the sacraments, prayers, the liturgical seasons, the Rosary, and the virtues, and the First Communion class party signup.",
+    cpLink: "Open the free worksheet library",
+    tools: [
+      ["Free Catholic worksheets", "Coloring pages, worksheets, and activities for parents, parishes, and catechists.", "/"],
+      ["First Communion class party", "A simple signup so families can see what is still needed for the class party.", "/first-communion-party"],
+    ],
     supportEyebrow: "Support this work", supportH2: "Keep the stories free",
     supportLede: "A gift keeps the saint films free and running, and helps fund the rest of the free Catholic projects at CatholicProjects.org.",
     once: "One time", monthly: "Monthly", onceLede: "A single gift, charged once.",
@@ -252,8 +256,12 @@ const COPY = {
     nextEyebrow: "Lo que viene", nextH2: "Hacia dónde va la misión",
     next: [["De 60 segundos a cinco minutos", "Hoy nuestras películas duran un minuto o menos. Lo próximo: películas de cinco minutos que cuenten la historia completa de un santo — infancia, conversión, misión, muerte — con el cuidado que cada vida merece."], ["Historias de Santos para Niños", "Películas adecuadas para familias, aulas y programas parroquiales — para que los niños conozcan a los santos como conocen todo lo demás: con asombro."], ["Más idiomas", "Hoy, español e inglés. Conforme crezca el apoyo, los santos en más idiomas — para que nadie quede fuera por el idioma en que reza."]],
     cpEyebrow: "Un proyecto de CatholicProjects.org", cpH2: "Hecho para devolverle a las parroquias",
-    cpText: "Catholic Saint Stories es uno de los dos proyectos de CatholicProjects.org. El otro construye herramientas y recursos gratuitos para parroquias — software de inscripción, fichas, actividades de santos — para que ninguna parroquia se quede atrás por falta de recursos. Todo lo que hacemos es gratis, y seguirá siéndolo. Tu apoyo aquí mantiene vivos a los dos.",
-    cpLink: "Explorar los recursos gratuitos",
+    cpText: "El apoyo a estas películas también sostiene el otro trabajo gratuito de este sitio: la biblioteca de fichas católicas, con páginas de santos, historias bíblicas, la Misa, los sacramentos, las oraciones, los tiempos litúrgicos, el Rosario y las virtudes, y la inscripción para la fiesta de Primera Comunión.",
+    cpLink: "Abrir la biblioteca de fichas gratuitas",
+    tools: [
+      ["Fichas católicas gratuitas", "Páginas para colorear, fichas y actividades para padres, parroquias y catequistas.", "/"],
+      ["Fiesta de Primera Comunión", "Una inscripción sencilla para que las familias vean lo que aún hace falta.", "/first-communion-party"],
+    ],
     supportEyebrow: "Apoya este trabajo", supportH2: "Que las historias sigan gratis",
     supportLede: "Un aporte mantiene las películas de los santos gratis y en marcha, y ayuda a sostener el resto de los proyectos católicos gratuitos de CatholicProjects.org.",
     once: "Una vez", monthly: "Cada mes", onceLede: "Un solo aporte, cobrado una vez.",
@@ -823,7 +831,12 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
               <p className="cst-eyebrow">{t.cpEyebrow}</p>
               <h2 className="cst-h2 cst-h2Small">{t.cpH2}</h2>
               <p className="cst-cpText">{t.cpText}</p>
-              <a className="cst-cpLink" href="https://app.catholicprojects.org">{t.cpLink} <Svg sw={2.2}>{I.arrow}</Svg></a>
+              <ul className="cst-tools">
+                {t.tools.map(([name, line, href]) => (
+                  <li key={name}><a href={href}><strong>{name}</strong><span>{line}</span></a></li>
+                ))}
+              </ul>
+              <a className="cst-cpLink" href="/">{t.cpLink} <Svg sw={2.2}>{I.arrow}</Svg></a>
             </div>
           </div>
         </section>
@@ -909,6 +922,10 @@ const CSS = `
 .cst-giveTrust{max-width:62ch;margin:22px auto 0;padding:0;list-style:none;display:grid;gap:6px;text-align:center;}
 .cst-giveTrust li{color:var(--faint);font-size:13px;line-height:1.5;}
 .cst-shareRow{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;}
+.cst-tools{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px;text-align:left;}
+.cst-tools a{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--hair);border-radius:14px;background:rgba(201,163,86,.05);}
+.cst-tools strong{font-family:var(--serif);font-size:1.2rem;font-weight:600;color:var(--gold-bright);}
+.cst-tools span{color:var(--muted);font-size:14px;line-height:1.5;}
 .cst-faq{border-top:1px solid var(--hair);}
 .cst-faq details{border-bottom:1px solid var(--hair-soft);padding:16px 0;}
 .cst-faq summary{cursor:pointer;font-family:var(--serif);font-size:1.35rem;font-weight:600;list-style:none;}
