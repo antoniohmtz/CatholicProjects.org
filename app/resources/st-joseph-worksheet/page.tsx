@@ -1,4 +1,5 @@
 import WorksheetPrintable from "../../../components/WorksheetPrintable";
+import PortalGate from "../../../components/PortalGate";
 import { worksheetBySlug } from "../../../lib/worksheetPrintables";
 
 const sheet = worksheetBySlug("st-joseph-worksheet")!;
@@ -10,5 +11,9 @@ export const metadata = {
 };
 
 export default function SaintJosephWorksheetPage() {
-  return <WorksheetPrintable sheet={sheet} />;
+  return (
+    <PortalGate>
+      <WorksheetPrintable sheet={sheet} />
+    </PortalGate>
+  );
 }

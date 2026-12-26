@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { getWeekInTheChurch } from "../lib/liturgicalCalendar";
 import { SEASON_LABEL, observanceLabel } from "../app/landingCopy";
+import PortalAccount from "./PortalAccount";
 
 /* -----------------------------------------------------------
    SiteNav — welcoming white header for every CatholicProjects page.
@@ -150,6 +151,7 @@ export default function SiteNav({ onHome }: SiteNavProps) {
             <span aria-hidden="true">|</span>
             <button type="button" className={lang === "es" ? "cpn-langOn" : "cpn-langBtn"} aria-pressed={lang === "es"} onClick={() => chooseLang("es")}>ES</button>
           </div>
+          <PortalAccount lang={lang} />
           <Link className="cpn-cta" href={t.supportHref}>{t.support}</Link>
           <button className="cpn-burger" onClick={() => setOpen((v) => !v)} aria-label={open ? (lang === "es" ? "Cerrar menú" : "Close menu") : (lang === "es" ? "Abrir menú" : "Open menu")} aria-expanded={open}>
             <Icon>{open ? <path d="M18 6 6 18M6 6l12 12" /> : <path d="M4 8h16M4 16h16" />}</Icon>
@@ -162,6 +164,7 @@ export default function SiteNav({ onHome }: SiteNavProps) {
             <Link className="cpn-sheetRow" href={t.saintsHref} onClick={close}>{t.saints}</Link>
             <Link className="cpn-sheetRow" href={t.yearHref} onClick={close}>{t.year}</Link>
             <Link className="cpn-sheetRow" href={t.missionHref} onClick={close}>{t.mission}</Link>
+            <PortalAccount lang={lang} variant="sheet" onNavigate={close} />
             <Link className="cpn-sheetCta" href={t.supportHref} onClick={close}>{t.support}</Link>
           </div>
         )}
@@ -240,6 +243,24 @@ const CSS = `
   font-family:"DM Sans",system-ui,sans-serif;font-size:14px;font-weight:700;white-space:nowrap;
 }
 .cpn-cta:hover{background:#5A1420;border-color:#5A1420;}
+.cpn-portalLink,.cpn-accountOut{
+  border:0;background:none;padding:0;cursor:pointer;
+  color:#6E1926;font-family:"DM Sans",system-ui,sans-serif;font-size:13.5px;font-weight:700;white-space:nowrap;
+}
+.cpn a.cpn-portalLink:hover,.cpn-accountOut:hover{box-shadow:inset 0 -1px 0 #9E7328;}
+.cpn-portalGhost{display:inline-block;width:92px;height:18px;}
+.cpn-account{
+  display:flex;align-items:center;gap:8px;max-width:220px;
+  padding:6px 10px;border:1px solid #E8E3DC;background:#FFFFFF;
+}
+.cpn-accountEmail{
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:#1A1410;font-family:"DM Sans",system-ui,sans-serif;font-size:12.5px;font-weight:650;
+}
+.cpn-sheetAccount{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  min-height:46px;padding:0 4px;
+}
 
 .cpn-burger{display:none;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid #E8E3DC;background:#FFFFFF;cursor:pointer;color:#1A1410;}
 .cpn-burger svg{width:22px;height:22px;}
@@ -255,7 +276,7 @@ const CSS = `
   .cpn-bar{min-height:72px;padding:8px 16px;grid-template-columns:1fr auto;gap:10px;}
   .cpn-cross{height:42px;width:42px;}
   .cpn-word{font-size:1.2rem;}
-  .cpn-nav,.cpn-cta{display:none;}
+  .cpn-nav,.cpn-cta,.cpn-portalLink,.cpn-account,.cpn-portalGhost{display:none;}
   .cpn-langMobile{display:inline-flex;}
   .cpn-burger{display:inline-flex;}
   .cpn-sheet{

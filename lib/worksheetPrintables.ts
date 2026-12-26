@@ -21,8 +21,8 @@ export const WORKSHEET_PRINTABLES: WorksheetPrintable[] = [
       es: "Hoja de San José para el aula",
     },
     lede: {
-      en: "Color Saint Joseph, read Matthew 1:18-25, and pray for your family. Always free to print for parish catechists, parishioners, and the home. No account needed.",
-      es: "Colorea a San José, lee Mateo 1:18-25 y reza por tu familia. Siempre gratis para imprimir, para catequistas, feligreses y el hogar. Sin registro.",
+      en: "Color Saint Joseph, read Matthew 1:18-25, and pray for your family. Always free to print for parish catechists, parishioners, and the home.",
+      es: "Colorea a San José, lee Mateo 1:18-25 y reza por tu familia. Siempre gratis para imprimir, para catequistas, feligreses y el hogar.",
     },
     meta: {
       en: "Grades K–5 · Feast · 19 March · Patron of families",
@@ -47,8 +47,8 @@ export const WORKSHEET_PRINTABLES: WorksheetPrintable[] = [
       es: "Hoja de Santa María, Madre de Dios",
     },
     lede: {
-      en: "Color the illustration, read Luke 2:16-21, and pray one Hail Mary. Always free to print for parish catechists, parishioners, and the home. No account needed.",
-      es: "Colorea la ilustración, lee Lucas 2:16-21 y reza un Ave María. Siempre gratis para imprimir, para catequistas, feligreses y el hogar. Sin registro.",
+      en: "Color the illustration, read Luke 2:16-21, and pray one Hail Mary. Always free to print for parish catechists, parishioners, and the home.",
+      es: "Colorea la ilustración, lee Lucas 2:16-21 y reza un Ave María. Siempre gratis para imprimir, para catequistas, feligreses y el hogar.",
     },
     meta: {
       en: "Grades K–5 · Solemnity · 1 January · Holy Day of Obligation",
@@ -73,8 +73,8 @@ export const WORKSHEET_PRINTABLES: WorksheetPrintable[] = [
       es: "Hoja de Nuestra Señora de Guadalupe",
     },
     lede: {
-      en: "Color the tilma and roses, read the story of Saint Juan Diego, and pray for the Americas. Always free to print for parish catechists, parishioners, and the home. No account needed.",
-      es: "Colorea la tilma y las rosas, lee la historia de san Juan Diego y reza por las Américas. Siempre gratis para imprimir, para catequistas, feligreses y el hogar. Sin registro.",
+      en: "Color the tilma and roses, read the story of Saint Juan Diego, and pray for the Americas. Always free to print for parish catechists, parishioners, and the home.",
+      es: "Colorea la tilma y las rosas, lee la historia de san Juan Diego y reza por las Américas. Siempre gratis para imprimir, para catequistas, feligreses y el hogar.",
     },
     meta: {
       en: "Grades K–5 · Feast · 12 December · Patroness of the Americas",
