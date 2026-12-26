@@ -9,7 +9,6 @@ import SiteFooter from "../components/SiteFooter";
 import ParishPrepCard from "../components/ParishPrepCard";
 import CategoryBanner from "../components/CategoryBanner";
 import styles from "./landing.module.css";
-import { SaintStoriesEmblem } from "./landingMarks";
 import {
   LANDING_COPY,
   SEASON_LABEL,
@@ -486,8 +485,9 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
 
         <section className={styles.stories} id="saint-stories" aria-labelledby="saint-stories-title">
           <div className={styles.storiesInner}>
-            <aside className={styles.storiesEmblemCard}>
-              <SaintStoriesEmblem className={styles.saintEmblem} />
+            <aside className={styles.storiesBrandCard}>
+              <p className={styles.storiesBrandTitle}>Catholic Saint Stories</p>
+              <p className={styles.storiesBrandSub}>by CatholicProjects.org</p>
             </aside>
             <div className={styles.storiesCopy}>
               <p className={styles.eyebrow}>{t.storiesEyebrow}</p>
