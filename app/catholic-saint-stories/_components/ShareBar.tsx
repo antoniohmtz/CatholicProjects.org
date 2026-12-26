@@ -30,10 +30,10 @@ export function ShareBar({
   return (
     <div className="cst-share">
       {canShare && <button type="button" className="cst-shareBtn" onClick={native}>{labels.share}</button>}
-      <button type="button" className="cst-shareBtn" onClick={copy}>{copied ? labels.copied : labels.copy}</button>
       <a className="cst-shareBtn" href={`https://wa.me/?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">{labels.whatsapp}</a>
       <a className="cst-shareBtn" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer">{labels.facebook}</a>
       <a className="cst-shareBtn" href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer">{labels.x}</a>
+      <button type="button" className="cst-shareBtn" onClick={copy}>{copied ? labels.copied : labels.copy}</button>
     </div>
   );
 }
