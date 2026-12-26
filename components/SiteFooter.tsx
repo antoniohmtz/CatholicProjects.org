@@ -1,0 +1,138 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useSiteLang, type Lang } from "../lib/useSiteLang";
+import styles from "./siteFooter.module.css";
+
+const CROSS = "/brand/catholicprojects-crucifix.png";
+const LANG_KEY = "cp-lang";
+
+const SOCIAL = [
+  { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61592672761916" },
+  { name: "Instagram", href: "https://www.instagram.com/catholicsaintstories/" },
+  { name: "YouTube", href: "https://www.youtube.com/@catholicsaintstories2" },
+  { name: "TikTok", href: "https://www.tiktok.com/@catholicsaintstories2" },
+] as const;
+
+const COPY = {
+  en: {
+    mission:
+      "Free bilingual Catholic classroom printables and saint stories for parishes and homes.",
+    printables: "Printables",
+    allPrintables: "All printables",
+    mass: "The Mass",
+    sacraments: "The Sacraments",
+    saints: "The Saints",
+    year: "Liturgical Year",
+    stories: "Saint Stories",
+    storiesHome: "Catholic Saint Stories",
+    santos: "Historias de santos",
+    supportParish: "Support & Parish",
+    support: "Support the Mission",
+    request: "Request a parish printable",
+    language: "Language",
+    note: "CatholicProjects.org is an independent Catholic project and does not claim parish, diocesan, or ecclesial endorsement unless specifically stated.",
+    storiesHref: "/catholic-saint-stories",
+    supportHref: "/catholic-saint-stories/support",
+  },
+  es: {
+    mission:
+      "Hojas católicas bilingües para el aula e historias de los santos, gratuitas para parroquias y hogares.",
+    printables: "Hojas para imprimir",
+    allPrintables: "Todas las hojas",
+    mass: "La Santa Misa",
+    sacraments: "Los Sacramentos",
+    saints: "Los Santos",
+    year: "Año Litúrgico",
+    stories: "Historias de los santos",
+    storiesHome: "Catholic Saint Stories",
+    santos: "Historias de santos",
+    supportParish: "Apoyo y parroquia",
+    support: "Apoyar la misión",
+    request: "Pedir una hoja para la parroquia",
+    language: "Idioma",
+    note: "CatholicProjects.org es un proyecto católico independiente y no afirma el respaldo de una parroquia, diócesis u otra autoridad eclesial, salvo que se indique expresamente.",
+    storiesHref: "/catholic-saint-stories/santos",
+    supportHref: "/catholic-saint-stories/apoyo",
+  },
+} as const;
+
+function chooseLang(next: Lang) {
+  window.localStorage.setItem(LANG_KEY, next);
+  window.dispatchEvent(new CustomEvent("cp-lang", { detail: next }));
+  document.documentElement.lang = next;
+}
+
+export default function SiteFooter() {
+  const lang = useSiteLang();
+  const t = COPY[lang];
+
+  return (
+    <footer className={styles.footer}>
+      <div className={styles.inner}>
+        <div className={styles.brand}>
+          <Link href="/" className={styles.lockup} aria-label="CatholicProjects.org home">
+            <Image src={CROSS} alt="" width={160} height={160} className={styles.cross} />
+            <span className={styles.word}>
+              CatholicProjects<span>.org</span>
+            </span>
+          </Link>
+          <p className={styles.mission}>{t.mission}</p>
+        </div>
+
+        <nav className={styles.column} aria-label={t.printables}>
+          <p className={styles.label}>{t.printables}</p>
+          <Link href="/resources">{t.allPrintables}</Link>
+          <Link href="/resources?category=the-mass">{t.mass}</Link>
+          <Link href="/resources?category=sacraments">{t.sacraments}</Link>
+          <Link href="/resources?category=saints">{t.saints}</Link>
+          <Link href="/resources?category=liturgical-year">{t.year}</Link>
+        </nav>
+
+        <nav className={styles.column} aria-label={t.stories}>
+          <p className={styles.label}>{t.stories}</p>
+          <Link href={t.storiesHref}>{t.storiesHome}</Link>
+          <Link href="/catholic-saint-stories/santos">{t.santos}</Link>
+          <div className={styles.socials}>
+            {SOCIAL.map((item) => (
+              <a key={item.name} href={item.href} target="_blank" rel="noreferrer">
+                {item.name}
+              </a>
+            ))}
+          </div>
+        </nav>
+
+        <nav className={styles.column} aria-label={t.supportParish}>
+          <p className={styles.label}>{t.supportParish}</p>
+          <Link href={t.supportHref}>{t.support}</Link>
+          <Link href="/resources#ask">{t.request}</Link>
+          <div className={styles.lang} role="group" aria-label={t.language}>
+            <button
+              type="button"
+              className={lang === "en" ? styles.langOn : undefined}
+              aria-pressed={lang === "en"}
+              onClick={() => chooseLang("en")}
+            >
+              EN
+            </button>
+            <span aria-hidden="true">|</span>
+            <button
+              type="button"
+              className={lang === "es" ? styles.langOn : undefined}
+              aria-pressed={lang === "es"}
+              onClick={() => chooseLang("es")}
+            >
+              ES
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div className={styles.base}>
+        <p>© 2026 CatholicProjects.org</p>
+        <p className={styles.note}>{t.note}</p>
+      </div>
+    </footer>
+  );
+}

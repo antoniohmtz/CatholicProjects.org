@@ -41,10 +41,10 @@ const TIER_LINKS = [
   "https://buy.stripe.com/6oU28q5O87Xb9uo94M0Ba03", // Founding Patron $50/mo
 ];
 const GIVE_ONCE_LINK = "https://buy.stripe.com/28EbJ0ekEa5jdKE3Ks0Ba06"; // one-time gift
-const FACEBOOK_URL = "https://www.facebook.com/people/Catholicsaintstories/61592672761916/";
-const INSTAGRAM_URL = "https://instagram.com/catholicsaintstories";
-const TIKTOK_URL = "https://tiktok.com/@catholicsaintstories2";
-const YOUTUBE_URL = "https://youtube.com/@catholicsaintstories2";
+const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61592672761916";
+const INSTAGRAM_URL = "https://www.instagram.com/catholicsaintstories/";
+const TIKTOK_URL = "https://www.tiktok.com/@catholicsaintstories2";
+const YOUTUBE_URL = "https://www.youtube.com/@catholicsaintstories2";
 
 /* Follower counts — update by hand now and then. */
 const SOCIALS = [

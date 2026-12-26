@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import SiteNav from "../../components/SiteNav";
+import SiteFooter from "../../components/SiteFooter";
 import ParishPrepCard from "../../components/ParishPrepCard";
 import WorksheetRequestCard from "../../components/WorksheetRequestCard";
 import CategoryBanner from "../../components/CategoryBanner";
@@ -536,27 +537,7 @@ export default function ResourcesHub({ spotlight }: { spotlight: CatechistSpotli
         </div>
       </main>
 
-      <footer className={styles.footer}>
-        <div className={styles.footerInner}>
-          <p>{t.footer}</p>
-          <p>
-            <Link href="/">{t.home}</Link>
-            {" · "}
-            <Link href="/resources/st-augustine-mini-stand-up-saint">{lang === "es" ? "San Agustín para armar" : "St. Augustine printable"}</Link>
-            {" · "}
-            <Link href="/catholic-saint-stories/saints">Saint stories</Link>
-            {" · "}
-            <Link href="/catholic-saint-stories/santos">Historias de santos</Link>
-            {" · "}
-            <Link href={lang === "es" ? "/catholic-saint-stories/apoyo" : "/catholic-saint-stories/support"}>
-              {lang === "es" ? "Ayudar a que siga gratis" : "Help keep it free"}
-            </Link>
-            {" · "}
-            <a href="mailto:team@catholicprojects.org">team@catholicprojects.org</a>
-          </p>
-          <p>{t.footerNote}</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
