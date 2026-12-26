@@ -2,12 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { PORTAL_HOME, PORTAL_LIBRARY_LAUNCHED, portalLoginHref } from "../lib/portal";
 import { getSupabaseBrowser } from "../lib/supabaseBrowser";
 import type { Lang } from "../lib/useSiteLang";
 
+const PORTAL_NEXT = PORTAL_LIBRARY_LAUNCHED ? "/resources" : PORTAL_HOME;
+
 const COPY = {
-  en: { signIn: "Portal Sign In", signOut: "Sign out" },
-  es: { signIn: "Entrar al portal", signOut: "Salir" },
+  en: { signIn: "Sign In", account: "My Account" },
+  es: { signIn: "Iniciar sesión", account: "Mi cuenta" },
 } as const;
 
 export default function PortalAccount({
@@ -20,7 +23,7 @@ export default function PortalAccount({
   onNavigate?: () => void;
 }) {
   const t = COPY[lang];
-  const [email, setEmail] = useState<string | null>(null);
+  const [signedIn, setSignedIn] = useState(false);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -33,12 +36,12 @@ export default function PortalAccount({
     let active = true;
     supabase.auth.getSession().then(({ data }) => {
       if (!active) return;
-      setEmail(data.session?.user.email ?? null);
+      setSignedIn(Boolean(data.session));
       setReady(true);
     });
 
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      setEmail(session?.user.email ?? null);
+      setSignedIn(Boolean(session));
       setReady(true);
     });
 
@@ -48,25 +51,15 @@ export default function PortalAccount({
     };
   }, []);
 
-  async function signOut() {
-    const supabase = getSupabaseBrowser();
-    if (supabase) await supabase.auth.signOut();
-    setEmail(null);
-    onNavigate?.();
-    if (window.location.pathname.startsWith("/resources")) {
-      window.location.assign("/portal/login?next=/resources");
-    }
-  }
-
   if (!ready) {
     return variant === "sheet" ? null : <span className="cpn-portalGhost" aria-hidden="true" />;
   }
 
-  if (!email) {
+  if (!signedIn) {
     return (
       <Link
         className={variant === "sheet" ? "cpn-sheetRow" : "cpn-portalLink"}
-        href="/portal/login?next=/resources"
+        href={portalLoginHref(PORTAL_HOME)}
         onClick={onNavigate}
       >
         {t.signIn}
@@ -75,13 +68,12 @@ export default function PortalAccount({
   }
 
   return (
-    <div className={variant === "sheet" ? "cpn-sheetAccount" : "cpn-account"}>
-      <span className="cpn-accountEmail" title={email}>
-        {email}
-      </span>
-      <button type="button" className="cpn-accountOut" onClick={signOut}>
-        {t.signOut}
-      </button>
-    </div>
+    <Link
+      className={variant === "sheet" ? "cpn-sheetRow" : "cpn-accountLink"}
+      href={PORTAL_HOME}
+      onClick={onNavigate}
+    >
+      {t.account}
+    </Link>
   );
 }

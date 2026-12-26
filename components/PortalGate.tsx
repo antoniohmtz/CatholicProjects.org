@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState, type ReactNode } from "react";
-import { portalLoginHref } from "../lib/portal";
+import { PORTAL_HOME, PORTAL_LIBRARY_LAUNCHED, isResourcesPath, portalLoginHref } from "../lib/portal";
 import { getSupabaseBrowser } from "../lib/supabaseBrowser";
 import { useSiteLang } from "../lib/useSiteLang";
 
@@ -10,12 +10,12 @@ const CROSS = "/brand/catholicprojects-crucifix.png";
 
 const COPY = {
   en: {
-    loading: "Opening the parish printables…",
-    redirect: "Please sign in to open the free printables.",
+    loading: "Opening your account…",
+    redirect: "Please sign in to continue.",
   },
   es: {
-    loading: "Abriendo las hojas parroquiales…",
-    redirect: "Inicia sesión para abrir las hojas gratuitas.",
+    loading: "Abriendo tu cuenta…",
+    redirect: "Inicia sesión para continuar.",
   },
 } as const;
 
@@ -33,7 +33,14 @@ export default function PortalGate({ children }: { children: ReactNode }) {
     let cancelled = false;
 
     async function check() {
-      const next = `${window.location.pathname}${window.location.search}`;
+      const path = window.location.pathname;
+      const next = `${path}${window.location.search}`;
+
+      if (!PORTAL_LIBRARY_LAUNCHED && isResourcesPath(path)) {
+        window.location.replace(PORTAL_HOME);
+        return;
+      }
+
       const supabase = getSupabaseBrowser();
 
       if (!supabase) {
@@ -69,14 +76,14 @@ export default function PortalGate({ children }: { children: ReactNode }) {
         placeItems: "center",
         background: "#FFFFFF",
         color: "#1A1410",
-        fontFamily: 'Georgia, "Times New Roman", serif',
+        fontFamily: '"DM Sans", system-ui, sans-serif',
         padding: 24,
         textAlign: "center",
       }}
     >
       <div>
         <Image src={CROSS} alt="" width={72} height={72} priority style={{ width: 64, height: 64, objectFit: "contain" }} />
-        <p style={{ margin: "16px 0 0", fontSize: 18 }}>{message}</p>
+        <p style={{ margin: "16px 0 0", fontFamily: '"Cormorant Garamond", Georgia, serif', fontSize: 22 }}>{message}</p>
       </div>
     </div>
   );

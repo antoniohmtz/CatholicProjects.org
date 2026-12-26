@@ -21,5 +21,8 @@ export function getSupabaseBrowser(): SupabaseClient | null {
       flowType: "pkce",
     },
   });
+  // detectSessionInUrl consumes the one-time PKCE ?code= as soon as the client
+  // is created. AuthCallback must subscribe to onAuthStateChange first and
+  // treat a later exchangeCodeForSession error as success if a session exists.
   return browserClient;
 }

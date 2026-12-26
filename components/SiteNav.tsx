@@ -208,11 +208,11 @@ const CSS = `
 .cpn-barWrap{width:100%;background:#FFFFFF;border-bottom:1px solid #E8E3DC;}
 .cpn-bar{
   position:relative;max-width:1240px;min-height:86px;margin:0 auto;padding:10px 28px;
-  display:grid;grid-template-columns:minmax(220px,1fr) auto minmax(220px,1fr);align-items:center;gap:18px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
   background:#FFFFFF;
 }
 
-.cpn-brand{display:flex;align-items:center;gap:12px;padding:0;border:0;background:none;cursor:pointer;justify-self:start;}
+.cpn-brand{display:flex;align-items:center;gap:12px;padding:0;border:0;background:none;cursor:pointer;flex:0 0 auto;}
 .cpn-cross{height:58px;width:58px;object-fit:contain;display:block;padding:0;background:transparent;}
 .cpn-word{
   color:#1A1410;font-family:"Cormorant Garamond",Georgia,serif;
@@ -220,14 +220,14 @@ const CSS = `
 }
 .cpn-word span{color:#9E7328;}
 
-.cpn-nav{display:flex;align-items:center;justify-content:center;gap:8px;}
+.cpn-nav{display:flex;align-items:center;justify-content:center;gap:8px;flex:1 1 auto;min-width:0;}
 .cpn-link{
   position:relative;display:inline-flex;align-items:center;height:40px;padding:0 12px;
   color:#1A1410;font-family:"DM Sans",system-ui,sans-serif;font-size:14.5px;font-weight:650;letter-spacing:.02em;white-space:nowrap;
 }
 .cpn a.cpn-link:hover{color:#6E1926;box-shadow:inset 0 -1px 0 #9E7328;}
 
-.cpn-actions{justify-self:end;display:flex;align-items:center;gap:12px;}
+.cpn-actions{display:flex;align-items:center;justify-content:flex-end;gap:16px;flex:0 0 auto;white-space:nowrap;}
 .cpn-lang{display:inline-flex;align-items:center;gap:7px;font-family:"DM Sans",system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;}
 .cpn-langUtility{color:rgba(250,249,246,.78);}
 .cpn-langUtility .cpn-langBtn,.cpn-langUtility .cpn-langOn{color:rgba(250,249,246,.78);}
@@ -243,19 +243,15 @@ const CSS = `
   font-family:"DM Sans",system-ui,sans-serif;font-size:14px;font-weight:700;white-space:nowrap;
 }
 .cpn-cta:hover{background:#5A1420;border-color:#5A1420;}
-.cpn-portalLink,.cpn-accountOut{
+.cpn-portalLink,.cpn-accountLink,.cpn-accountOut{
   border:0;background:none;padding:0;cursor:pointer;
-  color:#6E1926;font-family:"DM Sans",system-ui,sans-serif;font-size:13.5px;font-weight:700;white-space:nowrap;
+  color:#6E1926;font-family:"DM Sans",system-ui,sans-serif;font-size:13.5px;font-weight:700;white-space:nowrap;flex-shrink:0;
 }
-.cpn a.cpn-portalLink:hover,.cpn-accountOut:hover{box-shadow:inset 0 -1px 0 #9E7328;}
-.cpn-portalGhost{display:inline-block;width:92px;height:18px;}
+.cpn a.cpn-accountLink{color:#6E1926;}
+.cpn a.cpn-portalLink:hover,.cpn a.cpn-accountLink:hover,.cpn-accountOut:hover{box-shadow:inset 0 -1px 0 #9E7328;}
+.cpn-portalGhost{display:inline-block;width:72px;height:18px;flex-shrink:0;}
 .cpn-account{
-  display:flex;align-items:center;gap:8px;max-width:220px;
-  padding:6px 10px;border:1px solid #E8E3DC;background:#FFFFFF;
-}
-.cpn-accountEmail{
-  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  color:#1A1410;font-family:"DM Sans",system-ui,sans-serif;font-size:12.5px;font-weight:650;
+  display:flex;align-items:center;gap:12px;flex-shrink:0;white-space:nowrap;
 }
 .cpn-sheetAccount{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -266,17 +262,20 @@ const CSS = `
 .cpn-burger svg{width:22px;height:22px;}
 .cpn-sheet{display:none;}
 
-@media (max-width:1080px){
+@media (max-width:1180px){
+  .cpn-bar{gap:16px;padding:10px 20px;}
   .cpn-word{font-size:1.45rem;}
   .cpn-link{padding:0 8px;font-size:13.5px;}
+  .cpn-cta{padding:0 12px;font-size:13px;}
+  .cpn-actions{gap:12px;}
 }
 @media (max-width:980px){
   .cpn-utility{padding:0 16px;}
   .cpn-stories,.cpn-langUtility{display:none;}
-  .cpn-bar{min-height:72px;padding:8px 16px;grid-template-columns:1fr auto;gap:10px;}
+  .cpn-bar{min-height:72px;padding:8px 16px;gap:10px;}
   .cpn-cross{height:42px;width:42px;}
   .cpn-word{font-size:1.2rem;}
-  .cpn-nav,.cpn-cta,.cpn-portalLink,.cpn-account,.cpn-portalGhost{display:none;}
+  .cpn-nav,.cpn-cta,.cpn-portalLink,.cpn-account,.cpn-accountLink,.cpn-portalGhost{display:none;}
   .cpn-langMobile{display:inline-flex;}
   .cpn-burger{display:inline-flex;}
   .cpn-sheet{

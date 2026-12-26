@@ -1,7 +1,7 @@
 import AuthCallback from "./AuthCallback";
 
 export const metadata = {
-  title: "Parish Portal | CatholicProjects.org",
+  title: "Sign In | CatholicProjects.org",
   robots: { index: false, follow: false },
 };
 

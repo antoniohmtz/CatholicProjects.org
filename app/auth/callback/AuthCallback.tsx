@@ -2,36 +2,55 @@
 
 import Image from "next/image";
 import { FormEvent, useEffect, useState } from "react";
-import { safeNextPath } from "../../../lib/portal";
+import { PORTAL_HOME, takePortalNext } from "../../../lib/portal";
 import { getSupabaseBrowser } from "../../../lib/supabaseBrowser";
 import { useSiteLang } from "../../../lib/useSiteLang";
 
 const CROSS = "/brand/catholicprojects-crucifix.png";
+const GRACE_MS = 3000;
 
 const COPY = {
   en: {
-    working: "Finishing your Parish Portal sign-in…",
-    missing: "The Parish Portal is not connected yet. Please try again shortly.",
-    failed: "We could not finish signing you in. Please return to the portal and try again.",
-    back: "Return to Parish Portal",
+    working: "Finishing your sign-in…",
+    missing: "Sign-in is not connected yet. Please try again shortly.",
+    failed: "We could not finish signing you in. Please return to sign in and try again.",
+    back: "Return to sign in",
     recoverTitle: "Choose a new password",
-    recoverLead: "Enter a new password for your free Parish Portal account.",
+    recoverLead: "Enter a new password for your free CatholicProjects.org account.",
     password: "New password",
     save: "Save password",
-    saved: "Your password is saved. Opening the printables…",
+    saved: "Your password is saved. Opening your account…",
   },
   es: {
-    working: "Terminando tu ingreso al Portal parroquial…",
-    missing: "El Portal parroquial aún no está conectado. Inténtalo de nuevo en un momento.",
-    failed: "No pudimos completar el ingreso. Vuelve al portal e inténtalo de nuevo.",
-    back: "Volver al Portal parroquial",
+    working: "Terminando tu inicio de sesión…",
+    missing: "El inicio de sesión aún no está conectado. Inténtalo de nuevo en un momento.",
+    failed: "No pudimos completar el ingreso. Vuelve al inicio de sesión e inténtalo de nuevo.",
+    back: "Volver al inicio de sesión",
     recoverTitle: "Elige una contraseña nueva",
-    recoverLead: "Escribe una contraseña nueva para tu cuenta gratuita del Portal parroquial.",
+    recoverLead: "Escribe una contraseña nueva para tu cuenta gratuita de CatholicProjects.org.",
     password: "Nueva contraseña",
     save: "Guardar contraseña",
-    saved: "Tu contraseña quedó guardada. Abriendo las hojas…",
+    saved: "Tu contraseña quedó guardada. Abriendo tu cuenta…",
   },
 } as const;
+
+function readAuthError() {
+  const params = new URLSearchParams(window.location.search);
+  const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  return (
+    params.get("error_description") ||
+    hash.get("error_description") ||
+    params.get("error") ||
+    hash.get("error") ||
+    ""
+  );
+}
+
+function isRecoveryUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  return hash.get("type") === "recovery" || params.get("type") === "recovery";
+}
 
 export default function AuthCallback() {
   const lang = useSiteLang();
@@ -40,72 +59,98 @@ export default function AuthCallback() {
   const [failed, setFailed] = useState(false);
   const [recovery, setRecovery] = useState(false);
   const [password, setPassword] = useState("");
-  const [nextPath, setNextPath] = useState("/resources");
+  const [nextPath, setNextPath] = useState(PORTAL_HOME);
 
   useEffect(() => {
     let cancelled = false;
+    let redirected = false;
+    let recovered = isRecoveryUrl();
+    const next = takePortalNext(PORTAL_HOME);
+    setNextPath(next);
+
+    const supabase = getSupabaseBrowser();
+    if (!supabase) {
+      setFailed(true);
+      setMessage(COPY[lang].missing);
+      return;
+    }
+
+    const go = (session: unknown) => {
+      if (cancelled || redirected || !session) return;
+      if (recovered || isRecoveryUrl()) {
+        recovered = true;
+        setRecovery(true);
+        return;
+      }
+      redirected = true;
+      window.location.replace(PORTAL_HOME);
+    };
+
+    const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
+      if (cancelled) return;
+      if (event === "PASSWORD_RECOVERY") {
+        recovered = true;
+        setRecovery(true);
+        return;
+      }
+      if ((event === "SIGNED_IN" || session) && session) go(session);
+    });
 
     async function finish() {
+      const { data: existing } = await supabase.auth.getSession();
+      if (cancelled) return;
+      if (existing.session) {
+        go(existing.session);
+        if (redirected || recovered) return;
+      }
+
       const params = new URLSearchParams(window.location.search);
-      const next = safeNextPath(params.get("next"));
-      setNextPath(next);
-
-      const supabase = getSupabaseBrowser();
-      if (!supabase) {
-        if (!cancelled) {
-          setFailed(true);
-          setMessage(COPY[lang].missing);
-        }
-        return;
-      }
-
-      let recovered = false;
-      const { data: listener } = supabase.auth.onAuthStateChange((event) => {
-        if (event === "PASSWORD_RECOVERY" && !cancelled) {
-          recovered = true;
-          setRecovery(true);
-        }
-      });
-
       const code = params.get("code");
-      if (code) {
-        const { error } = await supabase.auth.exchangeCodeForSession(code);
-        if (error && !cancelled) {
-          listener.subscription.unsubscribe();
-          setFailed(true);
-          setMessage(COPY[lang].failed);
-          return;
+      if (code && !existing.session) {
+        const { data: beforeExchange } = await supabase.auth.getSession();
+        if (beforeExchange.session) {
+          go(beforeExchange.session);
+          if (redirected || recovered) return;
+        } else {
+          const { error } = await supabase.auth.exchangeCodeForSession(code);
+          if (cancelled) return;
+          const { data: afterExchange } = await supabase.auth.getSession();
+          if (afterExchange.session) {
+            go(afterExchange.session);
+            if (redirected || recovered) return;
+          } else if (!error) {
+            const { data: retry } = await supabase.auth.getSession();
+            if (retry.session) {
+              go(retry.session);
+              if (redirected || recovered) return;
+            }
+          }
         }
-      } else {
-        await supabase.auth.getSession();
       }
 
-      const { data } = await supabase.auth.getSession();
-      if (cancelled) {
-        listener.subscription.unsubscribe();
+      await new Promise((resolve) => window.setTimeout(resolve, GRACE_MS));
+      if (cancelled || redirected) return;
+
+      const { data: late } = await supabase.auth.getSession();
+      if (late.session) {
+        go(late.session);
         return;
       }
 
-      const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
-      if (recovered || hash.get("type") === "recovery" || params.get("type") === "recovery") {
+      if (recovered || isRecoveryUrl()) {
         setRecovery(true);
         return;
       }
 
-      listener.subscription.unsubscribe();
-
-      if (data.session) {
-        window.location.replace(next);
-        return;
-      }
-
+      const detail = readAuthError();
       setFailed(true);
-      setMessage(COPY[lang].failed);
+      setMessage(detail ? `${COPY[lang].failed} ${detail}` : COPY[lang].failed);
     }
 
     finish();
     return () => {
       cancelled = true;
+      listener.subscription.unsubscribe();
     };
   }, [lang]);
 
@@ -124,7 +169,7 @@ export default function AuthCallback() {
       return;
     }
     setMessage(t.saved);
-    window.location.replace(nextPath);
+    window.location.replace(PORTAL_HOME);
   }
 
   return (

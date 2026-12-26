@@ -1,4 +1,4 @@
--- Parish Portal download and print log for CatholicProjects.org
+-- CatholicProjects.org download and print log
 -- Run this in the Supabase SQL editor after enabling Auth
 -- (email + password, and Google).
 -- Authenticated users may insert their own rows.
@@ -45,4 +45,4 @@ create policy "authenticated insert own printable downloads"
   with check (auth.uid() = user_id);
 
 comment on table public.printable_downloads is
-  'Parish Portal print and download events. One row per signed-in use of a printable.';
+  'CatholicProjects.org print and download events. One row per signed-in use of a printable.';

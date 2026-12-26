@@ -7,6 +7,8 @@ import {
   PORTAL_ROLES,
   PORTAL_ROLE_LABELS,
   parishPrepRoleFromPortal,
+  PORTAL_HOME,
+  rememberPortalNext,
   safeNextPath,
   type PortalRole,
 } from "../../../lib/portal";
@@ -20,7 +22,7 @@ const LANG_KEY = "cp-lang";
 
 const COPY = {
   en: {
-    kicker: "Parish Portal",
+    kicker: "Sign In",
     title: "Welcome. The printables are free.",
     lead: "A quiet place for catechists, parish leaders, and Catholic families to open fresh Religious Education sheets, then go back to teaching.",
     points: [
@@ -47,8 +49,8 @@ const COPY = {
     saints: "Saint Stories stay open to everyone",
     confirm: "Check your email to confirm your free account",
     resetSent: "If that email has an account, a reset link is on its way.",
-    signedIn: "You are signed in. Opening the printables…",
-    missing: "The Parish Portal is being connected. Please try again shortly.",
+    signedIn: "You are signed in. Opening your account…",
+    missing: "Sign-in is being connected. Please try again shortly.",
     invalidEmail: "Please enter a valid email address.",
     shortPassword: "Please use a password of at least 8 characters.",
     badLogin: "That email or password did not match. Please try again.",
@@ -57,7 +59,7 @@ const COPY = {
     language: "Language",
   },
   es: {
-    kicker: "Portal parroquial",
+    kicker: "Iniciar sesión",
     title: "Bienvenido. Las hojas son gratuitas.",
     lead: "Un lugar sencillo para que catequistas, líderes parroquiales y familias católicas abran hojas frescas de educación religiosa y vuelvan a enseñar.",
     points: [
@@ -84,8 +86,8 @@ const COPY = {
     saints: "Las historias de los santos siguen abiertas para todos",
     confirm: "Revisa tu correo para confirmar tu cuenta gratuita",
     resetSent: "Si ese correo tiene una cuenta, el enlace de restablecimiento ya va en camino.",
-    signedIn: "Ya iniciaste sesión. Abriendo las hojas…",
-    missing: "El Portal parroquial se está conectando. Inténtalo de nuevo en un momento.",
+    signedIn: "Ya iniciaste sesión. Abriendo tu cuenta…",
+    missing: "El inicio de sesión se está conectando. Inténtalo de nuevo en un momento.",
     invalidEmail: "Escribe un correo electrónico válido.",
     shortPassword: "Usa una contraseña de al menos 8 caracteres.",
     badLogin: "Ese correo o esa contraseña no coinciden. Inténtalo de nuevo.",
@@ -121,7 +123,7 @@ export default function PortalLogin() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const [nextPath, setNextPath] = useState("/resources");
+  const [nextPath, setNextPath] = useState(PORTAL_HOME);
 
   useEffect(() => {
     setLang(siteLang);
@@ -129,7 +131,9 @@ export default function PortalLogin() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    setNextPath(safeNextPath(params.get("next")));
+    const next = safeNextPath(params.get("next"));
+    setNextPath(next);
+    rememberPortalNext(next);
     if (params.get("tab") === "create") setTab("create");
   }, []);
 
@@ -139,7 +143,7 @@ export default function PortalLogin() {
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) {
         setNotice(COPY[lang].signedIn);
-        window.location.replace(safeNextPath(new URLSearchParams(window.location.search).get("next")));
+        window.location.replace(PORTAL_HOME);
       }
     });
   }, [lang]);
@@ -153,8 +157,8 @@ export default function PortalLogin() {
 
   const redirectTo = useMemo(() => {
     if (typeof window === "undefined") return "";
-    return `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath)}`;
-  }, [nextPath]);
+    return `${window.location.origin}/auth/callback?next=%2Fportal`;
+  }, []);
 
   async function continueWithGoogle() {
     setError("");
@@ -165,10 +169,11 @@ export default function PortalLogin() {
       return;
     }
     setBusy(true);
-    const next = safeNextPath(new URLSearchParams(window.location.search).get("next"));
+    const next = safeNextPath(new URLSearchParams(window.location.search).get("next"), PORTAL_HOME);
+    rememberPortalNext(next);
     const { error: oauthError } = await supabase.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` },
+      options: { redirectTo: `${window.location.origin}/auth/callback?next=%2Fportal` },
     });
     if (oauthError) {
       setBusy(false);
@@ -211,10 +216,12 @@ export default function PortalLogin() {
     }
 
     setBusy(true);
+    rememberPortalNext(nextPath);
     try {
       if (resetMode) {
+        rememberPortalNext(nextPath);
         const { error: resetError } = await supabase.auth.resetPasswordForEmail(address, {
-          redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath)}`,
+          redirectTo: `${window.location.origin}/auth/callback?next=%2Fportal`,
         });
         if (resetError) {
           setError(resetError.message || t.generic);
@@ -239,7 +246,7 @@ export default function PortalLogin() {
           return;
         }
         setNotice(t.signedIn);
-        window.location.replace(nextPath);
+        window.location.replace(PORTAL_HOME);
         return;
       }
 
@@ -247,7 +254,7 @@ export default function PortalLogin() {
         email: address,
         password,
         options: {
-          emailRedirectTo: redirectTo || `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath)}`,
+          emailRedirectTo: redirectTo || `${window.location.origin}/auth/callback?next=%2Fportal`,
           data: role ? { role } : undefined,
         },
       });
@@ -262,7 +269,7 @@ export default function PortalLogin() {
 
       if (data.session) {
         setNotice(t.signedIn);
-        window.location.replace(nextPath);
+        window.location.replace(PORTAL_HOME);
         return;
       }
 
