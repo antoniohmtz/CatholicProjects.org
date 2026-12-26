@@ -1,4 +1,5 @@
 import ResourcesHub from "./ResourcesHub";
+import PortalGate from "../../components/PortalGate";
 import { getCatechistSpotlight } from "../../lib/catechistSpotlight";
 import { buildResourcesJsonLd, jsonLdScript, resourcesMetadata } from "../../lib/siteSeo";
 
@@ -10,7 +11,9 @@ export default function ResourcesPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(buildResourcesJsonLd()) }} />
-      <ResourcesHub spotlight={spotlight} />
+      <PortalGate>
+        <ResourcesHub spotlight={spotlight} />
+      </PortalGate>
     </>
   );
 }

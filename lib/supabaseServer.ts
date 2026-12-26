@@ -1,10 +1,19 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { getSupabasePublicConfig } from "./supabaseConfig";
 
 export function getSupabaseServer(): SupabaseClient | null {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return null;
-  return createClient(url, key, {
+  const { url, anonKey, configured } = getSupabasePublicConfig();
+  if (!configured) return null;
+  return createClient(url, anonKey, {
     auth: { persistSession: false, autoRefreshToken: false },
+  });
+}
+
+export function getSupabaseUserServer(accessToken: string): SupabaseClient | null {
+  const { url, anonKey, configured } = getSupabasePublicConfig();
+  if (!configured || !accessToken) return null;
+  return createClient(url, anonKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+    global: { headers: { Authorization: `Bearer ${accessToken}` } },
   });
 }

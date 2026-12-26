@@ -100,7 +100,7 @@ const COPY = {
   en: {
     kicker: "For volunteer catechists, parishes, and families",
     title: "Free Catholic worksheets for your parish.",
-    lede: "Most Catholic resource sites have outdated worksheets, charge money for them, and cover only a small number of subjects. We offer fresh, free, wide-ranging pages to support catechists and parish leaders in Religious Education, making it easier for teachers to focus on teaching. No sign-up needed. English & Español.",
+    lede: "Most Catholic resource sites have outdated worksheets, charge money for them, and cover only a small number of subjects. We offer fresh, free, wide-ranging pages to support catechists and parish leaders in Religious Education, making it easier for teachers to focus on teaching. A free Parish Portal keeps the sheets ready. English & Español.",
     utilityPrint: "Free to Print for Your Parish",
     utilityBilingual: "English and Spanish",
     utilityPermission: "Free to copy and share",
@@ -110,7 +110,8 @@ const COPY = {
     quickYearSaints: "Church year and saints",
     permissionEyebrow: "Free to copy for your parish",
     permissionItems: ["Photocopy for every CCD class", "Email to your catechists", "Share the link in the bulletin"],
-    permissionNote: "No sign-up needed.",
+    permissionNote: "Free for parishes, schools, and families. Not for commercial resale.",
+    freeUse: "These printables are free for parish, school, and home use. They are not for commercial resale.",
     spotlightTitle: "This Sunday and the next feast",
     spotlightLead: "A short idea for the volunteer catechist or the home, then one click to the matching sheet or saint story.",
     filterTitle: "Find a sheet",
@@ -136,7 +137,7 @@ const COPY = {
   es: {
     kicker: "Para catequistas voluntarios, parroquias y familias",
     title: "Hojas católicas gratuitas para tu parroquia.",
-    lede: "La mayoría de los sitios de recursos católicos tienen hojas anticuadas, cobran por ellas y cubren solo unos pocos temas. Ofrecemos páginas frescas, gratuitas y de muchos temas para apoyar a catequistas y líderes parroquiales en la educación religiosa, para que a los maestros les sea más fácil concentrarse en enseñar. Sin registro. Inglés y Español.",
+    lede: "La mayoría de los sitios de recursos católicos tienen hojas anticuadas, cobran por ellas y cubren solo unos pocos temas. Ofrecemos páginas frescas, gratuitas y de muchos temas para apoyar a catequistas y líderes parroquiales en la educación religiosa, para que a los maestros les sea más fácil concentrarse en enseñar. Un Portal parroquial gratuito deja las hojas listas. Inglés y Español.",
     utilityPrint: "Gratis para imprimir en tu parroquia",
     utilityBilingual: "Inglés y Español",
     utilityPermission: "Gratis para copiar y compartir",
@@ -146,7 +147,8 @@ const COPY = {
     quickYearSaints: "Año de la Iglesia y santos",
     permissionEyebrow: "Gratis para copiar en tu parroquia",
     permissionItems: ["Fotocopia para cada clase de catequesis", "Envía a tus catequistas", "Comparte el enlace en el boletín"],
-    permissionNote: "Sin registro.",
+    permissionNote: "Gratis para parroquias, escuelas y familias. Prohibida su reventa comercial.",
+    freeUse: "Estas hojas son gratuitas para uso parroquial, escolar y familiar. No son para reventa comercial.",
     spotlightTitle: "Este domingo y la próxima fiesta",
     spotlightLead: "Una idea breve para el catequista voluntario o el hogar, y un clic a la hoja o a la historia del santo.",
     filterTitle: "Encuentra una hoja",
@@ -529,6 +531,7 @@ export default function ResourcesHub({ spotlight }: { spotlight: CatechistSpotli
             ))}
           </ul>
           <p className={styles.permissionNote}>{t.permissionNote}</p>
+          <p className={styles.freeUse}>{t.freeUse}</p>
         </aside>
 
         <div className={styles.tools}>

@@ -204,6 +204,13 @@
   font-size: 0.9rem;
 }
 
+.freeUse {
+  margin: 8px 0 0;
+  color: #6b6258;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
 .section { padding-top: 48px; padding-bottom: 12px; scroll-margin-top: 96px; }
 
 .categoryGrid {
