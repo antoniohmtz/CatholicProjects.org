@@ -228,11 +228,15 @@ function PrintablePreview({ id }: { id: (typeof PRINTABLES)[number]["id"] }) {
         <p className={styles.sheetKicker}>Color · Cut · Fold · Stand</p>
         <h3 className={styles.sheetTitle}>Saint Joseph Pop-Up</h3>
         <div className={styles.popStage} aria-hidden="true">
-          <div className={styles.popHalo} />
-          <div className={styles.popFigure}>
-            <span className={styles.popHead} />
-            <span className={styles.popBody} />
-          </div>
+          <svg viewBox="0 0 160 180" className={styles.popImage}>
+            <ellipse cx="80" cy="168" rx="46" ry="8" fill="#e6d3ae" />
+            <circle cx="80" cy="42" r="28" fill="none" stroke="#c89b3c" strokeWidth="4" />
+            <circle cx="80" cy="48" r="18" fill="#f1d3ae" />
+            <path d="M62 50c2-16 34-16 36 0-6-4-12-5-18-5s-12 1-18 5Z" fill="#4a3423" />
+            <path d="M48 150c4-42 16-58 32-64 16 6 28 22 32 64Z" fill="#9d7728" />
+            <path d="M80 92v46" stroke="#f5efe3" strokeWidth="3" />
+            <rect x="54" y="150" width="52" height="14" rx="3" fill="#c89b3c" />
+          </svg>
           <p>St. Joseph, pray for us.</p>
         </div>
       </div>
