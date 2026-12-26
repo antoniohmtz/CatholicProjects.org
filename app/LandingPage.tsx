@@ -36,12 +36,12 @@ const sans = DM_Sans({
 const CRUCIFIX = "/brand/catholicprojects-crucifix.png";
 const LANG_KEY = "cp-lang";
 
-const SOCIAL = {
-  facebook: "https://www.facebook.com/profile.php?id=61592672761916",
-  instagram: "https://www.instagram.com/catholicsaintstories/",
-  youtube: "https://www.youtube.com/@catholicsaintstories2",
-  tiktok: "https://www.tiktok.com/@catholicsaintstories2",
-};
+const SOCIAL = [
+  { key: "facebook" as const, name: "Facebook", handle: "@catholicsaintstories", href: "https://www.facebook.com/profile.php?id=61592672761916" },
+  { key: "instagram" as const, name: "Instagram", handle: "@catholicsaintstories", href: "https://www.instagram.com/catholicsaintstories/" },
+  { key: "youtube" as const, name: "YouTube", handle: "@catholicsaintstories2", href: "https://www.youtube.com/@catholicsaintstories2" },
+  { key: "tiktok" as const, name: "TikTok", handle: "@catholicsaintstories2", href: "https://www.tiktok.com/@catholicsaintstories2" },
+];
 
 const FEATURED_SAINTS = [
   "carlo-acutis",
@@ -209,7 +209,7 @@ function PrintablePreview({ id, lang }: { id: (typeof PRINTABLES)[number]["id"];
   );
 }
 
-function SocialIcon({ name }: { name: keyof typeof SOCIAL }) {
+function SocialIcon({ name }: { name: (typeof SOCIAL)[number]["key"] }) {
   if (name === "instagram") {
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -518,19 +518,25 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
 
         <section className={styles.stories} id="saint-stories" aria-labelledby="saint-stories-title">
           <div className={styles.storiesInner}>
-            <figure className={styles.storiesVisual}>
-              <div className={styles.storiesFrame}>
-                <Image
-                  src="/editorial/two-works-saint-stories.jpg"
-                  alt={t.storiesImageAlt}
-                  width={1200}
-                  height={749}
-                  sizes="(max-width: 980px) 100vw, 560px"
-                  className={styles.storiesImage}
-                />
+            <aside className={styles.storiesPanel}>
+              <p className={styles.storiesPanelKicker}>{t.storiesPanelKicker}</p>
+              <blockquote className={styles.storiesQuote}>
+                <p>“{t.storiesQuote}”</p>
+              </blockquote>
+              <div className={styles.storiesPlatforms}>
+                {SOCIAL.map((item) => (
+                  <a key={item.key} href={item.href} target="_blank" rel="noreferrer" className={styles.storiesPlatform}>
+                    <span className={styles.storiesPlatformIcon}>
+                      <SocialIcon name={item.key} />
+                    </span>
+                    <span>
+                      <strong>{item.name}</strong>
+                      <em>{item.handle}</em>
+                    </span>
+                  </a>
+                ))}
               </div>
-              <figcaption className={styles.storiesBadge}>{t.storiesBadge}</figcaption>
-            </figure>
+            </aside>
             <div className={styles.storiesCopy}>
               <p className={styles.eyebrow}>{t.storiesEyebrow}</p>
               <h2 id="saint-stories-title">{t.storiesTitle}</h2>
@@ -538,16 +544,6 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
               <div className={styles.storiesActions}>
                 <Link href={t.storiesHref} className={styles.storiesPrimary}>{t.storiesCta}</Link>
                 <Link href={t.supportHref} className={styles.storiesSecondary}>{t.storiesSupport}</Link>
-              </div>
-              <div className={styles.storiesSocial}>
-                <p>{t.storiesFollow}</p>
-                <div className={styles.socials}>
-                  {(Object.keys(SOCIAL) as Array<keyof typeof SOCIAL>).map((key) => (
-                    <a key={key} href={SOCIAL[key]} target="_blank" rel="noreferrer" aria-label={key}>
-                      <SocialIcon name={key} />
-                    </a>
-                  ))}
-                </div>
               </div>
             </div>
           </div>
