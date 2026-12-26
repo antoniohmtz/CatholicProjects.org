@@ -275,7 +275,7 @@ const CSS = `
   .cpn-bar{min-height:72px;padding:8px 16px;gap:10px;}
   .cpn-cross{height:42px;width:42px;}
   .cpn-word{font-size:1.2rem;}
-  .cpn-nav,.cpn-cta,.cpn-portalLink,.cpn-account,.cpn-portalGhost{display:none;}
+  .cpn-nav,.cpn-cta,.cpn-portalLink,.cpn-account,.cpn-accountLink,.cpn-portalGhost{display:none;}
   .cpn-langMobile{display:inline-flex;}
   .cpn-burger{display:inline-flex;}
   .cpn-sheet{

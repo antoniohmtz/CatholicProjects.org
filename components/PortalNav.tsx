@@ -14,7 +14,6 @@ import {
   PORTAL_SUPPORT,
 } from "../lib/portal";
 import { getSupabaseBrowser } from "../lib/supabaseBrowser";
-import { usePortalUser } from "../lib/usePortalUser";
 import { useSiteLang, type Lang } from "../lib/useSiteLang";
 import styles from "./portalNav.module.css";
 
@@ -60,7 +59,6 @@ export default function PortalNav() {
   const lang = useSiteLang();
   const t = COPY[lang];
   const pathname = usePathname();
-  const { displayName, email, ready } = usePortalUser();
   const [open, setOpen] = useState(false);
   const [liturgy, setLiturgy] = useState("†");
 
@@ -79,8 +77,6 @@ export default function PortalNav() {
     close();
     window.location.assign(PORTAL_LOGIN);
   }
-
-  const badge = displayName || email;
 
   return (
     <header className={styles.header}>
@@ -126,13 +122,6 @@ export default function PortalNav() {
               <span className={styles.donateFull}>{t.support}</span>
               <span className={styles.donateShort}>{t.donate}</span>
             </Link>
-            {ready && badge ? (
-              <span className={styles.badge} title={email || badge}>
-                {badge}
-              </span>
-            ) : (
-              <span className={styles.badgeGhost} aria-hidden="true" />
-            )}
             <button type="button" className={styles.signOut} onClick={signOut}>
               {t.signOut}
             </button>
@@ -158,7 +147,6 @@ export default function PortalNav() {
               <Link className={styles.sheetRow} href={PORTAL_SAINT_STORIES} onClick={close}>
                 {t.saints}
               </Link>
-              {badge ? <p className={styles.sheetBadge}>{badge}</p> : null}
               <Link className={styles.sheetDonate} href={PORTAL_SUPPORT} onClick={close}>
                 {t.support}
               </Link>

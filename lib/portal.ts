@@ -139,10 +139,8 @@ export function rememberPortalNext(path: string) {
 
 export function takePortalNext(fallback = PORTAL_HOME) {
   if (typeof window === "undefined") return fallback;
-  const stored = window.sessionStorage.getItem(PORTAL_NEXT_KEY);
   window.sessionStorage.removeItem(PORTAL_NEXT_KEY);
-  const params = new URLSearchParams(window.location.search);
-  return safeNextPath(params.get("next") || stored, fallback);
+  return fallback;
 }
 
 type PortalUserLike = {

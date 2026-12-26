@@ -83,7 +83,7 @@ export default function AuthCallback() {
         return;
       }
       redirected = true;
-      window.location.replace(next);
+      window.location.replace(PORTAL_HOME);
     };
 
     const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
@@ -169,7 +169,7 @@ export default function AuthCallback() {
       return;
     }
     setMessage(t.saved);
-    window.location.replace(nextPath);
+    window.location.replace(PORTAL_HOME);
   }
 
   return (

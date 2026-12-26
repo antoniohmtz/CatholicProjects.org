@@ -143,7 +143,7 @@ export default function PortalLogin() {
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) {
         setNotice(COPY[lang].signedIn);
-        window.location.replace(safeNextPath(new URLSearchParams(window.location.search).get("next"), PORTAL_HOME));
+        window.location.replace(PORTAL_HOME);
       }
     });
   }, [lang]);
@@ -246,7 +246,7 @@ export default function PortalLogin() {
           return;
         }
         setNotice(t.signedIn);
-        window.location.replace(nextPath);
+        window.location.replace(PORTAL_HOME);
         return;
       }
 
@@ -269,7 +269,7 @@ export default function PortalLogin() {
 
       if (data.session) {
         setNotice(t.signedIn);
-        window.location.replace(nextPath);
+        window.location.replace(PORTAL_HOME);
         return;
       }
 
