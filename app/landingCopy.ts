@@ -82,8 +82,6 @@ export const LANDING_COPY = {
     storiesTitle: "Short films bringing the saints to life.",
     storiesBody:
       "In sixty seconds, step into the real lives and words of the saints. Reverent short films in English and Spanish, made for anyone seeking the witness of the saints and a deeper life in Christ.",
-    storiesQuote: "The lives and words of the saints, told in sixty seconds.",
-    storiesLangLine: "Short films in English and Spanish",
     storiesCta: "Explore Saint Stories →",
     storiesSupport: "Support the Mission",
     projectsEyebrow: "Two works",
@@ -230,8 +228,6 @@ export const LANDING_COPY = {
     storiesTitle: "Películas breves que dan vida a los santos.",
     storiesBody:
       "En sesenta segundos, entra en las vidas y las palabras reales de los santos. Películas breves y reverentes, en inglés y en español, para cualquiera que busque el testimonio de los santos y una vida más profunda en Cristo.",
-    storiesQuote: "Las vidas y las palabras de los santos, contadas en sesenta segundos.",
-    storiesLangLine: "Películas breves en inglés y español",
     storiesCta: "Explorar historias de los santos →",
     storiesSupport: "Apoyar la misión",
     projectsEyebrow: "Dos obras",

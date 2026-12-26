@@ -810,78 +810,35 @@
   align-items: center;
 }
 
-.storiesPanel {
-  padding: 12px;
-  border: 1px solid rgba(201, 164, 92, 0.28);
-  background:
-    linear-gradient(165deg, #6e1926 0%, #4a121c 52%, #2a0d13 100%);
-  box-shadow: 0 24px 48px -32px rgba(36, 19, 23, 0.55);
-  color: #faf8f5;
+.storiesEmblemCard {
+  display: grid;
+  place-items: center;
+  min-height: 280px;
+  padding: 36px 28px;
+  background: #140f0c;
+  border: 1px solid rgba(201, 162, 75, 0.45);
 }
 
-.storiesPanelInner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-height: 100%;
-  padding: 40px 36px 32px;
-  border: 1px solid rgba(201, 164, 92, 0.42);
-  text-align: center;
-}
-
-.storiesCross {
-  width: 22px;
-  height: 28px;
-  margin-bottom: 22px;
-  color: #c9a45c;
-}
-
-.storiesQuote {
-  margin: 0;
-  padding: 0;
-}
-
-.storiesQuote p {
-  margin: 0;
-  max-width: 18rem;
-  color: #faf8f5;
-  font-family: var(--lp-serif), "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
-  font-style: italic;
-  font-weight: 500;
-  line-height: 1.28;
-  letter-spacing: -0.02em;
-}
-
-.storiesLangLine {
-  margin: 16px 0 0;
-  color: #e4d3b0;
-  font-size: 0.95rem;
-  letter-spacing: 0.02em;
-}
-
-.storiesRule {
-  width: 72px;
-  height: 1px;
-  margin: 28px 0 18px;
-  background: rgba(201, 164, 92, 0.55);
+.saintEmblem {
+  width: min(280px, 100%);
+  height: auto;
 }
 
 .storiesLinks {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 0;
-  color: #f3ead8;
+  margin-top: 18px;
+  color: #5f5348;
   font-size: 0.92rem;
 }
 
 .page .storiesLinks a {
-  color: #f3ead8;
+  color: #5f5348;
 }
 
 .page .storiesLinks a:hover {
-  color: #c9a45c;
+  color: #6e1926;
 }
 
 .storiesCopy .eyebrow {
@@ -1232,9 +1189,7 @@
   .directionKicker { padding-top: 48px; }
   .directionGrid { padding-bottom: 48px; }
   .storiesInner { padding-top: 48px; padding-bottom: 48px; gap: 22px; }
-  .storiesPanel { padding: 10px; }
-  .storiesPanelInner { padding: 32px 20px 26px; }
-  .storiesQuote p { font-size: 1.55rem; }
+  .storiesEmblemCard { min-height: 220px; padding: 28px 18px; }
   .storiesCopy h2 { font-size: 1.85rem; }
   .goldBtn, .heroPrimary, .heroSecondary, .storiesPrimary { width: 100%; }
   .projectCard .goldBtn {

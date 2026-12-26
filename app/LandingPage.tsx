@@ -9,6 +9,7 @@ import SiteFooter from "../components/SiteFooter";
 import ParishPrepCard from "../components/ParishPrepCard";
 import CategoryBanner from "../components/CategoryBanner";
 import styles from "./landing.module.css";
+import { SaintStoriesEmblem } from "./landingMarks";
 import {
   LANDING_COPY,
   SEASON_LABEL,
@@ -485,26 +486,8 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
 
         <section className={styles.stories} id="saint-stories" aria-labelledby="saint-stories-title">
           <div className={styles.storiesInner}>
-            <aside className={styles.storiesPanel}>
-              <div className={styles.storiesPanelInner}>
-                <svg className={styles.storiesCross} viewBox="0 0 32 40" aria-hidden="true">
-                  <path d="M16 3v34" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                  <path d="M7 13h18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                </svg>
-                <blockquote className={styles.storiesQuote}>
-                  <p>“{t.storiesQuote}”</p>
-                </blockquote>
-                <p className={styles.storiesLangLine}>{t.storiesLangLine}</p>
-                <div className={styles.storiesRule} aria-hidden="true" />
-                <nav className={styles.storiesLinks} aria-label={t.storiesEyebrow}>
-                  {SOCIAL.map((item, index) => (
-                    <span key={item.name}>
-                      {index > 0 ? <span aria-hidden="true"> · </span> : null}
-                      <a href={item.href} target="_blank" rel="noreferrer">{item.name}</a>
-                    </span>
-                  ))}
-                </nav>
-              </div>
+            <aside className={styles.storiesEmblemCard}>
+              <SaintStoriesEmblem className={styles.saintEmblem} />
             </aside>
             <div className={styles.storiesCopy}>
               <p className={styles.eyebrow}>{t.storiesEyebrow}</p>
@@ -514,6 +497,14 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
                 <Link href={t.storiesHref} className={styles.storiesPrimary}>{t.storiesCta}</Link>
                 <Link href={t.supportHref} className={styles.storiesSecondary}>{t.storiesSupport}</Link>
               </div>
+              <nav className={styles.storiesLinks} aria-label={t.storiesEyebrow}>
+                {SOCIAL.map((item, index) => (
+                  <span key={item.name}>
+                    {index > 0 ? <span aria-hidden="true"> · </span> : null}
+                    <a href={item.href} target="_blank" rel="noreferrer">{item.name}</a>
+                  </span>
+                ))}
+              </nav>
             </div>
           </div>
         </section>
