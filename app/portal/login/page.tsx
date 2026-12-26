@@ -1,9 +1,9 @@
 import PortalLogin from "./PortalLogin";
 
 export const metadata = {
-  title: "Parish Portal Sign In | CatholicProjects.org",
+  title: "Sign In | CatholicProjects.org",
   description:
-    "Sign in to the free CatholicProjects.org Parish Portal for Religious Education printables for catechists, parish leaders, and families.",
+    "Sign in to CatholicProjects.org for free bilingual Religious Education pages for catechists, parish leaders, and families.",
   robots: { index: false, follow: false },
 };
 

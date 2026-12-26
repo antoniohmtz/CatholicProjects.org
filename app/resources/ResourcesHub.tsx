@@ -85,7 +85,7 @@ const COPY = {
   en: {
     kicker: "For volunteer catechists, parishes, and families",
     title: "Free Catholic worksheets for your parish.",
-    lede: "Most Catholic resource sites have outdated worksheets, charge money for them, and cover only a small number of subjects. We offer fresh, free, wide-ranging pages to support catechists and parish leaders in Religious Education, making it easier for teachers to focus on teaching. A free Parish Portal keeps the sheets ready. English & Español.",
+    lede: "Most Catholic resource sites have outdated worksheets, charge money for them, and cover only a small number of subjects. We offer fresh, free, wide-ranging pages to support catechists and parish leaders in Religious Education, making it easier for teachers to focus on teaching. A free account keeps everything ready in one place. English & Español.",
     utilityPrint: "Free to Print for Your Parish",
     utilityBilingual: "English and Spanish",
     utilityPermission: "Free to copy and share",
@@ -122,7 +122,7 @@ const COPY = {
   es: {
     kicker: "Para catequistas voluntarios, parroquias y familias",
     title: "Hojas católicas gratuitas para tu parroquia.",
-    lede: "La mayoría de los sitios de recursos católicos tienen hojas anticuadas, cobran por ellas y cubren solo unos pocos temas. Ofrecemos páginas frescas, gratuitas y de muchos temas para apoyar a catequistas y líderes parroquiales en la educación religiosa, para que a los maestros les sea más fácil concentrarse en enseñar. Un Portal parroquial gratuito deja las hojas listas. Inglés y Español.",
+    lede: "La mayoría de los sitios de recursos católicos tienen hojas anticuadas, cobran por ellas y cubren solo unos pocos temas. Ofrecemos páginas frescas, gratuitas y de muchos temas para apoyar a catequistas y líderes parroquiales en la educación religiosa, para que a los maestros les sea más fácil concentrarse en enseñar. Una cuenta gratuita lo mantiene todo listo en un solo lugar. Inglés y Español.",
     utilityPrint: "Gratis para imprimir en tu parroquia",
     utilityBilingual: "Inglés y Español",
     utilityPermission: "Gratis para copiar y compartir",

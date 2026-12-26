@@ -6,7 +6,7 @@ export const LANDING_COPY = {
     heroTitle: "Free Catholic worksheets",
     heroTitleLine: "for the parish classroom and the home.",
     heroLede:
-      "Most Catholic resource sites have outdated worksheets, charge money for them, and cover only a small number of subjects. We offer fresh, free, wide-ranging pages to support catechists and parish leaders in Religious Education, making it easier for teachers to focus on teaching.",
+      "Most Catholic resource sites have outdated worksheets, charge money for them, and cover only a small number of subjects. We offer fresh, free, wide-ranging pages to support catechists and parish leaders in Religious Education, making it easier for teachers to focus on teaching. A free account keeps everything ready in one place.",
     browsePrintables: "Browse Free Printables",
     watchSaints: "Explore Saint Stories",
     heroTrust: "Ready to print for class or home",
@@ -152,7 +152,7 @@ export const LANDING_COPY = {
     heroTitle: "Hojas católicas gratuitas",
     heroTitleLine: "para el aula parroquial y el hogar.",
     heroLede:
-      "La mayoría de los sitios de recursos católicos tienen hojas anticuadas, cobran por ellas y cubren solo unos pocos temas. Ofrecemos páginas frescas, gratuitas y de muchos temas para apoyar a catequistas y líderes parroquiales en la educación religiosa, para que a los maestros les sea más fácil concentrarse en enseñar.",
+      "La mayoría de los sitios de recursos católicos tienen hojas anticuadas, cobran por ellas y cubren solo unos pocos temas. Ofrecemos páginas frescas, gratuitas y de muchos temas para apoyar a catequistas y líderes parroquiales en la educación religiosa, para que a los maestros les sea más fácil concentrarse en enseñar. Una cuenta gratuita lo mantiene todo listo en un solo lugar.",
     browsePrintables: "Ver las hojas gratuitas",
     watchSaints: "Explorar historias de los santos",
     heroTrust: "Listas para imprimir en clase o en casa",
