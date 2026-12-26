@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import LandingPage from "./LandingPage";
+import { getWeekInTheChurch } from "../lib/liturgicalCalendar";
+
+export const revalidate = 1800;
 
 const SITE = "https://catholicprojects.org";
-const TITLE = "CatholicProjects.org — Bring the Catholic Faith to Life";
+const TITLE = "CatholicProjects.org — Free pages for the parish classroom and the home";
 const DESCRIPTION =
-  "Free Catholic religious education resources for catechists, parish programs, Catholic educators, and families — worksheets, pop-ups, mini-books, and stand-up saints ready to print and teach.";
+  "Free Catholic worksheets, saint stories, and feast-day pages for parish priests, DREs, volunteer catechists, and parents. Always free to print. No account needed.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -56,7 +59,7 @@ const jsonLd = {
       url: SITE,
       publisher: { "@id": `${SITE}/#organization` },
       description: DESCRIPTION,
-      inLanguage: "en",
+      inLanguage: ["en", "es"],
     },
   ],
 };
@@ -73,10 +76,12 @@ export default function HomePage({
     redirect(`/resources?${params.toString()}`);
   }
 
+  const week = getWeekInTheChurch(new Date());
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <LandingPage />
+      <LandingPage week={week} />
     </>
   );
 }
