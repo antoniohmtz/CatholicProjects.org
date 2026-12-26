@@ -313,7 +313,7 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
           </div>
 
           <div className={styles.direction}>
-            <p className={styles.directionKicker}>{t.directionKicker}</p>
+            <h2 className={styles.directionKicker}>{t.directionKicker}</h2>
             <div className={styles.directionGrid}>
               <Link href="/resources" className={styles.directionCard}>
                 <strong>{t.dirCatechistTitle}</strong>
@@ -335,7 +335,7 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
           <div className={`${styles.vestment} ${colorClass}`} aria-hidden="true" />
           <div className={styles.weekInner}>
             <div className={styles.weekHead}>
-              <p className={styles.eyebrow} id="week-title">{t.weekKicker}</p>
+              <h2 className={styles.eyebrow} id="week-title">{t.weekKicker}</h2>
               <p className={styles.weekDate}>{formatLongDate(week.isoDate, lang)}</p>
             </div>
             <div className={styles.weekGrid}>
@@ -406,7 +406,7 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
                     <span className={styles.libraryArt}>
                       <LibraryEmblem name={item.emblem} />
                     </span>
-                    <strong>{t[item.title]}</strong>
+                    <h3>{t[item.title]}</h3>
                     <em>{t[item.tag]}</em>
                   </Link>
                 </li>
@@ -532,14 +532,22 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
           <div>
             <p className={styles.footerLabel}>{t.footerExplore}</p>
             <Link href="/resources">{t.footerEdu}</Link>
-            <Link href={t.saintsHref}>{t.footerSaints}</Link>
+            <Link href="/resources?category=the-mass">{t.footerMass}</Link>
+            <Link href="/resources?category=sacraments">{t.footerSacraments}</Link>
+            <Link href="/resources?category=liturgical-seasons">{t.footerYear}</Link>
+            <Link href="/resources/st-augustine-mini-stand-up-saint">{t.footerAugustine}</Link>
+            <Link href="/resources?grade=k2">{t.footerGradeK2}</Link>
+            <Link href="/resources?grade=g35">{t.footerGrade35}</Link>
+            <Link href="/resources?grade=g68">{t.footerGrade68}</Link>
+            <Link href="/catholic-saint-stories/saints">{t.footerSaints}</Link>
+            <Link href="/catholic-saint-stories/santos">{t.footerSantos}</Link>
             <a href="#mission">{t.footerAbout}</a>
           </div>
           <div>
             <p className={styles.footerLabel}>{t.footerProjects}</p>
             <Link href="/">CatholicProjects.org</Link>
             <Link href={t.saintsHref}>Catholic Saint Stories</Link>
-            <Link href={t.supportHref}>{t.patronCta}</Link>
+            <Link href="/catholic-saint-stories/support">{t.patronCta}</Link>
           </div>
           <div>
             <p className={styles.footerLabel}>{t.footerConnect}</p>

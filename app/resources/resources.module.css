@@ -65,7 +65,7 @@
 
 .hero h1 {
   margin: 0 0 16px;
-  max-width: 16ch;
+  max-width: 18ch;
   color: #1a1410;
   font-size: clamp(2.3rem, 4vw, 3.5rem);
   line-height: 1.05;
@@ -186,6 +186,8 @@
 
 .pill,
 .pillOn {
+  display: inline-flex;
+  align-items: center;
   min-height: 40px;
   padding: 0 14px;
   border: 1px solid rgba(26, 20, 16, 0.16);
@@ -228,6 +230,7 @@
   font-weight: 700;
 }
 
+.feature h3,
 .feature h2,
 .card h3 {
   margin: 0 0 8px;

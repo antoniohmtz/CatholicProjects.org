@@ -40,7 +40,7 @@ const sans = DM_Sans({
 const COPY = {
   en: {
     kicker: "For catechists and parishioners",
-    title: "Free sheets for Faith Formation and the parish home.",
+    title: "Free Catholic CCD worksheets for Faith Formation.",
     lede: "Parish catechists, DREs, and families in the pews can open a printable and be ready for CCD, Holy Mass, or the kitchen table.",
     promise: "Always free · No login required · English & Español",
     spotlightTitle: "Teach This Sunday & Next Feast",
@@ -64,7 +64,7 @@ const COPY = {
   },
   es: {
     kicker: "Para catequistas y feligreses",
-    title: "Hojas gratuitas para la catequesis y el hogar parroquial.",
+    title: "Hojas católicas gratuitas para la catequesis.",
     lede: "Catequistas, directores de educación religiosa y familias en las bancas pueden abrir una hoja y llegar listos a la catequesis, a la Santa Misa o a la mesa de casa.",
     promise: "Siempre gratis · Sin registro · English y Español",
     spotlightTitle: "Enseña este domingo y la próxima fiesta",
@@ -103,13 +103,17 @@ export default function ResourcesHub({ spotlight }: { spotlight: CatechistSpotli
     setSacramentsOnly(sacramentsFromQuery(category));
   }, []);
 
-  const writeQuery = (nextTopic: TopicId, nextGrade: GradeId, sacraments: boolean) => {
+  const filterHref = (nextTopic: TopicId, nextGrade: GradeId, sacraments: boolean) => {
     const params = new URLSearchParams();
     if (sacraments) params.set("category", "sacraments");
     else if (nextTopic !== "all") params.set("topic", nextTopic);
     if (nextGrade !== "all") params.set("grade", nextGrade);
     const qs = params.toString();
-    window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
+    return qs ? `/resources?${qs}` : "/resources";
+  };
+
+  const writeQuery = (nextTopic: TopicId, nextGrade: GradeId, sacraments: boolean) => {
+    window.history.replaceState(null, "", filterHref(nextTopic, nextGrade, sacraments));
   };
 
   const chooseTopic = (next: TopicId) => {
@@ -176,15 +180,18 @@ export default function ResourcesHub({ spotlight }: { spotlight: CatechistSpotli
               <p className={styles.filterLabel}>{t.topicLabel}</p>
               <div className={styles.pills} role="group" aria-label={t.topicLabel}>
                 {TOPICS.map((item) => (
-                  <button
+                  <Link
                     key={item.id}
-                    type="button"
+                    href={filterHref(item.id, grade, false)}
                     className={!sacramentsOnly && topic === item.id ? styles.pillOn : styles.pill}
-                    aria-pressed={!sacramentsOnly && topic === item.id}
-                    onClick={() => chooseTopic(item.id)}
+                    aria-current={!sacramentsOnly && topic === item.id ? "page" : undefined}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      chooseTopic(item.id);
+                    }}
                   >
                     {item.label[lang]}
-                  </button>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -192,15 +199,18 @@ export default function ResourcesHub({ spotlight }: { spotlight: CatechistSpotli
               <p className={styles.filterLabel}>{t.gradeLabel}</p>
               <div className={styles.pills} role="group" aria-label={t.gradeLabel}>
                 {GRADES.map((item) => (
-                  <button
+                  <Link
                     key={item.id}
-                    type="button"
+                    href={filterHref(topic, item.id, sacramentsOnly)}
                     className={grade === item.id ? styles.pillOn : styles.pill}
-                    aria-pressed={grade === item.id}
-                    onClick={() => chooseGrade(item.id)}
+                    aria-current={grade === item.id ? "page" : undefined}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      chooseGrade(item.id);
+                    }}
                   >
                     {item.label[lang]}
-                  </button>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -223,7 +233,7 @@ export default function ResourcesHub({ spotlight }: { spotlight: CatechistSpotli
                 <p className={styles.meta}>
                   {t.featured} · {gradeLabel(featured, lang)} · {featured.time[lang]}
                 </p>
-                <h2>{featured.title[lang]}</h2>
+                <h3>{featured.title[lang]}</h3>
                 <p>{featured.summary[lang]}</p>
                 <Link href={featured.href[lang]} className={styles.goldBtn}>
                   {featured.action === "print" ? t.openPrint : t.openPage}
@@ -268,7 +278,15 @@ export default function ResourcesHub({ spotlight }: { spotlight: CatechistSpotli
           <p>
             <Link href="/">{t.home}</Link>
             {" · "}
-            <Link href={lang === "es" ? "/catholic-saint-stories/santos" : "/catholic-saint-stories/saints"}>{t.saints}</Link>
+            <Link href="/resources/st-augustine-mini-stand-up-saint">{lang === "es" ? "San Agustín para armar" : "St. Augustine printable"}</Link>
+            {" · "}
+            <Link href="/catholic-saint-stories/saints">Saint stories</Link>
+            {" · "}
+            <Link href="/catholic-saint-stories/santos">Historias de santos</Link>
+            {" · "}
+            <Link href={lang === "es" ? "/catholic-saint-stories/apoyo" : "/catholic-saint-stories/support"}>
+              {lang === "es" ? "Apoyar el apostolado" : "Support the apostolate"}
+            </Link>
             {" · "}
             <a href="mailto:team@catholicprojects.org">team@catholicprojects.org</a>
           </p>

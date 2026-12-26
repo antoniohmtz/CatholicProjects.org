@@ -1,7 +1,8 @@
 export const metadata = {
   metadataBase: new URL('https://catholicprojects.org'),
   title: 'CatholicProjects.org',
-  description: 'Free Catholic projects for parishes and families.',
+  description:
+    'Free Catholic worksheets and saint stories for CCD and Faith Formation, in English and Spanish, for parish catechists, DREs, and families.',
 };
 
 export default function RootLayout({ children }) {

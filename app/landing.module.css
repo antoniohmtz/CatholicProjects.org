@@ -75,6 +75,7 @@
 .mission h2,
 .footerBrand h2,
 .saintCard h3,
+.libraryCard h3,
 .projectCard h3,
 .sheetTitle,
 .week strong,
@@ -94,10 +95,6 @@
 }
 
 .hero h1 span { display: block; }
-
-@media (min-width: 981px) {
-  .hero h1 span { white-space: nowrap; }
-}
 
 .lede,
 .sectionHead p,
@@ -288,6 +285,10 @@
   max-width: 1180px;
   margin: 0 auto;
   padding: 18px 28px 0;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
 }
 
 .directionGrid {
@@ -349,7 +350,15 @@
   box-shadow: 0 3px 0 var(--parchment), 0 4px 0 var(--gold-line);
 }
 
-.weekHead .eyebrow { margin: 0; color: var(--crimson); }
+.weekHead .eyebrow,
+.weekHead h2.eyebrow {
+  margin: 0;
+  color: var(--crimson);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
 .weekDate {
   margin: 0;
   font-size: 15px;
@@ -472,6 +481,7 @@
 
 .libraryArt svg { width: 72px; height: 72px; }
 
+.libraryCard h3,
 .libraryCard strong,
 .saintCard h3 {
   font-family: var(--lp-serif), Georgia, serif;
@@ -480,6 +490,7 @@
   color: var(--charcoal);
 }
 
+.libraryCard h3 { margin: 0; }
 .libraryCard span { margin-top: 8px; color: var(--sub); font-size: 14.5px; }
 .libraryCard em {
   margin-top: auto;

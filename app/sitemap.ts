@@ -7,9 +7,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const supportLanguages = { en: `${SITE}${PATHS.en}`, es: `${SITE}${PATHS.es}` };
   const indexLanguages = { en: `${SITE}${SAINT_PATHS.en}`, es: `${SITE}${SAINT_PATHS.es}` };
   return [
-    { url: `${SITE}/`, lastModified, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE}/resources`, lastModified, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE}/resources/st-augustine-mini-stand-up-saint`, lastModified, changeFrequency: "monthly", priority: 0.7 },
+    {
+      url: `${SITE}/`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 1,
+      alternates: { languages: { en: `${SITE}/`, es: `${SITE}/`, "x-default": `${SITE}/` } },
+    },
+    {
+      url: `${SITE}/resources`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: { languages: { en: `${SITE}/resources`, es: `${SITE}/resources`, "x-default": `${SITE}/resources` } },
+    },
+    {
+      url: `${SITE}/resources/st-augustine-mini-stand-up-saint`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${SITE}/resources/st-augustine-mini-stand-up-saint`,
+          es: `${SITE}/resources/st-augustine-mini-stand-up-saint`,
+          "x-default": `${SITE}/resources/st-augustine-mini-stand-up-saint`,
+        },
+      },
+    },
     { url: `${SITE}${PATHS.en}`, lastModified, changeFrequency: "weekly", priority: 0.9, alternates: { languages: supportLanguages } },
     { url: `${SITE}${PATHS.es}`, lastModified, changeFrequency: "weekly", priority: 0.9, alternates: { languages: supportLanguages } },
     { url: `${SITE}${SAINT_PATHS.en}`, lastModified, changeFrequency: "weekly", priority: 0.8, alternates: { languages: indexLanguages } },
