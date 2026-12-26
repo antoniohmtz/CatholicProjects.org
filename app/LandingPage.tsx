@@ -37,10 +37,10 @@ const CRUCIFIX = "/brand/catholicprojects-crucifix.png";
 const LANG_KEY = "cp-lang";
 
 const SOCIAL = [
-  { key: "facebook" as const, name: "Facebook", handle: "@catholicsaintstories", href: "https://www.facebook.com/profile.php?id=61592672761916" },
-  { key: "instagram" as const, name: "Instagram", handle: "@catholicsaintstories", href: "https://www.instagram.com/catholicsaintstories/" },
-  { key: "youtube" as const, name: "YouTube", handle: "@catholicsaintstories2", href: "https://www.youtube.com/@catholicsaintstories2" },
-  { key: "tiktok" as const, name: "TikTok", handle: "@catholicsaintstories2", href: "https://www.tiktok.com/@catholicsaintstories2" },
+  { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61592672761916" },
+  { name: "Instagram", href: "https://www.instagram.com/catholicsaintstories/" },
+  { name: "YouTube", href: "https://www.youtube.com/@catholicsaintstories2" },
+  { name: "TikTok", href: "https://www.tiktok.com/@catholicsaintstories2" },
 ];
 
 const FEATURED_SAINTS = [
@@ -206,39 +206,6 @@ function PrintablePreview({ id, lang }: { id: (typeof PRINTABLES)[number]["id"];
         priority={item.id === "augustine"}
       />
     </div>
-  );
-}
-
-function SocialIcon({ name }: { name: (typeof SOCIAL)[number]["key"] }) {
-  if (name === "instagram") {
-    return (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" strokeWidth="1.8" />
-        <circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" strokeWidth="1.8" />
-        <circle cx="16.4" cy="7.6" r="0.9" fill="currentColor" />
-      </svg>
-    );
-  }
-  if (name === "tiktok") {
-    return (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M14 4v9.2a3.8 3.8 0 1 1-3.2-3.75" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M14 7.2c1.3 1.6 3 2.5 5 2.6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (name === "youtube") {
-    return (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="3.5" y="7" width="17" height="10" rx="3" fill="none" stroke="currentColor" strokeWidth="1.8" />
-        <path d="m11 10 4 2-4 2Z" fill="currentColor" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6L16 12h-3V10c0-.6.4-1 1-1Z" fill="currentColor" />
-    </svg>
   );
 }
 
@@ -519,22 +486,24 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
         <section className={styles.stories} id="saint-stories" aria-labelledby="saint-stories-title">
           <div className={styles.storiesInner}>
             <aside className={styles.storiesPanel}>
-              <p className={styles.storiesPanelKicker}>{t.storiesPanelKicker}</p>
-              <blockquote className={styles.storiesQuote}>
-                <p>“{t.storiesQuote}”</p>
-              </blockquote>
-              <div className={styles.storiesPlatforms}>
-                {SOCIAL.map((item) => (
-                  <a key={item.key} href={item.href} target="_blank" rel="noreferrer" className={styles.storiesPlatform}>
-                    <span className={styles.storiesPlatformIcon}>
-                      <SocialIcon name={item.key} />
+              <div className={styles.storiesPanelInner}>
+                <svg className={styles.storiesCross} viewBox="0 0 32 40" aria-hidden="true">
+                  <path d="M16 3v34" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                  <path d="M7 13h18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                </svg>
+                <blockquote className={styles.storiesQuote}>
+                  <p>“{t.storiesQuote}”</p>
+                </blockquote>
+                <p className={styles.storiesLangLine}>{t.storiesLangLine}</p>
+                <div className={styles.storiesRule} aria-hidden="true" />
+                <nav className={styles.storiesLinks} aria-label={t.storiesEyebrow}>
+                  {SOCIAL.map((item, index) => (
+                    <span key={item.name}>
+                      {index > 0 ? <span aria-hidden="true"> · </span> : null}
+                      <a href={item.href} target="_blank" rel="noreferrer">{item.name}</a>
                     </span>
-                    <span>
-                      <strong>{item.name}</strong>
-                      <em>{item.handle}</em>
-                    </span>
-                  </a>
-                ))}
+                  ))}
+                </nav>
               </div>
             </aside>
             <div className={styles.storiesCopy}>
