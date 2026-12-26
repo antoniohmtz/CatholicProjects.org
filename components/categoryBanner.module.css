@@ -1,8 +1,9 @@
 .banner {
   position: relative;
-  display: block;
+  display: grid;
+  place-items: center;
   width: 100%;
-  height: 184px;
+  height: 176px;
   overflow: hidden;
 }
 
@@ -37,40 +38,34 @@
 .ribbon i:nth-child(3) { background: #1e5c42; }
 .ribbon i:nth-child(4) { background: #8b1e2d; }
 
-.sheetFront,
-.sheetBack {
-  position: absolute;
-  overflow: hidden;
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  border-radius: 6px 6px 0 0;
-  box-shadow: 0 18px 28px rgba(0, 0, 0, 0.28);
+.medallion {
+  display: grid;
+  place-items: center;
+  width: 152px;
+  height: 152px;
+  padding: 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+    inset 0 2px 10px rgba(0, 0, 0, 0.16),
+    0 0 24px rgba(255, 253, 248, 0.12);
 }
 
-.sheetBack {
-  right: 16%;
-  bottom: -18px;
-  z-index: 1;
-  width: 124px;
-  height: 158px;
-  opacity: 0.95;
-  transform: rotate(5deg);
-}
-
-.sheetFront {
-  left: 18%;
-  bottom: -22px;
-  z-index: 10;
-  width: 146px;
-  height: 184px;
-  transform: rotate(-2deg);
-}
-
-.sheetImage {
+.emblem {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  background: #ffffff;
+  width: 112px;
+  height: 112px;
+}
+
+@media (max-width: 639px) {
+  .banner {
+    height: 160px;
+  }
+
+  .medallion {
+    width: 140px;
+    height: 140px;
+    padding: 14px;
+  }
 }
