@@ -3,7 +3,8 @@
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { PATHS } from "../_lib/seo";
+import { FAQ, PATHS, SITE } from "../_lib/seo";
+import { SAINT_PATHS } from "../_lib/saints";
 import { Inter, Cormorant_Garamond } from "next/font/google";
 import type { ReactNode } from "react";
 
@@ -61,7 +62,7 @@ const FILMS: Film[] = [
     logline: "A captain of the Emperor's guard who served another King — and would not deny Him, even under the arrows.",
     stats: { likes: "1.8K", comments: "134", shares: "243" },
     ig: "https://www.instagram.com/reel/DdmraoEBnF8/", fb: "https://fb.watch/v/79fkexHl-/" },
-  { slug: "sheen", title: "Venerable Fulton Sheen", lang: "English",
+  { slug: "sheen", title: "Blessed Fulton Sheen", lang: "English",
     logline: "A bishop, a chalkboard, and a television camera — and thirty million people listening.",
     stats: { likes: "1.9K", comments: "61", shares: "245" },
     ig: "https://www.instagram.com/reel/DduZyldBW9M/", fb: "https://fb.watch/v/6tDwOkXld/" },
@@ -90,16 +91,25 @@ const WITNESS_SLUGS = ["mary", "joseph", "vincent", "gines", "damien", "sebastia
 const COPY = {
   en: {
     barCta: "Support",
+    stories: "Stories",
     kicker: "Real saints · True stories · Eternal inspiration",
     h1a: "Stories of the Saints.", h1b: "Made for a new generation.",
-    heroSub: "Cinematic films about the men and women who gave their lives to Christ — martyrs, servants, mystics — told faithfully, released free, and carried to the feeds where the whole world now lives.",
-    ctaPrimary: "Be part of the mission", ctaWatch: "Watch the stories",
+    heroSub: "Cinematic films about the saints, told faithfully and released free on the feeds where people already scroll. The same work also builds free Catholic tools and parish resources at CatholicProjects.org.",
+    heroNeed: "This is paid for out of pocket by an independent Catholic creator. There is no parish, diocese, or foundation behind it.",
+    ctaPrimary: "Support this work", ctaWatch: "Watch the stories",
     trust: ["Grounded in Tier 1 & Tier 2 Catholic sources", "Free to watch, always", "English & Español"],
     phoneCap: "Now playing", prevFilm: "Previous story", nextFilm: "Next story", stop: "Stop",
-    followEyebrow: "Follow & share", followH2: "The free way to help",
-    followLede: "Every follow and every share carries a saint into a feed where he wasn't before. If you can't give, do this — it matters just as much.",
+    followEyebrow: "Follow & share", followH2: "Watch the stories",
+    followLede: "The films stay free on these pages. Following and sharing helps them reach someone new.",
+    shareEyebrow: "Share", shareH2: "Share this page",
+    shareLede: "If you cannot give, sharing this page still helps. Someone you know may be able to.",
+    shareNative: "Share", copyLink: "Copy link", copied: "Link copied", whatsapp: "WhatsApp", xShare: "X",
+    shareText: "Catholic Saint Stories shares faithful films of the saints, free. If you can help keep them going:",
+    bandNote: "These numbers show how far the films already travel. They do not mean the work is already paid for.",
+    faqEyebrow: "Questions", faqH2: "A few plain answers",
+    readStories: "Read the saint stories",
     followers: "followers", follow: "Follow",
-    litany: ["Holy Mary, Mother of God, pray for us", "St. Joseph, pray for us", "St. Vincent de Paul, pray for us", "St. Genesius of Rome, pray for us", "St. Damien of Molokai, pray for us", "St. Pier Giorgio Frassati, pray for us", "St. Carlo Acutis, pray for us", "St. Padre Pio, pray for us", "St. Anthony of Padua, pray for us", "St. Maximilian Kolbe, pray for us", "St. Sebastian, pray for us", "St. Margaret Mary Alacoque, pray for us", "Venerable Fulton Sheen, pray for us", "All you holy men and women, pray for us"],
+    litany: ["Holy Mary, Mother of God, pray for us", "St. Joseph, pray for us", "St. Vincent de Paul, pray for us", "St. Genesius of Rome, pray for us", "St. Damien of Molokai, pray for us", "St. Pier Giorgio Frassati, pray for us", "St. Carlo Acutis, pray for us", "St. Padre Pio, pray for us", "St. Anthony of Padua, pray for us", "St. Maximilian Kolbe, pray for us", "St. Sebastian, pray for us", "St. Margaret Mary Alacoque, pray for us", "Blessed Fulton Sheen, pray for us", "All you holy men and women, pray for us"],
     band: [["435K", "monthly views"], ["14K", "followers"], ["102", "stories released"], ["EN · ES", "two languages"]],
     showingEyebrow: "Now showing", showingH2: "Stories people can't stop sharing",
     showingLede: "Every film is free to watch. These are the ones traveling furthest right now.",
@@ -130,7 +140,7 @@ const COPY = {
       ["St. Maximilian Kolbe", "Martyr of charity · Auschwitz, 1941"],
       ["St. Margaret Mary Alacoque", "Apostle of the Sacred Heart · 1690"],
       ["St. Thérèse of Lisieux", "The Little Way · Doctor of the Church · 1897"],
-      ["Venerable Fulton Sheen", "Life is worth living · 1979"],
+      ["Blessed Fulton Sheen", "Life is worth living · 1979"],
     ],
     prayForUs: "pray for us",
     litanyClose: "All you holy men and women of God,", litanyCloseR: "pray for us.",
@@ -152,12 +162,18 @@ const COPY = {
     nextEyebrow: "What's next", nextH2: "Where the mission is going",
     next: [["From 60 seconds to five minutes", "Our films today are a minute or less. Next: five-minute films that tell a saint's whole story — childhood, conversion, mission, death — with the care each life deserves."], ["Saint Stories for Kids", "Age-appropriate films for families, classrooms, and parish programs — so children meet the saints the way they meet everything else: with wonder."], ["More languages", "English and Spanish today. As support grows, the saints in more languages — so no one is left out because of the language they pray in."]],
     cpEyebrow: "A project of CatholicProjects.org", cpH2: "Built to give back to parishes",
-    cpText: "Catholic Saint Stories is one of two projects at CatholicProjects.org. The other builds free tools and classroom resources for parishes — registration software, worksheets, saint activities — so that no parish is held back by cost. Everything we make is free, and stays free. Your support here keeps both alive.",
-    cpLink: "Explore the free resource hub",
-    supportEyebrow: "Be part of the mission", supportH2: "Help carry the saints to the world",
-    supportLede: "You're not funding a channel. You're helping tell the stories of the saints to people who have never heard them — and pointing them home: to their parish, to the sacraments, to Christ. Every gift carries real impact. It becomes research, production, narration, translation — the next story, reaching the next person.",
-    tiers: [["Friend", "Keeps the research going."], ["Patron", "Helps carry a story through production."], ["Benefactor", "Funds narration and translation — in every language."], ["Founding Patron", "Sustains the whole slate, month after month."]],
-    featured: "Most common", perMo: "/mo", support: "Support",
+    cpText: "Support for these films also keeps the other free work on this site going: the Catholic worksheet library, with pages for saints, Bible stories, the Mass, the sacraments, prayers, the liturgical seasons, the Rosary, and the virtues, and the First Communion class party signup.",
+    cpLink: "Open the free worksheet library",
+    tools: [
+      ["Free Catholic worksheets", "Coloring pages, worksheets, and activities for parents, parishes, and catechists.", "/"],
+      ["First Communion class party", "A simple signup so families can see what is still needed for the class party.", "/first-communion-party"],
+    ],
+    supportEyebrow: "Support this work", supportH2: "Keep the stories free",
+    supportLede: "A gift keeps the saint films free and running, and helps fund the rest of the free Catholic projects at CatholicProjects.org.",
+    once: "One time", monthly: "Monthly", onceLede: "A single gift, charged once.",
+    giveTrust: ["Independent Catholic project, not a 501(c)(3)", "Secure checkout with Stripe", "Cancel monthly support anytime"],
+    tiers: [["Friend", "Helps keep the weekly stories going."], ["Patron", "Helps carry a story through production."], ["Benefactor", "Helps with narration and translation."], ["Founding Patron", "Helps sustain the work month after month."]],
+    featured: "Recommended", perMo: "/mo", support: "Support",
     noPerks: "Support is a voluntary gift to the creator of this work. It earns our deep gratitude and our prayers — but no rewards, ownership, or exclusive access. The films remain free, for everyone, always. A Mass is offered each month for all who support this work.",
     recurringNote: "Monthly tiers renew each month until you cancel — cancel anytime in one click. One-time gifts are charged once.",
     giveOnce: "Give once", paypal: "PayPal", ask: "Questions? Write to us",
@@ -169,16 +185,25 @@ const COPY = {
   },
   es: {
     barCta: "Apoyar",
+    stories: "Historias",
     kicker: "Santos reales · Historias verdaderas · Inspiración eterna",
     h1a: "Historias de los Santos.", h1b: "Hechas para una nueva generación.",
-    heroSub: "Películas cinematográficas sobre los hombres y mujeres que entregaron su vida a Cristo — mártires, siervos, místicos — contadas con fidelidad, publicadas gratis y llevadas a las redes donde hoy vive el mundo entero.",
-    ctaPrimary: "Sé parte de la misión", ctaWatch: "Ver las historias",
+    heroSub: "Películas cinematográficas sobre los santos, contadas con fidelidad y publicadas gratis en las redes donde la gente ya pasa el tiempo. El mismo trabajo también crea herramientas católicas y recursos parroquiales gratuitos en CatholicProjects.org.",
+    heroNeed: "Esto lo paga de su bolsillo un creador católico independiente. No hay parroquia, diócesis ni fundación detrás.",
+    ctaPrimary: "Apoya este trabajo", ctaWatch: "Ver las historias",
     trust: ["Fuentes católicas de Nivel 1 y 2", "Gratis, siempre", "Español e inglés"],
     phoneCap: "En reproducción", prevFilm: "Historia anterior", nextFilm: "Siguiente historia", stop: "Detener",
-    followEyebrow: "Sigue y comparte", followH2: "La forma gratuita de ayudar",
-    followLede: "Cada seguidor y cada compartido lleva a un santo a una pantalla donde antes no estaba. Si no puedes aportar, haz esto — importa igual.",
+    followEyebrow: "Sigue y comparte", followH2: "Mira las historias",
+    followLede: "Las películas siguen gratis en estas páginas. Seguir y compartir ayuda a que lleguen a alguien más.",
+    shareEyebrow: "Compartir", shareH2: "Comparte esta página",
+    shareLede: "Si no puedes aportar, compartir esta página también ayuda. Alguien que conoces quizá sí pueda.",
+    shareNative: "Compartir", copyLink: "Copiar enlace", copied: "Enlace copiado", whatsapp: "WhatsApp", xShare: "X",
+    shareText: "Catholic Saint Stories comparte películas fieles de los santos, gratis. Si puedes ayudar a que sigan:",
+    bandNote: "Estas cifras muestran hasta dónde llegan ya las películas. No significan que el trabajo ya esté pagado.",
+    faqEyebrow: "Preguntas", faqH2: "Unas respuestas claras",
+    readStories: "Lee las historias de los santos",
     followers: "seguidores", follow: "Seguir",
-    litany: ["Santa María, Madre de Dios, ruega por nosotros", "San José, ruega por nosotros", "San Vicente de Paúl, ruega por nosotros", "San Ginés de Roma, ruega por nosotros", "San Damián de Molokai, ruega por nosotros", "San Pier Giorgio Frassati, ruega por nosotros", "San Carlo Acutis, ruega por nosotros", "San Pío de Pietrelcina, ruega por nosotros", "San Antonio de Padua, ruega por nosotros", "San Maximiliano Kolbe, ruega por nosotros", "San Sebastián, ruega por nosotros", "Santa Margarita María de Alacoque, ruega por nosotros", "Venerable Fulton Sheen, ruega por nosotros", "Santos y santas de Dios, rueguen por nosotros"],
+    litany: ["Santa María, Madre de Dios, ruega por nosotros", "San José, ruega por nosotros", "San Vicente de Paúl, ruega por nosotros", "San Ginés de Roma, ruega por nosotros", "San Damián de Molokai, ruega por nosotros", "San Pier Giorgio Frassati, ruega por nosotros", "San Carlo Acutis, ruega por nosotros", "San Pío de Pietrelcina, ruega por nosotros", "San Antonio de Padua, ruega por nosotros", "San Maximiliano Kolbe, ruega por nosotros", "San Sebastián, ruega por nosotros", "Santa Margarita María de Alacoque, ruega por nosotros", "Beato Fulton Sheen, ruega por nosotros", "Santos y santas de Dios, rueguen por nosotros"],
     band: [["435K", "vistas al mes"], ["14K", "seguidores"], ["102", "historias publicadas"], ["ES · EN", "dos idiomas"]],
     showingEyebrow: "En cartelera", showingH2: "Historias que la gente no deja de compartir",
     showingLede: "Todas las películas son gratis. Estas son las que más lejos están llegando ahora.",
@@ -209,7 +234,7 @@ const COPY = {
       ["San Maximiliano Kolbe", "Mártir de la caridad · Auschwitz, 1941"],
       ["Santa Margarita María de Alacoque", "Apóstol del Sagrado Corazón · 1690"],
       ["Santa Teresita de Lisieux", "El Caminito · Doctora de la Iglesia · 1897"],
-      ["Venerable Fulton Sheen", "La vida vale la pena vivirla · 1979"],
+      ["Beato Fulton Sheen", "La vida vale la pena vivirla · 1979"],
     ],
     prayForUs: "ruega por nosotros",
     litanyClose: "Santos y santas de Dios,", litanyCloseR: "rueguen por nosotros.",
@@ -231,12 +256,18 @@ const COPY = {
     nextEyebrow: "Lo que viene", nextH2: "Hacia dónde va la misión",
     next: [["De 60 segundos a cinco minutos", "Hoy nuestras películas duran un minuto o menos. Lo próximo: películas de cinco minutos que cuenten la historia completa de un santo — infancia, conversión, misión, muerte — con el cuidado que cada vida merece."], ["Historias de Santos para Niños", "Películas adecuadas para familias, aulas y programas parroquiales — para que los niños conozcan a los santos como conocen todo lo demás: con asombro."], ["Más idiomas", "Hoy, español e inglés. Conforme crezca el apoyo, los santos en más idiomas — para que nadie quede fuera por el idioma en que reza."]],
     cpEyebrow: "Un proyecto de CatholicProjects.org", cpH2: "Hecho para devolverle a las parroquias",
-    cpText: "Catholic Saint Stories es uno de los dos proyectos de CatholicProjects.org. El otro construye herramientas y recursos gratuitos para parroquias — software de inscripción, fichas, actividades de santos — para que ninguna parroquia se quede atrás por falta de recursos. Todo lo que hacemos es gratis, y seguirá siéndolo. Tu apoyo aquí mantiene vivos a los dos.",
-    cpLink: "Explorar los recursos gratuitos",
-    supportEyebrow: "Sé parte de la misión", supportH2: "Ayuda a llevar a los santos al mundo",
-    supportLede: "No estás financiando un canal. Estás ayudando a contar las historias de los santos a personas que nunca las han oído — y a orientarlas de vuelta a casa: a su parroquia, a los sacramentos, a Cristo. Cada aporte tiene un impacto real. Se convierte en investigación, producción, narración, traducción — la próxima historia, llegando a la próxima persona.",
-    tiers: [["Amigo", "Mantiene viva la investigación."], ["Patrono", "Ayuda a llevar una historia hasta su producción."], ["Benefactor", "Financia narración y traducción — en cada idioma."], ["Patrono fundador", "Sostiene toda la cartelera, mes tras mes."]],
-    featured: "El más elegido", perMo: "/mes", support: "Apoyar",
+    cpText: "El apoyo a estas películas también sostiene el otro trabajo gratuito de este sitio: la biblioteca de fichas católicas, con páginas de santos, historias bíblicas, la Misa, los sacramentos, las oraciones, los tiempos litúrgicos, el Rosario y las virtudes, y la inscripción para la fiesta de Primera Comunión.",
+    cpLink: "Abrir la biblioteca de fichas gratuitas",
+    tools: [
+      ["Fichas católicas gratuitas", "Páginas para colorear, fichas y actividades para padres, parroquias y catequistas.", "/"],
+      ["Fiesta de Primera Comunión", "Una inscripción sencilla para que las familias vean lo que aún hace falta.", "/first-communion-party"],
+    ],
+    supportEyebrow: "Apoya este trabajo", supportH2: "Que las historias sigan gratis",
+    supportLede: "Un aporte mantiene las películas de los santos gratis y en marcha, y ayuda a sostener el resto de los proyectos católicos gratuitos de CatholicProjects.org.",
+    once: "Una vez", monthly: "Cada mes", onceLede: "Un solo aporte, cobrado una vez.",
+    giveTrust: ["Proyecto católico independiente, no es una 501(c)(3)", "Pago seguro con Stripe", "Cancela el apoyo mensual cuando quieras"],
+    tiers: [["Amigo", "Ayuda a que las historias semanales sigan saliendo."], ["Patrono", "Ayuda a llevar una historia hasta su producción."], ["Benefactor", "Ayuda con la narración y la traducción."], ["Patrono fundador", "Ayuda a sostener el trabajo mes tras mes."]],
+    featured: "Recomendado", perMo: "/mes", support: "Apoyar",
     noPerks: "El apoyo es un regalo voluntario al creador de esta obra. Recibe nuestra profunda gratitud y nuestras oraciones — pero no recompensas, propiedad ni acceso exclusivo. Las películas siguen siendo gratis, para todos, siempre. Cada mes se ofrece una Misa por todos los que apoyan esta obra.",
     recurringNote: "Los niveles mensuales se renuevan cada mes hasta que canceles — cancela cuando quieras con un clic. Las donaciones únicas se cobran una sola vez.",
     giveOnce: "Donar una vez", paypal: "PayPal", ask: "¿Preguntas? Escríbenos",
@@ -455,10 +486,38 @@ function FilmCard({ film, t }: { film: Film; t: T }) {
   );
 }
 
+function ShareRow({ t, lang }: { t: T; lang: Lang }) {
+  const url = `${SITE}${PATHS[lang]}`;
+  const text = `${t.shareText} ${url}`;
+  const [copied, setCopied] = useState(false);
+  const [canShare, setCanShare] = useState(false);
+  useEffect(() => { setCanShare(typeof navigator !== "undefined" && typeof navigator.share === "function"); }, []);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {}
+  };
+  const native = async () => {
+    try { await navigator.share({ title: t.supportH2, text: t.shareText, url }); } catch {}
+  };
+  return (
+    <div className="cst-shareRow">
+      {canShare && <button type="button" className="cst-altBtn" onClick={native}>{t.shareNative}</button>}
+      <button type="button" className="cst-altBtn" onClick={copy}>{copied ? t.copied : t.copyLink}</button>
+      <a className="cst-altBtn" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer">{t.whatsapp}</a>
+      <a className="cst-altBtn" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a className="cst-altBtn" href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(t.shareText)}`} target="_blank" rel="noopener noreferrer">{t.xShare}</a>
+    </div>
+  );
+}
+
 /* ═══════════════════════ PAGE ═══════════════════════ */
 export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang }) {
   const [lang, otherPath, rememberChoice] = useLang(initialLang);
   const t = COPY[lang];
+  const faq = FAQ[lang];
   useReveal(lang);
   useFacebookSdk();
 
@@ -474,6 +533,7 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
           <span className="cst-markText">Catholic Saint Stories</span>
         </a>
         <nav className="cst-barNav">
+          <Link className="cst-barLink" href={SAINT_PATHS[lang]}>{t.stories}</Link>
           <Link className="cst-langBtn" href={otherPath} hrefLang={lang === "en" ? "es" : "en"} onClick={rememberChoice} aria-label={lang === "en" ? "Cambiar a español" : "Switch to English"}>
             <span className={lang === "en" ? "is-on" : ""}>EN</span><i /><span className={lang === "es" ? "is-on" : ""}>ES</span>
           </Link>
@@ -491,6 +551,7 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
               <p className="cst-kicker">{t.kicker}</p>
               <h1 className="cst-h1">{t.h1a}<em>{t.h1b}</em></h1>
               <p className="cst-heroSub">{t.heroSub}</p>
+              <p className="cst-heroNeed">{t.heroNeed}</p>
               <div className="cst-heroCtas">
                 <a className="cst-cta" href="#support">{t.ctaPrimary} <Svg sw={2}>{I.arrow}</Svg></a>
                 <a className="cst-ghost" href="#films"><Svg sw={2} className="cst-ghostIcon">{I.play}</Svg>{t.ctaWatch}</a>
@@ -509,9 +570,45 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
           </div>
         </section>
 
+        {/* ═══ SUPPORT ═══ */}
+        <section className="cst-section cst-support" id="support">
+          <div className="cst-head cst-headCenter cst-headWide" data-reveal>
+            <p className="cst-eyebrow">{t.supportEyebrow}</p>
+            <h2 className="cst-h2">{t.supportH2}</h2>
+            <p className="cst-lede">{t.supportLede}</p>
+          </div>
+          <div className="cst-onceBlock" data-reveal>
+            <p className="cst-onceLabel">{t.once}</p>
+            <p className="cst-onceLede">{t.onceLede}</p>
+            <a className="cst-cta" href={GIVE_ONCE_LINK} target="_blank" rel="noopener noreferrer">{t.giveOnce} <Svg sw={2}>{I.arrow}</Svg></a>
+          </div>
+          <p className="cst-onceLabel cst-monthlyLabel" data-reveal>{t.monthly}</p>
+          <div className="cst-tiers">
+            {t.tiers.map(([name, line], i) => (
+              <a key={name} className={`cst-tier ${i === 1 ? "is-featured" : ""}`} href={TIER_LINKS[i]} target="_blank" rel="noopener noreferrer" data-reveal>
+                {i === 1 && <span className="cst-tierFlag">{t.featured}</span>}
+                <span className="cst-tierName">{name}</span>
+                <span className="cst-tierAmt"><sup>$</sup>{TIER_AMOUNTS[i]}<span className="cst-tierPer">{t.perMo}{i === 3 ? "+" : ""}</span></span>
+                <span className="cst-tierLine">{line}</span>
+                <span className="cst-tierGo">{t.support} <Svg sw={2.2}>{I.arrow}</Svg></span>
+              </a>
+            ))}
+          </div>
+          <ul className="cst-giveTrust" data-reveal>
+            {t.giveTrust.map((line) => <li key={line}>{line}</li>)}
+          </ul>
+          <p className="cst-recurringNote" data-reveal>{t.recurringNote}</p>
+          <p className="cst-noPerks" data-reveal>{t.noPerks}</p>
+          <div className="cst-fine" data-reveal>
+            <h3>{t.fineH}</h3>
+            <p>{t.fine.split(t.notDeductible).map((part, i, arr) => <span key={i}>{part}{i < arr.length - 1 && <strong>{t.notDeductible}</strong>}</span>)}</p>
+          </div>
+        </section>
+
         <dl className="cst-band" data-reveal>
           {t.band.map(([n, l]) => <div key={l}><dt>{n}</dt><dd>{l}</dd></div>)}
         </dl>
+        <p className="cst-bandNote" data-reveal>{t.bandNote}</p>
 
         {/* ═══ NOW SHOWING ═══ */}
         <section className="cst-section" id="films">
@@ -696,6 +793,34 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
               </li>
             ))}
           </ul>
+          <p className="cst-seeAll" data-reveal><Link href={SAINT_PATHS[lang]}>{t.readStories}</Link></p>
+        </section>
+
+        {/* ═══ SHARE THIS PAGE ═══ */}
+        <section className="cst-section">
+          <div className="cst-head" data-reveal>
+            <p className="cst-eyebrow">{t.shareEyebrow}</p>
+            <h2 className="cst-h2">{t.shareH2}</h2>
+            <p className="cst-lede">{t.shareLede}</p>
+          </div>
+          <div data-reveal><ShareRow t={t} lang={lang} /></div>
+        </section>
+
+        {/* ═══ FAQ ═══ */}
+        <section className="cst-section" id="faq">
+          <div className="cst-head" data-reveal>
+            <p className="cst-eyebrow">{t.faqEyebrow}</p>
+            <h2 className="cst-h2">{t.faqH2}</h2>
+          </div>
+          <div className="cst-faq">
+            {faq.map((item) => (
+              <details key={item.q} data-reveal>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+          <p className="cst-askLine" data-reveal><a href={`mailto:${CONTACT}`}>{t.ask}</a></p>
         </section>
 
         {/* ═══ CATHOLICPROJECTS ═══ */}
@@ -706,40 +831,16 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
               <p className="cst-eyebrow">{t.cpEyebrow}</p>
               <h2 className="cst-h2 cst-h2Small">{t.cpH2}</h2>
               <p className="cst-cpText">{t.cpText}</p>
-              <a className="cst-cpLink" href="https://app.catholicprojects.org">{t.cpLink} <Svg sw={2.2}>{I.arrow}</Svg></a>
+              <ul className="cst-tools">
+                {t.tools.map(([name, line, href]) => (
+                  <li key={name}><a href={href}><strong>{name}</strong><span>{line}</span></a></li>
+                ))}
+              </ul>
+              <a className="cst-cpLink" href="/">{t.cpLink} <Svg sw={2.2}>{I.arrow}</Svg></a>
             </div>
           </div>
         </section>
 
-        {/* ═══ SUPPORT ═══ */}
-        <section className="cst-section cst-support" id="support">
-          <div className="cst-head cst-headCenter cst-headWide" data-reveal>
-            <p className="cst-eyebrow">{t.supportEyebrow}</p>
-            <h2 className="cst-h2">{t.supportH2}</h2>
-            <p className="cst-lede">{t.supportLede}</p>
-          </div>
-          <div className="cst-tiers">
-            {t.tiers.map(([name, line], i) => (
-              <a key={name} className={`cst-tier ${i === 1 ? "is-featured" : ""}`} href={TIER_LINKS[i]} target="_blank" rel="noopener noreferrer" data-reveal>
-                {i === 1 && <span className="cst-tierFlag">{t.featured}</span>}
-                <span className="cst-tierName">{name}</span>
-                <span className="cst-tierAmt"><sup>$</sup>{TIER_AMOUNTS[i]}<span className="cst-tierPer">{t.perMo}{i === 3 ? "+" : ""}</span></span>
-                <span className="cst-tierLine">{line}</span>
-                <span className="cst-tierGo">{t.support} <Svg sw={2.2}>{I.arrow}</Svg></span>
-              </a>
-            ))}
-          </div>
-          <p className="cst-recurringNote" data-reveal>{t.recurringNote}</p>
-          <p className="cst-noPerks" data-reveal>{t.noPerks}</p>
-          <div className="cst-alt" data-reveal>
-            <a className="cst-altBtn" href={GIVE_ONCE_LINK} target="_blank" rel="noopener noreferrer">{t.giveOnce}</a>
-            <a className="cst-altBtn" href={`mailto:${CONTACT}`}>{t.ask}</a>
-          </div>
-          <div className="cst-fine" data-reveal>
-            <h3>{t.fineH}</h3>
-            <p>{t.fine.split(t.notDeductible).map((part, i, arr) => <span key={i}>{part}{i < arr.length - 1 && <strong>{t.notDeductible}</strong>}</span>)}</p>
-          </div>
-        </section>
       </main>
 
       <footer className="cst-foot">
@@ -810,6 +911,28 @@ const CSS = `
 .cst-h1{margin:0 0 22px;font-family:var(--serif);font-weight:600;font-size:clamp(3rem,6.4vw,5.4rem);line-height:1.0;letter-spacing:-.015em;color:#FBF4E6;}
 .cst-h1 em{display:block;margin-top:10px;font-style:italic;font-weight:500;font-size:.56em;background:linear-gradient(100deg,#E6C97F 10%,#FFF0C8 45%,#E6C97F 90%);-webkit-background-clip:text;background-clip:text;color:transparent;}
 .cst-heroSub{margin:0;max-width:54ch;color:#D9CDB8;font-size:clamp(1rem,1.4vw,1.12rem);line-height:1.75;}
+.cst-heroNeed{margin:16px 0 0;max-width:54ch;color:var(--muted);font-size:15.5px;line-height:1.7;}
+.cst-barLink{color:var(--muted);font-size:13px;font-weight:700;}
+.cst-barLink:hover{color:var(--gold-bright);}
+.cst-bandNote{width:min(840px,calc(100% - 40px));margin:14px auto 0;text-align:center;color:var(--faint);font-size:13.5px;line-height:1.6;}
+.cst-onceBlock{max-width:420px;margin:0 auto 28px;text-align:center;}
+.cst-onceLabel{margin:0 0 8px;color:var(--gold);font-size:11.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;text-align:center;}
+.cst-monthlyLabel{margin:8px 0 18px;}
+.cst-onceLede{margin:0 0 16px;color:var(--muted);font-size:14.5px;}
+.cst-giveTrust{max-width:62ch;margin:22px auto 0;padding:0;list-style:none;display:grid;gap:6px;text-align:center;}
+.cst-giveTrust li{color:var(--faint);font-size:13px;line-height:1.5;}
+.cst-shareRow{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;}
+.cst-tools{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px;text-align:left;}
+.cst-tools a{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--hair);border-radius:14px;background:rgba(201,163,86,.05);}
+.cst-tools strong{font-family:var(--serif);font-size:1.2rem;font-weight:600;color:var(--gold-bright);}
+.cst-tools span{color:var(--muted);font-size:14px;line-height:1.5;}
+.cst-faq{border-top:1px solid var(--hair);}
+.cst-faq details{border-bottom:1px solid var(--hair-soft);padding:16px 0;}
+.cst-faq summary{cursor:pointer;font-family:var(--serif);font-size:1.35rem;font-weight:600;list-style:none;}
+.cst-faq summary::-webkit-details-marker{display:none;}
+.cst-faq p{margin:10px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+.cst-askLine{margin:22px 0 0;text-align:center;}
+.cst-askLine a{color:var(--gold-bright);font-weight:700;}
 .cst-heroCtas{margin:34px 0 0;display:flex;flex-wrap:wrap;gap:14px;}
 .cst-trust{margin:30px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px 26px;}
 .cst-trust li{display:inline-flex;align-items:center;gap:9px;color:var(--muted);font-size:13px;font-weight:600;}
@@ -1089,7 +1212,7 @@ const CSS = `
 @media (max-width:900px){
   .cst-heroGrid{grid-template-columns:1fr;padding:100px 0 140px;gap:48px;text-align:center;}
   .cst-heroCopy{max-width:640px;margin:0 auto;}
-  .cst-heroSub{margin:0 auto;}
+  .cst-heroSub,.cst-heroNeed{margin-left:auto;margin-right:auto;}
   .cst-heroCtas,.cst-trust{justify-content:center;}
   .cst-phone{width:min(260px,70vw);}
   .cst-chipA{left:calc(50% - min(260px,70vw)/2 - 60px);}
@@ -1110,7 +1233,7 @@ const CSS = `
   .cst-cpText{margin-left:auto;margin-right:auto;}
 }
 @media (max-width:600px){
-  .cst-markText,.cst-markDivider{display:none;}
+  .cst-markText,.cst-markDivider,.cst-barLink{display:none;}
   .cst-markLogo{height:30px;}
   .cst-markTile{padding:3px 5px;}
   .cst-heroGrid{padding:96px 0 130px;}
