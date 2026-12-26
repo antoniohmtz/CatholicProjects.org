@@ -6,6 +6,7 @@ import { PATHS, SITE, type Lang } from "../_lib/seo";
 import { SAINT_EDITORIAL, exploreSaints, featuredSaint } from "../_lib/saintEditorial";
 import { ShareBar } from "./ShareBar";
 import { SaintCard, SaintDirectory } from "./SaintDirectory";
+import SiteNav from "../../../components/SiteNav";
 
 const GIVE_ONCE_LINK = "https://buy.stripe.com/28EbJ0ekEa5jdKE3Ks0Ba06";
 const PATRON_LINK = "https://buy.stripe.com/bJe7sK5O8cdr7mggxe0Ba04";
@@ -115,27 +116,13 @@ const COPY = {
   },
 } as const;
 
-function Shell({ lang, otherHref, children }: { lang: Lang; otherHref: string; children: ReactNode }) {
+function Shell({ lang, children }: { lang: Lang; otherHref?: string; children: ReactNode }) {
   const t = COPY[lang];
-  const other: Lang = lang === "en" ? "es" : "en";
   return (
     <div className={`cst ${ui.variable} ${serif.variable}`} lang={lang}>
       <style>{CSS}</style>
       <div className="cst-grain" aria-hidden="true" />
-      <header className="cst-bar">
-        <Link className="cst-mark" href={SAINT_PATHS[lang]}>
-          <span className="cst-markTile"><img className="cst-markLogo" src={CP_LOGO} alt="CatholicProjects.org" /></span>
-          <span className="cst-markDivider" aria-hidden="true" />
-          <span className="cst-markText">Catholic Saint Stories</span>
-        </Link>
-        <nav className="cst-barNav">
-          <Link className="cst-barLink" href={SAINT_PATHS[lang]}>{t.stories}</Link>
-          <Link className="cst-langBtn" href={otherHref} hrefLang={other} aria-label={lang === "en" ? "Cambiar a español" : "Switch to English"}>
-            <span className={lang === "en" ? "is-on" : ""}>EN</span><i /><span className={lang === "es" ? "is-on" : ""}>ES</span>
-          </Link>
-          <Link className="cst-barCta" href={PATHS[lang]}>{t.support}</Link>
-        </nav>
-      </header>
+      <SiteNav variant="site" />
       {children}
       <footer className="cst-foot">
         <img className="cst-footLogo" src={CP_LOGO} alt="CatholicProjects.org" />
@@ -155,14 +142,21 @@ export function SaintIndexPage({ lang }: { lang: Lang }) {
   return (
     <Shell lang={lang} otherHref={SAINT_PATHS[other]}>
       <section className="cst-hero">
-        <img className="cst-heroCross" src={CP_CROSS} alt="" />
-        <div className="cst-heroInner">
-          <p className="cst-kicker">{t.featured}</p>
-          <p className="cst-heroFeast">{fc.feast}</p>
-          <h2 className="cst-heroName">{fc.name}</h2>
-          <p className="cst-heroTitle">{fc.title}</p>
-          <p className="cst-heroHook">{fed[lang].hook}</p>
-          <Link className="cst-heroCta" href={saintPath(lang, saintSlug(featured, lang))}>{t.readLife}</Link>
+        <div className="cst-heroInner cst-heroSplit">
+          <div>
+            <p className="cst-kicker">{t.featured}</p>
+            <p className="cst-heroFeast">{fc.feast}</p>
+            <h2 className="cst-heroName">{fc.name}</h2>
+            <p className="cst-heroTitle">{fc.title}</p>
+            <p className="cst-heroHook">{fed[lang].hook}</p>
+            <Link className="cst-heroCta" href={saintPath(lang, saintSlug(featured, lang))}>{t.readLife}</Link>
+          </div>
+          <aside className="cst-heroPanel">
+            <p>{t.feast}</p>
+            <strong>{fc.feast}</strong>
+            <p>{lang === "es" ? "Patrocinio" : "Patronage"}</p>
+            <strong>{fc.patronage}</strong>
+          </aside>
         </div>
       </section>
       <main className="cst-main cst-mainWide">
@@ -329,6 +323,11 @@ const CSS = `
     linear-gradient(180deg,#1A120C 0%,#100C09 100%);}
 .cst-heroCross{position:absolute;right:max(4vw,24px);top:50%;transform:translateY(-50%);width:min(280px,34vw);height:auto;opacity:.22;mix-blend-mode:screen;pointer-events:none;}
 .cst-heroInner{position:relative;width:min(760px,100%);margin:0 auto;}
+.cst-heroSplit{width:min(1040px,100%);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,.6fr);gap:36px;align-items:end;}
+.cst-heroPanel{padding:22px 20px;border:1px solid var(--hair);background:rgba(16,12,9,.45);}
+.cst-heroPanel p{margin:0 0 6px;color:var(--gold);font-size:12px;letter-spacing:.14em;text-transform:uppercase;}
+.cst-heroPanel strong{display:block;margin:0 0 16px;color:var(--text);font-family:var(--serif);font-size:1.35rem;font-weight:600;}
+.cst-heroPanel strong:last-child{margin-bottom:0;}
 .cst-heroSaint .cst-heroInner{width:min(860px,100%);}
 .cst-heroFeast{margin:0 0 10px;color:var(--gold);font-size:13px;letter-spacing:.18em;text-transform:uppercase;}
 .cst-heroName{margin:0 0 10px;font-family:var(--serif);font-weight:600;font-size:clamp(2.6rem,7vw,4.8rem);line-height:.96;letter-spacing:-.01em;}
@@ -409,12 +408,13 @@ const CSS = `
 .cst-back{margin:0 0 22px;}
 .cst-back a{color:var(--gold-bright);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
 .cst-foot{margin-top:auto;padding:40px 20px 48px;border-top:1px solid var(--hair-soft);text-align:center;}
-.cst-footLogo{display:block;height:36px;width:auto;margin:0 auto 14px;padding:4px 8px;background:var(--tile);box-sizing:content-box;}
+.cst-footLogo{display:block;height:36px;width:auto;margin:0 auto 14px;}
 .cst-footLine{margin:0 0 10px;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--muted);}
 .cst-footMeta{margin:0;color:var(--faint);font-size:13px;}
 .cst-footMeta a{color:var(--muted);}
 @media (max-width:900px){
   .cst-grid,.cst-gridThree{grid-template-columns:repeat(2,1fr);}
+  .cst-heroSplit{grid-template-columns:1fr;gap:22px;}
   .cst-heroCross{opacity:.1;width:min(220px,42vw);}
 }
 @media (max-width:680px){

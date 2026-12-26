@@ -1,0 +1,325 @@
+import type { Metadata } from "next";
+import { CATALOG } from "./resourcesCatalog";
+import { SAINT_PATHS } from "../app/catholic-saint-stories/_lib/saints";
+
+/* Canonical host used by sitemap.ts, robots.ts, and saint-story SEO. */
+export const SITE = "https://catholicprojects.org";
+export const BRAND = "CatholicProjects.org";
+export const ORG_NAME = "CatholicProjects";
+export const CONTACT = "team@catholicprojects.org";
+export const LOGO = `${SITE}/brand/catholicprojects-logo.png`;
+export const AUGUSTINE_PATH = "/resources/st-augustine-mini-stand-up-saint";
+export const AUGUSTINE_IMAGE = `${SITE}/resources/st-augustine-mini-stand-up-saint.png`;
+
+export const HOME_TITLE = "Free Catholic Worksheets, CCD Printables & Saint Stories | CatholicProjects.org";
+export const HOME_DESCRIPTION =
+  "Free printable Catholic CCD worksheets for Directors of Religious Education, DREs, and parish Faith Formation. Catechists and families can print for First Holy Communion, Reconciliation, and Confirmation, with bilingual saint stories in English and Spanish.";
+
+export const RESOURCES_TITLE = "Free Catholic CCD & Faith Formation Worksheets | CatholicProjects.org";
+export const RESOURCES_DESCRIPTION =
+  "Free printable Catholic CCD worksheets for Directors of Religious Education and parish Faith Formation. DREs and catechists can print class sets, share one link with volunteer teachers, and find First Holy Communion, Reconciliation, Confirmation, grade, and saint pages. English and Spanish. No login.";
+
+export const AUGUSTINE_TITLE = "St. Augustine Mini Stand-Up Saint Printable | CatholicProjects.org";
+export const AUGUSTINE_DESCRIPTION =
+  "Free printable St. Augustine stand-up saint for parish CCD, Faith Formation, and the home. Color, cut, fold, and stand, with a 30-second Catechist’s Companion. English and Spanish. No login required.";
+
+const HOME_LANGUAGES = { en: "/", es: "/", "x-default": "/" } as const;
+const RESOURCES_LANGUAGES = { en: "/resources", es: "/resources", "x-default": "/resources" } as const;
+const AUGUSTINE_LANGUAGES = {
+  en: AUGUSTINE_PATH,
+  es: AUGUSTINE_PATH,
+  "x-default": AUGUSTINE_PATH,
+} as const;
+
+function pageMetadata({
+  title,
+  description,
+  path,
+  languages,
+  image,
+  imageAlt,
+  imageWidth,
+  imageHeight,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  languages: Record<string, string>;
+  image: string;
+  imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
+}): Metadata {
+  return {
+    metadataBase: new URL(SITE),
+    title: { absolute: title },
+    description,
+    applicationName: BRAND,
+    authors: [{ name: ORG_NAME, url: SITE }],
+    creator: ORG_NAME,
+    publisher: ORG_NAME,
+    category: "religion",
+    alternates: { canonical: path, languages },
+    openGraph: {
+      type: "website",
+      siteName: BRAND,
+      url: path,
+      title,
+      description,
+      locale: "en_US",
+      alternateLocale: ["es_LA"],
+      images: [{ url: image, width: imageWidth, height: imageHeight, alt: imageAlt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+    },
+  };
+}
+
+export const homeMetadata = pageMetadata({
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  path: "/",
+  languages: HOME_LANGUAGES,
+  image: "/opengraph-image",
+  imageAlt: "CatholicProjects.org — free Catholic CCD worksheets and saint stories",
+  imageWidth: 1200,
+  imageHeight: 630,
+});
+
+export const resourcesMetadata = pageMetadata({
+  title: RESOURCES_TITLE,
+  description: RESOURCES_DESCRIPTION,
+  path: "/resources",
+  languages: RESOURCES_LANGUAGES,
+  image: "/resources/opengraph-image",
+  imageAlt: "Free Catholic CCD and Faith Formation worksheets from CatholicProjects.org",
+  imageWidth: 1200,
+  imageHeight: 630,
+});
+
+export const augustineMetadata = pageMetadata({
+  title: AUGUSTINE_TITLE,
+  description: AUGUSTINE_DESCRIPTION,
+  path: AUGUSTINE_PATH,
+  languages: AUGUSTINE_LANGUAGES,
+  image: "/resources/st-augustine-mini-stand-up-saint.png",
+  imageAlt: "St. Augustine Mini Stand-Up Saint printable sheet",
+  imageWidth: 1346,
+  imageHeight: 1726,
+});
+
+const educationalAudience = [
+  { "@type": "EducationalAudience", educationalRole: "teacher" },
+  { "@type": "EducationalAudience", educationalRole: "parent" },
+  {
+    "@type": "PeopleAudience",
+    audienceType: "Directors of Religious Education, DREs, parish catechists, parish Faith Formation leaders, and Catholic families",
+  },
+];
+
+function learningResource({
+  name,
+  url,
+  description,
+  educationalLevel,
+  learningResourceType,
+}: {
+  name: string;
+  url: string;
+  description: string;
+  educationalLevel: string;
+  learningResourceType: string;
+}) {
+  return {
+    "@type": "LearningResource",
+    name,
+    url,
+    description,
+    isAccessibleForFree: true,
+    inLanguage: ["en", "es"],
+    educationalLevel,
+    learningResourceType,
+    educationalUse: "instruction",
+    audience: educationalAudience,
+    publisher: { "@id": `${SITE}/#organization` },
+  };
+}
+
+export function jsonLdScript(data: unknown) {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+export function buildHomeJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE}/#organization`,
+        name: ORG_NAME,
+        url: SITE,
+        logo: { "@type": "ImageObject", url: LOGO },
+        email: CONTACT,
+        description: HOME_DESCRIPTION,
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE}/#website`,
+        name: BRAND,
+        url: SITE,
+        publisher: { "@id": `${SITE}/#organization` },
+        description: HOME_DESCRIPTION,
+        inLanguage: ["en", "es"],
+        potentialAction: {
+          "@type": "SearchAction",
+          target: {
+            "@type": "EntryPoint",
+            urlTemplate: `${SITE}${SAINT_PATHS.en}?q={search_term_string}`,
+          },
+          "query-input": "required name=search_term_string",
+        },
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${SITE}/#webpage`,
+        url: `${SITE}/`,
+        name: HOME_TITLE,
+        description: HOME_DESCRIPTION,
+        isPartOf: { "@id": `${SITE}/#website` },
+        about: { "@id": `${SITE}/#organization` },
+        inLanguage: ["en", "es"],
+        audience: educationalAudience,
+        isAccessibleForFree: true,
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${SITE}/#faith-formation-resources`,
+        name: "Free Catholic Faith Formation and CCD resources",
+        description:
+          "Free Catholic Faith Formation and CCD resources for parish catechists, DREs, and parish families.",
+        numberOfItems: CATALOG.length + 2,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            item: learningResource({
+              name: "Free Catholic CCD and Faith Formation worksheets",
+              url: `${SITE}/resources`,
+              description: RESOURCES_DESCRIPTION,
+              educationalLevel: "Grades K–8",
+              learningResourceType: "Worksheet",
+            }),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            item: learningResource({
+              name: "Catholic Saint Stories",
+              url: `${SITE}${SAINT_PATHS.en}`,
+              description: "Bilingual Catholic saint stories for the parish classroom and the home.",
+              educationalLevel: "All ages",
+              learningResourceType: "Saint story",
+            }),
+          },
+          ...CATALOG.map((item, index) => ({
+            "@type": "ListItem",
+            position: index + 3,
+            item: learningResource({
+              name: item.title.en,
+              url: `${SITE}${item.href.en}`,
+              description: item.summary.en,
+              educationalLevel: item.grades.includes("g68") && item.grades.includes("k2")
+                ? "Grades K–8"
+                : item.grades.map((grade) => (grade === "k2" ? "K–2" : grade === "g35" ? "3–5" : "6–8")).join(", "),
+              learningResourceType: item.kind === "printable" ? "Worksheet" : "Saint story",
+            }),
+          })),
+        ],
+      },
+    ],
+  };
+}
+
+export function buildResourcesJsonLd() {
+  const url = `${SITE}/resources`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": url,
+        url,
+        name: RESOURCES_TITLE,
+        description: RESOURCES_DESCRIPTION,
+        isPartOf: { "@id": `${SITE}/#website` },
+        publisher: { "@id": `${SITE}/#organization` },
+        inLanguage: ["en", "es"],
+        isAccessibleForFree: true,
+        audience: educationalAudience,
+        educationalLevel: "Grades K–8",
+      },
+      {
+        "@type": "ItemList",
+        name: "Free Catholic CCD and Faith Formation worksheets",
+        numberOfItems: CATALOG.length,
+        itemListElement: CATALOG.map((item, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: learningResource({
+            name: item.title.en,
+            url: `${SITE}${item.href.en}`,
+            description: item.summary.en,
+            educationalLevel: item.grades.map((grade) => (grade === "k2" ? "K–2" : grade === "g35" ? "3–5" : "6–8")).join(", "),
+            learningResourceType: item.kind === "printable" ? "Worksheet" : "Saint story",
+          }),
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: BRAND, item: `${SITE}/` },
+          { "@type": "ListItem", position: 2, name: "Free CCD worksheets", item: url },
+        ],
+      },
+    ],
+  };
+}
+
+export function buildAugustineJsonLd() {
+  const url = `${SITE}${AUGUSTINE_PATH}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        ...learningResource({
+          name: "St. Augustine Mini Stand-Up Saint",
+          url,
+          description: AUGUSTINE_DESCRIPTION,
+          educationalLevel: "Grades 1–5",
+          learningResourceType: "Worksheet",
+        }),
+        "@id": url,
+        image: AUGUSTINE_IMAGE,
+        timeRequired: "PT20M",
+        teaches: "The life of Saint Augustine and the restlessness of the heart for God",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: BRAND, item: `${SITE}/` },
+          { "@type": "ListItem", position: 2, name: "Free CCD worksheets", item: `${SITE}/resources` },
+          { "@type": "ListItem", position: 3, name: "St. Augustine Mini Stand-Up Saint", item: url },
+        ],
+      },
+    ],
+  };
+}

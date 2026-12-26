@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { SAINTS, saintPath, saintSlug, type Saint } from "../_lib/saints";
 import type { Lang } from "../_lib/seo";
 import {
@@ -22,6 +22,20 @@ export function SaintDirectory({
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<SaintCategory | "all">("all");
 
+  useEffect(() => {
+    const next = new URLSearchParams(window.location.search).get("q") ?? "";
+    setQuery(next);
+  }, []);
+
+  const updateQuery = (value: string) => {
+    setQuery(value);
+    const params = new URLSearchParams(window.location.search);
+    if (value.trim()) params.set("q", value);
+    else params.delete("q");
+    const qs = params.toString();
+    window.history.replaceState(null, "", qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
+  };
+
   const saints = useMemo(() => {
     return SAINTS.filter((saint) => {
       const ed = SAINT_EDITORIAL[saint.slug];
@@ -38,7 +52,7 @@ export function SaintDirectory({
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => updateQuery(e.target.value)}
             placeholder={labels.searchPlaceholder}
             autoComplete="off"
           />

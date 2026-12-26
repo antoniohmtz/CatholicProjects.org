@@ -1,0 +1,138 @@
+.page {
+  --vellum: #faf9f6;
+  --paper: #ffffff;
+  --ink: #2a241c;
+  --charcoal: #1a1410;
+  --crimson: #741e1e;
+  --gold: #b68d3e;
+  --gold-bright: #c9a24b;
+  --sub: #5f5348;
+  min-height: 100svh;
+  background:
+    radial-gradient(rgba(90, 70, 40, 0.035) 0.6px, transparent 0.7px) 0 0 / 3px 3px,
+    var(--vellum);
+  color: var(--ink);
+  font-family: var(--pr-sans), "DM Sans", system-ui, sans-serif;
+}
+
+.page *,
+.page *::before,
+.page *::after { box-sizing: border-box; }
+
+.page a { color: inherit; }
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 28px 56px;
+}
+
+.kicker {
+  margin: 0 0 8px;
+  color: var(--crimson);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.wrap h1 {
+  margin: 0 0 10px;
+  color: var(--charcoal);
+  font-family: var(--pr-serif), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.08;
+}
+
+.lede,
+.meta {
+  margin: 0 0 12px;
+  color: var(--sub);
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 8px 0 24px;
+}
+
+.goldBtn,
+.quietBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.goldBtn {
+  border: 1px solid #8a6a28;
+  background: var(--gold-bright);
+  color: #24180c;
+}
+
+.quietBtn {
+  border: 1px solid rgba(26, 20, 16, 0.16);
+  background: transparent;
+  color: var(--charcoal);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.sheet {
+  background: #fff;
+  border: 1px solid #e6e0d4;
+  padding: 12px;
+}
+
+.sheetSolo {
+  max-width: 720px;
+}
+
+.sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.back {
+  margin: 22px 0 0;
+}
+
+.back a {
+  color: var(--crimson);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 860px) {
+  .wrap { padding: 22px 18px 44px; }
+  .layout { grid-template-columns: 1fr; }
+  .goldBtn, .quietBtn { width: 100%; }
+}
+
+@media print {
+  .page { background: #fff; }
+  .chrome,
+  .actions,
+  .back,
+  .kicker,
+  .lede,
+  .meta,
+  .wrap h1 { display: none !important; }
+  .wrap { max-width: none; padding: 0; }
+  .layout { display: block; }
+  .sheet { border: 0; padding: 0; }
+}

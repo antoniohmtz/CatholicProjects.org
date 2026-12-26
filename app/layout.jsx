@@ -1,7 +1,8 @@
 export const metadata = {
   metadataBase: new URL('https://catholicprojects.org'),
   title: 'CatholicProjects.org',
-  description: 'Free Catholic projects for parishes and families.',
+  description:
+    'Free printable Catholic CCD worksheets for Directors of Religious Education, parish Faith Formation, and families, with bilingual saint stories in English and Spanish.',
 };
 
 export default function RootLayout({ children }) {
@@ -15,7 +16,7 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body style={{ margin: 0, background: '#f6f0e4' }}>{children}</body>
+      <body style={{ margin: 0, background: '#faf9f6' }}>{children}</body>
     </html>
   );
 }

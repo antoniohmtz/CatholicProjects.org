@@ -5,8 +5,9 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import SiteNav from "../components/SiteNav";
+import ParishPrepCard from "../components/ParishPrepCard";
+import CategoryBanner from "../components/CategoryBanner";
 import styles from "./landing.module.css";
-import { LibraryEmblem, SaintStoriesEmblem } from "./landingMarks";
 import {
   LANDING_COPY,
   SEASON_LABEL,
@@ -61,132 +62,150 @@ const PRINTABLES = [
       en: "/resources/st-augustine-mini-stand-up-saint",
       es: "/resources/st-augustine-mini-stand-up-saint",
     },
-    printable: true,
+    image: "/resources/st-augustine-mini-stand-up-saint.png",
+    width: 420,
+    height: 540,
+    alt: {
+      en: "St. Augustine Mini Stand-Up Saint printable",
+      es: "Hoja para imprimir: San Agustín, santo miniatura para armar",
+    },
   },
   {
     id: "joseph",
     tab: { en: "Saint Joseph", es: "San José" },
-    title: { en: "Saint Joseph, Guardian of the Redeemer", es: "San José, custodio del Redentor" },
+    title: { en: "Saint Joseph Classroom Sheet", es: "Hoja de San José para el aula" },
     href: {
-      en: "/catholic-saint-stories/saints/joseph",
-      es: "/catholic-saint-stories/santos/joseph",
+      en: "/resources/st-joseph-worksheet",
+      es: "/resources/st-joseph-worksheet",
     },
-    printable: false,
+    image: "/resources/st-joseph-worksheet.png",
+    width: 432,
+    height: 576,
+    alt: {
+      en: "Saint Joseph classroom worksheet",
+      es: "Hoja de San José para el aula",
+    },
   },
   {
     id: "mary",
     tab: { en: "Mother of God", es: "Madre de Dios" },
-    title: { en: "Holy Mary, Mother of God", es: "Santa María, Madre de Dios" },
+    title: { en: "Mary, Mother of God Classroom Sheet", es: "Hoja de Santa María, Madre de Dios" },
     href: {
-      en: "/catholic-saint-stories/saints/mary-mother-of-god",
-      es: "/catholic-saint-stories/santos/mary-mother-of-god",
+      en: "/resources/mary-mother-of-god-worksheet",
+      es: "/resources/mary-mother-of-god-worksheet",
     },
-    printable: false,
+    image: "/resources/mary-mother-of-god-worksheet.png",
+    width: 432,
+    height: 576,
+    alt: {
+      en: "Mary, Mother of God classroom worksheet",
+      es: "Hoja de Santa María, Madre de Dios",
+    },
   },
   {
     id: "guadalupe",
     tab: { en: "Guadalupe", es: "Guadalupe" },
-    title: { en: "Our Lady of Guadalupe", es: "Nuestra Señora de Guadalupe" },
+    title: { en: "Our Lady of Guadalupe Classroom Sheet", es: "Hoja de Nuestra Señora de Guadalupe" },
     href: {
-      en: "/catholic-saint-stories/saints/our-lady-of-guadalupe",
-      es: "/catholic-saint-stories/santos/nuestra-senora-de-guadalupe",
+      en: "/resources/our-lady-of-guadalupe-worksheet",
+      es: "/resources/our-lady-of-guadalupe-worksheet",
     },
-    printable: false,
+    image: "/resources/our-lady-of-guadalupe-worksheet.png",
+    width: 432,
+    height: 576,
+    alt: {
+      en: "Our Lady of Guadalupe classroom worksheet",
+      es: "Hoja de Nuestra Señora de Guadalupe",
+    },
+  },
+] as const;
+
+const CATEGORIES = [
+  {
+    kind: "mass" as const,
+    title: "catMassTitle",
+    text: "catMassText",
+    href: { en: "/resources?category=the-mass", es: "/resources?category=the-mass" },
+  },
+  {
+    kind: "sacraments" as const,
+    title: "catSacramentTitle",
+    text: "catSacramentText",
+    href: { en: "/resources?category=sacraments", es: "/resources?category=sacraments" },
+  },
+  {
+    kind: "saints" as const,
+    title: "catSaintsTitle",
+    text: "catSaintsText",
+    href: { en: "/resources?category=saints", es: "/resources?category=saints" },
+  },
+  {
+    kind: "advent" as const,
+    title: "catAdventTitle",
+    text: "catAdventText",
+    href: { en: "/resources?category=advent-christmas", es: "/resources?category=advent-christmas" },
+  },
+  {
+    kind: "lent" as const,
+    title: "catLentTitle",
+    text: "catLentText",
+    href: { en: "/resources?category=lent-easter", es: "/resources?category=lent-easter" },
+  },
+  {
+    kind: "year" as const,
+    title: "catYearTitle",
+    text: "catYearText",
+    href: { en: "/resources?category=liturgical-year", es: "/resources?category=liturgical-year" },
   },
 ] as const;
 
 const LIBRARY = [
   {
-    emblem: "mass" as const,
-    title: "libMassTitle",
-    text: "libMassText",
-    tag: "libMassTag",
-    href: { en: "/resources?category=the-mass", es: "/resources?category=the-mass" },
+    title: "libAugustineTitle",
+    text: "libAugustineText",
+    tag: "libAugustineTag",
+    image: "/resources/st-augustine-mini-stand-up-saint.png",
+    alt: { en: "St. Augustine Mini Stand-Up Saint printable", es: "Hoja para imprimir: San Agustín, santo miniatura para armar" },
+    href: { en: "/resources/st-augustine-mini-stand-up-saint", es: "/resources/st-augustine-mini-stand-up-saint" },
   },
   {
-    emblem: "sacraments" as const,
-    title: "libSacramentTitle",
-    text: "libSacramentText",
-    tag: "libSacramentTag",
-    href: { en: "/resources?category=sacraments", es: "/resources?category=sacraments" },
+    title: "libJosephTitle",
+    text: "libJosephText",
+    tag: "libJosephTag",
+    image: "/resources/st-joseph-worksheet.png",
+    alt: { en: "Saint Joseph classroom worksheet", es: "Hoja de San José para el aula" },
+    href: { en: "/resources/st-joseph-worksheet", es: "/resources/st-joseph-worksheet" },
   },
   {
-    emblem: "saints" as const,
-    title: "libSaintsTitle",
-    text: "libSaintsText",
-    tag: "libSaintsTag",
-    href: { en: "/catholic-saint-stories/saints", es: "/catholic-saint-stories/santos" },
+    title: "libMaryTitle",
+    text: "libMaryText",
+    tag: "libMaryTag",
+    image: "/resources/mary-mother-of-god-worksheet.png",
+    alt: { en: "Mary, Mother of God classroom worksheet", es: "Hoja de Santa María, Madre de Dios" },
+    href: { en: "/resources/mary-mother-of-god-worksheet", es: "/resources/mary-mother-of-god-worksheet" },
   },
   {
-    emblem: "year" as const,
-    title: "libYearTitle",
-    text: "libYearText",
-    tag: "libYearTag",
-    href: { en: "/resources?category=liturgical-seasons", es: "/resources?category=liturgical-seasons" },
+    title: "libGuadalupeTitle",
+    text: "libGuadalupeText",
+    tag: "libGuadalupeTag",
+    image: "/resources/our-lady-of-guadalupe-worksheet.png",
+    alt: { en: "Our Lady of Guadalupe classroom worksheet", es: "Hoja de Nuestra Señora de Guadalupe" },
+    href: { en: "/resources/our-lady-of-guadalupe-worksheet", es: "/resources/our-lady-of-guadalupe-worksheet" },
   },
 ] as const;
 
 function PrintablePreview({ id, lang }: { id: (typeof PRINTABLES)[number]["id"]; lang: Lang }) {
-  if (id === "augustine") {
-    return (
-      <div className={styles.letterSheet}>
-        <Image
-          src="/resources/st-augustine-mini-stand-up-saint.png"
-          alt={lang === "es" ? "Hoja para imprimir: San Agustín, santo miniatura para armar" : "St. Augustine Mini Stand-Up Saint printable"}
-          width={420}
-          height={540}
-          className={styles.previewImage}
-          priority
-        />
-      </div>
-    );
-  }
-
-  if (id === "joseph") {
-    return (
-      <div className={styles.letterSheet}>
-        <p className={styles.sheetCross} aria-hidden="true">✝</p>
-        <p className={styles.sheetKicker}>{lang === "es" ? "Fiesta · 19 de marzo" : "Feast day · 19 March"}</p>
-        <h3 className={styles.sheetTitle}>{lang === "es" ? "San José" : "Saint Joseph"}</h3>
-        <p className={styles.sheetLine}>{lang === "es" ? "Esposo de la Bienaventurada Virgen María" : "Spouse of the Blessed Virgin Mary"}</p>
-        <p className={styles.sheetQuote}>
-          {lang === "es" ? "“José, hijo de David, no temas recibir a María.”" : "“Joseph, son of David, fear not to take Mary.”"}
-        </p>
-        <p className={styles.sheetCite}>{lang === "es" ? "Mateo 1:20" : "Matthew 1:20"}</p>
-        <p className={styles.sheetPray}>{lang === "es" ? "San José, ruega por nosotros." : "Saint Joseph, pray for us."}</p>
-      </div>
-    );
-  }
-
-  if (id === "mary") {
-    return (
-      <div className={styles.letterSheet}>
-        <p className={styles.sheetCross} aria-hidden="true">✝</p>
-        <p className={styles.sheetKicker}>{lang === "es" ? "Solemnidad · 1 de enero" : "Solemnity · 1 January"}</p>
-        <h3 className={styles.sheetTitle}>{lang === "es" ? "Santa María, Madre de Dios" : "Holy Mary, Mother of God"}</h3>
-        <p className={styles.sheetLine}>{lang === "es" ? "Madre de Jesucristo" : "Mother of Jesus Christ"}</p>
-        <p className={styles.sheetQuote}>
-          {lang === "es" ? "“He aquí la esclava del Señor.”" : "“Behold the handmaid of the Lord.”"}
-        </p>
-        <p className={styles.sheetCite}>{lang === "es" ? "Lucas 1:38" : "Luke 1:38"}</p>
-        <p className={styles.sheetPray}>{lang === "es" ? "Santa María, Madre de Dios, ruega por nosotros." : "Holy Mary, Mother of God, pray for us."}</p>
-      </div>
-    );
-  }
-
+  const item = PRINTABLES.find((entry) => entry.id === id) ?? PRINTABLES[0];
   return (
     <div className={styles.letterSheet}>
-      <p className={styles.sheetCross} aria-hidden="true">✝</p>
-      <p className={styles.sheetKicker}>{lang === "es" ? "Fiesta · 12 de diciembre" : "Feast day · 12 December"}</p>
-      <h3 className={styles.sheetTitle}>{lang === "es" ? "Nuestra Señora de Guadalupe" : "Our Lady of Guadalupe"}</h3>
-      <p className={styles.sheetLine}>{lang === "es" ? "Madre del Dios verdadero" : "Mother of the true God"}</p>
-      <p className={styles.sheetQuote}>
-        {lang === "es" ? "“¿Qué camino es este que tomas, hijo?”" : "“What road is this thou takest, son?”"}
-      </p>
-      <p className={styles.sheetCite}>{lang === "es" ? "San Juan Diego · 1531" : "Saint Juan Diego · 1531"}</p>
-      <p className={styles.sheetPray}>
-        {lang === "es" ? "Nuestra Señora de Guadalupe, ruega por nosotros." : "Our Lady of Guadalupe, pray for us."}
-      </p>
+      <Image
+        src={item.image}
+        alt={item.alt[lang]}
+        width={item.width}
+        height={item.height}
+        className={styles.previewImage}
+        priority={item.id === "augustine"}
+      />
     </div>
   );
 }
@@ -224,6 +243,12 @@ function SocialIcon({ name }: { name: keyof typeof SOCIAL }) {
   );
 }
 
+function dateBadge(isoDate: string, lang: Lang) {
+  const date = new Date(`${isoDate}T12:00:00`);
+  const month = date.toLocaleString(lang === "es" ? "es-US" : "en-US", { month: "short" }).replace(".", "").toUpperCase();
+  return `${month} ${date.getDate()}`;
+}
+
 function colorName(lang: Lang, color: WeekInTheChurch["seasonColor"] | WeekInTheChurch["todayColor"]) {
   const t = LANDING_COPY[lang];
   if (color === "purple") return t.colorPurple;
@@ -242,8 +267,13 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
   const featured = FEATURED_SAINTS.map((slug) => SAINTS.find((saint) => saint.slug === slug)).filter(Boolean);
 
   useEffect(() => {
+    const query = new URLSearchParams(window.location.search).get("lang");
     const stored = window.localStorage.getItem(LANG_KEY);
-    if (stored === "es" || stored === "en") setLang(stored);
+    if (query === "es" || query === "en") {
+      setLang(query);
+      window.localStorage.setItem(LANG_KEY, query);
+      window.dispatchEvent(new CustomEvent("cp-lang", { detail: query }));
+    } else if (stored === "es" || stored === "en") setLang(stored);
 
     const onLang = (event: Event) => {
       const next = (event as CustomEvent<Lang>).detail;
@@ -270,32 +300,30 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
         <section className={styles.hero}>
           <div className={styles.heroInner}>
             <div className={styles.heroCopy}>
-              <div className={styles.heroCrest}>
-                <Image
-                  src={CRUCIFIX}
-                  alt=""
-                  width={160}
-                  height={160}
-                  className={styles.heroCrucifix}
-                  priority
-                />
-                <p className={styles.kicker}>{t.heroKicker}</p>
-              </div>
+              <p className={styles.kicker}>{t.heroKicker}</p>
               <h1>
                 <span>{t.heroTitle}</span>
-                <span>{t.heroTitleLine}</span>
+                <span className={styles.heroAccent}>{t.heroTitleLine}</span>
               </h1>
               <p className={styles.lede}>{t.heroLede}</p>
+              <div className={styles.heroActions}>
+                <Link href="/resources" className={styles.heroPrimary}>{t.browsePrintables}</Link>
+                <Link href={t.saintsHref} className={styles.heroSecondary}>{t.watchSaints}</Link>
+              </div>
+              <p className={styles.heroTrust}>{t.heroTrust}</p>
             </div>
 
             <aside className={styles.showcase} aria-label={t.tabsLabel}>
               <p className={styles.showcaseKicker}>{t.showcaseKicker}</p>
-              <div className={styles.paperStack}>
-                <span className={styles.paperBack} aria-hidden="true" />
-                <span className={styles.paperMid} aria-hidden="true" />
-                <PrintablePreview id={active.id} lang={lang} />
+              <div className={styles.paperMat}>
+                <div className={styles.paperStack}>
+                  <span className={styles.paperBack} aria-hidden="true" />
+                  <span className={styles.paperMid} aria-hidden="true" />
+                  <PrintablePreview id={active.id} lang={lang} />
+                </div>
               </div>
               <p className={styles.showcaseTitle}>{active.title[lang]}</p>
+              <p className={styles.showcaseMeta}>{t.showcasePrintMeta}</p>
               <div className={styles.tabs} role="tablist" aria-label={t.tabsLabel}>
                 {PRINTABLES.map((item) => (
                   <button
@@ -310,76 +338,110 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
                   </button>
                 ))}
               </div>
-              <Link href={active.href[lang]} className={styles.goldBtn}>
-                {active.printable ? t.openPrint : t.openPage}
+              <Link href={active.href[lang]} className={styles.showcaseCta}>
+                {t.openPrint}
               </Link>
             </aside>
           </div>
 
+          <div className={styles.utilityStrip}>
+            <div>
+              <strong>{t.utilityPrintTitle}</strong>
+              <span>{t.utilityPrintText}</span>
+            </div>
+            <div>
+              <strong>{t.utilityBilingualTitle}</strong>
+              <span>{t.utilityBilingualText}</span>
+            </div>
+            <div>
+              <strong>{t.utilityPermissionTitle}</strong>
+              <span>{t.utilityPermissionText}</span>
+            </div>
+          </div>
+
           <div className={styles.direction}>
-            <p className={styles.directionKicker}>{t.directionKicker}</p>
+            <h2 className={styles.directionKicker}>{t.directionKicker}</h2>
             <div className={styles.directionGrid}>
               <Link href="/resources" className={styles.directionCard}>
+                <span className={styles.directionBadge} aria-hidden="true">✠</span>
                 <strong>{t.dirCatechistTitle}</strong>
                 <span>{t.dirCatechistText}</span>
+                <em>{t.dirCatechistCta}</em>
               </Link>
               <Link href={t.familyHref} className={styles.directionCard}>
+                <span className={styles.directionBadge} aria-hidden="true">✠</span>
                 <strong>{t.dirFamilyTitle}</strong>
                 <span>{t.dirFamilyText}</span>
+                <em>{t.dirFamilyCta}</em>
               </Link>
               <Link href={t.supportHref} className={styles.directionCard}>
+                <span className={styles.directionBadge} aria-hidden="true">✠</span>
                 <strong>{t.dirSupportTitle}</strong>
                 <span>{t.dirSupportText}</span>
+                <em>{t.dirSupportCta}</em>
               </Link>
             </div>
           </div>
         </section>
 
-        <section className={styles.week} aria-labelledby="week-title">
+        <section className={styles.week} id="this-week" aria-labelledby="week-title">
           <div className={`${styles.vestment} ${colorClass}`} aria-hidden="true" />
           <div className={styles.weekInner}>
             <div className={styles.weekHead}>
-              <p className={styles.eyebrow} id="week-title">{t.weekKicker}</p>
+              <h2 className={styles.eyebrow} id="week-title">{t.weekKicker}</h2>
               <p className={styles.weekDate}>{formatLongDate(week.isoDate, lang)}</p>
             </div>
             <div className={styles.weekGrid}>
-              <div className={styles.weekSeason}>
-                <span className={`${styles.colorBadge} ${colorClass}`}>
-                  {week.seasonColor === "white" ? `${t.colorWhite} / ${t.colorGold}` : colorName(lang, week.seasonColor)}
-                </span>
-                <div>
+              <article className={styles.weekCard}>
+                <div className={styles.weekCardTop}>
                   <p className={styles.weekLabel}>{t.weekSeason}</p>
-                  <strong>{SEASON_LABEL[lang][week.season]}</strong>
-                  {week.todayColor !== week.seasonColor ? (
-                    <span>{t.weekToday}: {colorName(lang, week.todayColor)}</span>
-                  ) : null}
+                  <span className={`${styles.colorBadge} ${colorClass}`}>
+                    {week.seasonColor === "white" ? `${t.colorWhite} / ${t.colorGold}` : colorName(lang, week.seasonColor)}
+                  </span>
                 </div>
-              </div>
-              <div>
-                <p className={styles.weekLabel}>{t.weekToday}</p>
+                <strong>{SEASON_LABEL[lang][week.season]}</strong>
+                {week.todayColor !== week.seasonColor ? (
+                  <span className={styles.weekNote}>
+                    <i className={`${styles.colorDot} ${styles[`color_${week.todayColor}`] ?? ""}`} aria-hidden="true" />
+                    {t.weekToday}: {colorName(lang, week.todayColor)}
+                  </span>
+                ) : null}
+              </article>
+              <article className={styles.weekCard}>
+                <div className={styles.weekCardTop}>
+                  <p className={styles.weekLabel}>{t.weekToday}</p>
+                  <span className={styles.dateBadge}>{dateBadge(week.today.isoDate, lang)}</span>
+                </div>
                 <Link href={lang === "es" ? week.today.hrefEs : week.today.hrefEn}>
                   <strong>{observanceLabel(lang, week.today.id)}</strong>
                 </Link>
-              </div>
-              <div>
-                <p className={styles.weekLabel}>{t.weekSunday}</p>
+                <span className={styles.weekNote}>{formatLongDate(week.today.isoDate, lang)}</span>
+              </article>
+              <article className={styles.weekCard}>
+                <div className={styles.weekCardTop}>
+                  <p className={styles.weekLabel}>{t.weekSunday}</p>
+                  <span className={styles.dateBadge}>{dateBadge(week.sunday.isoDate, lang)}</span>
+                </div>
                 <Link href={lang === "es" ? week.sunday.hrefEs : week.sunday.hrefEn}>
                   <strong>{observanceLabel(lang, week.sunday.id)}</strong>
                 </Link>
-                <span>{formatLongDate(week.sunday.isoDate, lang)}</span>
-              </div>
-              <div>
-                <p className={styles.weekLabel}>{t.weekComing}</p>
+                <span className={styles.weekNote}>{formatLongDate(week.sunday.isoDate, lang)}</span>
+              </article>
+              <article className={styles.weekCard}>
+                <div className={styles.weekCardTop}>
+                  <p className={styles.weekLabel}>{t.weekComing}</p>
+                </div>
                 <ul className={styles.weekFeasts}>
                   {week.upcoming.map((feast) => (
                     <li key={`${feast.id}-${feast.isoDate}`}>
+                      <span className={styles.dateBadge}>{dateBadge(feast.isoDate, lang)}</span>
                       <Link href={lang === "es" ? feast.hrefEs : feast.hrefEn}>
                         {observanceLabel(lang, feast.id)}
                       </Link>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </article>
             </div>
             <div className={styles.weekLinks}>
               <p className={styles.weekLabel}>{t.weekLinks}</p>
@@ -394,26 +456,59 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
           </div>
         </section>
 
+        <section className={styles.categories} id="categories">
+          <div className={styles.categoriesInner}>
+            <div className={styles.sectionHead}>
+              <div>
+                <p className={styles.eyebrow}>{t.categoriesEyebrow}</p>
+                <h2>{t.categoriesTitle}</h2>
+              </div>
+            </div>
+            <ul className={styles.categoryGrid}>
+              {CATEGORIES.map((item) => (
+                <li key={item.kind}>
+                  <Link href={item.href[lang]} className={styles.categoryCard}>
+                    <CategoryBanner kind={item.kind} lang={lang} />
+                    <span className={styles.categoryBody}>
+                      <h3>{t[item.title]}</h3>
+                      <span>{t[item.text]}</span>
+                      <span className={styles.categoryFooter}>
+                        <span className={styles.categoryPill}>{t.categoryPill}</span>
+                        <em>{t.categoryCta}</em>
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <section className={styles.library} id="library">
           <div className={styles.libraryInner}>
             <div className={styles.sectionHead}>
               <div>
                 <p className={styles.eyebrow}>{t.libraryEyebrow}</p>
                 <h2>{t.libraryTitle}</h2>
-                <p>{t.libraryLede}</p>
               </div>
               <Link href="/resources" className={styles.textLink}>{t.libraryAll}</Link>
             </div>
             <ul className={styles.libraryGrid}>
               {LIBRARY.map((item) => (
-                <li key={item.emblem}>
+                <li key={item.image}>
                   <Link href={item.href[lang]} className={styles.libraryCard}>
                     <span className={styles.libraryArt}>
-                      <LibraryEmblem name={item.emblem} />
+                      <Image
+                        src={item.image}
+                        alt={item.alt[lang]}
+                        width={432}
+                        height={576}
+                        className={styles.libraryImage}
+                      />
                     </span>
-                    <strong>{t[item.title]}</strong>
+                    <h3>{t[item.title]}</h3>
                     <span>{t[item.text]}</span>
-                    <em>{t[item.tag]}</em>
+                    <em>{t[item.tag]} →</em>
                   </Link>
                 </li>
               ))}
@@ -427,7 +522,6 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
               <div>
                 <p className={styles.eyebrow}>{t.saintsEyebrow}</p>
                 <h2>{t.saintsTitle}</h2>
-                <p>{t.saintsLede}</p>
               </div>
               <Link href={t.saintsHref} className={styles.textLink}>{t.saintsAll}</Link>
             </div>
@@ -438,11 +532,14 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
                 return (
                   <li key={saint.slug}>
                     <Link href={saintPath(lang, saint.slug)} className={styles.saintCard}>
-                      <p className={styles.saintFeast}>{t.feastLabel} · {copy.feast}</p>
-                      <h3>{copy.name}</h3>
-                      <p className={styles.saintTitle}>{copy.title}</p>
+                      <div className={styles.saintPlate}>
+                        <p className={styles.saintFeast}>{t.feastLabel} · {copy.feast}</p>
+                        <h3>{copy.name}</h3>
+                        <p className={styles.saintTitle}>{copy.title}</p>
+                      </div>
                       <p className={styles.saintHook}>{copy.summary}</p>
                       <p className={styles.saintPatron}>{t.patronageLabel}: {copy.patronage}</p>
+                      <em>{t.saintRead}</em>
                     </Link>
                   </li>
                 );
@@ -465,33 +562,35 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
           <div className={styles.projectsInner}>
             <p className={styles.eyebrow}>{t.projectsEyebrow}</p>
             <h2>{t.projectsTitle}</h2>
-            <p className={styles.projectsLede}>{t.projectsLede}</p>
             <div className={styles.projectGrid}>
               <article className={styles.projectCard}>
-                <div className={styles.plaque}>
-                  <Image src={LOGO} alt="CatholicProjects.org" width={900} height={260} className={styles.projectLogo} />
+                <div className={styles.plaqueArt}>
+                  <div className={styles.plaqueLockup}>
+                    <Image src={CRUCIFIX} alt="" width={160} height={160} className={styles.plaqueCross} />
+                    <p className={styles.plaqueWord}>CatholicProjects<span>.org</span></p>
+                  </div>
                 </div>
                 <p className={styles.projectKicker}>{t.projectEduKicker}</p>
                 <h3>{t.projectEduTitle}</h3>
                 <p>{t.projectEduBody}</p>
-                <ul className={styles.benefitList}>
-                  <li>{t.projectEduBenefit1}</li>
-                  <li>{t.projectEduBenefit2}</li>
-                </ul>
                 <Link href="/resources" className={styles.goldBtn}>{t.projectEduCta}</Link>
               </article>
               <article className={styles.projectCard}>
-                <div className={styles.plaqueDark}>
-                  <SaintStoriesEmblem className={styles.saintEmblem} />
+                <div className={styles.plaqueArt}>
+                  <Image
+                    src="/editorial/two-works-saint-stories.jpg"
+                    alt={lang === "es" ? "San Domingo Savio en oración ante el altar" : "Saint Dominic Savio praying before the altar"}
+                    width={1200}
+                    height={749}
+                    sizes="(max-width: 980px) 100vw, 560px"
+                    className={styles.plaqueImage}
+                  />
                 </div>
+                <p className={styles.plaqueCaption}>Catholic Saint Stories</p>
                 <p className={styles.projectKicker}>{t.projectSaintKicker}</p>
                 <h3>{t.projectSaintTitle}</h3>
                 <p className={styles.handle}>@catholicsaintstories</p>
                 <p>{t.projectSaintBody}</p>
-                <ul className={styles.benefitList}>
-                  <li>{t.projectSaintBenefit1}</li>
-                  <li>{t.projectSaintBenefit2}</li>
-                </ul>
                 <Link href={t.saintsHref} className={styles.goldBtn}>{t.projectSaintCta}</Link>
               </article>
             </div>
@@ -509,6 +608,7 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
               </blockquote>
               <h2>{t.missionTitle}</h2>
               <p>{t.missionBody}</p>
+              <p className={styles.missionAmdg}>A.M.D.G.</p>
             </div>
             <div className={styles.missionSide}>
               <article>
@@ -531,6 +631,8 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
             </div>
           </div>
         </section>
+
+        <ParishPrepCard variant="band" />
       </main>
 
       <footer className={styles.footer}>
@@ -543,14 +645,22 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
           <div>
             <p className={styles.footerLabel}>{t.footerExplore}</p>
             <Link href="/resources">{t.footerEdu}</Link>
-            <Link href={t.saintsHref}>{t.footerSaints}</Link>
+            <Link href="/resources?category=the-mass">{t.footerMass}</Link>
+            <Link href="/resources?category=sacraments">{t.footerSacraments}</Link>
+            <Link href="/resources?category=liturgical-seasons">{t.footerYear}</Link>
+            <Link href="/resources/st-augustine-mini-stand-up-saint">{t.footerAugustine}</Link>
+            <Link href="/resources?grade=k2">{t.footerGradeK2}</Link>
+            <Link href="/resources?grade=g35">{t.footerGrade35}</Link>
+            <Link href="/resources?grade=g68">{t.footerGrade68}</Link>
+            <Link href="/catholic-saint-stories/saints">{t.footerSaints}</Link>
+            <Link href="/catholic-saint-stories/santos">{t.footerSantos}</Link>
             <a href="#mission">{t.footerAbout}</a>
           </div>
           <div>
             <p className={styles.footerLabel}>{t.footerProjects}</p>
             <Link href="/">CatholicProjects.org</Link>
             <Link href={t.saintsHref}>Catholic Saint Stories</Link>
-            <Link href={t.supportHref}>{t.patronCta}</Link>
+            <Link href="/catholic-saint-stories/support">{t.patronCta}</Link>
           </div>
           <div>
             <p className={styles.footerLabel}>{t.footerConnect}</p>

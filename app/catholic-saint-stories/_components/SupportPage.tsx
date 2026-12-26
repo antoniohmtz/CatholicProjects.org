@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { FAQ, PATHS, SITE } from "../_lib/seo";
 import { SAINT_PATHS } from "../_lib/saints";
 import { Inter, Cormorant_Garamond } from "next/font/google";
+import SiteNav from "../../../components/SiteNav";
 import type { ReactNode } from "react";
 
 const ui = Inter({ subsets: ["latin"], variable: "--cst-ui", display: "swap" });
@@ -521,7 +522,7 @@ function ShareRow({ t, lang }: { t: T; lang: Lang }) {
 
 /* ═══════════════════════ PAGE ═══════════════════════ */
 export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang }) {
-  const [lang, otherPath, rememberChoice] = useLang(initialLang);
+  const [lang] = useLang(initialLang);
   const t = COPY[lang];
   const faq = FAQ[lang];
   const heroRef = useRef<HTMLElement>(null);
@@ -541,20 +542,7 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
       <style>{CSS}</style>
       <div className="cst-grain" aria-hidden="true" />
 
-      <header className="cst-bar">
-        <a className="cst-mark" href="https://catholicprojects.org">
-          <span className="cst-markTile"><img className="cst-markLogo" src={CP_LOGO} alt="CatholicProjects.org" /></span>
-          <span className="cst-markDivider" aria-hidden="true" />
-          <span className="cst-markText">Catholic Saint Stories</span>
-        </a>
-        <nav className="cst-barNav">
-          <Link className="cst-barLink" href={SAINT_PATHS[lang]}>{t.stories}</Link>
-          <Link className="cst-langBtn" href={otherPath} hrefLang={lang === "en" ? "es" : "en"} onClick={rememberChoice} aria-label={lang === "en" ? "Cambiar a español" : "Switch to English"}>
-            <span className={lang === "en" ? "is-on" : ""}>EN</span><i /><span className={lang === "es" ? "is-on" : ""}>ES</span>
-          </Link>
-          <a className="cst-barCta" href="#support">{t.barCta}</a>
-        </nav>
-      </header>
+      <SiteNav variant="site" />
 
       <main>
         {/* ═══ HERO ═══ */}
@@ -1235,7 +1223,7 @@ const CSS = `
 
 /* footer */
 .cst-foot{margin-top:auto;padding:56px 20px 60px;border-top:1px solid var(--hair-soft);text-align:center;background:linear-gradient(180deg,transparent,rgba(201,163,86,.05));}
-.cst-footLogo{display:block;height:40px;width:auto;margin:0 auto 16px;padding:4px 8px;border-radius:8px;background:var(--tile);box-shadow:inset 0 0 0 1px rgba(201,163,86,.25);box-sizing:content-box;}
+.cst-footLogo{display:block;height:40px;width:auto;margin:0 auto 16px;}
 .cst-footLine{margin:0 0 14px;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--muted);}
 .cst-footMeta{margin:0 0 8px;color:var(--faint);font-size:13px;}
 .cst-footMeta a{color:var(--muted);font-weight:650;}
