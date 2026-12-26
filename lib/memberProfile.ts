@@ -42,6 +42,20 @@ function asText(value: unknown) {
   return typeof value === "string" ? value : "";
 }
 
+async function withTimeout<T>(promise: PromiseLike<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      Promise.resolve(promise),
+      new Promise<T>((_, reject) => {
+        timer = setTimeout(() => reject(new Error("timeout")), ms);
+      }),
+    ]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
 function isMissingColumn(error: { code?: string; message?: string } | null) {
   if (!error) return false;
   const message = (error.message || "").toLowerCase();
@@ -86,7 +100,19 @@ export async function loadMemberProfile(
   user: User,
 ): Promise<MemberProfileLoad> {
   const fallback = emptyRecord(user);
-  const { data, error } = await supabase.from("profiles").select("*").eq("id", user.id).maybeSingle();
+  let data: Record<string, unknown> | null = null;
+  let error: { code?: string; message?: string } | null = null;
+
+  try {
+    const result = await withTimeout(
+      supabase.from("profiles").select("*").eq("id", user.id).maybeSingle(),
+      4000,
+    );
+    data = (result.data as Record<string, unknown> | null) || null;
+    error = result.error;
+  } catch {
+    return { profile: fallback, tableAvailable: false };
+  }
 
   if (error) {
     return { profile: fallback, tableAvailable: !isMissingRelation(error) };
@@ -96,7 +122,7 @@ export async function loadMemberProfile(
     return { profile: fallback, tableAvailable: true };
   }
 
-  return { profile: fromRow(user, data as Record<string, unknown>), tableAvailable: true };
+  return { profile: fromRow(user, data), tableAvailable: true };
 }
 
 export type MemberProfileInput = {
