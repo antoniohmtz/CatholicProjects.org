@@ -6,9 +6,9 @@ import { getWeekInTheChurch } from "../lib/liturgicalCalendar";
 export const revalidate = 1800;
 
 const SITE = "https://catholicprojects.org";
-const TITLE = "CatholicProjects.org — Free pages for the parish classroom and the home";
+const TITLE = "CatholicProjects.org — Handing on the Catholic Faith";
 const DESCRIPTION =
-  "Free Catholic worksheets, saint stories, and feast-day pages for parish priests, DREs, volunteer catechists, and parents. Always free to print. No account needed.";
+  "An independent Catholic apostolate offering free classroom printables, parish resources, and cinematic saint stories so parishes, catechists, and families can hand on the Faith. Always free to print. No account needed.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
