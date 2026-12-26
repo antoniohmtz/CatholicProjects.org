@@ -84,8 +84,8 @@ export const SEO = {
     title: "Support Catholic Saint Stories | Keep the Saint Films Free",
     description:
       "Faithful Catholic saint stories, free where people already scroll. Support an independent Catholic creator so the films stay free and the free work at CatholicProjects.org can continue. Give once or monthly.",
-    ogTitle: "Keep the saints' stories free.",
-    ogSub: "Faithful films · English & Español · Give once or monthly",
+    ogTitle: "Stories of the Saints. Made for a new generation.",
+    ogSub: "Free cinematic films · English & Español",
     locale: "en_US",
     breadcrumb: "Support",
     donateName: "Support Catholic Saint Stories",
@@ -96,8 +96,8 @@ export const SEO = {
     title: "Apoya Catholic Saint Stories | Mantén gratis las películas de los santos",
     description:
       "Historias católicas de los santos, fieles y gratis donde la gente ya pasa el tiempo. Apoya a un creador católico independiente para que las películas sigan gratis y continúe el trabajo gratuito de CatholicProjects.org. Dona una vez o cada mes.",
-    ogTitle: "Que las historias de los santos sigan gratis.",
-    ogSub: "Películas fieles · Español e inglés · Dona una vez o cada mes",
+    ogTitle: "Historias de los Santos. Hechas para una nueva generación.",
+    ogSub: "Películas gratuitas · Español e inglés",
     locale: "es_LA",
     breadcrumb: "Apoyar",
     donateName: "Apoyar Catholic Saint Stories",
