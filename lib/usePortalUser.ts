@@ -2,12 +2,19 @@
 
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
+import { loadMemberProfile, type MemberProfileRecord } from "./memberProfile";
 import { portalDisplayName, readPortalProfile, type PortalProfileData } from "./portal";
 import { getSupabaseBrowser } from "./supabaseBrowser";
+
+function profileFromUser(user: User | null): PortalProfileData {
+  return readPortalProfile(user);
+}
 
 export function usePortalUser() {
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
+  const [profile, setProfile] = useState<PortalProfileData>(readPortalProfile(null));
+  const [tableAvailable, setTableAvailable] = useState(true);
 
   useEffect(() => {
     const supabase = getSupabaseBrowser();
@@ -18,23 +25,34 @@ export function usePortalUser() {
 
     let active = true;
 
-    const apply = (next: User | null) => {
+    const apply = async (next: User | null) => {
       if (!active) return;
       setUser(next);
+      if (!next) {
+        setProfile(readPortalProfile(null));
+        setReady(true);
+        return;
+      }
+
+      setProfile(profileFromUser(next));
+      const loaded = await loadMemberProfile(supabase, next);
+      if (!active) return;
+      setProfile(loaded.profile);
+      setTableAvailable(loaded.tableAvailable);
       setReady(true);
     };
 
     supabase.auth.getSession().then(({ data }) => {
-      apply(data.session?.user ?? null);
+      void apply(data.session?.user ?? null);
     });
 
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      apply(session?.user ?? null);
+      void apply(session?.user ?? null);
     });
 
     const onProfile = () => {
       supabase.auth.getUser().then(({ data: next }) => {
-        apply(next.user ?? null);
+        void apply(next.user ?? null);
       });
     };
     window.addEventListener("cp-portal-profile", onProfile);
@@ -46,14 +64,15 @@ export function usePortalUser() {
     };
   }, []);
 
-  const profile: PortalProfileData = readPortalProfile(user);
+  const displayName = profile.full_name.trim() || portalDisplayName(user);
 
   return {
     user,
     ready,
     email: user?.email ?? "",
-    displayName: portalDisplayName(user),
-    profile,
+    displayName,
+    profile: profile as MemberProfileRecord | PortalProfileData,
+    tableAvailable,
   };
 }
 

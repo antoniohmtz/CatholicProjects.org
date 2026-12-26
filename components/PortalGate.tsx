@@ -2,7 +2,15 @@
 
 import Image from "next/image";
 import { useEffect, useState, type ReactNode } from "react";
-import { PORTAL_HOME, PORTAL_LIBRARY_LAUNCHED, isResourcesPath, portalLoginHref } from "../lib/portal";
+import { needsPortalOnboarding } from "../lib/memberProfile";
+import {
+  PORTAL_HOME,
+  PORTAL_LIBRARY_LAUNCHED,
+  PORTAL_ONBOARDING,
+  isResourcesPath,
+  portalLoginHref,
+  portalOnboardingSkipped,
+} from "../lib/portal";
 import { getSupabaseBrowser } from "../lib/supabaseBrowser";
 import { useSiteLang } from "../lib/useSiteLang";
 
@@ -51,7 +59,16 @@ export default function PortalGate({ children }: { children: ReactNode }) {
       const { data } = await supabase.auth.getSession();
       if (cancelled) return;
 
-      if (data.session) {
+      if (data.session?.user) {
+        const onPortalHome = path === PORTAL_HOME || path === `${PORTAL_HOME}/`;
+        if (onPortalHome && !portalOnboardingSkipped()) {
+          const needsOnboarding = await needsPortalOnboarding(supabase, data.session.user);
+          if (cancelled) return;
+          if (needsOnboarding) {
+            window.location.replace(PORTAL_ONBOARDING);
+            return;
+          }
+        }
         setAllowed(true);
         return;
       }

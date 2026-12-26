@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import PortalNav from "../../components/PortalNav";
-import { PORTAL_PROFILE, PORTAL_SUPPORT } from "../../lib/portal";
+import { PORTAL_FEEDBACK, PORTAL_PROFILE, PORTAL_SUPPORT } from "../../lib/portal";
 import { usePortalUser } from "../../lib/usePortalUser";
 import { useSiteLang } from "../../lib/useSiteLang";
 import styles from "./portal.module.css";
@@ -29,6 +29,10 @@ const COPY = {
     profileText:
       "Tell us your parish role and the ages you teach, so we can prioritize the Wave 1 packs that will serve you first.",
     profileCta: "Edit profile",
+    feedbackTitle: "Share a request or a note",
+    feedbackText:
+      "Founding members can ask for a resource, suggest a page, or tell us what would help the parish classroom, the school, and the home.",
+    feedbackCta: "Contact / Feedback",
     supportTitle: "Support the Mission",
     supportText:
       "CatholicProjects.org stays 100% free through the generosity of donors. A gift, large or small, helps keep every page open to the parish, the school, and the home.",
@@ -64,6 +68,10 @@ const COPY = {
     profileText:
       "Cuéntanos tu función en la parroquia y las edades que enseñas, para priorizar los paquetes de la Oleada 1 que más te sirvan.",
     profileCta: "Editar perfil",
+    feedbackTitle: "Comparte una petición o una nota",
+    feedbackText:
+      "Los miembros fundadores pueden pedir un recurso, sugerir una página o decirnos qué ayudaría al aula parroquial, la escuela y el hogar.",
+    feedbackCta: "Contacto",
     supportTitle: "Apoyar la misión",
     supportText:
       "CatholicProjects.org permanece 100% gratuito gracias a la generosidad de los donantes. Un donativo, grande o pequeño, ayuda a mantener cada página abierta a la parroquia, la escuela y el hogar.",
@@ -134,6 +142,11 @@ export default function PortalWelcome() {
               <h3>{t.profileTitle}</h3>
               <p>{t.profileText}</p>
               <span>{t.profileCta}</span>
+            </Link>
+            <Link className={styles.actionCard} href={PORTAL_FEEDBACK}>
+              <h3>{t.feedbackTitle}</h3>
+              <p>{t.feedbackText}</p>
+              <span>{t.feedbackCta}</span>
             </Link>
             <Link className={styles.actionCard} href={PORTAL_SUPPORT}>
               <h3>{t.supportTitle}</h3>

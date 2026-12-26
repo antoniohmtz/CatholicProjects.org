@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { getWeekInTheChurch } from "../lib/liturgicalCalendar";
 import { SEASON_LABEL, observanceLabel } from "../app/landingCopy";
 import {
+  PORTAL_FEEDBACK,
   PORTAL_HOME,
   PORTAL_LOGIN,
   PORTAL_PROFILE,
@@ -25,6 +26,7 @@ const COPY = {
     portal: "Member Account",
     welcome: "Welcome",
     profile: "Edit Profile",
+    feedback: "Contact / Feedback",
     saints: "Saint Stories",
     support: "Support the Mission",
     donate: "Donate",
@@ -38,6 +40,7 @@ const COPY = {
     portal: "Cuenta",
     welcome: "Bienvenida",
     profile: "Editar perfil",
+    feedback: "Contacto",
     saints: "Historias de los santos",
     support: "Apoyar la misión",
     donate: "Donar",
@@ -112,6 +115,9 @@ export default function PortalNav() {
             <Link className={pathname === PORTAL_PROFILE ? styles.linkOn : styles.link} href={PORTAL_PROFILE}>
               {t.profile}
             </Link>
+            <Link className={pathname === PORTAL_FEEDBACK ? styles.linkOn : styles.link} href={PORTAL_FEEDBACK}>
+              {t.feedback}
+            </Link>
             <Link className={styles.link} href={PORTAL_SAINT_STORIES}>
               {t.saints}
             </Link>
@@ -143,6 +149,9 @@ export default function PortalNav() {
               </Link>
               <Link className={styles.sheetRow} href={PORTAL_PROFILE} onClick={close}>
                 {t.profile}
+              </Link>
+              <Link className={styles.sheetRow} href={PORTAL_FEEDBACK} onClick={close}>
+                {t.feedback}
               </Link>
               <Link className={styles.sheetRow} href={PORTAL_SAINT_STORIES} onClick={close}>
                 {t.saints}

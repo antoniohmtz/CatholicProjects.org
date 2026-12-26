@@ -2,18 +2,18 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import PortalNav from "../../../components/PortalNav";
+import { loadMemberProfile, saveMemberProfile } from "../../../lib/memberProfile";
 import {
   PORTAL_GRADE_GROUPS,
   PORTAL_GRADE_LABELS,
-  PORTAL_LANGUAGE_LABELS,
   PORTAL_LOGIN,
-  PORTAL_PREFERRED_LANGUAGES,
-  PORTAL_PROFILE_ROLE_LABELS,
-  PORTAL_PROFILE_ROLES,
-  readPortalProfile,
+  PORTAL_PROFILE_LANGUAGE_LABELS,
+  PORTAL_PROFILE_LANGUAGES,
+  PORTAL_TITLE_LABELS,
+  PORTAL_TITLES,
   type PortalGradeGroup,
-  type PortalPreferredLanguage,
-  type PortalProfileRole,
+  type PortalProfileLanguage,
+  type PortalTitle,
 } from "../../../lib/portal";
 import { getSupabaseBrowser } from "../../../lib/supabaseBrowser";
 import { notifyPortalProfileUpdated, usePortalUser } from "../../../lib/usePortalUser";
@@ -27,15 +27,16 @@ const COPY = {
     kicker: "Member Account",
     title: "Edit your profile",
     lead: "A few quiet details help us prepare Wave 1 for the parish classroom, the school, and the home.",
-    name: "Display Name",
+    name: "Full Name",
     optional: "optional",
-    role: "Role",
-    roleNone: "Choose if you wish",
-    parish: "Parish Name & City",
+    titleRole: "Title / Role",
+    titleNone: "Choose if you wish",
+    parish: "Parish or School Name",
+    city: "City",
+    state: "State / Region",
     grade: "Age / Grade Group Taught",
     gradeNone: "Choose if you wish",
     language: "Preferred Language",
-    languageNone: "Choose if you wish",
     save: "Save profile",
     saving: "Saving…",
     saved: "Your profile is saved. Thank you.",
@@ -48,15 +49,16 @@ const COPY = {
     kicker: "Cuenta",
     title: "Edita tu perfil",
     lead: "Unos datos sencillos nos ayudan a preparar la Oleada 1 para el aula parroquial, la escuela y el hogar.",
-    name: "Nombre para mostrar",
+    name: "Nombre completo",
     optional: "opcional",
-    role: "Función",
-    roleNone: "Elige si lo deseas",
-    parish: "Nombre de la parroquia y ciudad",
+    titleRole: "Título / función",
+    titleNone: "Elige si lo deseas",
+    parish: "Nombre de la parroquia o escuela",
+    city: "Ciudad",
+    state: "Estado / región",
     grade: "Edad o grado que enseñas",
     gradeNone: "Elige si lo deseas",
     language: "Idioma preferido",
-    languageNone: "Elige si lo deseas",
     save: "Guardar perfil",
     saving: "Guardando…",
     saved: "Tu perfil quedó guardado. Gracias.",
@@ -72,22 +74,42 @@ export default function PortalProfile() {
   const t = COPY[lang];
   const { user, ready } = usePortalUser();
   const [fullName, setFullName] = useState("");
-  const [role, setRole] = useState<PortalProfileRole | "">("");
+  const [title, setTitle] = useState<PortalTitle | "">("");
   const [parishName, setParishName] = useState("");
+  const [city, setCity] = useState("");
+  const [stateRegion, setStateRegion] = useState("");
   const [gradeLevel, setGradeLevel] = useState<PortalGradeGroup | "">("");
-  const [preferredLanguage, setPreferredLanguage] = useState<PortalPreferredLanguage | "">("");
+  const [preferredLanguage, setPreferredLanguage] = useState<PortalProfileLanguage | "">("");
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     if (!user) return;
-    const profile = readPortalProfile(user);
-    setFullName(profile.full_name);
-    setRole(profile.role);
-    setParishName(profile.parish_name);
-    setGradeLevel(profile.grade_level);
-    setPreferredLanguage(profile.preferred_language);
+    const supabase = getSupabaseBrowser();
+    if (!supabase) {
+      setLoaded(true);
+      return;
+    }
+
+    let active = true;
+    loadMemberProfile(supabase, user).then((loadedProfile) => {
+      if (!active) return;
+      const profile = loadedProfile.profile;
+      setFullName(profile.full_name);
+      setTitle(profile.title);
+      setParishName(profile.parish_name);
+      setCity(profile.city);
+      setStateRegion(profile.state_region);
+      setGradeLevel(profile.grade_level);
+      setPreferredLanguage(profile.preferred_language);
+      setLoaded(true);
+    });
+
+    return () => {
+      active = false;
+    };
   }, [user]);
 
   async function onSubmit(event: FormEvent) {
@@ -96,25 +118,26 @@ export default function PortalProfile() {
     setSaved(false);
 
     const supabase = getSupabaseBrowser();
-    if (!supabase) {
+    if (!supabase || !user) {
       setError(t.missing);
       return;
     }
 
     setBusy(true);
-    const { error: updateError } = await supabase.auth.updateUser({
-      data: {
-        full_name: fullName.trim(),
-        role,
-        parish_name: parishName.trim(),
-        grade_level: gradeLevel,
-        preferred_language: preferredLanguage,
-      },
+    const result = await saveMemberProfile(supabase, user, {
+      full_name: fullName,
+      title,
+      parish_name: parishName,
+      city,
+      state_region: stateRegion,
+      grade_level: gradeLevel,
+      preferred_language: preferredLanguage || "en",
+      onboarding_completed: true,
     });
     setBusy(false);
 
-    if (updateError) {
-      setError(updateError.message || t.generic);
+    if (result.ok === false) {
+      setError(result.error || t.generic);
       return;
     }
 
@@ -147,9 +170,7 @@ export default function PortalProfile() {
         <section className={styles.formCard}>
           <form className={styles.form} onSubmit={onSubmit}>
             <label>
-              <span>
-                {t.name} <span className={styles.optional}>({t.optional})</span>
-              </span>
+              {t.name}
               <input
                 type="text"
                 name="full_name"
@@ -163,19 +184,19 @@ export default function PortalProfile() {
             </label>
 
             <label>
-              {t.role}
+              {t.titleRole}
               <select
-                name="role"
-                value={role}
+                name="title"
+                value={title}
                 onChange={(event) => {
-                  setRole(event.target.value as PortalProfileRole | "");
+                  setTitle(event.target.value as PortalTitle | "");
                   setSaved(false);
                 }}
               >
-                <option value="">{t.roleNone}</option>
-                {PORTAL_PROFILE_ROLES.map((item) => (
+                <option value="">{t.titleNone}</option>
+                {PORTAL_TITLES.map((item) => (
                   <option key={item} value={item}>
-                    {PORTAL_PROFILE_ROLE_LABELS[item][lang]}
+                    {PORTAL_TITLE_LABELS[item][lang]}
                   </option>
                 ))}
               </select>
@@ -188,6 +209,7 @@ export default function PortalProfile() {
               <input
                 type="text"
                 name="parish_name"
+                autoComplete="organization"
                 value={parishName}
                 onChange={(event) => {
                   setParishName(event.target.value);
@@ -195,6 +217,39 @@ export default function PortalProfile() {
                 }}
               />
             </label>
+
+            <div className={styles.formRow}>
+              <label>
+                <span>
+                  {t.city} <span className={styles.optional}>({t.optional})</span>
+                </span>
+                <input
+                  type="text"
+                  name="city"
+                  autoComplete="address-level2"
+                  value={city}
+                  onChange={(event) => {
+                    setCity(event.target.value);
+                    setSaved(false);
+                  }}
+                />
+              </label>
+              <label>
+                <span>
+                  {t.state} <span className={styles.optional}>({t.optional})</span>
+                </span>
+                <input
+                  type="text"
+                  name="state_region"
+                  autoComplete="address-level1"
+                  value={stateRegion}
+                  onChange={(event) => {
+                    setStateRegion(event.target.value);
+                    setSaved(false);
+                  }}
+                />
+              </label>
+            </div>
 
             <label>
               <span>
@@ -223,20 +278,20 @@ export default function PortalProfile() {
                 name="preferred_language"
                 value={preferredLanguage}
                 onChange={(event) => {
-                  setPreferredLanguage(event.target.value as PortalPreferredLanguage | "");
+                  setPreferredLanguage(event.target.value as PortalProfileLanguage | "");
                   setSaved(false);
                 }}
               >
-                <option value="">{t.languageNone}</option>
-                {PORTAL_PREFERRED_LANGUAGES.map((item) => (
+                <option value="">{lang === "es" ? "Elige si lo deseas" : "Choose if you wish"}</option>
+                {PORTAL_PROFILE_LANGUAGES.map((item) => (
                   <option key={item} value={item}>
-                    {PORTAL_LANGUAGE_LABELS[item][lang]}
+                    {PORTAL_PROFILE_LANGUAGE_LABELS[item][lang]}
                   </option>
                 ))}
               </select>
             </label>
 
-            <button type="submit" className={styles.submit} disabled={busy || !ready}>
+            <button type="submit" className={styles.submit} disabled={busy || !ready || !loaded}>
               {busy ? t.saving : t.save}
             </button>
           </form>
