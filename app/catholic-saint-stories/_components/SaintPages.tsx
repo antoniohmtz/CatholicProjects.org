@@ -14,7 +14,7 @@ const serif = Cormorant_Garamond({
   variable: "--cst-serif", display: "swap",
 });
 
-const CP_LOGO = "https://app.catholicprojects.org/brand/catholicprojects-logo.png";
+const CP_LOGO = "/brand/catholicprojects-logo.png";
 const CONTACT = "team@catholicprojects.org";
 
 const COPY = {

@@ -59,7 +59,7 @@ export async function renderOg(lang: Lang) {
         {/* footer */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 22, color: "rgba(244,236,221,.6)", letterSpacing: "0.06em" }}>
           <span>{lang === "en" ? "A project of CatholicProjects.org" : "Un proyecto de CatholicProjects.org"}</span>
-          <span style={{ color: "#C9A356" }}>app.catholicprojects.org</span>
+          <span style={{ color: "#C9A356" }}>catholicprojects.org</span>
         </div>
       </div>
     ),

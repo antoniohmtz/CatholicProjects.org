@@ -29,7 +29,7 @@ const serif = Cormorant_Garamond({
    ============================================================= */
 
 const A = "/saint-stories";
-const CP_LOGO = "https://app.catholicprojects.org/brand/catholicprojects-logo.png";
+const CP_LOGO = "/brand/catholicprojects-logo.png";
 const CONTACT = "team@catholicprojects.org";
 /* Per-tier Stripe Payment Links, indexed to match TIER_AMOUNTS / COPY.tiers:
    0 Friend $5 · 1 Patron $15 · 2 Benefactor $25 · 3 Founding Patron $50 */
@@ -168,7 +168,7 @@ const COPY = {
     cpText: "Support for these films also keeps the other free work on this site going: the Catholic worksheet library, with pages for saints, Bible stories, the Mass, the sacraments, prayers, the liturgical seasons, the Rosary, and the virtues, and the First Communion class party signup.",
     cpLink: "Open the free worksheet library",
     tools: [
-      ["Free Catholic worksheets", "Coloring pages, worksheets, and activities for parents, parishes, and catechists.", "/"],
+      ["Free Catholic worksheets", "Coloring pages, worksheets, and activities for parents, parishes, and catechists.", "/resources"],
       ["First Communion class party", "A simple signup so families can see what is still needed for the class party.", "/first-communion-party"],
     ],
     supportEyebrow: "Support this work", supportH2: "Keep the stories free",
@@ -265,7 +265,7 @@ const COPY = {
     cpText: "El apoyo a estas películas también sostiene el otro trabajo gratuito de este sitio: la biblioteca de fichas católicas, con páginas de santos, historias bíblicas, la Misa, los sacramentos, las oraciones, los tiempos litúrgicos, el Rosario y las virtudes, y la inscripción para la fiesta de Primera Comunión.",
     cpLink: "Abrir la biblioteca de fichas gratuitas",
     tools: [
-      ["Fichas católicas gratuitas", "Páginas para colorear, fichas y actividades para padres, parroquias y catequistas.", "/"],
+      ["Fichas católicas gratuitas", "Páginas para colorear, fichas y actividades para padres, parroquias y catequistas.", "/resources"],
       ["Fiesta de Primera Comunión", "Una inscripción sencilla para que las familias vean lo que aún hace falta.", "/first-communion-party"],
     ],
     supportEyebrow: "Apoya este trabajo", supportH2: "Que las historias sigan gratis",
@@ -862,7 +862,7 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
                   <li key={name}><a href={href}><strong>{name}</strong><span>{line}</span></a></li>
                 ))}
               </ul>
-              <a className="cst-cpLink" href="/">{t.cpLink} <Svg sw={2.2}>{I.arrow}</Svg></a>
+              <a className="cst-cpLink" href="/resources">{t.cpLink} <Svg sw={2.2}>{I.arrow}</Svg></a>
             </div>
           </div>
         </section>

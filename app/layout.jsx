@@ -1,5 +1,6 @@
 export const metadata = {
-  title: 'Catholic Projects',
+  metadataBase: new URL('https://catholicprojects.org'),
+  title: 'CatholicProjects.org',
   description: 'Free Catholic projects for parishes and families.',
 };
 
@@ -14,7 +15,7 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body style={{ margin: 0 }}>{children}</body>
+      <body style={{ margin: 0, background: '#faf7f0' }}>{children}</body>
     </html>
   );
 }
