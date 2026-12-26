@@ -491,16 +491,12 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
             </div>
 
             <aside className={styles.showcase} aria-label={t.tabsLabel}>
-              <div className={styles.paperStage}>
+              <Link href={active.href[lang]} className={styles.paperStage} aria-label={active.title[lang]}>
                 <PrintablePreview id={active.id} lang={lang} />
-              </div>
+              </Link>
               <div className={styles.showcaseMeta}>
-                <p className={styles.showcaseKicker}>{t.showcaseKicker}</p>
                 <h2>{active.title[lang]}</h2>
-                <p>{active.copy[lang]}</p>
-                <p className={styles.metaLine}>
-                  {active.grade} · {active.time[lang]} · {active.citation[lang]}
-                </p>
+                <p>{active.printable ? t.showcaseNote : t.showcasePageNote}</p>
                 <Link href={active.href[lang]} className={styles.primaryBtn}>
                   {active.printable ? t.openPrintable : t.openPage}
                 </Link>

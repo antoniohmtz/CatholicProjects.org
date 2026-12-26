@@ -143,7 +143,12 @@
 }
 
 .sheet a { padding: 12px 4px; font-weight: 650; }
-.sheet .headerCta { margin-top: 8px; width: fit-content; }
+.sheet .headerCta {
+  display: inline-flex;
+  margin-top: 8px;
+  width: fit-content;
+  padding: 0 16px;
+}
 
 .hero {
   position: relative;
@@ -296,12 +301,13 @@
   display: flex;
   justify-content: center;
   padding: 8px 8px 0;
+  color: inherit;
 }
 
 .letterSheet {
-  width: min(100%, 340px);
-  min-height: 420px;
-  padding: 18px 16px 20px;
+  width: min(100%, 368px);
+  min-height: 0;
+  padding: 18px 16px 22px;
   background:
     linear-gradient(180deg, #fffdf8 0%, #f7f0e2 100%);
   color: #1a1a1a;
@@ -337,24 +343,16 @@
 }
 .sheetPray { margin-top: 28px; font-weight: 700; }
 
-.showcaseMeta { margin-top: 22px; text-align: center; }
-.showcaseMeta h2 { margin: 8px 0; font-size: 1.85rem; line-height: 1.08; }
-.showcaseMeta p { margin: 0 auto 12px; max-width: 34rem; font-size: 14.5px; }
-.showcaseKicker { margin: 0; }
-.metaLine {
-  margin: 0 0 16px !important;
-  color: var(--charcoal) !important;
-  font-size: 13px !important;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
+.showcaseMeta { margin-top: 24px; text-align: center; }
+.showcaseMeta h2 { margin: 0 0 8px; font-size: 1.7rem; line-height: 1.12; }
+.showcaseMeta p { margin: 0 auto 16px; max-width: 28rem; font-size: 14.5px; }
 
 .tabs {
-  margin-top: 8px;
+  margin-top: 18px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 4px 2px;
+  gap: 2px 4px;
 }
 
 .tab, .tabOn {
@@ -379,6 +377,7 @@
   background: var(--ivory);
   border-top: 1px solid var(--gold-line);
   border-bottom: 1px solid var(--gold-line);
+  scroll-margin-top: 96px;
 }
 
 .vestment {
@@ -498,10 +497,12 @@
   text-transform: uppercase;
 }
 
-.textLink { color: var(--gold); font-weight: 700; }
+.page a.textLink { color: var(--gold); font-weight: 700; }
+.page a.textLink:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .topics {
   background: var(--linen);
+  scroll-margin-top: 96px;
 }
 
 .topicsInner {
@@ -662,7 +663,7 @@
 .handle { margin: 0; color: var(--gold-bright) !important; font-weight: 700; }
 .projectMeta { font-size: 13px; font-weight: 700; color: #b7a48c !important; }
 .goldBtn { margin-top: 8px; }
-.supportLink { color: var(--gold-bright); font-weight: 700; margin-top: 4px; }
+.page a.supportLink { color: var(--gold-bright); font-weight: 700; margin-top: 4px; }
 
 .darkActions {
   width: 100%;
@@ -781,7 +782,7 @@
     padding-right: 18px;
   }
   .missionInner, .topicsInner, .projectsInner { padding-top: 64px; padding-bottom: 64px; }
-  .letterSheet { width: min(100%, 300px); min-height: 0; }
+  .letterSheet { width: min(100%, 312px); }
   .weekInner { padding-left: 22px; }
 }
 
