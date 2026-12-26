@@ -1,0 +1,13 @@
+:root {
+  --pr-serif: "Cormorant Garamond", Georgia, serif;
+  --pr-sans: "DM Sans", system-ui, sans-serif;
+  --rh-serif: "Cormorant Garamond", Georgia, serif;
+  --rh-sans: "DM Sans", system-ui, sans-serif;
+  --lp-serif: "Cormorant Garamond", Georgia, serif;
+  --lp-sans: "DM Sans", system-ui, sans-serif;
+  --pl-serif: "Cormorant Garamond", Georgia, serif;
+  --pl-sans: "DM Sans", system-ui, sans-serif;
+  --cst-serif: "Cormorant Garamond", Georgia, serif;
+  --cst-ui: "Inter", system-ui, sans-serif;
+  --cp-ui: "Inter", system-ui, sans-serif;
+}

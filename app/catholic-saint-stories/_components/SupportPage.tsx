@@ -5,15 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FAQ, PATHS, SITE } from "../_lib/seo";
 import { SAINT_PATHS } from "../_lib/saints";
-import { Inter, Cormorant_Garamond } from "next/font/google";
 import SiteNav from "../../../components/SiteNav";
 import type { ReactNode } from "react";
-
-const ui = Inter({ subsets: ["latin"], variable: "--cst-ui", display: "swap" });
-const serif = Cormorant_Garamond({
-  subsets: ["latin"], weight: ["400", "500", "600", "700"], style: ["normal", "italic"],
-  variable: "--cst-serif", display: "swap",
-});
 
 /* =============================================================
    Catholic Saint Stories — Support   (v26 · cinematic · bilingual · SEO routes)
@@ -538,7 +531,7 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
   }, [lang]);
 
   return (
-    <div className={`cst ${ui.variable} ${serif.variable}${stickyGive ? " has-sticky" : ""}`}>
+    <div className={`cst${stickyGive ? " has-sticky" : ""}`}>
       <style>{CSS}</style>
       <div className="cst-grain" aria-hidden="true" />
 

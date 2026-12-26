@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import SiteNav from "../../components/SiteNav";
 import SiteFooter from "../../components/SiteFooter";
 import ParishPrepCard from "../../components/ParishPrepCard";
@@ -24,20 +23,6 @@ import {
 } from "../../lib/resourcesCatalog";
 import { useSiteLang } from "../../lib/useSiteLang";
 import styles from "./resources.module.css";
-
-const serif = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--rh-serif",
-});
-const sans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  variable: "--rh-sans",
-});
 
 const CATEGORIES = [
   {
@@ -232,7 +217,7 @@ export default function ResourcesHub({ spotlight }: { spotlight: CatechistSpotli
   const rest = visible.filter((item) => !item.featured);
 
   return (
-    <div className={`${styles.page} ${serif.variable} ${sans.variable}`}>
+    <div className={styles.page}>
       <SiteNav variant="site" />
 
       <header className={styles.hero}>

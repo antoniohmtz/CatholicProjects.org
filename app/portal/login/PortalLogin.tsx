@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import {
   PORTAL_ROLES,
   PORTAL_ROLE_LABELS,
@@ -15,20 +14,6 @@ import { isValidEmail, normalizeEmail } from "../../../lib/parishForms";
 import { getSupabaseBrowser } from "../../../lib/supabaseBrowser";
 import { useSiteLang, type Lang } from "../../../lib/useSiteLang";
 import styles from "./portalLogin.module.css";
-
-const serif = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--pl-serif",
-});
-const sans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  variable: "--pl-sans",
-});
 
 const CROSS = "/brand/catholicprojects-crucifix.png";
 const LANG_KEY = "cp-lang";
@@ -288,7 +273,7 @@ export default function PortalLogin() {
   }
 
   return (
-    <div className={`${styles.page} ${serif.variable} ${sans.variable}`}>
+    <div className={styles.page}>
       <header className={styles.top}>
         <Link href="/" className={styles.brand}>
           <Image src={CROSS} alt="" width={72} height={72} priority className={styles.cross} />

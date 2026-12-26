@@ -2,26 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import SiteNav from "./SiteNav";
 import PrintableUseFooter from "./PrintableUseFooter";
 import { logPrintableDownload } from "../lib/logPrintableDownload";
 import { useSiteLang } from "../lib/useSiteLang";
 import type { WorksheetPrintable as WorksheetPrintableData } from "../lib/worksheetPrintables";
 import styles from "../app/resources/st-augustine-mini-stand-up-saint/printable.module.css";
-
-const serif = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  display: "swap",
-  variable: "--pr-serif",
-});
-const sans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  variable: "--pr-sans",
-});
 
 const COPY = {
   en: {
@@ -43,7 +29,7 @@ export default function WorksheetPrintable({ sheet }: { sheet: WorksheetPrintabl
   const t = COPY[lang];
 
   return (
-    <div className={`${styles.page} ${serif.variable} ${sans.variable}`}>
+    <div className={styles.page}>
       <div className={styles.chrome}>
         <SiteNav variant="site" />
       </div>

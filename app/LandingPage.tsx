@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import SiteNav from "../components/SiteNav";
 import SiteFooter from "../components/SiteFooter";
 import ParishPrepCard from "../components/ParishPrepCard";
@@ -17,20 +16,6 @@ import {
 } from "./landingCopy";
 import { formatLongDate, type WeekInTheChurch } from "../lib/liturgicalCalendar";
 import { SAINTS, saintPath } from "./catholic-saint-stories/_lib/saints";
-
-const serif = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--lp-serif",
-});
-const sans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  variable: "--lp-sans",
-});
 
 const CRUCIFIX = "/brand/catholicprojects-crucifix.png";
 const LANG_KEY = "cp-lang";
@@ -192,7 +177,7 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
   }, [week.seasonColor]);
 
   return (
-    <div className={`${styles.page} ${serif.variable} ${sans.variable}`}>
+    <div className={styles.page}>
       <SiteNav variant="site" />
 
       <main>
