@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import CategoryBanner from "../../components/CategoryBanner";
 import PortalNav from "../../components/PortalNav";
 import { PORTAL_FEEDBACK, PORTAL_PROFILE, PORTAL_SUPPORT } from "../../lib/portal";
 import { usePortalUser } from "../../lib/usePortalUser";
@@ -39,12 +40,12 @@ const COPY = {
     supportCta: "Support the Mission",
     footer: "Free for parish, school & home use · CatholicProjects.org · Not for resale · A.M.D.G.",
     categories: [
-      { id: "prayers", title: "Prayers & Devotions", text: "Simple prayers, litanies, and family devotions for class and home." },
-      { id: "sacraments", title: "Sacraments", text: "Pages for Baptism, Reconciliation, Holy Communion, and Confirmation." },
-      { id: "saints", title: "Lives of the Saints", text: "Short saint lives that invite children to friendship with the holy ones." },
-      { id: "seasons", title: "Liturgical Seasons", text: "Advent, Christmas, Lent, Easter, and the ordinary weeks of the Church year." },
-      { id: "crafts", title: "Coloring & Crafts", text: "Quiet coloring pages and simple crafts for younger children." },
-      { id: "guides", title: "Catechist Guides", text: "Clear helps so volunteer catechists can walk into class prepared." },
+      { id: "mass", title: "The Mass", text: "Follow Holy Mass from the Sign of the Cross to the dismissal." },
+      { id: "sacraments", title: "The Sacraments", text: "First Reconciliation, First Holy Communion, and Confirmation." },
+      { id: "saints", title: "The Saints", text: "Short saint stories for class and home." },
+      { id: "advent", title: "Advent & Christmas", text: "Pages for Advent and Christmas." },
+      { id: "lent", title: "Lent & Easter", text: "Pages for Lent, Holy Week, and Easter." },
+      { id: "year", title: "Liturgical Year", text: "Pages that follow the whole Church year." },
     ],
   },
   es: {
@@ -78,17 +79,17 @@ const COPY = {
     supportCta: "Apoyar la misión",
     footer: "Gratis para uso parroquial, escolar y familiar · CatholicProjects.org · Prohibida su reventa · A.M.D.G.",
     categories: [
-      { id: "prayers", title: "Oraciones y devociones", text: "Oraciones sencillas, letanías y devociones familiares para la clase y el hogar." },
-      { id: "sacraments", title: "Sacramentos", text: "Páginas para el Bautismo, la Reconciliación, la Santa Comunión y la Confirmación." },
-      { id: "saints", title: "Vidas de los santos", text: "Vidas breves de los santos que invitan a los niños a la amistad con los santos." },
-      { id: "seasons", title: "Tiempos litúrgicos", text: "Adviento, Navidad, Cuaresma, Pascua y las semanas ordinarias del año de la Iglesia." },
-      { id: "crafts", title: "Colorear y manualidades", text: "Páginas tranquilas para colorear y manualidades sencillas para los más pequeños." },
-      { id: "guides", title: "Guías para catequistas", text: "Ayudas claras para que el catequista voluntario llegue preparado a la clase." },
+      { id: "mass", title: "La Santa Misa", text: "Sigue la Santa Misa desde la Señal de la Cruz hasta la despedida." },
+      { id: "sacraments", title: "Los Sacramentos", text: "Primera Reconciliación, Primera Comunión y Confirmación." },
+      { id: "saints", title: "Los Santos", text: "Historias breves de los santos para la clase y el hogar." },
+      { id: "advent", title: "Adviento y Navidad", text: "Páginas para Adviento y Navidad." },
+      { id: "lent", title: "Cuaresma y Pascua", text: "Páginas para la Cuaresma, la Semana Santa y la Pascua." },
+      { id: "year", title: "Año Litúrgico", text: "Páginas que siguen todo el año de la Iglesia." },
     ],
   },
 } as const;
 
-const TONES = ["prayers", "sacraments", "saints", "seasons", "crafts", "guides"] as const;
+const TONES = ["mass", "sacraments", "saints", "advent", "lent", "year"] as const;
 
 export default function PortalWelcome() {
   const lang = useSiteLang();
@@ -128,6 +129,7 @@ export default function PortalWelcome() {
                 aria-disabled="true"
               >
                 <span className={styles.badge}>{t.coming}</span>
+                <CategoryBanner kind={category.id} lang={lang} compact />
                 <h3>{category.title}</h3>
                 <p>{category.text}</p>
               </article>

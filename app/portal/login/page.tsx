@@ -1,9 +1,9 @@
 import PortalLogin from "./PortalLogin";
 
 export const metadata = {
-  title: "Sign In | CatholicProjects.org",
+  title: "Founding Member Sign In | CatholicProjects.org",
   description:
-    "Sign in to CatholicProjects.org for free bilingual Religious Education pages for catechists, parish leaders, and families.",
+    "Wave 1 of the free Catholic printable library is launching soon. Create a free account to become a Founding Member and get notified first.",
   robots: { index: false, follow: false },
 };
 

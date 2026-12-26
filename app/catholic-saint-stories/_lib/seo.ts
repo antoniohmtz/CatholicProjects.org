@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 
 export type Lang = "en" | "es";
 
-export const SITE = "https://catholicprojects.org";
+export const SITE = "https://www.catholicprojects.org";
 export const PATHS = {
   en: "/catholic-saint-stories/support",
   es: "/catholic-saint-stories/apoyo",
@@ -13,7 +13,7 @@ export const PATHS = {
 
 export const BRAND = "Catholic Saint Stories";
 export const PARENT = "CatholicProjects";
-export const PARENT_URL = "https://catholicprojects.org";
+export const PARENT_URL = "https://www.catholicprojects.org";
 export const LOGO = `${SITE}/brand/catholicprojects-logo.png`;
 export const CONTACT = "team@catholicprojects.org";
 

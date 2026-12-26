@@ -2,26 +2,40 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { PORTAL_HOME, PORTAL_LIBRARY_LAUNCHED, isResourcesPath } from "./lib/portal";
 
+function isSpanishPath(pathname: string) {
+  return pathname.includes("/santos") || pathname.includes("/apoyo");
+}
+
 const RESOURCE_PREVIEW_IMAGE = /\.(?:png|jpe?g|webp|gif|svg|avif)$/i;
 
 function isResourcePreviewImage(pathname: string) {
   return pathname.startsWith("/resources/") && RESOURCE_PREVIEW_IMAGE.test(pathname);
 }
 
+function withLang(request: NextRequest) {
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-cp-lang", isSpanishPath(request.nextUrl.pathname) ? "es" : "en");
+  return requestHeaders;
+}
+
 export function middleware(request: NextRequest) {
-  if (PORTAL_LIBRARY_LAUNCHED) return NextResponse.next();
   const { pathname } = request.nextUrl;
-  if (isResourcePreviewImage(pathname)) return NextResponse.next();
-  if (isResourcesPath(pathname)) {
-    return NextResponse.redirect(new URL(PORTAL_HOME, request.url));
+  const requestHeaders = withLang(request);
+
+  if (!PORTAL_LIBRARY_LAUNCHED) {
+    if (isResourcePreviewImage(pathname)) {
+      return NextResponse.next({ request: { headers: requestHeaders } });
+    }
+    if (isResourcesPath(pathname)) {
+      return NextResponse.redirect(new URL(PORTAL_HOME, request.url));
+    }
   }
-  return NextResponse.next();
+
+  return NextResponse.next({ request: { headers: requestHeaders } });
 }
 
 export const config = {
   matcher: [
-    "/resources",
-    // Keep the launch hold on library pages and PDFs; preview images must load on the homepage.
-    "/resources/:path((?!.*\\.(?:png|jpe?g|webp|gif|svg|avif)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon|brand/|.*\\.(?:png|jpe?g|webp|gif|svg|avif|ico)$).*)",
   ],
 };

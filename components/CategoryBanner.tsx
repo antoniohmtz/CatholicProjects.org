@@ -2,53 +2,41 @@ import styles from "./categoryBanner.module.css";
 
 export type CategoryKind = "mass" | "sacraments" | "saints" | "advent" | "lent" | "year";
 
-const IVORY = "#FFFDF8";
-const GOLD = "#F5D380";
-const GOLD_DEEP = "#E2B24A";
+const CREAM = "#F7E7C4";
+const GOLD = "#E6C98A";
+const WHITE = "#FFFFFF";
+const STROKE = 1.75;
+
+const line = {
+  fill: "none",
+  stroke: CREAM,
+  strokeWidth: STROKE,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+};
+
+const goldLine = {
+  ...line,
+  stroke: GOLD,
+};
 
 function MassEmblem() {
   return (
-    <svg viewBox="0 0 112 112" className={styles.emblem} aria-hidden="true">
-      <g fill="none" stroke={GOLD} strokeWidth="2" strokeLinecap="round">
-        <path d="M56 6v8" />
-        <path d="M42 10l5 7" />
-        <path d="M70 10l-5 7" />
-        <path d="M32 18l7 5" />
-        <path d="M80 18l-7 5" />
-      </g>
-      <circle cx="56" cy="26" r="12" fill={IVORY} stroke={GOLD_DEEP} strokeWidth="2" />
-      <path d="M56 20v12M50 26h12" fill="none" stroke={GOLD_DEEP} strokeWidth="2" strokeLinecap="round" />
-      <path
-        d="M32 44h48c1 18-9 28-24 28S31 62 32 44Z"
-        fill={GOLD}
-        stroke={IVORY}
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <path d="M38 49c6 3 12 4 18 4s12-1 18-4" fill="none" stroke={IVORY} strokeWidth="2" strokeLinecap="round" />
-      <path d="M56 72v10" fill="none" stroke={GOLD} strokeWidth="2.4" strokeLinecap="round" />
-      <ellipse cx="56" cy="84" rx="7" ry="3.5" fill={GOLD} stroke={IVORY} strokeWidth="2" />
-      <path d="M40 94c0-5 7-8 16-8s16 3 16 8v3H40v-3Z" fill={GOLD} stroke={IVORY} strokeWidth="2" strokeLinejoin="round" />
-      <path d="M36 99h40" fill="none" stroke={IVORY} strokeWidth="2" strokeLinecap="round" />
-      <g fill="none" stroke={IVORY} strokeWidth="2" strokeLinecap="round">
-        <path d="M20 70c2-12 4-20 3-30" />
-        <path d="M18 52c-4-1-7 1-9 4" />
-        <path d="M19 60c-5 0-8 2-10 5" />
-        <path d="M20 46c-3-3-6-3-9-1" />
-        <path d="M92 70c-2-12-4-20-3-30" />
-        <path d="M94 52c4-1 7 1 9 4" />
-        <path d="M93 60c5 0 8 2 10 5" />
-        <path d="M92 46c3-3 6-3 9-1" />
-      </g>
-      <g fill={GOLD} stroke={GOLD_DEEP} strokeWidth="1.2">
-        <circle cx="18" cy="78" r="3.4" />
-        <circle cx="24" cy="82" r="3.4" />
-        <circle cx="17" cy="86" r="3.4" />
-        <circle cx="23" cy="90" r="3.4" />
-        <circle cx="94" cy="78" r="3.4" />
-        <circle cx="88" cy="82" r="3.4" />
-        <circle cx="95" cy="86" r="3.4" />
-        <circle cx="89" cy="90" r="3.4" />
+    <svg viewBox="0 0 64 64" className={styles.emblem} aria-hidden="true">
+      <g {...line}>
+        <path d="M32 4.5v4" />
+        <path d="M24.2 6.8 26.4 10" />
+        <path d="M39.8 6.8 37.6 10" />
+        <path d="M19.4 11.2 22.4 13.4" />
+        <path d="M44.6 11.2 41.6 13.4" />
+        <circle cx="32" cy="18.5" r="7.2" stroke={GOLD} />
+        <path d="M32 14.6v7.8M28.1 18.5h7.8" stroke={GOLD} />
+        <path d="M18.5 31.2h27c.4 8.6-5.4 14.2-13.5 14.2s-13.9-5.6-13.5-14.2Z" />
+        <path d="M21.4 34.2c3.4 1.6 6.8 2.3 10.6 2.3s7.2-.7 10.6-2.3" />
+        <path d="M32 45.4v5.4" />
+        <ellipse cx="32" cy="52.2" rx="4.2" ry="1.8" />
+        <path d="M22.5 58.6c0-2.6 4.2-4.2 9.5-4.2s9.5 1.6 9.5 4.2" />
+        <path d="M21 60.2h22" />
       </g>
     </svg>
   );
@@ -56,74 +44,41 @@ function MassEmblem() {
 
 function SacramentsEmblem() {
   return (
-    <svg viewBox="0 0 112 112" className={styles.emblem} aria-hidden="true">
-      <path
-        d="M56 96C34 96 18 78 18 56 18 36 34 20 56 16c22 4 38 20 38 40 0 22-16 40-38 40Z"
-        fill={IVORY}
-        stroke={GOLD_DEEP}
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <path d="M56 94V22" fill="none" stroke={GOLD_DEEP} strokeWidth="2" strokeLinecap="round" />
-      <path d="M56 94 34 30" fill="none" stroke={GOLD} strokeWidth="2" strokeLinecap="round" />
-      <path d="M56 94 78 30" fill="none" stroke={GOLD} strokeWidth="2" strokeLinecap="round" />
-      <path d="M56 94 24 46" fill="none" stroke={GOLD} strokeWidth="2" strokeLinecap="round" />
-      <path d="M56 94 88 46" fill="none" stroke={GOLD} strokeWidth="2" strokeLinecap="round" />
-      <path d="M56 94 28 68" fill="none" stroke={GOLD} strokeWidth="2" strokeLinecap="round" />
-      <path d="M56 94 84 68" fill="none" stroke={GOLD} strokeWidth="2" strokeLinecap="round" />
-      <ellipse cx="56" cy="94" rx="7" ry="4" fill={GOLD} stroke={GOLD_DEEP} strokeWidth="2" />
-      <g fill={GOLD}>
-        <path d="M40 12c0 4.5-3.2 6.2-3.2 9.2a3.2 3.2 0 0 0 6.4 0C43.2 18.2 40 16.5 40 12Z" />
-        <path d="M56 6c0 5-3.6 7-3.6 10.4a3.6 3.6 0 0 0 7.2 0C59.6 13 56 11 56 6Z" />
-        <path d="M72 12c0 4.5-3.2 6.2-3.2 9.2a3.2 3.2 0 0 0 6.4 0C75.2 18.2 72 16.5 72 12Z" />
+    <svg viewBox="0 0 64 64" className={styles.emblem} aria-hidden="true">
+      <g {...line}>
+        <path
+          d="M32 42.4c-1.8 0-3.4-.8-4.2-2.2-8.6-.8-15.2-7.4-15.2-15.4 0-3.2 1.4-6.2 3.8-8.6 1.2-2.6 3.8-4.4 6.8-5.2 1.8-2.2 4.8-3.6 8.8-3.8 4 .2 7 1.6 8.8 3.8 3 .8 5.6 2.6 6.8 5.2 2.4 2.4 3.8 5.4 3.8 8.6 0 8-6.6 14.6-15.2 15.4-.8 1.4-2.4 2.2-4.2 2.2Z"
+          stroke={GOLD}
+        />
+        <path d="M32 41.2V12.4" />
+        <path d="M32 41.2 23.4 15.6" />
+        <path d="M32 41.2 40.6 15.6" />
+        <path d="M32 41.2 17.6 21.2" />
+        <path d="M32 41.2 46.4 21.2" />
+        <path d="M32 41.2 15.8 30.2" />
+        <path d="M32 41.2 48.2 30.2" />
+        <path d="M28.2 43h7.6" stroke={GOLD} />
+        <path d="M22.4 48.6c0 2.3-1.7 3.2-1.7 4.8a1.7 1.7 0 0 0 3.4 0c0-1.6-1.7-2.5-1.7-4.8Z" stroke={GOLD} />
+        <path d="M32 46.8c0 2.7-2 3.8-2 5.7a2 2 0 0 0 4 0c0-1.9-2-3-2-5.7Z" stroke={GOLD} />
+        <path d="M41.6 48.6c0 2.3-1.7 3.2-1.7 4.8a1.7 1.7 0 0 0 3.4 0c0-1.6-1.7-2.5-1.7-4.8Z" stroke={GOLD} />
       </g>
-      <path
-        d="M78 70c7-8 16-8 22-2-5 1-8 4-8 8 5-1 9 1 11 5-7 3-14 2-18-2-1 5-4 8-8 9 1-6 1-12 1-18Z"
-        fill={IVORY}
-        stroke={GOLD_DEEP}
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <path d="M96 70c2 0 4 1 5 3" fill="none" stroke={GOLD_DEEP} strokeWidth="2" strokeLinecap="round" />
-      <circle cx="94" cy="69" r="1.3" fill={GOLD_DEEP} />
     </svg>
   );
 }
 
 function SaintsEmblem() {
   return (
-    <svg viewBox="0 0 112 112" className={styles.emblem} aria-hidden="true">
-      <path
-        d="M16 80c12-10 24-12 40-12s28 2 40 12v10c-12-7-24-9-40-9s-28 2-40 9V80Z"
-        fill={GOLD}
-        stroke={IVORY}
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M20 40c14 6 24 8 36 8v34c-12 0-22-2-36-8V40Z"
-        fill={IVORY}
-        stroke={GOLD_DEEP}
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M92 40c-14 6-24 8-36 8v34c12 0 22-2 36-8V40Z"
-        fill={IVORY}
-        stroke={GOLD_DEEP}
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <path d="M56 48v34" fill="none" stroke={GOLD_DEEP} strokeWidth="2" strokeLinecap="round" />
-      <path d="M28 54h18M28 62h16M28 70h14" fill="none" stroke={GOLD} strokeWidth="2" strokeLinecap="round" />
-      <path d="M66 54h18M68 62h16M70 70h14" fill="none" stroke={GOLD} strokeWidth="2" strokeLinecap="round" />
-      <path d="M56 12c-3 8-3 14 0 20 3-6 3-12 0-20Z" fill={GOLD} stroke={IVORY} strokeWidth="2" strokeLinejoin="round" />
-      <path d="M56 32c-8-8-16-6-18 2 6 1 11 4 18 10 7-6 12-9 18-10-2-8-10-10-18-2Z" fill={GOLD} stroke={IVORY} strokeWidth="2" strokeLinejoin="round" />
-      <path d="M56 34v12" fill="none" stroke={GOLD_DEEP} strokeWidth="2" strokeLinecap="round" />
-      <g fill={GOLD}>
-        <path d="M32 18l1.8 3.8 4 .4-3 2.7.9 4L32 27.2 28.3 29l.9-4-3-2.7 4-.4Z" />
-        <path d="M80 14l1.6 3.4 3.6.4-2.7 2.4.8 3.6L80 22.2 76.7 24l.8-3.6-2.7-2.4 3.6-.4Z" />
-        <path d="M90 30l1.3 2.7 2.9.3-2.2 2 .7 2.9L90 36.6 87.3 38l.7-2.9-2.2-2 2.9-.3Z" />
+    <svg viewBox="0 0 64 64" className={styles.emblem} aria-hidden="true">
+      <g {...line}>
+        <path d="M32 7.2c-1.6 3.2-1.6 5.6 0 8.2 1.6-2.6 1.6-5 0-8.2Z" stroke={GOLD} />
+        <path d="M32 15.4c-3.4-3.2-7.2-2.4-8.2.8 2.6.4 5 1.8 8.2 4.4 3.2-2.6 5.6-4 8.2-4.4-1-3.2-4.8-4-8.2-.8Z" stroke={GOLD} />
+        <path d="M32 20.6v3.2" stroke={GOLD} />
+        <path d="M12.5 28.4c7.2 2.8 12.8 3.8 19.5 3.8v20.4c-6.7 0-12.3-1-19.5-3.8V28.4Z" />
+        <path d="M51.5 28.4c-7.2 2.8-12.8 3.8-19.5 3.8v20.4c6.7 0 12.3-1 19.5-3.8V28.4Z" />
+        <path d="M32 32.2v20.4" stroke={GOLD} />
+        <path d="M17.4 35.6h9.2M17.4 40.2h8.2M17.4 44.8h7.2" />
+        <path d="M37.4 35.6h9.2M38.4 40.2h8.2M39.4 44.8h7.2" />
+        <path d="M14.8 54.6c5.6-2.4 11.2-3.4 17.2-3.4s11.6 1 17.2 3.4" stroke={GOLD} />
       </g>
     </svg>
   );
@@ -131,35 +86,18 @@ function SaintsEmblem() {
 
 function AdventEmblem() {
   return (
-    <svg viewBox="0 0 112 112" className={styles.emblem} aria-hidden="true">
-      <path
-        d="M56 4l3.4 10.2L70 12l-4.2 9.4L76 26l-10.2 1.6L62 38l-6-8.2L50 38l-3.8-10.4L36 26l10.2-4.6L42 12l10.6 2.2Z"
-        fill={GOLD}
-        stroke={IVORY}
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <circle cx="56" cy="74" r="28" fill="#2F6B4C" stroke={IVORY} strokeWidth="2" />
-      <circle cx="56" cy="74" r="16" fill="#1E4D3B" stroke="#7BC49A" strokeWidth="2" />
-      <g fill="#7BC49A">
-        <ellipse cx="56" cy="48" rx="5" ry="8" transform="rotate(0 56 48)" />
-        <ellipse cx="74" cy="56" rx="5" ry="8" transform="rotate(40 74 56)" />
-        <ellipse cx="82" cy="74" rx="5" ry="8" transform="rotate(90 82 74)" />
-        <ellipse cx="74" cy="92" rx="5" ry="8" transform="rotate(140 74 92)" />
-        <ellipse cx="56" cy="100" rx="5" ry="8" transform="rotate(180 56 100)" />
-        <ellipse cx="38" cy="92" rx="5" ry="8" transform="rotate(220 38 92)" />
-        <ellipse cx="30" cy="74" rx="5" ry="8" transform="rotate(270 30 74)" />
-        <ellipse cx="38" cy="56" rx="5" ry="8" transform="rotate(320 38 56)" />
-      </g>
-      <rect x="34" y="52" width="8" height="20" rx="2" fill="#C9A6E0" stroke={IVORY} strokeWidth="2" />
-      <rect x="48" y="48" width="8" height="24" rx="2" fill="#C9A6E0" stroke={IVORY} strokeWidth="2" />
-      <rect x="62" y="52" width="8" height="20" rx="2" fill="#F0A8C0" stroke={IVORY} strokeWidth="2" />
-      <rect x="76" y="48" width="8" height="24" rx="2" fill="#C9A6E0" stroke={IVORY} strokeWidth="2" />
-      <g fill={GOLD}>
-        <path d="M38 44c0 4-3 5.2-3 8a3 3 0 0 0 6 0c0-2.8-3-4-3-8Z" />
-        <path d="M52 40c0 4-3 5.2-3 8a3 3 0 0 0 6 0c0-2.8-3-4-3-8Z" />
-        <path d="M66 44c0 4-3 5.2-3 8a3 3 0 0 0 6 0c0-2.8-3-4-3-8Z" />
-        <path d="M80 40c0 4-3 5.2-3 8a3 3 0 0 0 6 0c0-2.8-3-4-3-8Z" />
+    <svg viewBox="0 0 64 64" className={styles.emblem} aria-hidden="true">
+      <g {...line}>
+        <path d="M32 4.2 33.3 8.2 37.4 7l-1.4 3.9 4.1 1.3-4.1 1.4 1.4 3.9-4.1-1.2L32 20.4l-1.3-4.1-4.1 1.2 1.4-3.9-4.1-1.4 4.1-1.3L26.6 7l4.1 1.2Z" stroke={GOLD} />
+        <circle cx="32" cy="40.6" r="15.2" />
+        <circle cx="32" cy="40.6" r="9.2" stroke={GOLD} />
+        <path d="M23.4 35.2v8.2M29.1 34.2v9.2M34.9 34.2v9.2M40.6 35.2v8.2" />
+        <path d="M23.4 33.2c0 1.3-.95 1.75-.95 2.6a.95.95 0 0 0 1.9 0c0-.85-.95-1.3-.95-2.6Z" stroke={GOLD} />
+        <path d="M29.1 32.2c0 1.3-.95 1.75-.95 2.6a.95.95 0 0 0 1.9 0c0-.85-.95-1.3-.95-2.6Z" stroke={GOLD} />
+        <path d="M34.9 32.2c0 1.3-.95 1.75-.95 2.6a.95.95 0 0 0 1.9 0c0-.85-.95-1.3-.95-2.6Z" stroke="#F0B7C6" />
+        <path d="M40.6 33.2c0 1.3-.95 1.75-.95 2.6a.95.95 0 0 0 1.9 0c0-.85-.95-1.3-.95-2.6Z" stroke={GOLD} />
+        <path d="M28.6 54.4c1.1-1.7 2.2-2.5 3.4-2.5s2.3.8 3.4 2.5" stroke={GOLD} />
+        <path d="M29.8 54.6c-1.5.2-2.7 1-3.2 2.2M34.2 54.6c1.5.2 2.7 1 3.2 2.2" stroke={GOLD} />
       </g>
     </svg>
   );
@@ -167,42 +105,39 @@ function AdventEmblem() {
 
 function LentEmblem() {
   return (
-    <svg viewBox="0 0 112 112" className={styles.emblem} aria-hidden="true">
-      <path d="M24 92c10-16 12-34 8-54 12 10 18 26 16 44" fill="#7BC49A" stroke={IVORY} strokeWidth="2" strokeLinejoin="round" />
-      <path d="M30 78c-6-1-11 1-14 5M32 66c-7 0-12 2-15 6M34 54c-6-1-11 1-14 5" fill="none" stroke="#1E4D3B" strokeWidth="2" strokeLinecap="round" />
-      <path d="M88 92c-10-16-12-34-8-54-12 10-18 26-16 44" fill={GOLD} stroke={IVORY} strokeWidth="2" strokeLinejoin="round" />
-      <path d="M82 78c6-1 11 1 14 5M80 66c7 0 12 2 15 6M78 54c6-1 11 1 14 5" fill="none" stroke={GOLD_DEEP} strokeWidth="2" strokeLinecap="round" />
-      <path d="M50 16h12v26h20v12H62v40H50V54H30V42h20V16Z" fill={IVORY} stroke={GOLD_DEEP} strokeWidth="2" strokeLinejoin="round" />
-      <path
-        d="M38 46c10 2 18 2 28 0 2 8-1 14-6 18 8 1 12 7 11 14-9-3-17-3-26 0 1-8-1-13-7-16 5-4 6-10 0-16Z"
-        fill={GOLD}
-        stroke={IVORY}
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <path d="M56 88v12" fill="none" stroke="#7BC49A" strokeWidth="2" strokeLinecap="round" />
-      <path d="M56 78c-2-7 1-12 6-14-1 5-2 9-6 14Z" fill={IVORY} stroke={GOLD_DEEP} strokeWidth="2" strokeLinejoin="round" />
-      <path d="M56 78c2-7-1-12-6-14 1 5 2 9 6 14Z" fill={IVORY} stroke={GOLD_DEEP} strokeWidth="2" strokeLinejoin="round" />
-      <path d="M56 80c-8 0-13 4-14 9 6-1 10-2 14 1 4-3 8-2 14-1-1-5-6-9-14-9Z" fill={IVORY} stroke={GOLD_DEEP} strokeWidth="2" strokeLinejoin="round" />
+    <svg viewBox="0 0 64 64" className={styles.emblem} aria-hidden="true">
+      <g {...line}>
+        <path d="M32 8.4v3.2M22.6 11.2l2.2 2.4M41.4 11.2l-2.2 2.4M17.8 17.6l2.8 1.6M46.2 17.6l-2.8 1.6" stroke={GOLD} />
+        <path d="M29.2 12.4h5.6v12.2H47v5.6H34.8V50.6h-5.6V30.2H17v-5.6h12.2V12.4Z" stroke={WHITE} />
+        <path d="M32 50.6v6.2" />
+        <path d="M32 51.6c-1.4-3.8.6-6.8 3.6-7.8-.5 2.8-1.4 5.2-3.6 7.8Z" stroke={GOLD} />
+        <path d="M32 51.6c1.4-3.8-.6-6.8-3.6-7.8.5 2.8 1.4 5.2 3.6 7.8Z" stroke={GOLD} />
+        <path d="M32 53.2c-4.8.2-7.8 2.4-8.4 5.2 3.4-.7 5.8-1.3 8.4.4 2.6-1.7 5-1.1 8.4-.4-.6-2.8-3.6-5-8.4-5.2Z" stroke={GOLD} />
+      </g>
     </svg>
   );
 }
 
 function YearEmblem() {
   return (
-    <svg viewBox="0 0 112 112" className={styles.emblem} aria-hidden="true">
-      <path d="M56 8a48 48 0 0 1 48 48H56V8Z" fill="#9B6BCC" />
-      <path d="M104 56a48 48 0 0 1-48 48V56h48Z" fill="#F2C96B" />
-      <path d="M56 104A48 48 0 0 1 8 56h48v48Z" fill="#4AA878" />
-      <path d="M8 56A48 48 0 0 1 56 8v48H8Z" fill="#D65A6B" />
-      <circle cx="56" cy="56" r="48" fill="none" stroke={IVORY} strokeWidth="2" />
-      <path d="M56 8v96M8 56h96" fill="none" stroke={IVORY} strokeWidth="2.4" strokeLinecap="round" />
-      <circle cx="56" cy="56" r="17" fill={IVORY} stroke={GOLD_DEEP} strokeWidth="2" />
-      <path d="M56 45v22M45 56h22" fill="none" stroke={GOLD_DEEP} strokeWidth="2" strokeLinecap="round" />
-      <path d="M80 28l1.6 3.4 3.6.4-2.7 2.4.8 3.6L80 36.2 76.7 38l.8-3.6-2.7-2.4 3.6-.4Z" fill={IVORY} />
-      <path d="M80 76v12M74 82h12" fill="none" stroke={IVORY} strokeWidth="2" strokeLinecap="round" />
-      <path d="M28 78c5-1 8 2 9 6-4 1-7 0-9-2 1 3 0 6-2 8-2-4-1-8 2-12Z" fill={IVORY} />
-      <path d="M26 28c7 2 11 7 11 13-6-1-10-4-12-9 0 5-2 8-6 10 1-6 3-10 7-14Z" fill={IVORY} />
+    <svg viewBox="0 0 64 64" className={styles.emblem} aria-hidden="true">
+      <path d="M32 6a26 26 0 0 1 26 26H32V6Z" fill="#6B3A8C" />
+      <path d="M58 32a26 26 0 0 1-26 26V32h26Z" fill="#C9A24D" />
+      <path d="M32 58A26 26 0 0 1 6 32h26v26Z" fill="#2F6B4C" />
+      <path d="M6 32A26 26 0 0 1 32 6v26H6Z" fill="#8B1E2D" />
+      <circle cx="32" cy="32" r="26" fill="none" stroke={WHITE} strokeWidth={STROKE} />
+      <path d="M32 6v52M6 32h52" fill="none" stroke={WHITE} strokeWidth={STROKE} strokeLinecap="round" />
+      <circle cx="32" cy="32" r="8.4" fill="#FFFDF8" stroke={GOLD} strokeWidth={STROKE} />
+      <path d="M32 27.2v9.6M27.2 32h9.6" fill="none" stroke="#6E1926" strokeWidth={STROKE} strokeLinecap="round" />
+      <g fill="none" stroke={WHITE} strokeWidth={STROKE} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M45 19.2 46.1 21.6 48.6 22.2 46.6 23.8 47.1 26.3 45 25 42.9 26.3 43.4 23.8 41.4 22.2 43.9 21.6Z" />
+        <path d="M45 41.2v8.4M40.8 45.4h8.4" />
+        <circle cx="19" cy="45.4" r="2.3" />
+        <path d="M19 40.6v1.8M19 48.4v1.8M14.2 45.4h1.8M22 45.4h1.8M15.6 42l1.3 1.3M21.1 47.5l1.3 1.3M15.6 48.8l1.3-1.3M21.1 43.3l1.3-1.3" />
+        <path d="M19 14.2v11.2" />
+        <path d="M19 18.6c2.8 0 4.4 1.6 4.4 3.6S21.8 25.8 19 25.8" />
+        <path d="M15.4 16.6 22.6 23.8M22.6 16.6 15.4 23.8" />
+      </g>
     </svg>
   );
 }
@@ -216,9 +151,16 @@ function Emblem({ kind }: { kind: CategoryKind }) {
   return <YearEmblem />;
 }
 
-export default function CategoryBanner({ kind }: { kind: CategoryKind; lang: "en" | "es" }) {
+export default function CategoryBanner({
+  kind,
+  compact = false,
+}: {
+  kind: CategoryKind;
+  lang?: "en" | "es";
+  compact?: boolean;
+}) {
   return (
-    <span className={`${styles.banner} ${styles[kind]}`}>
+    <span className={`${styles.banner} ${styles[kind]} ${compact ? styles.compact : ""}`}>
       {kind === "year" ? (
         <span className={styles.ribbon} aria-hidden="true">
           <i />

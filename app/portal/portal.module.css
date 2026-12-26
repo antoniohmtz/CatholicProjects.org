@@ -99,8 +99,8 @@
 
 .card {
   position: relative;
-  min-height: 210px;
-  padding: 22px 20px 20px;
+  min-height: 280px;
+  padding: 0 0 20px;
   color: #fffdf8;
   overflow: hidden;
   pointer-events: none;
@@ -108,7 +108,7 @@
 }
 
 .card h3 {
-  margin: 28px 0 10px;
+  margin: 16px 20px 10px;
   font-family: var(--pp-serif), "Cormorant Garamond", Georgia, serif;
   font-size: 1.7rem;
   font-weight: 600;
@@ -116,7 +116,7 @@
 }
 
 .card p {
-  margin: 0;
+  margin: 0 20px;
   max-width: 28ch;
   color: rgba(255, 253, 248, 0.88);
   line-height: 1.55;
@@ -136,12 +136,12 @@
   text-transform: uppercase;
 }
 
-.prayers { background: linear-gradient(180deg, #7d1d2b 0%, #56111b 100%); }
+.mass { background: linear-gradient(180deg, #7d1d2b 0%, #56111b 100%); }
 .sacraments { background: linear-gradient(180deg, #b8841e 0%, #8c6010 100%); }
 .saints { background: linear-gradient(180deg, #6a1f38 0%, #461224 100%); }
-.seasons { background: linear-gradient(180deg, #1e4d3b 0%, #123326 100%); }
-.crafts { background: linear-gradient(180deg, #5b2c6f 0%, #3b1b4a 100%); }
-.guides { background: linear-gradient(180deg, #1e3a4c 0%, #132633 100%); }
+.advent { background: linear-gradient(180deg, #1e4d3b 0%, #123326 100%); }
+.lent { background: linear-gradient(180deg, #5b2c6f 0%, #3b1b4a 100%); }
+.year { background: linear-gradient(180deg, #1e3a4c 0%, #132633 100%); }
 
 .actionGrid {
   display: grid;

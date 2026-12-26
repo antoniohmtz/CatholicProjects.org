@@ -54,16 +54,31 @@
 
 .emblem {
   display: block;
-  width: 112px;
-  height: 112px;
+  width: 96px;
+  height: 96px;
+}
+
+.compact {
+  height: 118px;
+}
+
+.compact .medallion {
+  width: 96px;
+  height: 96px;
+  padding: 10px;
+}
+
+.compact .emblem {
+  width: 74px;
+  height: 74px;
 }
 
 @media (max-width: 639px) {
-  .banner {
+  .banner:not(.compact) {
     height: 160px;
   }
 
-  .medallion {
+  .banner:not(.compact) .medallion {
     width: 140px;
     height: 140px;
     padding: 14px;

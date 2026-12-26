@@ -3,7 +3,7 @@ import { CATALOG } from "./resourcesCatalog";
 import { SAINT_PATHS } from "../app/catholic-saint-stories/_lib/saints";
 
 /* Canonical host used by sitemap.ts, robots.ts, and saint-story SEO. */
-export const SITE = "https://catholicprojects.org";
+export const SITE = "https://www.catholicprojects.org";
 export const BRAND = "CatholicProjects.org";
 export const ORG_NAME = "CatholicProjects";
 export const CONTACT = "team@catholicprojects.org";
