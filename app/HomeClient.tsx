@@ -8,7 +8,7 @@ import type { CSSProperties, ReactNode } from "react";
 const ui = Inter({ subsets: ["latin"], variable: "--cp-ui", display: "swap" });
 
 /* -----------------------------------------------------------
-   CatholicProjects — Activity Library (app.catholicprojects.org)
+   CatholicProjects — Activity Library (/resources)
 
    Same design system as the landing page: espresso / gold /
    ivory, Georgia headlines, tinted art cards with an accent
@@ -29,7 +29,7 @@ const T = {
 };
 
 const CONTACT = "team@catholicprojects.org";
-const MARKETING_URL = "https://catholicprojects.org";
+const MARKETING_URL = "/";
 
 /* ── Grade bands ───────────────────────────────────────────── */
 
@@ -815,7 +815,7 @@ export default function HomeClient() {
             CatholicProjects is an independent supplemental resource and does not claim parish, diocesan, or other ecclesial endorsement unless specifically stated.
           </p>
           <p className="cp-footFine">
-            <a href={MARKETING_URL}>CatholicProjects.org</a> · <a href={`mailto:${CONTACT}`}>{CONTACT}</a> · © {new Date().getFullYear()}
+            <a href={MARKETING_URL}>CatholicProjects.org</a> · <a href="/resources">Resources</a> · <a href={`mailto:${CONTACT}`}>{CONTACT}</a> · © {new Date().getFullYear()}
           </p>
         </div>
       </footer>

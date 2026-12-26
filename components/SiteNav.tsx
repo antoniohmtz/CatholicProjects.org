@@ -11,8 +11,8 @@ import type { ReactNode } from "react";
    Drop <SiteNav /> at the top of any page. It is self-contained
    (own styles, own tokens) and works two ways:
 
-   1. Anywhere: every item is a real link (/#topics, /#ask ...),
-      so it navigates to the library home from any other page.
+   1. Anywhere: every item is a real link (/resources#topics, /resources#ask ...),
+      so it navigates to the library from any other page.
    2. On the library page itself: pass onHome / onSearch / onJump
       and the same items become in-page smooth-scrolls instead.
 
@@ -21,7 +21,8 @@ import type { ReactNode } from "react";
 ------------------------------------------------------------ */
 
 const LOGO_SRC = "/brand/catholicprojects-logo.png";
-const MARKETING_URL = "https://catholicprojects.org";
+const HOME_URL = "/";
+const LIBRARY_URL = "/resources";
 
 /** id = the section id on the library home page (used for /#id and scroll-spy) */
 export const NAV_ITEMS = [
@@ -35,9 +36,9 @@ const CTA = { id: "ask", label: "Request a worksheet" };
 type SiteNavProps = {
   /** Called when the logo is clicked. If omitted, the logo links to "/". */
   onHome?: () => void;
-  /** Called by the Search button. If omitted, it links to "/#finder". */
+  /** Called by the Search button. If omitted, it links to "/resources#finder". */
   onSearch?: () => void;
-  /** Called with a section id. If omitted, items link to "/#id". */
+  /** Called with a section id. If omitted, items link to "/resources#id". */
   onJump?: (id: string) => void;
 };
 
@@ -89,7 +90,7 @@ export default function SiteNav({ onHome, onSearch, onJump }: SiteNavProps) {
     onJump ? (
       <button className={className} onClick={() => { close(); onJump(id); }}>{children}</button>
     ) : (
-      <Link className={className} href={`/#${id}`} onClick={close}>{children}</Link>
+      <Link className={className} href={`${LIBRARY_URL}#${id}`} onClick={close}>{children}</Link>
     );
 
   const logo = (
@@ -101,17 +102,13 @@ export default function SiteNav({ onHome, onSearch, onJump }: SiteNavProps) {
       <style>{CSS}</style>
 
       <div className="cpn-bar">
-        {onHome ? (
-          <button className="cpn-brand" onClick={() => { close(); onHome(); }} aria-label="CatholicProjects library home">{logo}</button>
-        ) : (
-          <Link className="cpn-brand" href="/" onClick={close} aria-label="CatholicProjects library home">{logo}</Link>
-        )}
+        <Link className="cpn-brand" href={HOME_URL} onClick={close} aria-label="CatholicProjects.org home">{logo}</Link>
 
         <nav className="cpn-nav" aria-label="Primary">
           {NAV_ITEMS.map((n) => (
             <Item key={n.id} id={n.id} className={current === n.id ? "cpn-link cpn-linkOn" : "cpn-link"}>{n.label}</Item>
           ))}
-          <a className="cpn-link" href={MARKETING_URL}>About us</a>
+          <Link className="cpn-link" href="/#projects">About us</Link>
         </nav>
 
         <div className="cpn-actions">
@@ -120,7 +117,7 @@ export default function SiteNav({ onHome, onSearch, onJump }: SiteNavProps) {
               <Icon className="cpn-searchIcon">{I.search}</Icon><span>Search</span><kbd>/</kbd>
             </button>
           ) : (
-            <Link className="cpn-search" href="/#finder" aria-label="Search topics">
+            <Link className="cpn-search" href={`${LIBRARY_URL}#finder`} aria-label="Search topics">
               <Icon className="cpn-searchIcon">{I.search}</Icon><span>Search</span><kbd>/</kbd>
             </Link>
           )}
@@ -137,12 +134,12 @@ export default function SiteNav({ onHome, onSearch, onJump }: SiteNavProps) {
             {onSearch ? (
               <button className="cpn-sheetRow" onClick={() => { close(); onSearch(); }}><Icon>{I.search}</Icon>Search topics</button>
             ) : (
-              <Link className="cpn-sheetRow" href="/#finder" onClick={close}><Icon>{I.search}</Icon>Search topics</Link>
+              <Link className="cpn-sheetRow" href={`${LIBRARY_URL}#finder`} onClick={close}><Icon>{I.search}</Icon>Search topics</Link>
             )}
             {NAV_ITEMS.map((n) => (
               <Item key={n.id} id={n.id} className="cpn-sheetRow">{n.label}</Item>
             ))}
-            <a className="cpn-sheetRow" href={MARKETING_URL}>About us</a>
+            <Link className="cpn-sheetRow" href="/#projects" onClick={close}>About us</Link>
             <Item id={CTA.id} className="cpn-sheetCta">{CTA.label}</Item>
           </div>
         )}

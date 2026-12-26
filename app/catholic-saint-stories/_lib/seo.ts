@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 
 export type Lang = "en" | "es";
 
-export const SITE = "https://app.catholicprojects.org";
+export const SITE = "https://catholicprojects.org";
 export const PATHS = {
   en: "/catholic-saint-stories/support",
   es: "/catholic-saint-stories/apoyo",

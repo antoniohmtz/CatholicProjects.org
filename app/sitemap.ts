@@ -7,6 +7,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const supportLanguages = { en: `${SITE}${PATHS.en}`, es: `${SITE}${PATHS.es}` };
   const indexLanguages = { en: `${SITE}${SAINT_PATHS.en}`, es: `${SITE}${SAINT_PATHS.es}` };
   return [
+    { url: `${SITE}/`, lastModified, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE}/resources`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE}${PATHS.en}`, lastModified, changeFrequency: "weekly", priority: 0.9, alternates: { languages: supportLanguages } },
     { url: `${SITE}${PATHS.es}`, lastModified, changeFrequency: "weekly", priority: 0.9, alternates: { languages: supportLanguages } },
     { url: `${SITE}${SAINT_PATHS.en}`, lastModified, changeFrequency: "weekly", priority: 0.8, alternates: { languages: indexLanguages } },
