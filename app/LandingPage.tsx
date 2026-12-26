@@ -7,7 +7,6 @@ import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import SiteNav from "../components/SiteNav";
 import ParishPrepCard from "../components/ParishPrepCard";
 import styles from "./landing.module.css";
-import { SaintStoriesEmblem } from "./landingMarks";
 import {
   LANDING_COPY,
   SEASON_LABEL,
@@ -210,34 +209,6 @@ function dateBadge(isoDate: string, lang: Lang) {
   return `${month} ${date.getDate()}`;
 }
 
-function AudienceIcon({ kind }: { kind: "missal" | "home" | "chalice" }) {
-  if (kind === "missal") {
-    return (
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <path d="M8 12h14c4 0 6 2.2 6 6.2V38c0-3.2-2.2-5.2-6-5.2H8V12Z" fill="none" stroke="currentColor" strokeWidth="1.4" />
-        <path d="M40 12H26c-4 0-6 2.2-6 6.2V38c0-3.2 2.2-5.2 6-5.2h14V12Z" fill="none" stroke="currentColor" strokeWidth="1.4" />
-        <path d="M24 18.5v14" stroke="#9E7328" strokeWidth="1.2" />
-      </svg>
-    );
-  }
-  if (kind === "home") {
-    return (
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <path d="M8 22 24 10l16 12v16H8V22Z" fill="none" stroke="currentColor" strokeWidth="1.4" />
-        <path d="M24 16v10M20 21h8" stroke="#6E1926" strokeWidth="1.4" />
-        <path d="M20 38V28h8v10" fill="none" stroke="currentColor" strokeWidth="1.3" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 48 48" aria-hidden="true">
-      <circle cx="24" cy="14" r="5" fill="none" stroke="#6E1926" strokeWidth="1.3" />
-      <path d="M14 24h20c0 8-4.2 12-10 12s-10-4-10-12Z" fill="none" stroke="currentColor" strokeWidth="1.4" />
-      <path d="M24 36v4M18 42h12" stroke="currentColor" strokeWidth="1.3" />
-    </svg>
-  );
-}
-
 function colorName(lang: Lang, color: WeekInTheChurch["seasonColor"] | WeekInTheChurch["todayColor"]) {
   const t = LANDING_COPY[lang];
   if (color === "purple") return t.colorPurple;
@@ -352,19 +323,40 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
             <h2 className={styles.directionKicker}>{t.directionKicker}</h2>
             <div className={styles.directionGrid}>
               <Link href="/resources" className={styles.directionCard}>
-                <span className={styles.directionIcon}><AudienceIcon kind="missal" /></span>
+                <div className={styles.directionArt}>
+                  <Image
+                    src="/editorial/cat-dre-catechists.jpg"
+                    alt={lang === "es" ? "Misal romano, Catecismo, crucifijo y hojas para el aula" : "Roman Missal, Catechism, standing crucifix, and classroom sheets"}
+                    width={1152}
+                    height={864}
+                  />
+                </div>
                 <strong>{t.dirCatechistTitle}</strong>
                 <span>{t.dirCatechistText}</span>
                 <em>{t.dirCatechistCta}</em>
               </Link>
               <Link href={t.familyHref} className={styles.directionCard}>
-                <span className={styles.directionIcon}><AudienceIcon kind="home" /></span>
+                <div className={styles.directionArt}>
+                  <Image
+                    src="/editorial/cat-parishioners-families.jpg"
+                    alt={lang === "es" ? "Iglesia parroquial detrás de una mesa de oración familiar" : "Parish church behind a family prayer table"}
+                    width={1152}
+                    height={864}
+                  />
+                </div>
                 <strong>{t.dirFamilyTitle}</strong>
                 <span>{t.dirFamilyText}</span>
                 <em>{t.dirFamilyCta}</em>
               </Link>
               <Link href={t.supportHref} className={styles.directionCard}>
-                <span className={styles.directionIcon}><AudienceIcon kind="chalice" /></span>
+                <div className={styles.directionArt}>
+                  <Image
+                    src="/editorial/cat-parish-supporters.jpg"
+                    alt={lang === "es" ? "Cáliz eucarístico con trigo, vid y azucena" : "Eucharistic chalice with wheat, grapevine, and lily"}
+                    width={1152}
+                    height={864}
+                  />
+                </div>
                 <strong>{t.dirSupportTitle}</strong>
                 <span>{t.dirSupportText}</span>
                 <em>{t.dirSupportCta}</em>
@@ -525,7 +517,7 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
             <h2>{t.projectsTitle}</h2>
             <div className={styles.projectGrid}>
               <article className={styles.projectCard}>
-                <div className={styles.plaqueDark}>
+                <div className={styles.plaqueArt}>
                   <div className={styles.plaqueLockup}>
                     <Image src={CRUCIFIX} alt="" width={160} height={160} className={styles.plaqueCross} />
                     <p className={styles.plaqueWord}>CatholicProjects<span>.org</span></p>
@@ -537,9 +529,16 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
                 <Link href="/resources" className={styles.goldBtn}>{t.projectEduCta}</Link>
               </article>
               <article className={styles.projectCard}>
-                <div className={styles.plaqueDark}>
-                  <SaintStoriesEmblem className={styles.saintEmblem} />
+                <div className={styles.plaqueArt}>
+                  <Image
+                    src="/editorial/two-works-saint-stories.jpg"
+                    alt={lang === "es" ? "Volumen iluminado de Vidas de los santos, con cirio, palma y azucena" : "Illuminated Lives of the Saints volume with sanctuary candle, palm, and lily"}
+                    width={1280}
+                    height={720}
+                    className={styles.plaqueImage}
+                  />
                 </div>
+                <p className={styles.plaqueCaption}>Catholic Saint Stories</p>
                 <p className={styles.projectKicker}>{t.projectSaintKicker}</p>
                 <h3>{t.projectSaintTitle}</h3>
                 <p className={styles.handle}>@catholicsaintstories</p>
