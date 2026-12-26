@@ -1,0 +1,82 @@
+.sheet {
+  width: 100%;
+  padding: 12px 12px 14px;
+  background: #ffffff;
+  color: #1a1410;
+  border: 1px solid #1a1410;
+  box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 0 4px #9e7328;
+}
+
+.compact { padding: 10px; }
+
+.cross {
+  margin: 2px 0 0;
+  text-align: center;
+  color: #6e1926;
+  font-size: 14px;
+}
+
+.kicker {
+  margin: 6px 0 0;
+  text-align: center;
+  color: #6e1926;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 4px 0 6px;
+  text-align: center;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.compact .title { font-size: 1.05rem; }
+
+.emblem {
+  display: grid;
+  place-items: center;
+  min-height: 64px;
+}
+
+.emblem svg { width: 78px; height: 64px; }
+.compact .emblem { min-height: 52px; }
+.compact .emblem svg { width: 68px; height: 52px; }
+
+.block {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid #e8e3dc;
+}
+
+.block span {
+  display: block;
+  color: #6e1926;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.block p {
+  margin: 2px 0 0;
+  color: #3d342e;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.lines {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.lines i {
+  display: block;
+  height: 1px;
+  background: #e8e3dc;
+}

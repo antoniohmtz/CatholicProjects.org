@@ -10,8 +10,12 @@ export function useSiteLang() {
   const [lang, setLang] = useState<Lang>("en");
 
   useEffect(() => {
+    const query = new URLSearchParams(window.location.search).get("lang");
     const stored = window.localStorage.getItem(LANG_KEY);
-    if (stored === "es" || stored === "en") setLang(stored);
+    if (query === "es" || query === "en") {
+      setLang(query);
+      window.localStorage.setItem(LANG_KEY, query);
+    } else if (stored === "es" || stored === "en") setLang(stored);
 
     const onLang = (event: Event) => {
       const next = (event as CustomEvent<Lang>).detail;

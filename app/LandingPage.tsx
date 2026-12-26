@@ -6,8 +6,9 @@ import { useEffect, useMemo, useState } from "react";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import SiteNav from "../components/SiteNav";
 import ParishPrepCard from "../components/ParishPrepCard";
+import ClassroomSheet from "../components/ClassroomSheet";
 import styles from "./landing.module.css";
-import { LibraryEmblem, SaintStoriesEmblem } from "./landingMarks";
+import { SaintStoriesEmblem } from "./landingMarks";
 import {
   LANDING_COPY,
   SEASON_LABEL,
@@ -143,51 +144,9 @@ function PrintablePreview({ id, lang }: { id: (typeof PRINTABLES)[number]["id"];
     );
   }
 
-  if (id === "joseph") {
-    return (
-      <div className={styles.letterSheet}>
-        <p className={styles.sheetCross} aria-hidden="true">✝</p>
-        <p className={styles.sheetKicker}>{lang === "es" ? "Fiesta · 19 de marzo" : "Feast day · 19 March"}</p>
-        <h3 className={styles.sheetTitle}>{lang === "es" ? "San José" : "Saint Joseph"}</h3>
-        <p className={styles.sheetLine}>{lang === "es" ? "Esposo de la Bienaventurada Virgen María" : "Spouse of the Blessed Virgin Mary"}</p>
-        <p className={styles.sheetQuote}>
-          {lang === "es" ? "“José, hijo de David, no temas recibir a María.”" : "“Joseph, son of David, fear not to take Mary.”"}
-        </p>
-        <p className={styles.sheetCite}>{lang === "es" ? "Mateo 1:20" : "Matthew 1:20"}</p>
-        <p className={styles.sheetPray}>{lang === "es" ? "San José, ruega por nosotros." : "Saint Joseph, pray for us."}</p>
-      </div>
-    );
-  }
-
-  if (id === "mary") {
-    return (
-      <div className={styles.letterSheet}>
-        <p className={styles.sheetCross} aria-hidden="true">✝</p>
-        <p className={styles.sheetKicker}>{lang === "es" ? "Solemnidad · 1 de enero" : "Solemnity · 1 January"}</p>
-        <h3 className={styles.sheetTitle}>{lang === "es" ? "Santa María, Madre de Dios" : "Holy Mary, Mother of God"}</h3>
-        <p className={styles.sheetLine}>{lang === "es" ? "Madre de Jesucristo" : "Mother of Jesus Christ"}</p>
-        <p className={styles.sheetQuote}>
-          {lang === "es" ? "“He aquí la esclava del Señor.”" : "“Behold the handmaid of the Lord.”"}
-        </p>
-        <p className={styles.sheetCite}>{lang === "es" ? "Lucas 1:38" : "Luke 1:38"}</p>
-        <p className={styles.sheetPray}>{lang === "es" ? "Santa María, Madre de Dios, ruega por nosotros." : "Holy Mary, Mother of God, pray for us."}</p>
-      </div>
-    );
-  }
-
   return (
     <div className={styles.letterSheet}>
-      <p className={styles.sheetCross} aria-hidden="true">✝</p>
-      <p className={styles.sheetKicker}>{lang === "es" ? "Fiesta · 12 de diciembre" : "Feast day · 12 December"}</p>
-      <h3 className={styles.sheetTitle}>{lang === "es" ? "Nuestra Señora de Guadalupe" : "Our Lady of Guadalupe"}</h3>
-      <p className={styles.sheetLine}>{lang === "es" ? "Madre del Dios verdadero" : "Mother of the true God"}</p>
-      <p className={styles.sheetQuote}>
-        {lang === "es" ? "“¿Qué camino es este que tomas, hijo?”" : "“What road is this thou takest, son?”"}
-      </p>
-      <p className={styles.sheetCite}>{lang === "es" ? "San Juan Diego · 1531" : "Saint Juan Diego · 1531"}</p>
-      <p className={styles.sheetPray}>
-        {lang === "es" ? "Nuestra Señora de Guadalupe, ruega por nosotros." : "Our Lady of Guadalupe, pray for us."}
-      </p>
+      <ClassroomSheet kind={id} lang={lang} />
     </div>
   );
 }
@@ -225,6 +184,40 @@ function SocialIcon({ name }: { name: keyof typeof SOCIAL }) {
   );
 }
 
+function dateBadge(isoDate: string, lang: Lang) {
+  const date = new Date(`${isoDate}T12:00:00`);
+  const month = date.toLocaleString(lang === "es" ? "es-US" : "en-US", { month: "short" }).replace(".", "").toUpperCase();
+  return `${month} ${date.getDate()}`;
+}
+
+function AudienceIcon({ kind }: { kind: "missal" | "home" | "chalice" }) {
+  if (kind === "missal") {
+    return (
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M8 12h14c4 0 6 2.2 6 6.2V38c0-3.2-2.2-5.2-6-5.2H8V12Z" fill="none" stroke="currentColor" strokeWidth="1.4" />
+        <path d="M40 12H26c-4 0-6 2.2-6 6.2V38c0-3.2 2.2-5.2 6-5.2h14V12Z" fill="none" stroke="currentColor" strokeWidth="1.4" />
+        <path d="M24 18.5v14" stroke="#9E7328" strokeWidth="1.2" />
+      </svg>
+    );
+  }
+  if (kind === "home") {
+    return (
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M8 22 24 10l16 12v16H8V22Z" fill="none" stroke="currentColor" strokeWidth="1.4" />
+        <path d="M24 16v10M20 21h8" stroke="#6E1926" strokeWidth="1.4" />
+        <path d="M20 38V28h8v10" fill="none" stroke="currentColor" strokeWidth="1.3" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="14" r="5" fill="none" stroke="#6E1926" strokeWidth="1.3" />
+      <path d="M14 24h20c0 8-4.2 12-10 12s-10-4-10-12Z" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M24 36v4M18 42h12" stroke="currentColor" strokeWidth="1.3" />
+    </svg>
+  );
+}
+
 function colorName(lang: Lang, color: WeekInTheChurch["seasonColor"] | WeekInTheChurch["todayColor"]) {
   const t = LANDING_COPY[lang];
   if (color === "purple") return t.colorPurple;
@@ -243,8 +236,13 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
   const featured = FEATURED_SAINTS.map((slug) => SAINTS.find((saint) => saint.slug === slug)).filter(Boolean);
 
   useEffect(() => {
+    const query = new URLSearchParams(window.location.search).get("lang");
     const stored = window.localStorage.getItem(LANG_KEY);
-    if (stored === "es" || stored === "en") setLang(stored);
+    if (query === "es" || query === "en") {
+      setLang(query);
+      window.localStorage.setItem(LANG_KEY, query);
+      window.dispatchEvent(new CustomEvent("cp-lang", { detail: query }));
+    } else if (stored === "es" || stored === "en") setLang(stored);
 
     const onLang = (event: Event) => {
       const next = (event as CustomEvent<Lang>).detail;
@@ -274,7 +272,7 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
               <p className={styles.kicker}>{t.heroKicker}</p>
               <h1>
                 <span>{t.heroTitle}</span>
-                <span>{t.heroTitleLine}</span>
+                <span className={styles.heroAccent}>{t.heroTitleLine}</span>
               </h1>
               <p className={styles.lede}>{t.heroLede}</p>
               <div className={styles.heroActions}>
@@ -286,12 +284,15 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
 
             <aside className={styles.showcase} aria-label={t.tabsLabel}>
               <p className={styles.showcaseKicker}>{t.showcaseKicker}</p>
-              <div className={styles.paperStack}>
-                <span className={styles.paperBack} aria-hidden="true" />
-                <span className={styles.paperMid} aria-hidden="true" />
-                <PrintablePreview id={active.id} lang={lang} />
+              <div className={styles.paperMat}>
+                <div className={styles.paperStack}>
+                  <span className={styles.paperBack} aria-hidden="true" />
+                  <span className={styles.paperMid} aria-hidden="true" />
+                  <PrintablePreview id={active.id} lang={lang} />
+                </div>
               </div>
               <p className={styles.showcaseTitle}>{active.title[lang]}</p>
+              <p className={styles.showcaseMeta}>{active.printable ? t.showcasePrintMeta : t.showcaseStoryMeta}</p>
               <div className={styles.tabs} role="tablist" aria-label={t.tabsLabel}>
                 {PRINTABLES.map((item) => (
                   <button
@@ -306,26 +307,47 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
                   </button>
                 ))}
               </div>
-              <Link href={active.href[lang]} className={styles.goldBtn}>
+              <Link href={active.href[lang]} className={styles.showcaseCta}>
                 {active.printable ? t.openPrint : t.openPage}
               </Link>
             </aside>
+          </div>
+
+          <div className={styles.utilityStrip}>
+            <div>
+              <strong>{t.utilityPrintTitle}</strong>
+              <span>{t.utilityPrintText}</span>
+            </div>
+            <div>
+              <strong>{t.utilityBilingualTitle}</strong>
+              <span>{t.utilityBilingualText}</span>
+            </div>
+            <div>
+              <strong>{t.utilityPermissionTitle}</strong>
+              <span>{t.utilityPermissionText}</span>
+            </div>
           </div>
 
           <div className={styles.direction}>
             <h2 className={styles.directionKicker}>{t.directionKicker}</h2>
             <div className={styles.directionGrid}>
               <Link href="/resources" className={styles.directionCard}>
+                <span className={styles.directionIcon}><AudienceIcon kind="missal" /></span>
                 <strong>{t.dirCatechistTitle}</strong>
                 <span>{t.dirCatechistText}</span>
+                <em>{t.dirCatechistCta}</em>
               </Link>
               <Link href={t.familyHref} className={styles.directionCard}>
+                <span className={styles.directionIcon}><AudienceIcon kind="home" /></span>
                 <strong>{t.dirFamilyTitle}</strong>
                 <span>{t.dirFamilyText}</span>
+                <em>{t.dirFamilyCta}</em>
               </Link>
               <Link href={t.supportHref} className={styles.directionCard}>
+                <span className={styles.directionIcon}><AudienceIcon kind="chalice" /></span>
                 <strong>{t.dirSupportTitle}</strong>
                 <span>{t.dirSupportText}</span>
+                <em>{t.dirSupportCta}</em>
               </Link>
             </div>
           </div>
@@ -339,43 +361,56 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
               <p className={styles.weekDate}>{formatLongDate(week.isoDate, lang)}</p>
             </div>
             <div className={styles.weekGrid}>
-              <div className={styles.weekSeason}>
-                <span className={`${styles.colorBadge} ${colorClass}`}>
-                  {week.seasonColor === "white" ? `${t.colorWhite} / ${t.colorGold}` : colorName(lang, week.seasonColor)}
-                </span>
-                <div>
+              <article className={styles.weekCard}>
+                <div className={styles.weekCardTop}>
                   <p className={styles.weekLabel}>{t.weekSeason}</p>
-                  <strong>{SEASON_LABEL[lang][week.season]}</strong>
-                  {week.todayColor !== week.seasonColor ? (
-                    <span>{t.weekToday}: {colorName(lang, week.todayColor)}</span>
-                  ) : null}
+                  <span className={`${styles.colorBadge} ${colorClass}`}>
+                    {week.seasonColor === "white" ? `${t.colorWhite} / ${t.colorGold}` : colorName(lang, week.seasonColor)}
+                  </span>
                 </div>
-              </div>
-              <div>
-                <p className={styles.weekLabel}>{t.weekToday}</p>
+                <strong>{SEASON_LABEL[lang][week.season]}</strong>
+                {week.todayColor !== week.seasonColor ? (
+                  <span className={styles.weekNote}>
+                    <i className={`${styles.colorDot} ${styles[`color_${week.todayColor}`] ?? ""}`} aria-hidden="true" />
+                    {t.weekToday}: {colorName(lang, week.todayColor)}
+                  </span>
+                ) : null}
+              </article>
+              <article className={styles.weekCard}>
+                <div className={styles.weekCardTop}>
+                  <p className={styles.weekLabel}>{t.weekToday}</p>
+                  <span className={styles.dateBadge}>{dateBadge(week.today.isoDate, lang)}</span>
+                </div>
                 <Link href={lang === "es" ? week.today.hrefEs : week.today.hrefEn}>
                   <strong>{observanceLabel(lang, week.today.id)}</strong>
                 </Link>
-              </div>
-              <div>
-                <p className={styles.weekLabel}>{t.weekSunday}</p>
+                <span className={styles.weekNote}>{formatLongDate(week.today.isoDate, lang)}</span>
+              </article>
+              <article className={styles.weekCard}>
+                <div className={styles.weekCardTop}>
+                  <p className={styles.weekLabel}>{t.weekSunday}</p>
+                  <span className={styles.dateBadge}>{dateBadge(week.sunday.isoDate, lang)}</span>
+                </div>
                 <Link href={lang === "es" ? week.sunday.hrefEs : week.sunday.hrefEn}>
                   <strong>{observanceLabel(lang, week.sunday.id)}</strong>
                 </Link>
-                <span>{formatLongDate(week.sunday.isoDate, lang)}</span>
-              </div>
-              <div>
-                <p className={styles.weekLabel}>{t.weekComing}</p>
+                <span className={styles.weekNote}>{formatLongDate(week.sunday.isoDate, lang)}</span>
+              </article>
+              <article className={styles.weekCard}>
+                <div className={styles.weekCardTop}>
+                  <p className={styles.weekLabel}>{t.weekComing}</p>
+                </div>
                 <ul className={styles.weekFeasts}>
                   {week.upcoming.map((feast) => (
                     <li key={`${feast.id}-${feast.isoDate}`}>
+                      <span className={styles.dateBadge}>{dateBadge(feast.isoDate, lang)}</span>
                       <Link href={lang === "es" ? feast.hrefEs : feast.hrefEn}>
                         {observanceLabel(lang, feast.id)}
                       </Link>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </article>
             </div>
             <div className={styles.weekLinks}>
               <p className={styles.weekLabel}>{t.weekLinks}</p>
@@ -404,10 +439,11 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
                 <li key={item.emblem}>
                   <Link href={item.href[lang]} className={styles.libraryCard}>
                     <span className={styles.libraryArt}>
-                      <LibraryEmblem name={item.emblem} />
+                      <ClassroomSheet kind={item.emblem} lang={lang} compact />
                     </span>
                     <h3>{t[item.title]}</h3>
-                    <em>{t[item.tag]}</em>
+                    <span>{t[item.text]}</span>
+                    <em>{t[item.tag]} →</em>
                   </Link>
                 </li>
               ))}
@@ -431,11 +467,14 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
                 return (
                   <li key={saint.slug}>
                     <Link href={saintPath(lang, saint.slug)} className={styles.saintCard}>
-                      <p className={styles.saintFeast}>{t.feastLabel} · {copy.feast}</p>
-                      <h3>{copy.name}</h3>
-                      <p className={styles.saintTitle}>{copy.title}</p>
+                      <div className={styles.saintPlate}>
+                        <p className={styles.saintFeast}>{t.feastLabel} · {copy.feast}</p>
+                        <h3>{copy.name}</h3>
+                        <p className={styles.saintTitle}>{copy.title}</p>
+                      </div>
                       <p className={styles.saintHook}>{copy.summary}</p>
                       <p className={styles.saintPatron}>{t.patronageLabel}: {copy.patronage}</p>
+                      <em>{t.saintRead}</em>
                     </Link>
                   </li>
                 );
@@ -496,6 +535,7 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
               </blockquote>
               <h2>{t.missionTitle}</h2>
               <p>{t.missionBody}</p>
+              <p className={styles.missionAmdg}>A.M.D.G.</p>
             </div>
             <div className={styles.missionSide}>
               <article>

@@ -39,9 +39,19 @@ export type SpotlightCard = {
   kicker: Localized;
   title: Localized;
   dateLabel: Localized;
+  badge: Localized;
   tip: Localized;
   links: SpotlightLink[];
 };
+
+function dateBadge(isoDate: string): Localized {
+  const date = new Date(`${isoDate}T12:00:00`);
+  const day = String(date.getDate());
+  return {
+    en: `${date.toLocaleString("en-US", { month: "short" }).toUpperCase()} ${day}`,
+    es: `${date.toLocaleString("es-US", { month: "short" }).replace(".", "").toUpperCase()} ${day}`,
+  };
+}
 
 export type CatechistSpotlight = {
   sunday: SpotlightCard;
@@ -183,13 +193,15 @@ function linksFor(observance: Observance): SpotlightLink[] {
     });
   }
 
-  push({
-    href: {
-      en: "/resources/st-augustine-mini-stand-up-saint",
-      es: "/resources/st-augustine-mini-stand-up-saint",
-    },
-    label: { en: "St. Augustine printable", es: "Hoja de San Agustín" },
-  });
+  if (observance.hrefEn.includes("st-augustine-mini-stand-up-saint")) {
+    push({
+      href: {
+        en: "/resources/st-augustine-mini-stand-up-saint",
+        es: "/resources/st-augustine-mini-stand-up-saint",
+      },
+      label: { en: "St. Augustine printable", es: "Hoja de San Agustín" },
+    });
+  }
 
   if (observance.hrefEn.startsWith("/resources")) {
     push({
@@ -231,6 +243,7 @@ function cardFor(
       en: formatLongDate(observance.isoDate, "en"),
       es: formatLongDate(observance.isoDate, "es"),
     },
+    badge: dateBadge(observance.isoDate),
     tip: tipFor(observance.id, season),
     links: linksFor(observance),
   };

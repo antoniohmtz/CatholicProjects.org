@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { useSiteLang } from "../lib/useSiteLang";
 import styles from "./parishTools.module.css";
 
@@ -57,6 +57,16 @@ export default function WorksheetRequestCard() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "pending" | "error">("idle");
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    const onPrefill = (event: Event) => {
+      const detail = (event as CustomEvent<{ topic?: string; grade?: string }>).detail;
+      if (detail?.topic) setTopic(detail.topic);
+      if (detail?.grade) setGradeLevel(detail.grade);
+    };
+    window.addEventListener("cp-worksheet-prefill", onPrefill);
+    return () => window.removeEventListener("cp-worksheet-prefill", onPrefill);
+  }, []);
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();

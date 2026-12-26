@@ -70,9 +70,13 @@ export default function SiteNav({ onHome }: SiteNavProps) {
 
   useEffect(() => {
     const path = window.location.pathname;
+    const query = new URLSearchParams(window.location.search).get("lang");
     const stored = window.localStorage.getItem(LANG_KEY);
     if (path.includes("/santos") || path.includes("/apoyo")) setLang("es");
-    else if (stored === "es" || stored === "en") setLang(stored);
+    else if (query === "es" || query === "en") {
+      setLang(query);
+      window.localStorage.setItem(LANG_KEY, query);
+    } else if (stored === "es" || stored === "en") setLang(stored);
 
     const onLang = (event: Event) => {
       const next = (event as CustomEvent<Lang>).detail;
@@ -125,6 +129,7 @@ export default function SiteNav({ onHome }: SiteNavProps) {
         </div>
       </div>
 
+      <div className="cpn-barWrap">
       <div className="cpn-bar">
         {onHome ? (
           <button className="cpn-brand" type="button" onClick={() => { close(); onHome(); }} aria-label="CatholicProjects.org home">{brand}</button>
@@ -161,6 +166,7 @@ export default function SiteNav({ onHome }: SiteNavProps) {
           </div>
         )}
       </div>
+      </div>
     </header>
   );
 }
@@ -196,10 +202,11 @@ const CSS = `
 }
 .cpn a.cpn-stories:hover{color:#FFFFFF;box-shadow:inset 0 -1px 0 rgba(250,249,246,.7);}
 
+.cpn-barWrap{width:100%;background:#FFFFFF;border-bottom:1px solid #E8E3DC;}
 .cpn-bar{
   position:relative;max-width:1240px;min-height:86px;margin:0 auto;padding:10px 28px;
   display:grid;grid-template-columns:minmax(220px,1fr) auto minmax(220px,1fr);align-items:center;gap:18px;
-  background:#FFFFFF;border-bottom:1px solid #E8E3DC;
+  background:#FFFFFF;
 }
 
 .cpn-brand{display:flex;align-items:center;gap:12px;padding:0;border:0;background:none;cursor:pointer;justify-self:start;}

@@ -21,6 +21,7 @@ import {
   type TopicId,
 } from "../../lib/resourcesCatalog";
 import { useSiteLang } from "../../lib/useSiteLang";
+import ClassroomSheet from "../../components/ClassroomSheet";
 import styles from "./resources.module.css";
 
 const serif = Cormorant_Garamond({
@@ -42,12 +43,16 @@ const COPY = {
     kicker: "For DREs, catechists & parish families",
     title: "Free Catholic CCD worksheets for Faith Formation.",
     lede: "Print for a single class or forward to every volunteer catechist in your parish. Always free, no login, English & Español.",
+    utilityPrint: "Print-Ready Classroom PDFs",
+    utilityBilingual: "Bilingual English & Español",
+    utilityPermission: "Free Parish & CCD Reprint Permission",
     quickFindTitle: "Quick Find for Class",
     quickSacraments: "Sacraments",
     quickGrades: "Grades",
     quickYearSaints: "Liturgical Year / Saints",
-    permission:
-      "Parish & DRE Permission — Free to photocopy for every CCD classroom, email to your volunteer catechists, or link from your parish website and weekly bulletin. No license or request needed.",
+    permissionEyebrow: "Parish & DRE reprint permission",
+    permissionItems: ["Photocopy for every CCD class", "Email to volunteer catechists", "Link in parish bulletins"],
+    permissionNote: "No license needed.",
     spotlightTitle: "Teach This Sunday & Next Feast",
     spotlightLead: "A warm one-line tip, then one click to the matching printable or saint story.",
     filterTitle: "Find a sheet in two clicks",
@@ -70,13 +75,17 @@ const COPY = {
   es: {
     kicker: "Para directores de educación religiosa, catequistas y familias parroquiales",
     title: "Hojas católicas gratuitas para la catequesis.",
-    lede: "Imprime para una sola clase o envíalo a cada catequista voluntario de tu parroquia. Siempre gratis, sin registro, English y Español.",
+    lede: "Imprime para una sola clase o envíalo a cada catequista voluntario de tu parroquia. Siempre gratis, sin registro, Inglés y Español.",
+    utilityPrint: "PDF listos para el aula",
+    utilityBilingual: "Bilingüe: Inglés y Español",
+    utilityPermission: "Permiso gratuito de reimpresión parroquial",
     quickFindTitle: "Búsqueda rápida para la clase",
     quickSacraments: "Sacramentos",
     quickGrades: "Grados",
     quickYearSaints: "Año Litúrgico / Santos",
-    permission:
-      "Permiso para parroquias y directores de catequesis — Libre para fotocopiar en cada salón, enviar a tus catequistas voluntarios o enlazar desde el boletín parroquial. Sin licencias ni trámites.",
+    permissionEyebrow: "Permiso de reimpresión para parroquias y directores",
+    permissionItems: ["Fotocopia para cada clase de catequesis", "Envía a tus catequistas voluntarios", "Enlace en el boletín parroquial"],
+    permissionNote: "Sin licencias ni trámites.",
     spotlightTitle: "Enseña este domingo y la próxima fiesta",
     spotlightLead: "Un consejo breve, y un clic a la hoja o a la historia del santo que corresponde.",
     filterTitle: "Encuentra una hoja en dos clics",
@@ -258,6 +267,11 @@ export default function ResourcesHub({ spotlight }: { spotlight: CatechistSpotli
             </div>
           </aside>
         </div>
+        <div className={styles.utilityStrip}>
+          <p>{t.utilityPrint}</p>
+          <p>{t.utilityBilingual}</p>
+          <p>{t.utilityPermission}</p>
+        </div>
       </header>
 
       <main>
@@ -267,14 +281,18 @@ export default function ResourcesHub({ spotlight }: { spotlight: CatechistSpotli
           <div className={styles.spotlightGrid}>
             {[spotlight.sunday, spotlight.feast].map((card) => (
               <article key={card.kicker.en} className={styles.spotlight}>
-                <p className={styles.eyebrow}>{card.kicker[lang]}</p>
+                <div className={styles.spotlightTop}>
+                  <p className={styles.eyebrow}>{card.kicker[lang]}</p>
+                  <span className={styles.dateBadge}>{card.badge[lang]}</span>
+                </div>
                 <h3>{card.title[lang]}</h3>
                 <p className={styles.date}>{card.dateLabel[lang]}</p>
                 <p className={styles.tip}>{card.tip[lang]}</p>
                 <div className={styles.links}>
                   {card.links.map((link) => (
-                    <Link key={link.href.en} href={link.href[lang]}>
+                    <Link key={link.href.en} href={link.href[lang]} className={styles.actionPill}>
                       {link.label[lang]}
+                      <span aria-hidden="true">→</span>
                     </Link>
                   ))}
                 </div>
@@ -354,14 +372,34 @@ export default function ResourcesHub({ spotlight }: { spotlight: CatechistSpotli
 
           {visible.length === 0 ? (
             <div className={styles.empty}>
+              <p className={styles.emptyKicker}>{lang === "es" ? "Hoja pedida para la parroquia" : "A sheet for your parish"}</p>
               <strong>{t.emptyTitle}</strong>
               <p>{t.emptyBody}</p>
-              <a className={styles.textLink} href="#ask">{t.emptyCta}</a>
+              <button
+                type="button"
+                className={styles.goldBtn}
+                onClick={() => {
+                  const topicLabel = TOPICS.find((item) => item.id === topic)?.label[lang] ?? "";
+                  window.dispatchEvent(new CustomEvent("cp-worksheet-prefill", {
+                    detail: { topic: topicLabel, grade: grade === "all" ? "" : grade },
+                  }));
+                  document.getElementById("ask")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+              >
+                {t.emptyCta}
+              </button>
             </div>
           ) : (
             <ul className={styles.grid}>
               {rest.map((item) => (
                 <li key={item.id} className={styles.card}>
+                  <div className={styles.cardSheet}>
+                    <ClassroomSheet
+                      kind={item.id === "joseph" || item.id === "mary" || item.id === "guadalupe" ? item.id : "library"}
+                      lang={lang}
+                      compact
+                    />
+                  </div>
                   <p className={styles.meta}>
                     {gradeLabel(item, lang)} · {item.time[lang]}
                   </p>
@@ -377,7 +415,13 @@ export default function ResourcesHub({ spotlight }: { spotlight: CatechistSpotli
         </section>
 
         <aside className={styles.permission}>
-          <p>{t.permission}</p>
+          <p className={styles.permissionEyebrow}>{t.permissionEyebrow}</p>
+          <ul>
+            {t.permissionItems.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <p className={styles.permissionNote}>{t.permissionNote}</p>
         </aside>
 
         <div className={styles.tools}>

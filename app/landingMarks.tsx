@@ -10,7 +10,7 @@ export function SaintStoriesEmblem({ className }: { className?: string }) {
         x="110"
         y="122"
         textAnchor="middle"
-        fill="#F6F0E4"
+        fill="#1A1410"
         fontFamily="Cormorant Garamond, Georgia, serif"
         fontSize="18"
         fontWeight="600"
