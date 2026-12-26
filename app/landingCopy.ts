@@ -2,7 +2,7 @@ export type Lang = "en" | "es";
 
 export const LANDING_COPY = {
   en: {
-    heroKicker: "For DREs, catechists, and families",
+    heroKicker: "For catechists, parishes, and families",
     heroTitle: "Free Catholic worksheets",
     heroTitleLine: "for the parish classroom and the home.",
     heroLede:
@@ -17,7 +17,7 @@ export const LANDING_COPY = {
     utilityPermissionTitle: "Copy for the classroom",
     utilityPermissionText: "Photocopy a set for class, or place the link in the parish bulletin.",
     directionKicker: "Who This Is Built For",
-    dirCatechistTitle: "DREs & Catechists",
+    dirCatechistTitle: "Catechists & Parish Leaders",
     dirCatechistText: "Plan Wednesday CCD with a printable sheet and one link for volunteer teachers.",
     dirCatechistCta: "Open the parish library →",
     dirFamilyTitle: "Parishioners & Families",
@@ -108,7 +108,7 @@ export const LANDING_COPY = {
     pillarFaithTitle: "Faithful to Scripture and the Catechism",
     pillarFaithText: "Each page follows Sacred Scripture and the Catechism of the Catholic Church.",
     pillarFreeTitle: "Made for the parish classroom",
-    pillarFreeText: "A DRE can print a set, and a volunteer catechist can teach from the same sheet.",
+    pillarFreeText: "A parish leader can print a set, and a volunteer catechist can teach from the same sheet.",
     pillarBilingualTitle: "Written for both languages",
     pillarBilingualText: "English- and Spanish-speaking homes receive the same Catholic teaching.",
     patronTitle: "Help keep this work going",
@@ -148,7 +148,7 @@ export const LANDING_COPY = {
     familyHref: "/#library",
   },
   es: {
-    heroKicker: "Para directores, catequistas y familias",
+    heroKicker: "Para catequistas, parroquias y familias",
     heroTitle: "Hojas católicas gratuitas",
     heroTitleLine: "para el aula parroquial y el hogar.",
     heroLede:
@@ -163,7 +163,7 @@ export const LANDING_COPY = {
     utilityPermissionTitle: "Copia para el aula",
     utilityPermissionText: "Fotocopia un juego para la clase, o pon el enlace en el boletín parroquial.",
     directionKicker: "Para quién está hecho",
-    dirCatechistTitle: "Directores y catequistas",
+    dirCatechistTitle: "Catequistas y líderes parroquiales",
     dirCatechistText: "Prepara la catequesis del miércoles con una hoja y un enlace para los catequistas voluntarios.",
     dirCatechistCta: "Abrir la biblioteca parroquial →",
     dirFamilyTitle: "Feligreses y familias",
