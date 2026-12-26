@@ -1,11 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Inter } from "next/font/google";
 import SiteNav from "../components/SiteNav";
 import type { CSSProperties, ReactNode } from "react";
-
-const ui = Inter({ subsets: ["latin"], variable: "--cp-ui", display: "swap" });
 
 /* -----------------------------------------------------------
    CatholicProjects — Activity Library (/resources)
@@ -793,7 +790,7 @@ export default function HomeClient() {
   const active = bySlug(slug);
 
   return (
-    <div className={`cp ${ui.variable}`}>
+    <div className="cp">
       <style>{CSS}</style>
       <div className="cp-bg" aria-hidden="true" />
 

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Inter, Cormorant_Garamond } from "next/font/google";
 import type { ReactNode } from "react";
 import { SAINT_PATHS, saintPath, saintSlug, type Saint } from "../_lib/saints";
 import { PATHS, SITE, type Lang } from "../_lib/seo";
@@ -10,12 +9,6 @@ import SiteNav from "../../../components/SiteNav";
 
 const GIVE_ONCE_LINK = "https://buy.stripe.com/28EbJ0ekEa5jdKE3Ks0Ba06";
 const PATRON_LINK = "https://buy.stripe.com/bJe7sK5O8cdr7mggxe0Ba04";
-
-const ui = Inter({ subsets: ["latin"], variable: "--cst-ui", display: "swap" });
-const serif = Cormorant_Garamond({
-  subsets: ["latin"], weight: ["400", "500", "600", "700"], style: ["normal", "italic"],
-  variable: "--cst-serif", display: "swap",
-});
 
 const CP_LOGO = "/brand/catholicprojects-logo.png";
 const CP_CROSS = "/brand/catholicprojects-crucifix.png";
@@ -119,7 +112,7 @@ const COPY = {
 function Shell({ lang, children }: { lang: Lang; otherHref?: string; children: ReactNode }) {
   const t = COPY[lang];
   return (
-    <div className={`cst ${ui.variable} ${serif.variable}`} lang={lang}>
+    <div className="cst" lang={lang}>
       <style>{CSS}</style>
       <div className="cst-grain" aria-hidden="true" />
       <SiteNav variant="site" />

@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import SiteNav from "../../../components/SiteNav";
 import CatechistCompanion from "../../../components/CatechistCompanion";
 import PrintableUseFooter from "../../../components/PrintableUseFooter";
@@ -10,19 +9,6 @@ import { AUGUSTINE_COMPANION } from "../../../lib/catechistCompanion";
 import { logPrintableDownload } from "../../../lib/logPrintableDownload";
 import { useSiteLang } from "../../../lib/useSiteLang";
 import styles from "./printable.module.css";
-
-const serif = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  display: "swap",
-  variable: "--pr-serif",
-});
-const sans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  variable: "--pr-sans",
-});
 
 const COPY = {
   en: {
@@ -52,7 +38,7 @@ export default function AugustinePrintable() {
   const t = COPY[lang];
 
   return (
-    <div className={`${styles.page} ${serif.variable} ${sans.variable}`}>
+    <div className={styles.page}>
       <div className={styles.chrome}>
         <SiteNav variant="site" />
       </div>
