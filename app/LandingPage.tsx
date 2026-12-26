@@ -2,9 +2,17 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import styles from "./landing.module.css";
+import {
+  LANDING_COPY,
+  SEASON_LABEL,
+  linkLabel,
+  observanceLabel,
+  type Lang,
+} from "./landingCopy";
+import { formatLongDate, type WeekInTheChurch } from "../lib/liturgicalCalendar";
 
 const serif = Cormorant_Garamond({
   subsets: ["latin"],
@@ -21,6 +29,7 @@ const sans = DM_Sans({
 
 const LOGO = "/brand/catholicprojects-logo.png";
 const CONTACT = "team@catholicprojects.org";
+const LANG_KEY = "cp-lang";
 
 const SOCIAL = {
   instagram: "https://instagram.com/catholicsaintstories",
@@ -31,93 +40,157 @@ const SOCIAL = {
 
 const PRINTABLES = [
   {
-    id: "word-search",
-    tab: "Word Search",
-    kicker: "Saints · Word Search",
-    title: "Saint Names Word Search",
-    copy: "Find the saints hidden in the letters — a quiet classroom warm-up before the feast-day story.",
-    badge: "Coming soon",
+    id: "augustine",
+    tab: { en: "Stand-up saint", es: "Santo para armar" },
+    kicker: { en: "Saints · Printable", es: "Santos · Para imprimir" },
+    title: { en: "St. Augustine Mini Stand-Up Saint", es: "San Agustín, santo miniatura para armar" },
+    copy: {
+      en: "Color, cut, fold, and stand. A real classroom sheet children can keep on a desk or home altar.",
+      es: "Colorea, recorta, dobla y ponlo de pie. Una hoja real de clase que el niño puede dejar en el pupitre o en el altar de casa.",
+    },
+    grade: "K–2",
+    time: { en: "20 min", es: "20 min" },
+    citation: { en: "Confessions I · CCC 27", es: "Confesiones I · CIC 27" },
+    href: {
+      en: "/resources/st-augustine-mini-stand-up-saint",
+      es: "/resources/st-augustine-mini-stand-up-saint",
+    },
+    printable: true,
   },
   {
-    id: "pop-up",
-    tab: "Pop-Up",
-    kicker: "Saints · Pop-Up",
-    title: "Saint Joseph Pop-Up",
-    copy: "Color, cut, and fold a standing Saint Joseph — a hands-on craft for home altars and classroom tables.",
-    badge: "Coming soon",
+    id: "joseph",
+    tab: { en: "Saint Joseph", es: "San José" },
+    kicker: { en: "Saints · Feast day", es: "Santos · Fiesta" },
+    title: { en: "Saint Joseph, Guardian of the Redeemer", es: "San José, custodio del Redentor" },
+    copy: {
+      en: "A short life from Scripture for the classroom: the just man who took Mary into his home and guarded the Child.",
+      es: "Una vida breve desde la Escritura para el aula: el hombre justo que recibió a María en su casa y custodió al Niño.",
+    },
+    grade: "3–5",
+    time: { en: "15 min", es: "15 min" },
+    citation: { en: "Matthew 1:18–25", es: "Mateo 1:18–25" },
+    href: {
+      en: "/catholic-saint-stories/saints/joseph",
+      es: "/catholic-saint-stories/santos/joseph",
+    },
+    printable: false,
   },
   {
-    id: "mini-book",
-    tab: "Mini-Book",
-    kicker: "Saints · Mini-Book",
-    title: "St. Augustine Mini Stand-Up Saint",
-    copy: "A printable mini-book and stand-up saint children can color, assemble, and keep.",
-    badge: "Coming soon",
+    id: "mary",
+    tab: { en: "Mother of God", es: "Madre de Dios" },
+    kicker: { en: "Mary · Solemnity", es: "María · Solemnidad" },
+    title: { en: "Holy Mary, Mother of God", es: "Santa María, Madre de Dios" },
+    copy: {
+      en: "The Church keeps this solemnity on the octave day of Christmas. A quiet page for prayer and class.",
+      es: "La Iglesia celebra esta solemnidad en la octava de Navidad. Una página serena para la oración y la clase.",
+    },
+    grade: "K–2",
+    time: { en: "15 min", es: "15 min" },
+    citation: { en: "Luke 1:26–38 · CCC 495", es: "Lucas 1:26–38 · CIC 495" },
+    href: {
+      en: "/catholic-saint-stories/saints/mary-mother-of-god",
+      es: "/catholic-saint-stories/santos/mary-mother-of-god",
+    },
+    printable: false,
   },
   {
-    id: "worksheet",
-    tab: "Worksheet",
-    kicker: "Saints · Worksheet",
-    title: "Saint Feast Day Worksheet",
-    copy: "A simple page for the feast: the saint’s name, patronage, and one virtue to practice this week.",
-    badge: "Coming soon",
+    id: "guadalupe",
+    tab: { en: "Guadalupe", es: "Guadalupe" },
+    kicker: { en: "Mary · Feast day", es: "María · Fiesta" },
+    title: { en: "Our Lady of Guadalupe", es: "Nuestra Señora de Guadalupe" },
+    copy: {
+      en: "The Mother of the true God, who left her image on the tilma of Saint Juan Diego. A page for Advent and home prayer.",
+      es: "La Madre del Dios verdadero, que dejó su imagen en la tilma de San Juan Diego. Una página para Adviento y la oración en casa.",
+    },
+    grade: "3–5",
+    time: { en: "20 min", es: "20 min" },
+    citation: { en: "Luke 1:39–45", es: "Lucas 1:39–45" },
+    href: {
+      en: "/catholic-saint-stories/saints/our-lady-of-guadalupe",
+      es: "/catholic-saint-stories/santos/nuestra-senora-de-guadalupe",
+    },
+    printable: false,
   },
 ] as const;
 
 const TOPICS = [
   {
-    name: "Saint Stories",
-    desc: "Heroes of the faith, told simply for young hearts.",
-    href: "/catholic-saint-stories/saints",
+    name: { en: "Saint Stories", es: "Historias de los santos" },
+    desc: {
+      en: "Heroes of the faith, told simply, with a prayer: pray for us.",
+      es: "Héroes de la fe, contados con sencillez, con la oración: ruega por nosotros.",
+    },
+    href: { en: "/catholic-saint-stories/saints", es: "/catholic-saint-stories/santos" },
     tint: "#f4ead6",
     icon: "saint",
   },
   {
-    name: "Coloring Pages",
-    desc: "Saints, sacraments, and stories to color.",
-    href: "/resources?category=saints",
+    name: { en: "Coloring Pages", es: "Páginas para colorear" },
+    desc: {
+      en: "Saints, sacraments, and Bible stories children can color.",
+      es: "Santos, sacramentos e historias bíblicas para colorear.",
+    },
+    href: { en: "/resources?category=saints", es: "/resources?category=saints" },
     tint: "#f8e8e4",
     icon: "color",
   },
   {
-    name: "Advent Crafts",
-    desc: "Wreaths, candles, and waiting for Jesus.",
-    href: "/resources?category=liturgical-seasons",
+    name: { en: "Advent", es: "Adviento" },
+    desc: {
+      en: "Wreaths, candles, and waiting for the birth of Jesus.",
+      es: "Coronas, velas y la espera del nacimiento de Jesús.",
+    },
+    href: { en: "/resources?category=liturgical-seasons", es: "/resources?category=liturgical-seasons" },
     tint: "#eee8f6",
     icon: "advent",
   },
   {
-    name: "Christmas",
-    desc: "The Nativity story, stars, and gifts.",
-    href: "/resources?category=liturgical-seasons",
+    name: { en: "Christmas", es: "Navidad" },
+    desc: {
+      en: "The Nativity, the shepherds, and the Holy Family.",
+      es: "El Nacimiento, los pastores y la Sagrada Familia.",
+    },
+    href: { en: "/resources?category=liturgical-seasons", es: "/resources?category=liturgical-seasons" },
     tint: "#e7f0e4",
     icon: "star",
   },
   {
-    name: "Lent",
-    desc: "Prayer, fasting, and giving — made simple.",
-    href: "/resources?category=liturgical-seasons",
+    name: { en: "Lent", es: "Cuaresma" },
+    desc: {
+      en: "Prayer, fasting, and almsgiving, made simple for children.",
+      es: "Oración, ayuno y limosna, explicados con sencillez a los niños.",
+    },
+    href: { en: "/resources?category=liturgical-seasons", es: "/resources?category=liturgical-seasons" },
     tint: "#efe6f4",
     icon: "lent",
   },
   {
-    name: "Easter",
-    desc: "Alleluia! Jesus is risen, and every child should know.",
-    href: "/resources?category=liturgical-seasons",
+    name: { en: "Easter", es: "Pascua" },
+    desc: {
+      en: "Alleluia. Jesus is risen, and every child should hear it.",
+      es: "Aleluya. Jesús ha resucitado, y todo niño debe oírlo.",
+    },
+    href: { en: "/resources?category=liturgical-seasons", es: "/resources?category=liturgical-seasons" },
     tint: "#e4eef6",
     icon: "easter",
   },
   {
-    name: "Sacraments",
-    desc: "First Communion, Reconciliation, and more.",
-    href: "/resources?category=sacraments",
+    name: { en: "Sacraments", es: "Sacramentos" },
+    desc: {
+      en: "First Reconciliation, First Holy Communion, and more.",
+      es: "Primera Reconciliación, Primera Comunión y más.",
+    },
+    href: { en: "/resources?category=sacraments", es: "/resources?category=sacraments" },
     tint: "#f6eedc",
     icon: "chalice",
   },
   {
-    name: "Bible Stories",
-    desc: "Stories from Scripture, told for kids.",
-    href: "/resources?category=bible-stories",
+    name: { en: "Bible Stories", es: "Historias bíblicas" },
+    desc: {
+      en: "Stories from Scripture, told so children can retell them.",
+      es: "Relatos de la Escritura, para que los niños puedan contarlos.",
+    },
+    href: { en: "/resources?category=bible-stories", es: "/resources?category=bible-stories" },
     tint: "#f3eadc",
     icon: "bible",
   },
@@ -190,13 +263,13 @@ function TopicIcon({ name }: { name: (typeof TOPICS)[number]["icon"] }) {
   }
 }
 
-function PrintablePreview({ id }: { id: (typeof PRINTABLES)[number]["id"] }) {
-  if (id === "mini-book") {
+function PrintablePreview({ id, lang }: { id: (typeof PRINTABLES)[number]["id"]; lang: Lang }) {
+  if (id === "augustine") {
     return (
-      <div className={styles.previewSheet}>
+      <div className={styles.letterSheet}>
         <Image
           src="/resources/st-augustine-mini-stand-up-saint.png"
-          alt="St. Augustine Mini Stand-Up Saint printable"
+          alt={lang === "es" ? "Hoja para imprimir: San Agustín, santo miniatura para armar" : "St. Augustine Mini Stand-Up Saint printable"}
           width={420}
           height={540}
           className={styles.previewImage}
@@ -205,57 +278,51 @@ function PrintablePreview({ id }: { id: (typeof PRINTABLES)[number]["id"] }) {
     );
   }
 
-  if (id === "word-search") {
-    const letters = "SAINTJOSEPHMARYANDREWPETERPAULMARKLUKEJOHN".split("");
+  if (id === "joseph") {
     return (
-      <div className={styles.previewSheet}>
-        <p className={styles.sheetKicker}>CatholicProjects.org</p>
-        <h3 className={styles.sheetTitle}>Saint Names</h3>
-        <div className={styles.wordGrid} aria-hidden="true">
-          {letters.slice(0, 36).map((letter, i) => (
-            <span key={`${letter}-${i}`} className={i < 6 || i % 7 === 0 ? styles.wordHit : undefined}>
-              {letter}
-            </span>
-          ))}
-        </div>
+      <div className={styles.letterSheet}>
+        <p className={styles.sheetCross} aria-hidden="true">✝</p>
+        <p className={styles.sheetKicker}>{lang === "es" ? "Fiesta · 19 de marzo" : "Feast day · 19 March"}</p>
+        <h3 className={styles.sheetTitle}>{lang === "es" ? "San José" : "Saint Joseph"}</h3>
+        <p className={styles.sheetLine}>{lang === "es" ? "Esposo de la Bienaventurada Virgen María" : "Spouse of the Blessed Virgin Mary"}</p>
+        <p className={styles.sheetQuote}>
+          {lang === "es" ? "“José, hijo de David, no temas recibir a María.”" : "“Joseph, son of David, fear not to take Mary.”"}
+        </p>
+        <p className={styles.sheetCite}>{lang === "es" ? "Mateo 1:20" : "Matthew 1:20"}</p>
+        <p className={styles.sheetPray}>{lang === "es" ? "San José, ruega por nosotros." : "Saint Joseph, pray for us."}</p>
       </div>
     );
   }
 
-  if (id === "pop-up") {
+  if (id === "mary") {
     return (
-      <div className={styles.previewSheet}>
-        <p className={styles.sheetKicker}>Color · Cut · Fold · Stand</p>
-        <h3 className={styles.sheetTitle}>Saint Joseph Pop-Up</h3>
-        <div className={styles.popStage} aria-hidden="true">
-          <svg viewBox="0 0 160 180" className={styles.popImage}>
-            <ellipse cx="80" cy="168" rx="46" ry="8" fill="#e6d3ae" />
-            <circle cx="80" cy="42" r="28" fill="none" stroke="#c89b3c" strokeWidth="4" />
-            <circle cx="80" cy="48" r="18" fill="#f1d3ae" />
-            <path d="M62 50c2-16 34-16 36 0-6-4-12-5-18-5s-12 1-18 5Z" fill="#4a3423" />
-            <path d="M48 150c4-42 16-58 32-64 16 6 28 22 32 64Z" fill="#9d7728" />
-            <path d="M80 92v46" stroke="#f5efe3" strokeWidth="3" />
-            <rect x="54" y="150" width="52" height="14" rx="3" fill="#c89b3c" />
-          </svg>
-          <p>St. Joseph, pray for us.</p>
-        </div>
+      <div className={styles.letterSheet}>
+        <p className={styles.sheetCross} aria-hidden="true">✝</p>
+        <p className={styles.sheetKicker}>{lang === "es" ? "Solemnidad · 1 de enero" : "Solemnity · 1 January"}</p>
+        <h3 className={styles.sheetTitle}>{lang === "es" ? "Santa María, Madre de Dios" : "Holy Mary, Mother of God"}</h3>
+        <p className={styles.sheetLine}>{lang === "es" ? "Madre de Jesucristo" : "Mother of Jesus Christ"}</p>
+        <p className={styles.sheetQuote}>
+          {lang === "es" ? "“He aquí la esclava del Señor.”" : "“Behold the handmaid of the Lord.”"}
+        </p>
+        <p className={styles.sheetCite}>{lang === "es" ? "Lucas 1:38" : "Luke 1:38"}</p>
+        <p className={styles.sheetPray}>{lang === "es" ? "Santa María, Madre de Dios, ruega por nosotros." : "Holy Mary, Mother of God, pray for us."}</p>
       </div>
     );
   }
 
   return (
-    <div className={styles.previewSheet}>
-      <p className={styles.sheetKicker}>Feast Day Worksheet</p>
-      <h3 className={styles.sheetTitle}>My Saint This Week</h3>
-      <div className={styles.workLines} aria-hidden="true">
-        <span>Saint’s name</span>
-        <i />
-        <span>Feast day</span>
-        <i />
-        <span>One virtue to practice</span>
-        <i />
-        <i />
-      </div>
+    <div className={styles.letterSheet}>
+      <p className={styles.sheetCross} aria-hidden="true">✝</p>
+      <p className={styles.sheetKicker}>{lang === "es" ? "Fiesta · 12 de diciembre" : "Feast day · 12 December"}</p>
+      <h3 className={styles.sheetTitle}>{lang === "es" ? "Nuestra Señora de Guadalupe" : "Our Lady of Guadalupe"}</h3>
+      <p className={styles.sheetLine}>{lang === "es" ? "Madre del Dios verdadero" : "Mother of the true God"}</p>
+      <p className={styles.sheetQuote}>
+        {lang === "es" ? "“¿Qué camino es este que tomas, hijo?”" : "“What road is this thou takest, son?”"}
+      </p>
+      <p className={styles.sheetCite}>{lang === "es" ? "San Juan Diego · 1531" : "Saint Juan Diego · 1531"}</p>
+      <p className={styles.sheetPray}>
+        {lang === "es" ? "Nuestra Señora de Guadalupe, ruega por nosotros." : "Our Lady of Guadalupe, pray for us."}
+      </p>
     </div>
   );
 }
@@ -293,10 +360,42 @@ function SocialIcon({ name }: { name: keyof typeof SOCIAL }) {
   );
 }
 
-export default function LandingPage() {
+function colorName(lang: Lang, color: WeekInTheChurch["seasonColor"] | WeekInTheChurch["todayColor"]) {
+  const t = LANDING_COPY[lang];
+  if (color === "purple") return t.colorPurple;
+  if (color === "green") return t.colorGreen;
+  if (color === "red") return t.colorRed;
+  if (color === "rose") return t.colorRose;
+  if (color === "gold") return t.colorGold;
+  return t.colorWhite;
+}
+
+export default function LandingPage({ week }: { week: WeekInTheChurch }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [printable, setPrintable] = useState<(typeof PRINTABLES)[number]["id"]>("pop-up");
-  const active = PRINTABLES.find((item) => item.id === printable) ?? PRINTABLES[1];
+  const [printable, setPrintable] = useState<(typeof PRINTABLES)[number]["id"]>("augustine");
+  const [lang, setLang] = useState<Lang>("en");
+  const t = LANDING_COPY[lang];
+  const active = PRINTABLES.find((item) => item.id === printable) ?? PRINTABLES[0];
+
+  useEffect(() => {
+    const stored = window.localStorage.getItem(LANG_KEY);
+    if (stored === "es" || stored === "en") setLang(stored);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  const colorClass = useMemo(() => {
+    const color = week.seasonColor === "white" ? "gold" : week.seasonColor;
+    return styles[`color_${color}`] ?? styles.color_gold;
+  }, [week.seasonColor]);
+
+  const chooseLang = (next: Lang) => {
+    setLang(next);
+    window.localStorage.setItem(LANG_KEY, next);
+    setMenuOpen(false);
+  };
 
   return (
     <div className={`${styles.page} ${serif.variable} ${sans.variable}`}>
@@ -307,21 +406,31 @@ export default function LandingPage() {
           </Link>
 
           <nav className={styles.nav} aria-label="Primary">
-            <Link href="/resources">Resources</Link>
-            <Link href="/catholic-saint-stories/saints">Saints</Link>
-            <Link href="/catholic-saint-stories/support">Support</Link>
-            <a href="#projects">About</a>
+            <Link href="/resources">{t.navResources}</Link>
+            <Link href={t.saintsHref}>{t.navSaints}</Link>
+            <Link href={t.supportHref}>{t.navSupport}</Link>
+            <a href="#projects">{t.navAbout}</a>
           </nav>
 
-          <Link href="/catholic-saint-stories/saints" className={styles.headerCta}>
-            Explore Saints <span aria-hidden="true">→</span>
+          <div className={styles.langSwitch} role="group" aria-label={t.langGroup}>
+            <button type="button" className={lang === "en" ? styles.langOn : styles.langBtn} aria-pressed={lang === "en"} onClick={() => chooseLang("en")}>
+              EN
+            </button>
+            <span aria-hidden="true">|</span>
+            <button type="button" className={lang === "es" ? styles.langOn : styles.langBtn} aria-pressed={lang === "es"} onClick={() => chooseLang("es")}>
+              ES
+            </button>
+          </div>
+
+          <Link href={t.saintsHref} className={styles.headerCta}>
+            {t.headerCta} <span aria-hidden="true">→</span>
           </Link>
 
           <button
             className={styles.burger}
             type="button"
             aria-expanded={menuOpen}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-label={menuOpen ? t.menuClose : t.menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
           >
             <span />
@@ -331,12 +440,12 @@ export default function LandingPage() {
 
         {menuOpen && (
           <div className={styles.sheet}>
-            <Link href="/resources" onClick={() => setMenuOpen(false)}>Resources</Link>
-            <Link href="/catholic-saint-stories/saints" onClick={() => setMenuOpen(false)}>Saints</Link>
-            <Link href="/catholic-saint-stories/support" onClick={() => setMenuOpen(false)}>Support</Link>
-            <a href="#projects" onClick={() => setMenuOpen(false)}>About</a>
-            <Link href="/catholic-saint-stories/saints" className={styles.headerCta} onClick={() => setMenuOpen(false)}>
-              Explore Saints →
+            <Link href="/resources" onClick={() => setMenuOpen(false)}>{t.navResources}</Link>
+            <Link href={t.saintsHref} onClick={() => setMenuOpen(false)}>{t.navSaints}</Link>
+            <Link href={t.supportHref} onClick={() => setMenuOpen(false)}>{t.navSupport}</Link>
+            <a href="#projects" onClick={() => setMenuOpen(false)}>{t.navAbout}</a>
+            <Link href={t.saintsHref} className={styles.headerCta} onClick={() => setMenuOpen(false)}>
+              {t.headerCta} →
             </Link>
           </div>
         )}
@@ -345,43 +454,57 @@ export default function LandingPage() {
       <main>
         <section className={styles.hero}>
           <div className={styles.heroCopy}>
-            <p className={styles.badge}>Catholic Religious Education</p>
+            <p className={styles.badge}>{t.heroKicker}</p>
             <h1>
-              Bring the Catholic faith to <em>life — in class and at home.</em>
+              {t.heroTitle} <em>{t.heroTitleEm}</em>
             </h1>
-            <p className={styles.lede}>
-              CatholicProjects is a free resource hub for catechists, parish religious-education programs, Catholic educators, and families — with worksheets, pop-ups, mini-books, and stand-up Saints ready to print and teach.
-            </p>
+            <p className={styles.lede}>{t.heroLede}</p>
             <div className={styles.heroActions}>
               <Link href="/resources" className={styles.primaryBtn}>
-                Explore Free Activities <span aria-hidden="true">→</span>
+                {t.heroPrimary} <span aria-hidden="true">→</span>
               </Link>
-              <Link href="/catholic-saint-stories/support" className={styles.secondaryBtn}>
-                Support the Mission
+              <Link href={t.supportHref} className={styles.secondaryBtn}>
+                {t.heroSecondary}
               </Link>
             </div>
             <ul className={styles.trust}>
-              <li>Free to access</li>
-              <li>Ready to print</li>
-              <li>Faithful Catholic content</li>
+              <li>{t.trustMass}</li>
+              <li>{t.trustCommunion}</li>
+              <li>{t.trustYear}</li>
             </ul>
           </div>
 
-          <aside className={styles.showcase} aria-label="Featured printables">
+          <aside className={styles.showcase} aria-label={t.tabsLabel}>
             <div className={styles.showcaseTop}>
-              <p>Featured Printables</p>
-              <span>{active.badge}</span>
+              <p>{t.showcaseKicker}</p>
+              <span>{t.showcasePrint}</span>
             </div>
             <div className={styles.showcaseStage}>
-              <PrintablePreview id={active.id} />
+              <PrintablePreview id={active.id} lang={lang} />
               <div className={styles.showcaseMeta}>
-                <p className={styles.showcaseKicker}>{active.kicker}</p>
-                <h2>{active.title}</h2>
-                <p>{active.copy}</p>
-                <Link href="/resources" className={styles.soonBtn}>Coming soon</Link>
+                <p className={styles.showcaseKicker}>{active.kicker[lang]}</p>
+                <h2>{active.title[lang]}</h2>
+                <p>{active.copy[lang]}</p>
+                <dl className={styles.specList}>
+                  <div>
+                    <dt>{t.grade}</dt>
+                    <dd>{active.grade}</dd>
+                  </div>
+                  <div>
+                    <dt>{t.time}</dt>
+                    <dd>{active.time[lang]}</dd>
+                  </div>
+                  <div>
+                    <dt>{t.citation}</dt>
+                    <dd>{active.citation[lang]}</dd>
+                  </div>
+                </dl>
+                <Link href={active.href[lang]} className={styles.primaryBtn}>
+                  {active.printable ? t.openPrintable : t.openPage}
+                </Link>
               </div>
             </div>
-            <div className={styles.tabs} role="tablist" aria-label="Printable types">
+            <div className={styles.tabs} role="tablist" aria-label={t.tabsLabel}>
               {PRINTABLES.map((item) => (
                 <button
                   key={item.id}
@@ -391,33 +514,94 @@ export default function LandingPage() {
                   className={item.id === printable ? styles.tabOn : styles.tab}
                   onClick={() => setPrintable(item.id)}
                 >
-                  {item.tab}
+                  {item.tab[lang]}
                 </button>
               ))}
             </div>
           </aside>
         </section>
 
+        <section className={styles.week} aria-labelledby="week-title">
+          <div className={styles.weekInner}>
+            <div className={styles.weekHead}>
+              <p className={styles.eyebrow} id="week-title">{t.weekKicker}</p>
+              <p className={styles.weekDate}>{formatLongDate(week.isoDate, lang)}</p>
+            </div>
+            <div className={styles.weekGrid}>
+              <div className={styles.weekSeason}>
+                <span className={`${styles.colorDot} ${colorClass}`} aria-hidden="true" />
+                <div>
+                  <p className={styles.weekLabel}>{t.weekSeason}</p>
+                  <strong>{SEASON_LABEL[lang][week.season]}</strong>
+                  <span>
+                    {week.seasonColor === "white"
+                      ? `${t.colorWhite} / ${t.colorGold}`
+                      : colorName(lang, week.seasonColor)}
+                    {week.todayColor !== week.seasonColor
+                      ? ` · ${t.weekToday}: ${colorName(lang, week.todayColor)}`
+                      : ""}
+                  </span>
+                </div>
+              </div>
+              <div>
+                <p className={styles.weekLabel}>{t.weekToday}</p>
+                <Link href={lang === "es" ? week.today.hrefEs : week.today.hrefEn}>
+                  <strong>{observanceLabel(lang, week.today.id)}</strong>
+                </Link>
+              </div>
+              <div>
+                <p className={styles.weekLabel}>{t.weekSunday}</p>
+                <Link href={lang === "es" ? week.sunday.hrefEs : week.sunday.hrefEn}>
+                  <strong>{observanceLabel(lang, week.sunday.id)}</strong>
+                </Link>
+                <span>{formatLongDate(week.sunday.isoDate, lang)}</span>
+              </div>
+              <div>
+                <p className={styles.weekLabel}>{t.weekComing}</p>
+                <ul className={styles.weekFeasts}>
+                  {week.upcoming.map((feast) => (
+                    <li key={`${feast.id}-${feast.isoDate}`}>
+                      <Link href={lang === "es" ? feast.hrefEs : feast.hrefEn}>
+                        {observanceLabel(lang, feast.id)}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div className={styles.weekLinks}>
+              <p className={styles.weekLabel}>{t.weekLinks}</p>
+              <div>
+                {week.links.map((link) => (
+                  <Link key={`${link.id}-${link.hrefEn}`} href={lang === "es" ? link.hrefEs : link.hrefEn}>
+                    {linkLabel(lang, link.id)}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className={styles.topics} id="topics">
           <div className={styles.sectionHead}>
             <div>
-              <p className={styles.eyebrow}>Browse by topic</p>
-              <h2>Something for every lesson and season</h2>
-              <p>Saints, sacraments, and the liturgical year — organized the way catechists plan.</p>
+              <p className={styles.eyebrow}>{t.topicsEyebrow}</p>
+              <h2>{t.topicsTitle}</h2>
+              <p>{t.topicsLede}</p>
             </div>
-            <Link href="/resources" className={styles.textLink}>View all topics →</Link>
+            <Link href="/resources" className={styles.textLink}>{t.topicsAll}</Link>
           </div>
           <ul className={styles.topicGrid}>
             {TOPICS.map((topic) => (
-              <li key={topic.name}>
-                <Link href={topic.href} className={styles.topicCard}>
+              <li key={topic.name.en}>
+                <Link href={topic.href[lang]} className={styles.topicCard}>
                   <span className={styles.topicArt} style={{ background: topic.tint }}>
                     <TopicIcon name={topic.icon} />
                   </span>
                   <span className={styles.topicBody}>
-                    <strong>{topic.name}</strong>
-                    <span>{topic.desc}</span>
-                    <em>Explore →</em>
+                    <strong>{topic.name[lang]}</strong>
+                    <span>{topic.desc[lang]}</span>
+                    <em>{t.explore}</em>
                   </span>
                 </Link>
               </li>
@@ -425,37 +609,35 @@ export default function LandingPage() {
           </ul>
         </section>
 
-        <section className={styles.steps} aria-label="How it works">
+        <section className={styles.steps} aria-label={lang === "es" ? "Cómo usarlo" : "How to use these pages"}>
           <article>
             <span>01</span>
-            <h3>Find</h3>
-            <p>Search by the topic, Bible story, Saint, feast day, sacrament, or prayer you’re teaching.</p>
+            <h3>{t.stepFind}</h3>
+            <p>{t.stepFindText}</p>
           </article>
           <article>
             <span>02</span>
-            <h3>Print</h3>
-            <p>Download a ready-to-print printable — no prep or design work needed.</p>
+            <h3>{t.stepPrint}</h3>
+            <p>{t.stepPrintText}</p>
           </article>
           <article>
             <span>03</span>
-            <h3>Teach</h3>
-            <p>Bring it straight into your parish program, classroom, or home.</p>
+            <h3>{t.stepTeach}</h3>
+            <p>{t.stepTeachText}</p>
           </article>
         </section>
 
         <aside className={styles.callout}>
-          <strong>Faithful content. Practical resources.</strong>
-          <p>Every resource starts from researched Catholic content, so catechists spend less time building materials from scratch and more time teaching the Faith.</p>
+          <strong>{t.calloutTitle}</strong>
+          <p>{t.calloutText}</p>
         </aside>
 
         <section className={styles.projects} id="projects">
-          <p className={styles.eyebrow}>What we’re building</p>
+          <p className={styles.eyebrow}>{t.projectsEyebrow}</p>
           <h2>
-            The projects we’re <em>working on.</em>
+            {t.projectsTitle} <em>{t.projectsTitleEm}</em>
           </h2>
-          <p className={styles.projectsLede}>
-            We’re focused on Catholic projects that serve real needs — supporting parishes with better religious education resources and using modern media to bring the stories of the saints to more people.
-          </p>
+          <p className={styles.projectsLede}>{t.projectsLede}</p>
 
           <div className={styles.projectGrid}>
             <article className={styles.projectCard}>
@@ -463,33 +645,33 @@ export default function LandingPage() {
                 <Image src={LOGO} alt="CatholicProjects.org" width={900} height={260} className={styles.projectLogo} />
               </div>
               <div className={styles.projectBody}>
-                <p className={styles.projectKicker}>Religious Education</p>
-                <h3>CatholicProjects.org</h3>
-                <p className={styles.projectTag}>Better Catholic resources. Accessible to every parish.</p>
-                <p>Free, high-quality worksheets, lessons, activities, and teaching resources built to support religious education in parishes around the world.</p>
-                <p className={styles.projectMeta}>Built for parishes · Always free</p>
+                <p className={styles.projectKicker}>{t.projectEduKicker}</p>
+                <h3>{t.projectEduTitle}</h3>
+                <p className={styles.projectTag}>{t.projectEduTag}</p>
+                <p>{t.projectEduBody}</p>
+                <p className={styles.projectMeta}>{t.projectEduMeta}</p>
                 <Link href="/resources" className={styles.primaryBtn}>
-                  Explore the hub <span aria-hidden="true">→</span>
+                  {t.projectEduCta} <span aria-hidden="true">→</span>
                 </Link>
-                <Link href="/resources" className={styles.learnMore}>Learn more →</Link>
+                <Link href="/resources" className={styles.learnMore}>{t.projectEduMore}</Link>
               </div>
             </article>
 
             <article className={`${styles.projectCard} ${styles.projectCardDark}`}>
               <div className={styles.projectVisualDark}>
                 <p className={styles.darkTitle}>Catholic Saint Stories</p>
-                <p className={styles.darkSub}>by CatholicProjects.org</p>
+                <p className={styles.darkSub}>CatholicProjects.org</p>
               </div>
               <div className={styles.projectBody}>
-                <p className={styles.projectKicker}>Catholic Evangelization</p>
-                <h3>CatholicSaintStories</h3>
+                <p className={styles.projectKicker}>{t.projectSaintKicker}</p>
+                <h3>{t.projectSaintTitle}</h3>
                 <p className={styles.handle}>@catholicsaintstories</p>
-                <p className={styles.projectTag}>Bringing the lives of the saints into the feeds people already use.</p>
-                <p>Short cinematic stories about the saints, their lives, their witness, and what they did for Christ — created to reach people across the platforms they use every day.</p>
-                <p className={styles.projectMeta}>Tier 1 &amp; Tier 2 Catholic sources · English + Español</p>
+                <p className={styles.projectTag}>{t.projectSaintTag}</p>
+                <p>{t.projectSaintBody}</p>
+                <p className={styles.projectMeta}>{t.projectSaintMeta}</p>
                 <div className={styles.darkActions}>
-                  <Link href="/catholic-saint-stories/saints" className={styles.primaryBtn}>
-                    Watch the stories <span aria-hidden="true">→</span>
+                  <Link href={t.saintsHref} className={styles.primaryBtn}>
+                    {t.projectSaintCta} <span aria-hidden="true">→</span>
                   </Link>
                   <div className={styles.socials}>
                     {(Object.keys(SOCIAL) as Array<keyof typeof SOCIAL>).map((key) => (
@@ -499,18 +681,18 @@ export default function LandingPage() {
                     ))}
                   </div>
                 </div>
-                <Link href="/catholic-saint-stories/support" className={styles.supportLink}>
-                  Support this work →
+                <Link href={t.supportHref} className={styles.supportLink}>
+                  {t.projectSaintSupport}
                 </Link>
               </div>
             </article>
           </div>
 
           <aside className={styles.serviceNote}>
-            <span aria-hidden="true">♡</span>
+            <span aria-hidden="true">✝</span>
             <div>
-              <strong>Built in service to Christ and His Church.</strong>
-              <p>Our hope is simple: build useful Catholic projects that help people take a step closer to Christ and the life of their local parish.</p>
+              <strong>{t.serviceTitle}</strong>
+              <p>{t.serviceText}</p>
             </div>
           </aside>
         </section>
@@ -520,26 +702,26 @@ export default function LandingPage() {
         <div className={styles.footerInner}>
           <div className={styles.footerBrand}>
             <Image src={LOGO} alt="CatholicProjects.org" width={900} height={260} className={styles.logo} />
-            <h2>Catholic projects built to help people grow closer to Christ.</h2>
-            <p>Free resources for parishes, Catholic education, and evangelization — created to support the life of the Church and the people serving it.</p>
-            <Link href="/resources" className={styles.textLink}>Explore CatholicProjects →</Link>
+            <h2>{t.footerTitle}</h2>
+            <p>{t.footerBody}</p>
+            <Link href="/resources" className={styles.textLink}>{t.footerExploreCta}</Link>
           </div>
 
           <div>
-            <p className={styles.footerLabel}>Explore</p>
-            <Link href="/resources">Religious Education</Link>
-            <Link href="/catholic-saint-stories/saints">Saints</Link>
-            <a href="#projects">About</a>
+            <p className={styles.footerLabel}>{t.footerExplore}</p>
+            <Link href="/resources">{t.footerEdu}</Link>
+            <Link href={t.saintsHref}>{t.footerSaints}</Link>
+            <a href="#projects">{t.footerAbout}</a>
           </div>
 
           <div>
-            <p className={styles.footerLabel}>Projects</p>
+            <p className={styles.footerLabel}>{t.footerProjects}</p>
             <Link href="/">CatholicProjects.org</Link>
-            <Link href="/catholic-saint-stories/saints">CatholicSaintStories</Link>
+            <Link href={t.saintsHref}>Catholic Saint Stories</Link>
           </div>
 
           <div>
-            <p className={styles.footerLabel}>Connect</p>
+            <p className={styles.footerLabel}>{t.footerConnect}</p>
             <div className={styles.footerSocials}>
               {(Object.keys(SOCIAL) as Array<keyof typeof SOCIAL>).map((key) => (
                 <a key={key} href={SOCIAL[key]} target="_blank" rel="noreferrer" aria-label={key}>
@@ -551,9 +733,14 @@ export default function LandingPage() {
           </div>
         </div>
 
+        <div className={styles.footerPrayer}>
+          <p className={styles.amdg}>A.M.D.G.</p>
+          <p>{t.footerHolySpirit}</p>
+        </div>
+
         <div className={styles.footerBase}>
-          <p>© {new Date().getFullYear()} CatholicProjects. All rights reserved.</p>
-          <p>CatholicProjects is an independent Catholic project and does not claim parish, diocesan, or ecclesial endorsement unless specifically stated.</p>
+          <p>© {new Date().getFullYear()} {t.footerCopy}</p>
+          <p>{t.footerNote}</p>
         </div>
       </footer>
     </div>
