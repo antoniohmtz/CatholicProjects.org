@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import SiteNav from "../components/SiteNav";
+import SiteFooter from "../components/SiteFooter";
 import ParishPrepCard from "../components/ParishPrepCard";
 import CategoryBanner from "../components/CategoryBanner";
 import styles from "./landing.module.css";
@@ -32,17 +33,15 @@ const sans = DM_Sans({
   variable: "--lp-sans",
 });
 
-const LOGO = "/brand/catholicprojects-logo.png";
 const CRUCIFIX = "/brand/catholicprojects-crucifix.png";
-const CONTACT = "team@catholicprojects.org";
 const LANG_KEY = "cp-lang";
 
-const SOCIAL = {
-  instagram: "https://instagram.com/catholicsaintstories",
-  facebook: "https://www.facebook.com/people/Catholicsaintstories/61592672761916/",
-  tiktok: "https://tiktok.com/@catholicsaintstories2",
-  youtube: "https://youtube.com/@catholicsaintstories2",
-};
+const SOCIAL = [
+  { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61592672761916" },
+  { name: "Instagram", href: "https://www.instagram.com/catholicsaintstories/" },
+  { name: "YouTube", href: "https://www.youtube.com/@catholicsaintstories2" },
+  { name: "TikTok", href: "https://www.tiktok.com/@catholicsaintstories2" },
+];
 
 const FEATURED_SAINTS = [
   "carlo-acutis",
@@ -210,39 +209,6 @@ function PrintablePreview({ id, lang }: { id: (typeof PRINTABLES)[number]["id"];
   );
 }
 
-function SocialIcon({ name }: { name: keyof typeof SOCIAL }) {
-  if (name === "instagram") {
-    return (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" strokeWidth="1.8" />
-        <circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" strokeWidth="1.8" />
-        <circle cx="16.4" cy="7.6" r="0.9" fill="currentColor" />
-      </svg>
-    );
-  }
-  if (name === "tiktok") {
-    return (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M14 4v9.2a3.8 3.8 0 1 1-3.2-3.75" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M14 7.2c1.3 1.6 3 2.5 5 2.6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (name === "youtube") {
-    return (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="3.5" y="7" width="17" height="10" rx="3" fill="none" stroke="currentColor" strokeWidth="1.8" />
-        <path d="m11 10 4 2-4 2Z" fill="currentColor" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6L16 12h-3V10c0-.6.4-1 1-1Z" fill="currentColor" />
-    </svg>
-  );
-}
-
 function dateBadge(isoDate: string, lang: Lang) {
   const date = new Date(`${isoDate}T12:00:00`);
   const month = date.toLocaleString(lang === "es" ? "es-US" : "en-US", { month: "short" }).replace(".", "").toUpperCase();
@@ -308,7 +274,7 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
               <p className={styles.lede}>{t.heroLede}</p>
               <div className={styles.heroActions}>
                 <Link href="/resources" className={styles.heroPrimary}>{t.browsePrintables}</Link>
-                <Link href={t.saintsHref} className={styles.heroSecondary}>{t.watchSaints}</Link>
+                <Link href={t.storiesHref} className={styles.heroSecondary}>{t.watchSaints}</Link>
               </div>
               <p className={styles.heroTrust}>{t.heroTrust}</p>
             </div>
@@ -359,28 +325,29 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
             </div>
           </div>
 
-          <div className={styles.direction}>
-            <h2 className={styles.directionKicker}>{t.directionKicker}</h2>
-            <div className={styles.directionGrid}>
-              <Link href="/resources" className={styles.directionCard}>
-                <span className={styles.directionBadge} aria-hidden="true">✠</span>
-                <strong>{t.dirCatechistTitle}</strong>
-                <span>{t.dirCatechistText}</span>
-                <em>{t.dirCatechistCta}</em>
-              </Link>
-              <Link href={t.familyHref} className={styles.directionCard}>
-                <span className={styles.directionBadge} aria-hidden="true">✠</span>
-                <strong>{t.dirFamilyTitle}</strong>
-                <span>{t.dirFamilyText}</span>
-                <em>{t.dirFamilyCta}</em>
-              </Link>
-              <Link href={t.supportHref} className={styles.directionCard}>
-                <span className={styles.directionBadge} aria-hidden="true">✠</span>
-                <strong>{t.dirSupportTitle}</strong>
-                <span>{t.dirSupportText}</span>
-                <em>{t.dirSupportCta}</em>
-              </Link>
-            </div>
+        </section>
+
+        <section className={styles.direction} id="audience" aria-labelledby="audience-title">
+          <h2 className={styles.directionKicker} id="audience-title">{t.directionKicker}</h2>
+          <div className={styles.directionGrid}>
+            <Link href="/resources" className={styles.directionCard}>
+              <span className={styles.directionBadge} aria-hidden="true">✠</span>
+              <strong>{t.dirCatechistTitle}</strong>
+              <span>{t.dirCatechistText}</span>
+              <em>{t.dirCatechistCta}</em>
+            </Link>
+            <Link href={t.familyHref} className={styles.directionCard}>
+              <span className={styles.directionBadge} aria-hidden="true">✠</span>
+              <strong>{t.dirFamilyTitle}</strong>
+              <span>{t.dirFamilyText}</span>
+              <em>{t.dirFamilyCta}</em>
+            </Link>
+            <Link href={t.supportHref} className={styles.directionCard}>
+              <span className={styles.directionBadge} aria-hidden="true">✠</span>
+              <strong>{t.dirSupportTitle}</strong>
+              <span>{t.dirSupportText}</span>
+              <em>{t.dirSupportCta}</em>
+            </Link>
           </div>
         </section>
 
@@ -516,6 +483,32 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
           </div>
         </section>
 
+        <section className={styles.stories} id="saint-stories" aria-labelledby="saint-stories-title">
+          <div className={styles.storiesInner}>
+            <aside className={styles.storiesBrandCard}>
+              <p className={styles.storiesBrandTitle}>Catholic Saint Stories</p>
+              <p className={styles.storiesBrandSub}>by CatholicProjects.org</p>
+            </aside>
+            <div className={styles.storiesCopy}>
+              <p className={styles.eyebrow}>{t.storiesEyebrow}</p>
+              <h2 id="saint-stories-title">{t.storiesTitle}</h2>
+              <p>{t.storiesBody}</p>
+              <div className={styles.storiesActions}>
+                <Link href={t.storiesHref} className={styles.storiesPrimary}>{t.storiesCta}</Link>
+                <Link href={t.supportHref} className={styles.storiesSecondary}>{t.storiesSupport}</Link>
+              </div>
+              <nav className={styles.storiesLinks} aria-label={t.storiesEyebrow}>
+                {SOCIAL.map((item, index) => (
+                  <span key={item.name}>
+                    {index > 0 ? <span aria-hidden="true"> · </span> : null}
+                    <a href={item.href} target="_blank" rel="noreferrer">{item.name}</a>
+                  </span>
+                ))}
+              </nav>
+            </div>
+          </div>
+        </section>
+
         <section className={styles.gallery} id="saints">
           <div className={styles.galleryInner}>
             <div className={styles.sectionHead}>
@@ -523,7 +516,7 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
                 <p className={styles.eyebrow}>{t.saintsEyebrow}</p>
                 <h2>{t.saintsTitle}</h2>
               </div>
-              <Link href={t.saintsHref} className={styles.textLink}>{t.saintsAll}</Link>
+              <Link href={t.storiesHref} className={styles.textLink}>{t.saintsAll}</Link>
             </div>
             <ul className={styles.saintGrid}>
               {featured.map((saint) => {
@@ -545,55 +538,6 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
                 );
               })}
             </ul>
-            <div className={styles.gallerySocial}>
-              <p>{t.saintsFollow}</p>
-              <div className={styles.socials}>
-                {(Object.keys(SOCIAL) as Array<keyof typeof SOCIAL>).map((key) => (
-                  <a key={key} href={SOCIAL[key]} target="_blank" rel="noreferrer" aria-label={key}>
-                    <SocialIcon name={key} />
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className={styles.projects} id="projects">
-          <div className={styles.projectsInner}>
-            <p className={styles.eyebrow}>{t.projectsEyebrow}</p>
-            <h2>{t.projectsTitle}</h2>
-            <div className={styles.projectGrid}>
-              <article className={styles.projectCard}>
-                <div className={styles.plaqueArt}>
-                  <div className={styles.plaqueLockup}>
-                    <Image src={CRUCIFIX} alt="" width={160} height={160} className={styles.plaqueCross} />
-                    <p className={styles.plaqueWord}>CatholicProjects<span>.org</span></p>
-                  </div>
-                </div>
-                <p className={styles.projectKicker}>{t.projectEduKicker}</p>
-                <h3>{t.projectEduTitle}</h3>
-                <p>{t.projectEduBody}</p>
-                <Link href="/resources" className={styles.goldBtn}>{t.projectEduCta}</Link>
-              </article>
-              <article className={styles.projectCard}>
-                <div className={styles.plaqueArt}>
-                  <Image
-                    src="/editorial/two-works-saint-stories.jpg"
-                    alt={lang === "es" ? "San Domingo Savio en oración ante el altar" : "Saint Dominic Savio praying before the altar"}
-                    width={1200}
-                    height={749}
-                    sizes="(max-width: 980px) 100vw, 560px"
-                    className={styles.plaqueImage}
-                  />
-                </div>
-                <p className={styles.plaqueCaption}>Catholic Saint Stories</p>
-                <p className={styles.projectKicker}>{t.projectSaintKicker}</p>
-                <h3>{t.projectSaintTitle}</h3>
-                <p className={styles.handle}>@catholicsaintstories</p>
-                <p>{t.projectSaintBody}</p>
-                <Link href={t.saintsHref} className={styles.goldBtn}>{t.projectSaintCta}</Link>
-              </article>
-            </div>
           </div>
         </section>
 
@@ -635,54 +579,7 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
         <ParishPrepCard variant="band" />
       </main>
 
-      <footer className={styles.footer}>
-        <div className={styles.footerInner}>
-          <div className={styles.footerBrand}>
-            <Image src={LOGO} alt="CatholicProjects.org" width={900} height={260} className={styles.footerLogo} />
-            <h2>{t.footerTitle}</h2>
-            <p>{t.footerBody}</p>
-          </div>
-          <div>
-            <p className={styles.footerLabel}>{t.footerExplore}</p>
-            <Link href="/resources">{t.footerEdu}</Link>
-            <Link href="/resources?category=the-mass">{t.footerMass}</Link>
-            <Link href="/resources?category=sacraments">{t.footerSacraments}</Link>
-            <Link href="/resources?category=liturgical-seasons">{t.footerYear}</Link>
-            <Link href="/resources/st-augustine-mini-stand-up-saint">{t.footerAugustine}</Link>
-            <Link href="/resources?grade=k2">{t.footerGradeK2}</Link>
-            <Link href="/resources?grade=g35">{t.footerGrade35}</Link>
-            <Link href="/resources?grade=g68">{t.footerGrade68}</Link>
-            <Link href="/catholic-saint-stories/saints">{t.footerSaints}</Link>
-            <Link href="/catholic-saint-stories/santos">{t.footerSantos}</Link>
-            <a href="#mission">{t.footerAbout}</a>
-          </div>
-          <div>
-            <p className={styles.footerLabel}>{t.footerProjects}</p>
-            <Link href="/">CatholicProjects.org</Link>
-            <Link href={t.saintsHref}>Catholic Saint Stories</Link>
-            <Link href="/catholic-saint-stories/support">{t.patronCta}</Link>
-          </div>
-          <div>
-            <p className={styles.footerLabel}>{t.footerConnect}</p>
-            <div className={styles.footerSocials}>
-              {(Object.keys(SOCIAL) as Array<keyof typeof SOCIAL>).map((key) => (
-                <a key={key} href={SOCIAL[key]} target="_blank" rel="noreferrer" aria-label={key}>
-                  <SocialIcon name={key} />
-                </a>
-              ))}
-            </div>
-            <a href={`mailto:${CONTACT}`}>{CONTACT}</a>
-          </div>
-        </div>
-        <div className={styles.footerPrayer}>
-          <p className={styles.amdg}>A.M.D.G.</p>
-          <p>{t.footerHolySpirit}</p>
-        </div>
-        <div className={styles.footerBase}>
-          <p>© {new Date().getFullYear()} {t.footerCopy}</p>
-          <p>{t.footerNote}</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

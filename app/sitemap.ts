@@ -53,6 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: `${SITE}${PATHS.en}`, lastModified, changeFrequency: "weekly", priority: 0.9, alternates: { languages: supportLanguages } },
     { url: `${SITE}${PATHS.es}`, lastModified, changeFrequency: "weekly", priority: 0.9, alternates: { languages: supportLanguages } },
+    { url: `${SITE}/catholic-saint-stories`, lastModified, changeFrequency: "weekly", priority: 0.8, alternates: { languages: indexLanguages } },
     { url: `${SITE}${SAINT_PATHS.en}`, lastModified, changeFrequency: "weekly", priority: 0.8, alternates: { languages: indexLanguages } },
     { url: `${SITE}${SAINT_PATHS.es}`, lastModified, changeFrequency: "weekly", priority: 0.8, alternates: { languages: indexLanguages } },
     ...SAINTS.flatMap((saint) => {

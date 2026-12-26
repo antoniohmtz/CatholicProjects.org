@@ -13,9 +13,7 @@
   --gold-line: rgba(182, 141, 62, 0.55);
   min-height: 100svh;
   overflow-x: clip;
-  background:
-    radial-gradient(rgba(90, 70, 40, 0.035) 0.6px, transparent 0.7px) 0 0 / 3px 3px,
-    var(--vellum);
+  background: #ffffff;
   color: var(--ink);
   font-family: var(--lp-sans), "DM Sans", system-ui, sans-serif;
 }
@@ -29,16 +27,15 @@
 .page img { max-width: 100%; }
 
 .hero {
-  background:
-    linear-gradient(180deg, #faf8f4 0%, #f4efe7 100%);
+  background: #ffffff;
   color: #1a1410;
-  border-bottom: 1px solid #e6e0d4;
+  border-bottom: 1px solid #e8e2d8;
 }
 
 .heroInner {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 36px 28px 20px;
+  padding: 56px 28px 28px;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
   gap: 48px;
@@ -356,27 +353,31 @@
 }
 
 .direction {
-  border-top: 1px solid #e6e0d4;
-  background: #faf8f4;
+  border-top: 1px solid #e8e2d8;
+  border-bottom: 1px solid #e8e2d8;
+  background: #faf8f5;
+  scroll-margin-top: 96px;
 }
 
 .directionKicker {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 18px 28px 0;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  padding: 72px 28px 0;
+  color: #6e1926;
+  font-family: var(--lp-serif), Georgia, serif;
+  font-size: clamp(2rem, 3.4vw, 2.7rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-transform: none;
 }
 
 .directionGrid {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 14px 28px 28px;
+  padding: 28px 28px 72px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 18px;
 }
 
 .directionCard {
@@ -430,8 +431,8 @@
 
 .week {
   position: relative;
-  background: linear-gradient(180deg, #f4efe7 0%, #efe8dc 100%);
-  border-bottom: 1px solid var(--gold-line);
+  background: #ffffff;
+  border-bottom: 1px solid #e8e2d8;
   scroll-margin-top: 96px;
 }
 
@@ -446,7 +447,7 @@
 .weekInner {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 32px 28px 30px 36px;
+  padding: 72px 28px 68px 36px;
 }
 
 .weekHead {
@@ -579,11 +580,11 @@
   font-size: 13px;
 }
 
-.categories { background: #ffffff; scroll-margin-top: 96px; border-bottom: 1px solid #e6e0d4; }
+.categories { background: #faf8f5; scroll-margin-top: 96px; border-bottom: 1px solid #e8e2d8; }
 .categoriesInner {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 56px 28px 52px;
+  padding: 80px 28px 76px;
 }
 .categoryGrid {
   margin: 0;
@@ -654,14 +655,14 @@
   transform: translateY(-2px);
 }
 
-.library { background: var(--vellum); scroll-margin-top: 96px; }
-.gallery { background: var(--parchment); scroll-margin-top: 96px; }
+.library { background: #ffffff; scroll-margin-top: 96px; border-bottom: 1px solid #e8e2d8; }
+.gallery { background: #faf8f5; scroll-margin-top: 96px; border-bottom: 1px solid #e8e2d8; }
 
 .libraryInner,
 .galleryInner {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 72px 28px 68px;
+  padding: 80px 28px 76px;
 }
 
 .sectionHead {
@@ -792,6 +793,130 @@
   letter-spacing: 0.04em;
 }
 
+.stories {
+  background: #ffffff;
+  color: var(--ink);
+  scroll-margin-top: 96px;
+  border-bottom: 1px solid #e8e2d8;
+}
+
+.storiesInner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 88px 28px 84px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.storiesBrandCard {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: 280px;
+  padding: 48px 32px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(200, 155, 60, 0.28), rgba(200, 155, 60, 0.08) 38%, transparent 68%),
+    #0b0907;
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 164, 92, 0.12),
+    0 24px 48px -28px rgba(11, 9, 7, 0.55);
+  text-align: center;
+}
+
+.storiesBrandTitle {
+  margin: 0;
+  color: #f4ecdd;
+  font-family: var(--lp-serif), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2rem, 3.2vw, 2.55rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.storiesBrandSub {
+  margin: 18px 0 0;
+  color: #c89b3c;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.storiesLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-top: 18px;
+  color: #5f5348;
+  font-size: 0.92rem;
+}
+
+.page .storiesLinks a {
+  color: #5f5348;
+}
+
+.page .storiesLinks a:hover {
+  color: #6e1926;
+}
+
+.storiesCopy .eyebrow {
+  margin: 0;
+  color: #6e1926;
+}
+
+.storiesCopy h2 {
+  margin: 10px 0 16px;
+  color: var(--charcoal);
+  font-family: var(--lp-serif), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2rem, 3.4vw, 2.85rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.storiesCopy > p {
+  margin: 0;
+  max-width: 36rem;
+  color: var(--sub);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.storiesActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  align-items: center;
+  margin-top: 28px;
+}
+
+.page a.storiesPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid #6e1926;
+  background: #6e1926;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.page a.storiesPrimary:hover { background: #5a1420; }
+
+.page a.storiesSecondary {
+  color: #6e1926;
+  font-weight: 700;
+}
+
+.page a.storiesSecondary:hover { text-decoration: underline; text-underline-offset: 3px; }
+
 .projects {
   background: #faf8f4;
   color: var(--ink);
@@ -914,7 +1039,7 @@
 }
 
 .mission {
-  background: linear-gradient(180deg, #faf8f4 0%, #f4efe7 100%);
+  background: #ffffff;
   scroll-margin-top: 96px;
 }
 
@@ -1064,6 +1189,7 @@
 @media (max-width: 980px) {
   .heroInner,
   .projectGrid,
+  .storiesInner,
   .footerInner,
   .weekGrid,
   .missionInner,
@@ -1080,11 +1206,16 @@
   .hero h1 { font-size: clamp(1.85rem, 7.4vw, 2.2rem); }
   .hero h1 span { white-space: normal; }
   .libraryGrid, .saintGrid, .categoryGrid { grid-template-columns: 1fr; }
-  .libraryInner, .galleryInner, .projectsInner, .missionInner, .weekInner, .footerInner, .footerPrayer, .footerBase, .directionGrid, .directionKicker, .utilityStrip, .heroInner, .categoriesInner {
+  .libraryInner, .galleryInner, .projectsInner, .storiesInner, .missionInner, .weekInner, .footerInner, .footerPrayer, .footerBase, .directionGrid, .directionKicker, .utilityStrip, .heroInner, .categoriesInner {
     padding-left: 18px;
     padding-right: 18px;
   }
-  .goldBtn, .heroPrimary, .heroSecondary { width: 100%; }
+  .directionKicker { padding-top: 48px; }
+  .directionGrid { padding-bottom: 48px; }
+  .storiesInner { padding-top: 48px; padding-bottom: 48px; gap: 22px; }
+  .storiesBrandCard { min-height: 220px; padding: 40px 22px; }
+  .storiesCopy h2 { font-size: 1.85rem; }
+  .goldBtn, .heroPrimary, .heroSecondary, .storiesPrimary { width: 100%; }
   .projectCard .goldBtn {
     width: calc(100% - 44px);
     max-width: calc(100% - 44px);

@@ -18,10 +18,10 @@ export const LOGO = `${SITE}/brand/catholicprojects-logo.png`;
 export const CONTACT = "team@catholicprojects.org";
 
 export const SOCIAL = {
-  instagram: "https://instagram.com/catholicsaintstories",
-  facebook: "https://www.facebook.com/people/Catholicsaintstories/61592672761916/",
-  tiktok: "https://tiktok.com/@catholicsaintstories2",
-  youtube: "https://youtube.com/@catholicsaintstories2",
+  instagram: "https://www.instagram.com/catholicsaintstories/",
+  facebook: "https://www.facebook.com/profile.php?id=61592672761916",
+  tiktok: "https://www.tiktok.com/@catholicsaintstories2",
+  youtube: "https://www.youtube.com/@catholicsaintstories2",
 };
 
 export const FAQ = {
