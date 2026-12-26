@@ -163,7 +163,6 @@ const COPY = {
     cpLink: "Open the free worksheet library",
     tools: [
       ["Free Catholic worksheets", "Fresh, free pages across subjects for catechists, parish leaders, and families.", "/resources"],
-      ["First Communion class party", "A simple signup so families can see what is still needed for the class party.", "/first-communion-party"],
     ],
     supportEyebrow: "Support this work", supportH2: "Keep the stories free",
     supportLede: "Your gift keeps free bilingual saint films reaching young people on social media, and it keeps fresh, free resources available across subjects for catechists and parish leaders.",
@@ -173,7 +172,7 @@ const COPY = {
     featured: "Recommended", perMo: "/mo", support: "Support",
     noPerks: "Support is a voluntary gift to the creator of this work. It earns our deep gratitude and our prayers — but no rewards, ownership, or exclusive access. The films remain free, for everyone, always. A Mass is offered each month for all who support this work.",
     recurringNote: "Monthly tiers renew each month until you cancel — cancel anytime in one click. One-time gifts are charged once.",
-    giveOnce: "Give once", paypal: "PayPal", ask: "Questions? Write to us",
+    giveOnce: "Give once", ask: "Questions? Write to us",
     fineH: "Transparency about your gift",
     fine: "CatholicProjects is not a tax-exempt charitable organization, and contributions are not tax-deductible. Your support is voluntary creator support — received as ordinary income, reported properly, and spent on the work described above. No contribution funds a specific film, and no outcome is promised beyond this: more stories of the saints, made well, released free.",
     notDeductible: "not tax-deductible",
@@ -260,7 +259,6 @@ const COPY = {
     cpLink: "Abrir la biblioteca de fichas gratuitas",
     tools: [
       ["Fichas católicas gratuitas", "Páginas frescas y gratuitas de muchos temas para catequistas, líderes parroquiales y familias.", "/resources"],
-      ["Fiesta de Primera Comunión", "Una inscripción sencilla para que las familias vean lo que aún hace falta.", "/first-communion-party"],
     ],
     supportEyebrow: "Apoya este trabajo", supportH2: "Que las historias sigan gratis",
     supportLede: "Tu aporte mantiene las películas bilingües y gratuitas de los santos llegando a los jóvenes en redes sociales, y conserva recursos frescos y gratuitos de muchos temas para catequistas y líderes parroquiales.",
@@ -270,7 +268,7 @@ const COPY = {
     featured: "Recomendado", perMo: "/mes", support: "Apoyar",
     noPerks: "El apoyo es un regalo voluntario al creador de esta obra. Recibe nuestra profunda gratitud y nuestras oraciones — pero no recompensas, propiedad ni acceso exclusivo. Las películas siguen siendo gratis, para todos, siempre. Cada mes se ofrece una Misa por todos los que apoyan esta obra.",
     recurringNote: "Los niveles mensuales se renuevan cada mes hasta que canceles — cancela cuando quieras con un clic. Las donaciones únicas se cobran una sola vez.",
-    giveOnce: "Donar una vez", paypal: "PayPal", ask: "¿Preguntas? Escríbenos",
+    giveOnce: "Donar una vez", ask: "¿Preguntas? Escríbenos",
     fineH: "Transparencia sobre tu aporte",
     fine: "CatholicProjects no es una organización benéfica exenta de impuestos, y los aportes no son deducibles de impuestos. Tu apoyo es apoyo voluntario a un creador — se recibe como ingreso ordinario, se declara correctamente y se destina al trabajo descrito arriba. Ningún aporte financia una película específica, y no se promete otro resultado que este: más historias de los santos, bien hechas, publicadas gratis.",
     notDeductible: "no son deducibles de impuestos",
