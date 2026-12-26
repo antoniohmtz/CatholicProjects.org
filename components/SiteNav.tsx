@@ -16,22 +16,52 @@ import type { ReactNode } from "react";
    2. On the library page itself: pass onHome / onSearch / onJump
       and the same items become in-page smooth-scrolls instead.
 
-   To add or rename a link, edit NAV_ITEMS below. Nothing else
-   needs to change.
+   Pass variant="site" on the public homepage for parish, saint,
+   and support links with the EN | ES toggle.
 ------------------------------------------------------------ */
 
 const LOGO_SRC = "/brand/catholicprojects-logo.png";
 const HOME_URL = "/";
 const LIBRARY_URL = "/resources";
+const LANG_KEY = "cp-lang";
+
+type Lang = "en" | "es";
 
 /** id = the section id on the library home page (used for /#id and scroll-spy) */
 export const NAV_ITEMS = [
-  { id: "topics", label: "Topics" },
-  { id: "finder", label: "Grades" },
-  { id: "how", label: "How it works" },
+  { id: "topics", label: { en: "Topics", es: "Temas" } },
+  { id: "finder", label: { en: "Grades", es: "Grados" } },
+  { id: "how", label: { en: "How it works", es: "Cómo funciona" } },
 ] as const;
 
-const CTA = { id: "ask", label: "Request a worksheet" };
+const CTA = { id: "ask", label: { en: "Request a worksheet", es: "Pedir una hoja" } };
+
+const SITE_LINKS = {
+  en: {
+    resources: "Resources",
+    saints: "Saints",
+    support: "Support",
+    about: "About",
+    saintsHref: "/catholic-saint-stories/saints",
+    supportHref: "/catholic-saint-stories/support",
+    cta: "Open printables",
+    search: "Search",
+    searchTopics: "Search topics",
+    aboutHref: "/#mission",
+  },
+  es: {
+    resources: "Recursos",
+    saints: "Santos",
+    support: "Apoyar",
+    about: "Acerca de",
+    saintsHref: "/catholic-saint-stories/santos",
+    supportHref: "/catholic-saint-stories/apoyo",
+    cta: "Abrir las hojas",
+    search: "Buscar",
+    searchTopics: "Buscar temas",
+    aboutHref: "/#mission",
+  },
+} as const;
 
 type SiteNavProps = {
   /** Called when the logo is clicked. If omitted, the logo links to "/". */
@@ -40,6 +70,8 @@ type SiteNavProps = {
   onSearch?: () => void;
   /** Called with a section id. If omitted, items link to "/resources#id". */
   onJump?: (id: string) => void;
+  /** "library" keeps in-page resource tools. "site" is the public homepage bar. */
+  variant?: "library" | "site";
 };
 
 const Icon = ({ children, className }: { children: ReactNode; className?: string }) => (
@@ -55,10 +87,25 @@ const I = {
   mail: (<><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="m4 7 8 6 8-6" /></>),
 };
 
-export default function SiteNav({ onHome, onSearch, onJump }: SiteNavProps) {
+export default function SiteNav({ onHome, onSearch, onJump, variant = "library" }: SiteNavProps) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [current, setCurrent] = useState<string | null>(null);
+  const [lang, setLang] = useState<Lang>("en");
+  const t = SITE_LINKS[lang];
+  const isSite = variant === "site";
+
+  useEffect(() => {
+    const stored = window.localStorage.getItem(LANG_KEY);
+    if (stored === "es" || stored === "en") setLang(stored);
+
+    const onLang = (event: Event) => {
+      const next = (event as CustomEvent<Lang>).detail;
+      if (next === "es" || next === "en") setLang(next);
+    };
+    window.addEventListener("cp-lang", onLang);
+    return () => window.removeEventListener("cp-lang", onLang);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 6);
@@ -67,8 +114,8 @@ export default function SiteNav({ onHome, onSearch, onJump }: SiteNavProps) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  /* Highlight the section in view (only where those sections exist) */
   useEffect(() => {
+    if (isSite) return;
     const ids = NAV_ITEMS.map((n) => n.id);
     const seen: Record<string, number> = {};
     const io = new IntersectionObserver(
@@ -81,11 +128,18 @@ export default function SiteNav({ onHome, onSearch, onJump }: SiteNavProps) {
     );
     ids.forEach((i) => { const el = document.getElementById(i); if (el) io.observe(el); });
     return () => io.disconnect();
-  }, []);
+  }, [isSite]);
 
   const close = () => setOpen(false);
 
-  /* One item, rendered as a button (in-page) or a link (cross-page) */
+  const chooseLang = (next: Lang) => {
+    setLang(next);
+    window.localStorage.setItem(LANG_KEY, next);
+    window.dispatchEvent(new CustomEvent("cp-lang", { detail: next }));
+    document.documentElement.lang = next;
+    close();
+  };
+
   const Item = ({ id, className, children }: { id: string; className: string; children: ReactNode }) =>
     onJump ? (
       <button className={className} onClick={() => { close(); onJump(id); }}>{children}</button>
@@ -102,116 +156,180 @@ export default function SiteNav({ onHome, onSearch, onJump }: SiteNavProps) {
       <style>{CSS}</style>
 
       <div className="cpn-bar">
-        <Link className="cpn-brand" href={HOME_URL} onClick={close} aria-label="CatholicProjects.org home">{logo}</Link>
+        {onHome ? (
+          <button className="cpn-brand" type="button" onClick={() => { close(); onHome(); }} aria-label="CatholicProjects.org home">{logo}</button>
+        ) : (
+          <Link className="cpn-brand" href={HOME_URL} onClick={close} aria-label="CatholicProjects.org home">{logo}</Link>
+        )}
 
-        <nav className="cpn-nav" aria-label="Primary">
-          {NAV_ITEMS.map((n) => (
-            <Item key={n.id} id={n.id} className={current === n.id ? "cpn-link cpn-linkOn" : "cpn-link"}>{n.label}</Item>
-          ))}
-          <Link className="cpn-link" href="/#projects">About us</Link>
-        </nav>
+        {isSite ? (
+          <nav className="cpn-nav" aria-label="Primary">
+            <Link className="cpn-link" href={LIBRARY_URL}>{t.resources}</Link>
+            <Link className="cpn-link" href={t.saintsHref}>{t.saints}</Link>
+            <Link className="cpn-link" href={t.supportHref}>{t.support}</Link>
+            <Link className="cpn-link" href={t.aboutHref}>{t.about}</Link>
+          </nav>
+        ) : (
+          <nav className="cpn-nav" aria-label="Primary">
+            {NAV_ITEMS.map((n) => (
+              <Item key={n.id} id={n.id} className={current === n.id ? "cpn-link cpn-linkOn" : "cpn-link"}>{n.label[lang]}</Item>
+            ))}
+            <Link className="cpn-link" href={t.aboutHref}>{t.about}</Link>
+          </nav>
+        )}
 
         <div className="cpn-actions">
-          {onSearch ? (
-            <button className="cpn-search" onClick={() => { close(); onSearch(); }} aria-label="Search topics">
-              <Icon className="cpn-searchIcon">{I.search}</Icon><span>Search</span><kbd>/</kbd>
+          <div className="cpn-lang" role="group" aria-label={lang === "es" ? "Idioma" : "Language"}>
+            <button type="button" className={lang === "en" ? "cpn-langOn" : "cpn-langBtn"} aria-pressed={lang === "en"} onClick={() => chooseLang("en")}>EN</button>
+            <span aria-hidden="true">|</span>
+            <button type="button" className={lang === "es" ? "cpn-langOn" : "cpn-langBtn"} aria-pressed={lang === "es"} onClick={() => chooseLang("es")}>ES</button>
+          </div>
+
+          {!isSite && (onSearch ? (
+            <button className="cpn-search" onClick={() => { close(); onSearch(); }} aria-label={t.searchTopics}>
+              <Icon className="cpn-searchIcon">{I.search}</Icon><span>{t.search}</span>
             </button>
           ) : (
-            <Link className="cpn-search" href={`${LIBRARY_URL}#finder`} aria-label="Search topics">
-              <Icon className="cpn-searchIcon">{I.search}</Icon><span>Search</span><kbd>/</kbd>
+            <Link className="cpn-search" href={`${LIBRARY_URL}#finder`} aria-label={t.searchTopics}>
+              <Icon className="cpn-searchIcon">{I.search}</Icon><span>{t.search}</span>
             </Link>
+          ))}
+
+          {isSite ? (
+            <Link className="cpn-cta" href={LIBRARY_URL}>{t.cta}</Link>
+          ) : (
+            <Item id={CTA.id} className="cpn-cta"><Icon>{I.mail}</Icon>{CTA.label[lang]}</Item>
           )}
 
-          <Item id={CTA.id} className="cpn-cta"><Icon>{I.mail}</Icon>{CTA.label}</Item>
-
-          <button className="cpn-burger" onClick={() => setOpen((v) => !v)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
+          <button className="cpn-burger" onClick={() => setOpen((v) => !v)} aria-label={open ? (lang === "es" ? "Cerrar menú" : "Close menu") : (lang === "es" ? "Abrir menú" : "Open menu")} aria-expanded={open}>
             <Icon>{open ? I.close : I.menu}</Icon>
           </button>
         </div>
 
         {open && (
           <div className="cpn-sheet">
-            {onSearch ? (
-              <button className="cpn-sheetRow" onClick={() => { close(); onSearch(); }}><Icon>{I.search}</Icon>Search topics</button>
+            {isSite ? (
+              <>
+                <Link className="cpn-sheetRow" href={LIBRARY_URL} onClick={close}>{t.resources}</Link>
+                <Link className="cpn-sheetRow" href={t.saintsHref} onClick={close}>{t.saints}</Link>
+                <Link className="cpn-sheetRow" href={t.supportHref} onClick={close}>{t.support}</Link>
+                <Link className="cpn-sheetRow" href={t.aboutHref} onClick={close}>{t.about}</Link>
+                <Link className="cpn-sheetCta" href={LIBRARY_URL} onClick={close}>{t.cta}</Link>
+              </>
             ) : (
-              <Link className="cpn-sheetRow" href={`${LIBRARY_URL}#finder`} onClick={close}><Icon>{I.search}</Icon>Search topics</Link>
+              <>
+                {onSearch ? (
+                  <button className="cpn-sheetRow" onClick={() => { close(); onSearch(); }}><Icon>{I.search}</Icon>{t.searchTopics}</button>
+                ) : (
+                  <Link className="cpn-sheetRow" href={`${LIBRARY_URL}#finder`} onClick={close}><Icon>{I.search}</Icon>{t.searchTopics}</Link>
+                )}
+                {NAV_ITEMS.map((n) => (
+                  <Item key={n.id} id={n.id} className="cpn-sheetRow">{n.label[lang]}</Item>
+                ))}
+                <Link className="cpn-sheetRow" href={t.aboutHref} onClick={close}>{t.about}</Link>
+                <Item id={CTA.id} className="cpn-sheetCta">{CTA.label[lang]}</Item>
+              </>
             )}
-            {NAV_ITEMS.map((n) => (
-              <Item key={n.id} id={n.id} className="cpn-sheetRow">{n.label}</Item>
-            ))}
-            <Link className="cpn-sheetRow" href="/#projects" onClick={close}>About us</Link>
-            <Item id={CTA.id} className="cpn-sheetCta">{CTA.label}</Item>
           </div>
         )}
       </div>
+      <div className="cpn-rule" aria-hidden="true" />
     </header>
   );
 }
 
-/* -----------------------------------------------------------
-   Styles — all scoped to .cpn
------------------------------------------------------------- */
-
 const CSS = `
 .cpn{
-  --n-gold:#C8943A;--n-gold-dark:#A87425;--n-espresso:#4A2B16;--n-cream:#FAF7F0;
-  position:sticky;top:0;z-index:50;padding:12px 16px 0;pointer-events:none;
-  font-family:var(--cp-ui),Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --n-gold:#B68D3E;--n-gold-bright:#C9A24B;--n-crimson:#6E1D1D;--n-charcoal:#1A1410;--n-vellum:#F6F0E4;--n-ink:#2A241C;
+  position:sticky;top:0;z-index:50;
+  font-family:Georgia,"Times New Roman",serif;
+  background:var(--n-vellum);
 }
 .cpn,.cpn *,.cpn *::before,.cpn *::after{box-sizing:border-box;}
 .cpn :where(button){font-family:inherit;color:inherit;}
-.cpn :where(a){color:inherit;}
-.cpn a:focus-visible,.cpn button:focus-visible{outline:2px solid var(--n-gold-dark);outline-offset:3px;}
+.cpn :where(a){color:inherit;text-decoration:none;}
+.cpn a:focus-visible,.cpn button:focus-visible{outline:2px solid var(--n-gold);outline-offset:3px;}
 
-.cpn-bar{pointer-events:auto;position:relative;max-width:1240px;height:88px;margin:0 auto;padding:0 14px 0 26px;display:flex;align-items:center;gap:20px;border:1px solid rgba(74,43,22,.09);border-radius:26px;background:rgba(255,253,249,.84);-webkit-backdrop-filter:saturate(1.4) blur(18px);backdrop-filter:saturate(1.4) blur(18px);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 30px -18px rgba(74,43,22,.28);transition:box-shadow 200ms ease,background 200ms ease;}
-.cpn-bar::after{content:"";position:absolute;left:34px;right:34px;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(200,148,58,.55),transparent);opacity:.7;pointer-events:none;}
-.cpn-on .cpn-bar{background:rgba(255,253,249,.95);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 18px 40px -20px rgba(74,43,22,.4);}
+.cpn-bar{
+  position:relative;max-width:1240px;min-height:84px;margin:0 auto;padding:10px 28px;
+  display:flex;align-items:center;gap:22px;
+  background:var(--n-vellum);
+}
+.cpn-on .cpn-bar{background:#F3EBDD;}
+.cpn-rule{
+  height:5px;
+  background:
+    linear-gradient(var(--n-gold-bright),var(--n-gold-bright)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(var(--n-gold),var(--n-gold)) 0 4px / 100% 1px no-repeat;
+}
 
-.cpn-brand{display:flex;align-items:center;flex:0 0 auto;padding:0;border:0;background:none;cursor:pointer;text-decoration:none;}
-.cpn-logo{height:68px;width:auto;display:block;}
+.cpn-brand{display:flex;align-items:center;flex:0 0 auto;padding:0;border:0;background:none;cursor:pointer;}
+.cpn-logo{height:58px;width:auto;display:block;}
 
-.cpn-nav{margin-left:10px;padding:4px;display:flex;align-items:center;gap:2px;border-radius:999px;background:rgba(74,43,22,.04);}
-.cpn-link{position:relative;display:inline-flex;align-items:center;height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;cursor:pointer;font-size:14.5px;font-weight:700;color:#6B5847;text-decoration:none;white-space:nowrap;transition:background 150ms ease,color 150ms ease,box-shadow 150ms ease;}
-.cpn-link:hover{color:var(--n-espresso);background:rgba(255,255,255,.7);}
-.cpn-link.cpn-linkOn{color:var(--n-espresso);background:#fff;box-shadow:0 0 0 1px rgba(200,148,58,.28),0 6px 14px -8px rgba(74,43,22,.45);}
-.cpn-link.cpn-linkOn::after{content:"";position:absolute;left:50%;bottom:5px;width:14px;height:2px;margin-left:-7px;border-radius:2px;background:var(--n-gold);}
+.cpn-nav{margin-left:8px;display:flex;align-items:center;gap:4px;}
+.cpn-link{
+  position:relative;display:inline-flex;align-items:center;height:40px;padding:0 12px;
+  border:0;background:transparent;cursor:pointer;
+  font-family:"DM Sans",system-ui,sans-serif;font-size:14.5px;font-weight:650;letter-spacing:.02em;
+  color:#5A4C3E;white-space:nowrap;
+}
+.cpn-link:hover,.cpn-link.cpn-linkOn{color:var(--n-charcoal);}
+.cpn-link.cpn-linkOn{box-shadow:inset 0 -1px 0 var(--n-gold);}
 
-.cpn-actions{margin-left:auto;display:flex;align-items:center;gap:10px;}
-.cpn-search{height:46px;padding:0 10px 0 14px;display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(74,43,22,.12);border-radius:14px;background:#fff;cursor:pointer;font-size:14px;font-weight:650;color:#7A6857;text-decoration:none;transition:border-color 150ms ease,box-shadow 150ms ease;}
-.cpn-search:hover{border-color:rgba(200,148,58,.45);box-shadow:0 0 0 4px rgba(200,148,58,.1);}
-.cpn-searchIcon{width:17px;height:17px;color:var(--n-gold-dark);}
-.cpn-search kbd{min-width:22px;height:22px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(74,43,22,.14);border-radius:6px;background:var(--n-cream);font:inherit;font-size:12px;font-weight:700;color:#8A7867;}
-.cpn-cta{height:46px;padding:0 18px 0 15px;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(168,116,37,.22);border-radius:14px;background:linear-gradient(135deg,#D7A94F 0%,#C8943A 55%,#B88029 100%);box-shadow:0 8px 20px -8px rgba(168,116,37,.5);color:#2E1E10;cursor:pointer;font-size:14.5px;font-weight:800;white-space:nowrap;text-decoration:none;transition:transform 160ms ease,box-shadow 160ms ease,filter 160ms ease;}
-.cpn-cta:hover{transform:translateY(-1px);filter:brightness(1.03);box-shadow:0 12px 24px -8px rgba(168,116,37,.55);}
-.cpn-cta svg{width:17px;height:17px;}
-.cpn-burger{display:none;width:46px;height:46px;align-items:center;justify-content:center;border:1px solid rgba(74,43,22,.12);border-radius:14px;background:#fff;cursor:pointer;}
+.cpn-actions{margin-left:auto;display:flex;align-items:center;gap:14px;}
+.cpn-lang{display:inline-flex;align-items:center;gap:7px;color:#8A7B6C;font-family:"DM Sans",system-ui,sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;}
+.cpn-langBtn,.cpn-langOn{border:0;background:none;padding:4px 1px;cursor:pointer;color:#8A7B6C;font:inherit;font-weight:700;}
+.cpn-langOn{color:var(--n-charcoal);box-shadow:inset 0 -1px 0 var(--n-gold);}
+
+.cpn-search{
+  height:42px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(26,20,16,.16);background:transparent;cursor:pointer;
+  font-family:"DM Sans",system-ui,sans-serif;font-size:14px;font-weight:650;color:#5A4C3E;
+}
+.cpn-search:hover{border-color:var(--n-gold);color:var(--n-charcoal);}
+.cpn-searchIcon{width:16px;height:16px;color:var(--n-gold);}
+
+.cpn-cta{
+  height:42px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;
+  border:1px solid #8A6A28;background:var(--n-gold-bright);color:#24180C;cursor:pointer;
+  font-family:"DM Sans",system-ui,sans-serif;font-size:14px;font-weight:700;white-space:nowrap;
+}
+.cpn-cta:hover{background:#B68D3E;}
+.cpn-cta svg{width:16px;height:16px;}
+
+.cpn-burger{display:none;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid rgba(26,20,16,.16);background:transparent;cursor:pointer;}
 .cpn-burger svg{width:22px;height:22px;}
-
 .cpn-sheet{display:none;}
 
-@media (max-width:1180px){
-  .cpn-logo{height:60px;}
-  .cpn-link{padding:0 13px;}
-  .cpn-search span,.cpn-search kbd{display:none;}
-  .cpn-search{padding:0 14px;}
+@media (max-width:1080px){
+  .cpn-link{padding:0 8px;font-size:13.5px;}
+  .cpn-search span{display:none;}
 }
 @media (max-width:980px){
-  .cpn{padding:8px 10px 0;}
-  .cpn-bar{height:76px;padding:0 10px 0 16px;border-radius:20px;}
-  .cpn-logo{height:54px;}
+  .cpn-bar{min-height:76px;padding:8px 16px;gap:12px;}
+  .cpn-logo{height:44px;}
   .cpn-nav,.cpn-search,.cpn-cta{display:none;}
   .cpn-burger{display:inline-flex;}
-  .cpn-sheet{position:absolute;top:calc(100% + 8px);left:0;right:0;display:flex;flex-direction:column;gap:2px;padding:10px;border:1px solid rgba(74,43,22,.09);border-radius:20px;background:rgba(255,253,249,.98);box-shadow:0 30px 60px -24px rgba(74,43,22,.45);}
-  .cpn-sheetRow{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border:0;border-radius:12px;background:none;cursor:pointer;text-align:left;font-size:16px;font-weight:700;color:var(--n-espresso);text-decoration:none;}
-  .cpn-sheetRow svg{width:18px;height:18px;color:var(--n-gold-dark);}
-  .cpn-sheetRow:hover{background:rgba(200,148,58,.1);}
-  .cpn-sheetCta{margin-top:6px;height:50px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(168,116,37,.22);border-radius:13px;background:linear-gradient(135deg,#D7A94F,#B88029);color:#2E1E10;font-size:16px;font-weight:800;cursor:pointer;text-decoration:none;}
+  .cpn-lang{margin-left:auto;}
+  .cpn-sheet{
+    position:absolute;top:100%;left:0;right:0;display:flex;flex-direction:column;
+    padding:8px 16px 16px;background:var(--n-vellum);
+    border-bottom:1px solid rgba(182,141,62,.45);
+  }
+  .cpn-sheetRow{
+    display:flex;align-items:center;gap:10px;min-height:46px;padding:0 4px;
+    border:0;background:none;cursor:pointer;text-align:left;
+    font-family:"DM Sans",system-ui,sans-serif;font-size:16px;font-weight:650;color:var(--n-charcoal);
+  }
+  .cpn-sheetRow svg{width:18px;height:18px;color:var(--n-gold);}
+  .cpn-sheetCta{
+    margin-top:8px;min-height:46px;display:flex;align-items:center;justify-content:center;
+    border:1px solid #8A6A28;background:var(--n-gold-bright);color:#24180C;
+    font-family:"DM Sans",system-ui,sans-serif;font-size:15px;font-weight:700;
+  }
 }
 @media (max-width:520px){
-  .cpn-bar{height:68px;}
-  .cpn-logo{height:46px;}
-}
-@media (prefers-reduced-motion:reduce){
-  .cpn-cta,.cpn-link,.cpn-search,.cpn-bar{transition:none;}
+  .cpn-bar{min-height:72px;}
+  .cpn-logo{height:44px;}
 }
 `;
