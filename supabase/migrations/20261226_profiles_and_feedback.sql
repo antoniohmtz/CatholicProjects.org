@@ -18,7 +18,11 @@ create table if not exists public.profiles (
   parish_name text,
   city text,
   state_region text,
+  country text,
   grade_level text,
+  faith_background text,
+  how_heard text,
+  primary_interest text,
   preferred_language text not null default 'en',
   account_role text not null default 'member',
   onboarding_completed boolean not null default false,
@@ -32,7 +36,11 @@ alter table public.profiles add column if not exists title text;
 alter table public.profiles add column if not exists parish_name text;
 alter table public.profiles add column if not exists city text;
 alter table public.profiles add column if not exists state_region text;
+alter table public.profiles add column if not exists country text;
 alter table public.profiles add column if not exists grade_level text;
+alter table public.profiles add column if not exists faith_background text;
+alter table public.profiles add column if not exists how_heard text;
+alter table public.profiles add column if not exists primary_interest text;
 alter table public.profiles add column if not exists preferred_language text;
 alter table public.profiles add column if not exists account_role text;
 alter table public.profiles add column if not exists onboarding_completed boolean;
@@ -86,15 +94,63 @@ alter table public.profiles
   check (
     title is null
     or title in (
+      'personal_study',
+      'exploring_faith',
+      'parent_homeschool',
+      'educator_researcher',
       'catechist',
       'dre_coordinator',
       'catholic_school_teacher',
       'clergy_religious',
-      'parent_homeschool',
       'youth_minister',
       'volunteer',
       'parishioner',
       'other'
+    )
+  );
+
+alter table public.profiles drop constraint if exists profiles_faith_background_allowed;
+alter table public.profiles
+  add constraint profiles_faith_background_allowed
+  check (
+    faith_background is null
+    or faith_background in (
+      'catholic',
+      'returning_exploring',
+      'other_christian',
+      'other_or_none',
+      'prefer_not_to_say'
+    )
+  );
+
+alter table public.profiles drop constraint if exists profiles_how_heard_allowed;
+alter table public.profiles
+  add constraint profiles_how_heard_allowed
+  check (
+    how_heard is null
+    or how_heard in (
+      'facebook',
+      'instagram',
+      'youtube',
+      'tiktok',
+      'parish_or_teacher',
+      'search',
+      'other'
+    )
+  );
+
+alter table public.profiles drop constraint if exists profiles_primary_interest_allowed;
+alter table public.profiles
+  add constraint profiles_primary_interest_allowed
+  check (
+    primary_interest is null
+    or primary_interest in (
+      'faith_formation',
+      'sacrament_prep',
+      'saint_stories',
+      'family_home',
+      'spanish_resources',
+      'exploring'
     )
   );
 
@@ -280,7 +336,17 @@ grant all on public.profiles to service_role;
 comment on table public.profiles is
   'CatholicProjects.org member profiles. One row per signed-in account.';
 comment on column public.profiles.title is
-  'Member role or title, such as catechist or faith formation coordinator.';
+  'Member role or title, such as catechist, personal study, or exploring the Catholic faith.';
+comment on column public.profiles.parish_name is
+  'Optional parish, school, or organization name.';
+comment on column public.profiles.country is
+  'Optional country, useful for international and Spanish-speaking visitors.';
+comment on column public.profiles.faith_background is
+  'Optional faith background, including visitors returning, exploring, or outside the Church.';
+comment on column public.profiles.how_heard is
+  'Optional note of how the member found CatholicProjects.org.';
+comment on column public.profiles.primary_interest is
+  'Optional primary interest, such as faith formation printables or saint stories.';
 comment on column public.profiles.account_role is
   'member or admin. Members cannot change this value from the client.';
 comment on function public.is_admin() is

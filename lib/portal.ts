@@ -32,11 +32,14 @@ export const PORTAL_ROLE_LABELS: Record<PortalRole, { en: string; es: string }> 
 };
 
 export const PORTAL_TITLES = [
+  "personal_study",
+  "exploring_faith",
+  "parent_homeschool",
+  "educator_researcher",
   "catechist",
   "dre_coordinator",
   "catholic_school_teacher",
   "clergy_religious",
-  "parent_homeschool",
   "youth_minister",
   "volunteer",
   "parishioner",
@@ -46,15 +49,81 @@ export const PORTAL_TITLES = [
 export type PortalTitle = (typeof PORTAL_TITLES)[number];
 
 export const PORTAL_TITLE_LABELS: Record<PortalTitle, { en: string; es: string }> = {
+  personal_study: { en: "Personal study", es: "Estudio personal" },
+  exploring_faith: { en: "Exploring the Catholic Faith", es: "Explorando la fe católica" },
+  parent_homeschool: { en: "Parent / Homeschooler", es: "Padre, madre o educación en casa" },
+  educator_researcher: { en: "Educator / Researcher", es: "Educador / investigador" },
   catechist: { en: "Catechist / Faith Formation Teacher", es: "Catequista / maestro de formación en la fe" },
   dre_coordinator: { en: "Faith Formation Coordinator", es: "Coordinador de formación en la fe" },
   catholic_school_teacher: { en: "Catholic School Teacher", es: "Maestro de escuela católica" },
   clergy_religious: { en: "Priest / Deacon / Religious", es: "Sacerdote / diácono / religioso" },
-  parent_homeschool: { en: "Parent / Homeschooler", es: "Padre, madre o educación en casa" },
   youth_minister: { en: "Youth Minister", es: "Ministro de jóvenes" },
   volunteer: { en: "Parish Volunteer", es: "Voluntario parroquial" },
   parishioner: { en: "Parishioner / Student", es: "Feligrés / estudiante" },
   other: { en: "Other", es: "Otro" },
+};
+
+export const PORTAL_FAITH_BACKGROUNDS = [
+  "catholic",
+  "returning_exploring",
+  "other_christian",
+  "other_or_none",
+  "prefer_not_to_say",
+] as const;
+
+export type PortalFaithBackground = (typeof PORTAL_FAITH_BACKGROUNDS)[number];
+
+export const PORTAL_FAITH_BACKGROUND_LABELS: Record<PortalFaithBackground, { en: string; es: string }> = {
+  catholic: { en: "Catholic", es: "Católico" },
+  returning_exploring: {
+    en: "Returning or exploring the Catholic Faith",
+    es: "Regresando o explorando la fe católica",
+  },
+  other_christian: { en: "Another Christian tradition", es: "Otra tradición cristiana" },
+  other_or_none: { en: "Other faith or no religious affiliation", es: "Otra fe o sin afiliación religiosa" },
+  prefer_not_to_say: { en: "Prefer not to say", es: "Prefiero no decirlo" },
+};
+
+export const PORTAL_HOW_HEARD = [
+  "facebook",
+  "instagram",
+  "youtube",
+  "tiktok",
+  "parish_or_teacher",
+  "search",
+  "other",
+] as const;
+
+export type PortalHowHeard = (typeof PORTAL_HOW_HEARD)[number];
+
+export const PORTAL_HOW_HEARD_LABELS: Record<PortalHowHeard, { en: string; es: string }> = {
+  facebook: { en: "Facebook", es: "Facebook" },
+  instagram: { en: "Instagram", es: "Instagram" },
+  youtube: { en: "YouTube", es: "YouTube" },
+  tiktok: { en: "TikTok", es: "TikTok" },
+  parish_or_teacher: { en: "Parish or teacher", es: "Parroquia o maestro" },
+  search: { en: "Search", es: "Búsqueda" },
+  other: { en: "Other", es: "Otro" },
+};
+
+export const PORTAL_PRIMARY_INTERESTS = [
+  "faith_formation",
+  "sacrament_prep",
+  "saint_stories",
+  "family_home",
+  "spanish_resources",
+  "exploring",
+] as const;
+
+export type PortalPrimaryInterest = (typeof PORTAL_PRIMARY_INTERESTS)[number];
+
+export const PORTAL_PRIMARY_INTEREST_LABELS: Record<PortalPrimaryInterest, { en: string; es: string }> = {
+  faith_formation: { en: "Faith formation / catechism printables", es: "Formación en la fe / hojas de catecismo" },
+  sacrament_prep: { en: "Sacrament preparation", es: "Preparación sacramental" },
+  saint_stories: { en: "Saint stories & biographies", es: "Historias y biografías de santos" },
+  family_home: { en: "Family & home activities", es: "Actividades para la familia y el hogar" },
+  spanish_resources: { en: "Spanish-language resources", es: "Recursos en español" },
+  exploring: { en: "Just exploring", es: "Solo estoy explorando" },
 };
 
 /** @deprecated Use PORTAL_TITLES. Kept so older profile metadata still type-checks. */
@@ -130,7 +199,11 @@ export type PortalProfileData = {
   parish_name: string;
   city: string;
   state_region: string;
+  country: string;
   grade_level: PortalGradeGroup | "";
+  faith_background: PortalFaithBackground | "";
+  how_heard: PortalHowHeard | "";
+  primary_interest: PortalPrimaryInterest | "";
   preferred_language: PortalProfileLanguage | "";
   onboarding_completed: boolean;
 };
@@ -149,6 +222,18 @@ export function isPortalProfileRole(value: unknown): value is PortalProfileRole 
 
 export function isPortalProfileLanguage(value: unknown): value is PortalProfileLanguage {
   return typeof value === "string" && (PORTAL_PROFILE_LANGUAGES as readonly string[]).includes(value);
+}
+
+export function isPortalFaithBackground(value: unknown): value is PortalFaithBackground {
+  return typeof value === "string" && (PORTAL_FAITH_BACKGROUNDS as readonly string[]).includes(value);
+}
+
+export function isPortalHowHeard(value: unknown): value is PortalHowHeard {
+  return typeof value === "string" && (PORTAL_HOW_HEARD as readonly string[]).includes(value);
+}
+
+export function isPortalPrimaryInterest(value: unknown): value is PortalPrimaryInterest {
+  return typeof value === "string" && (PORTAL_PRIMARY_INTERESTS as readonly string[]).includes(value);
 }
 
 export function isPortalFeedbackCategory(value: unknown): value is PortalFeedbackCategory {
@@ -256,7 +341,11 @@ export function readPortalProfile(user: PortalUserLike): PortalProfileData {
     parish_name: metaString(meta, "parish_name"),
     city: metaString(meta, "city"),
     state_region: metaString(meta, "state_region"),
+    country: metaString(meta, "country"),
     grade_level: isPortalGradeGroup(meta.grade_level) ? meta.grade_level : "",
+    faith_background: isPortalFaithBackground(meta.faith_background) ? meta.faith_background : "",
+    how_heard: isPortalHowHeard(meta.how_heard) ? meta.how_heard : "",
+    primary_interest: isPortalPrimaryInterest(meta.primary_interest) ? meta.primary_interest : "",
     preferred_language: mapPreferredLanguage(meta.preferred_language),
     onboarding_completed: meta.onboarding_completed === true,
   };

@@ -196,8 +196,8 @@
 }
 
 .formCard {
-  max-width: 640px;
-  padding: 28px 26px 26px;
+  max-width: 720px;
+  padding: 32px 30px 28px;
   background: #ffffff;
   border: 1px solid #e8e3dc;
   border-top: 3px solid #6e1926;
@@ -206,7 +206,7 @@
 
 .form {
   display: grid;
-  gap: 16px;
+  gap: 18px;
 }
 
 .form label {

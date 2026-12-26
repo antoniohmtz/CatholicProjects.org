@@ -1,11 +1,17 @@
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { isMissingRelation } from "./parishForms";
 import {
+  isPortalFaithBackground,
   isPortalGradeGroup,
+  isPortalHowHeard,
+  isPortalPrimaryInterest,
   mapLegacyTitle,
   mapPreferredLanguage,
   readPortalProfile,
+  type PortalFaithBackground,
   type PortalGradeGroup,
+  type PortalHowHeard,
+  type PortalPrimaryInterest,
   type PortalProfileData,
   type PortalProfileLanguage,
   type PortalTitle,
@@ -36,6 +42,16 @@ function asText(value: unknown) {
   return typeof value === "string" ? value : "";
 }
 
+function isMissingColumn(error: { code?: string; message?: string } | null) {
+  if (!error) return false;
+  const message = (error.message || "").toLowerCase();
+  return (
+    error.code === "PGRST204" ||
+    error.code === "42703" ||
+    (message.includes("column") && (message.includes("does not exist") || message.includes("schema cache")))
+  );
+}
+
 function fromRow(user: User, row: Record<string, unknown>): MemberProfileRecord {
   const fallback = emptyRecord(user);
   const title = mapLegacyTitle(row.title) || fallback.title;
@@ -50,7 +66,15 @@ function fromRow(user: User, row: Record<string, unknown>): MemberProfileRecord 
     parish_name: asText(row.parish_name) || fallback.parish_name,
     city: asText(row.city) || fallback.city,
     state_region: asText(row.state_region) || fallback.state_region,
+    country: asText(row.country) || fallback.country,
     grade_level: grade,
+    faith_background: isPortalFaithBackground(row.faith_background)
+      ? row.faith_background
+      : fallback.faith_background,
+    how_heard: isPortalHowHeard(row.how_heard) ? row.how_heard : fallback.how_heard,
+    primary_interest: isPortalPrimaryInterest(row.primary_interest)
+      ? row.primary_interest
+      : fallback.primary_interest,
     preferred_language: language,
     account_role: row.account_role === "admin" ? "admin" : "member",
     onboarding_completed: row.onboarding_completed === true || fallback.onboarding_completed,
@@ -81,7 +105,11 @@ export type MemberProfileInput = {
   parish_name: string;
   city: string;
   state_region: string;
+  country: string;
   grade_level: PortalGradeGroup | "";
+  faith_background: PortalFaithBackground | "";
+  how_heard: PortalHowHeard | "";
+  primary_interest: PortalPrimaryInterest | "";
   preferred_language: PortalProfileLanguage | "";
   onboarding_completed: boolean;
 };
@@ -94,9 +122,28 @@ function metadataPayload(input: MemberProfileInput) {
     parish_name: input.parish_name.trim(),
     city: input.city.trim(),
     state_region: input.state_region.trim(),
+    country: input.country.trim(),
     grade_level: input.grade_level,
+    faith_background: input.faith_background,
+    how_heard: input.how_heard,
+    primary_interest: input.primary_interest,
     preferred_language: input.preferred_language || "en",
     onboarding_completed: input.onboarding_completed,
+  };
+}
+
+function coreRow(user: User, payload: ReturnType<typeof metadataPayload>) {
+  return {
+    id: user.id,
+    email: user.email || null,
+    full_name: payload.full_name || null,
+    title: payload.title || null,
+    parish_name: payload.parish_name || null,
+    city: payload.city || null,
+    state_region: payload.state_region || null,
+    grade_level: payload.grade_level || null,
+    preferred_language: payload.preferred_language,
+    onboarding_completed: payload.onboarding_completed,
   };
 }
 
@@ -108,24 +155,23 @@ export async function saveMemberProfile(
   const payload = metadataPayload(input);
   let tableAvailable = true;
 
-  const { error: tableError } = await supabase.from("profiles").upsert(
-    {
-      id: user.id,
-      email: user.email || null,
-      full_name: payload.full_name || null,
-      title: payload.title || null,
-      parish_name: payload.parish_name || null,
-      city: payload.city || null,
-      state_region: payload.state_region || null,
-      grade_level: payload.grade_level || null,
-      preferred_language: payload.preferred_language,
-      onboarding_completed: payload.onboarding_completed,
-    },
-    { onConflict: "id" },
-  );
+  const fullRow = {
+    ...coreRow(user, payload),
+    country: payload.country || null,
+    faith_background: payload.faith_background || null,
+    how_heard: payload.how_heard || null,
+    primary_interest: payload.primary_interest || null,
+  };
+
+  let { error: tableError } = await supabase.from("profiles").upsert(fullRow, { onConflict: "id" });
+
+  if (tableError && isMissingColumn(tableError)) {
+    const retry = await supabase.from("profiles").upsert(coreRow(user, payload), { onConflict: "id" });
+    tableError = retry.error;
+  }
 
   if (tableError) {
-    if (isMissingRelation(tableError)) {
+    if (isMissingRelation(tableError) || isMissingColumn(tableError)) {
       tableAvailable = false;
     } else {
       return { ok: false, error: tableError.message, tableAvailable: true };
@@ -151,11 +197,15 @@ export async function markOnboardingComplete(
     parish_name: current.profile.parish_name,
     city: current.profile.city,
     state_region: current.profile.state_region,
+    country: current.profile.country,
     grade_level: current.profile.grade_level,
+    faith_background: current.profile.faith_background,
+    how_heard: current.profile.how_heard,
+    primary_interest: current.profile.primary_interest,
     preferred_language: current.profile.preferred_language,
     onboarding_completed: true,
   });
-  if (!result.ok) return result;
+  if (result.ok === false) return result;
   return { ok: true };
 }
 

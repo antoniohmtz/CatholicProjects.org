@@ -1,21 +1,13 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
+import MemberProfileFields, {
+  emptyMemberProfileForm,
+  type MemberProfileFormState,
+} from "../../../components/MemberProfileFields";
 import PortalNav from "../../../components/PortalNav";
 import { loadMemberProfile, markOnboardingComplete, saveMemberProfile } from "../../../lib/memberProfile";
-import {
-  PORTAL_GRADE_GROUPS,
-  PORTAL_GRADE_LABELS,
-  PORTAL_HOME,
-  PORTAL_PROFILE_LANGUAGE_LABELS,
-  PORTAL_PROFILE_LANGUAGES,
-  PORTAL_TITLE_LABELS,
-  PORTAL_TITLES,
-  rememberPortalOnboardingSkip,
-  type PortalGradeGroup,
-  type PortalProfileLanguage,
-  type PortalTitle,
-} from "../../../lib/portal";
+import { PORTAL_HOME, rememberPortalOnboardingSkip, type PortalProfileLanguage } from "../../../lib/portal";
 import { getSupabaseBrowser } from "../../../lib/supabaseBrowser";
 import { notifyPortalProfileUpdated, usePortalUser } from "../../../lib/usePortalUser";
 import { useSiteLang } from "../../../lib/useSiteLang";
@@ -26,18 +18,8 @@ const LANG_KEY = "cp-lang";
 const COPY = {
   en: {
     kicker: "A quiet welcome",
-    title: "Tell us a little about your work",
-    lead: "These details help us prepare Wave 1 for the parish classroom, the Catholic school, and the home. You can change them later.",
-    name: "Full Name",
-    titleRole: "Title / Role",
-    titleNone: "Choose if you wish",
-    parish: "Parish or School Name",
-    city: "City",
-    state: "State / Region",
-    grade: "Age / Grade Group Taught",
-    gradeNone: "Choose if you wish",
-    language: "Preferred Language",
-    optional: "optional",
+    title: "Tell us a little about yourself",
+    lead: "A few optional details help us prepare free pages for catechists, families, and anyone exploring the Catholic faith. You can finish this in a minute, or skip for now.",
     save: "Save and continue",
     saving: "Saving…",
     skip: "Skip for now",
@@ -48,18 +30,8 @@ const COPY = {
   },
   es: {
     kicker: "Una bienvenida serena",
-    title: "Cuéntanos un poco de tu labor",
-    lead: "Estos datos nos ayudan a preparar la Oleada 1 para el aula parroquial, la escuela católica y el hogar. Podrás cambiarlos más adelante.",
-    name: "Nombre completo",
-    titleRole: "Título / función",
-    titleNone: "Elige si lo deseas",
-    parish: "Nombre de la parroquia o escuela",
-    city: "Ciudad",
-    state: "Estado / región",
-    grade: "Edad o grado que enseñas",
-    gradeNone: "Elige si lo deseas",
-    language: "Idioma preferido",
-    optional: "opcional",
+    title: "Cuéntanos un poco de ti",
+    lead: "Unos datos opcionales nos ayudan a preparar páginas gratuitas para catequistas, familias y cualquiera que esté explorando la fe católica. Puedes terminar en un minuto, u omitirlo por ahora.",
     save: "Guardar y continuar",
     saving: "Guardando…",
     skip: "Omitir por ahora",
@@ -81,13 +53,7 @@ export default function PortalOnboarding() {
   const lang = useSiteLang();
   const t = COPY[lang];
   const { user, ready } = usePortalUser();
-  const [fullName, setFullName] = useState("");
-  const [title, setTitle] = useState<PortalTitle | "">("");
-  const [parishName, setParishName] = useState("");
-  const [city, setCity] = useState("");
-  const [stateRegion, setStateRegion] = useState("");
-  const [gradeLevel, setGradeLevel] = useState<PortalGradeGroup | "">("");
-  const [preferredLanguage, setPreferredLanguage] = useState<PortalProfileLanguage | "">(lang);
+  const [values, setValues] = useState<MemberProfileFormState>(emptyMemberProfileForm(lang));
   const [busy, setBusy] = useState(false);
   const [skipping, setSkipping] = useState(false);
   const [error, setError] = useState("");
@@ -105,13 +71,19 @@ export default function PortalOnboarding() {
     loadMemberProfile(supabase, user).then((loadedProfile) => {
       if (!active) return;
       const profile = loadedProfile.profile;
-      setFullName(profile.full_name);
-      setTitle(profile.title);
-      setParishName(profile.parish_name);
-      setCity(profile.city);
-      setStateRegion(profile.state_region);
-      setGradeLevel(profile.grade_level);
-      setPreferredLanguage(profile.preferred_language || lang);
+      setValues({
+        fullName: profile.full_name,
+        title: profile.title,
+        parishName: profile.parish_name,
+        city: profile.city,
+        stateRegion: profile.state_region,
+        country: profile.country,
+        gradeLevel: profile.grade_level,
+        faithBackground: profile.faith_background,
+        howHeard: profile.how_heard,
+        primaryInterest: profile.primary_interest,
+        preferredLanguage: profile.preferred_language || lang,
+      });
       setLoaded(true);
     });
 
@@ -132,13 +104,17 @@ export default function PortalOnboarding() {
 
     setBusy(true);
     const result = await saveMemberProfile(supabase, user, {
-      full_name: fullName,
-      title,
-      parish_name: parishName,
-      city,
-      state_region: stateRegion,
-      grade_level: gradeLevel,
-      preferred_language: preferredLanguage || lang,
+      full_name: values.fullName,
+      title: values.title,
+      parish_name: values.parishName,
+      city: values.city,
+      state_region: values.stateRegion,
+      country: values.country,
+      grade_level: values.gradeLevel,
+      faith_background: values.faithBackground,
+      how_heard: values.howHeard,
+      primary_interest: values.primaryInterest,
+      preferred_language: values.preferredLanguage || lang,
       onboarding_completed: true,
     });
     setBusy(false);
@@ -148,7 +124,7 @@ export default function PortalOnboarding() {
       return;
     }
 
-    applyLanguage(preferredLanguage || lang);
+    applyLanguage(values.preferredLanguage || lang);
     notifyPortalProfileUpdated();
     window.location.assign(PORTAL_HOME);
   }
@@ -187,100 +163,11 @@ export default function PortalOnboarding() {
 
         <section className={styles.formCard}>
           <form className={styles.form} onSubmit={onSubmit}>
-            <label>
-              {t.name}
-              <input
-                type="text"
-                name="full_name"
-                autoComplete="name"
-                value={fullName}
-                onChange={(event) => setFullName(event.target.value)}
-              />
-            </label>
-
-            <label>
-              {t.titleRole}
-              <select
-                name="title"
-                value={title}
-                onChange={(event) => setTitle(event.target.value as PortalTitle | "")}
-              >
-                <option value="">{t.titleNone}</option>
-                {PORTAL_TITLES.map((item) => (
-                  <option key={item} value={item}>
-                    {PORTAL_TITLE_LABELS[item][lang]}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label>
-              {t.parish}
-              <input
-                type="text"
-                name="parish_name"
-                autoComplete="organization"
-                value={parishName}
-                onChange={(event) => setParishName(event.target.value)}
-              />
-            </label>
-
-            <div className={styles.formRow}>
-              <label>
-                {t.city}
-                <input
-                  type="text"
-                  name="city"
-                  autoComplete="address-level2"
-                  value={city}
-                  onChange={(event) => setCity(event.target.value)}
-                />
-              </label>
-              <label>
-                {t.state}
-                <input
-                  type="text"
-                  name="state_region"
-                  autoComplete="address-level1"
-                  value={stateRegion}
-                  onChange={(event) => setStateRegion(event.target.value)}
-                />
-              </label>
-            </div>
-
-            <label>
-              <span>
-                {t.grade} <span className={styles.optional}>({t.optional})</span>
-              </span>
-              <select
-                name="grade_level"
-                value={gradeLevel}
-                onChange={(event) => setGradeLevel(event.target.value as PortalGradeGroup | "")}
-              >
-                <option value="">{t.gradeNone}</option>
-                {PORTAL_GRADE_GROUPS.map((item) => (
-                  <option key={item} value={item}>
-                    {PORTAL_GRADE_LABELS[item][lang]}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label>
-              {t.language}
-              <select
-                name="preferred_language"
-                value={preferredLanguage}
-                onChange={(event) => setPreferredLanguage(event.target.value as PortalProfileLanguage | "")}
-              >
-                {PORTAL_PROFILE_LANGUAGES.map((item) => (
-                  <option key={item} value={item}>
-                    {PORTAL_PROFILE_LANGUAGE_LABELS[item][lang]}
-                  </option>
-                ))}
-              </select>
-            </label>
-
+            <MemberProfileFields
+              lang={lang}
+              values={values}
+              onChange={(patch) => setValues((current) => ({ ...current, ...patch }))}
+            />
             <button type="submit" className={styles.submit} disabled={busy || skipping || !ready || !loaded}>
               {busy ? t.saving : t.save}
             </button>
