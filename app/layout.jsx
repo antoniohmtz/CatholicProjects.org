@@ -15,7 +15,7 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body style={{ margin: 0, background: '#f6f0e4' }}>{children}</body>
+      <body style={{ margin: 0, background: '#faf9f6' }}>{children}</body>
     </html>
   );
 }

@@ -5,12 +5,12 @@
 
 .card {
   padding: 24px 22px 22px;
-  border: 1px solid rgba(182, 141, 62, 0.45);
-  background: #fbf7ee;
+  border: 1px solid #e6e0d4;
+  background: #ffffff;
 }
 
 .band {
-  background: #efe6d5;
+  background: #f3f0ea;
   border-top: 1px solid rgba(182, 141, 62, 0.45);
   border-bottom: 1px solid rgba(182, 141, 62, 0.35);
 }
@@ -70,7 +70,7 @@
   min-height: 46px;
   padding: 10px 12px;
   border: 1px solid rgba(26, 20, 16, 0.18);
-  background: #fffdf8;
+  background: #ffffff;
   color: #1a1410;
   font: inherit;
   font-weight: 500;
@@ -121,7 +121,7 @@
 .confirm {
   padding: 14px 16px;
   border: 1px solid rgba(182, 141, 62, 0.45);
-  background: #f6f0e4;
+  background: #f3f0ea;
   color: #1a1410;
 }
 

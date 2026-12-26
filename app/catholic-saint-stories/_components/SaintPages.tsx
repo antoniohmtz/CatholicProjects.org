@@ -6,6 +6,7 @@ import { PATHS, SITE, type Lang } from "../_lib/seo";
 import { SAINT_EDITORIAL, exploreSaints, featuredSaint } from "../_lib/saintEditorial";
 import { ShareBar } from "./ShareBar";
 import { SaintCard, SaintDirectory } from "./SaintDirectory";
+import SiteNav from "../../../components/SiteNav";
 
 const GIVE_ONCE_LINK = "https://buy.stripe.com/28EbJ0ekEa5jdKE3Ks0Ba06";
 const PATRON_LINK = "https://buy.stripe.com/bJe7sK5O8cdr7mggxe0Ba04";
@@ -115,27 +116,13 @@ const COPY = {
   },
 } as const;
 
-function Shell({ lang, otherHref, children }: { lang: Lang; otherHref: string; children: ReactNode }) {
+function Shell({ lang, children }: { lang: Lang; otherHref?: string; children: ReactNode }) {
   const t = COPY[lang];
-  const other: Lang = lang === "en" ? "es" : "en";
   return (
     <div className={`cst ${ui.variable} ${serif.variable}`} lang={lang}>
       <style>{CSS}</style>
       <div className="cst-grain" aria-hidden="true" />
-      <header className="cst-bar">
-        <Link className="cst-mark" href={SAINT_PATHS[lang]}>
-          <span className="cst-markTile"><img className="cst-markLogo" src={CP_LOGO} alt="CatholicProjects.org" /></span>
-          <span className="cst-markDivider" aria-hidden="true" />
-          <span className="cst-markText">Catholic Saint Stories</span>
-        </Link>
-        <nav className="cst-barNav">
-          <Link className="cst-barLink" href={SAINT_PATHS[lang]}>{t.stories}</Link>
-          <Link className="cst-langBtn" href={otherHref} hrefLang={other} aria-label={lang === "en" ? "Cambiar a español" : "Switch to English"}>
-            <span className={lang === "en" ? "is-on" : ""}>EN</span><i /><span className={lang === "es" ? "is-on" : ""}>ES</span>
-          </Link>
-          <Link className="cst-barCta" href={PATHS[lang]}>{t.support}</Link>
-        </nav>
-      </header>
+      <SiteNav variant="site" />
       {children}
       <footer className="cst-foot">
         <img className="cst-footLogo" src={CP_LOGO} alt="CatholicProjects.org" />
@@ -409,7 +396,7 @@ const CSS = `
 .cst-back{margin:0 0 22px;}
 .cst-back a{color:var(--gold-bright);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
 .cst-foot{margin-top:auto;padding:40px 20px 48px;border-top:1px solid var(--hair-soft);text-align:center;}
-.cst-footLogo{display:block;height:36px;width:auto;margin:0 auto 14px;padding:4px 8px;background:var(--tile);box-sizing:content-box;}
+.cst-footLogo{display:block;height:36px;width:auto;margin:0 auto 14px;}
 .cst-footLine{margin:0 0 10px;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--muted);}
 .cst-footMeta{margin:0;color:var(--faint);font-size:13px;}
 .cst-footMeta a{color:var(--muted);}

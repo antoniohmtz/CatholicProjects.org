@@ -1,10 +1,10 @@
 .page {
-  --vellum: #f6f0e4;
-  --parchment: #efe6d5;
-  --paper: #fbf7ee;
+  --vellum: #faf9f6;
+  --parchment: #f3f0ea;
+  --paper: #ffffff;
   --ink: #2a241c;
   --charcoal: #1a1410;
-  --crimson: #6e1d1d;
+  --crimson: #741e1e;
   --gold: #b68d3e;
   --gold-bright: #c9a24b;
   --sub: #5f5348;
@@ -125,7 +125,7 @@
 .feature,
 .card,
 .empty {
-  border: 1px solid rgba(182, 141, 62, 0.4);
+  border: 1px solid #e6e0d4;
   background: var(--paper);
 }
 

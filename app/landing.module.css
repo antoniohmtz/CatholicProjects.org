@@ -1,10 +1,10 @@
 .page {
-  --vellum: #f6f0e4;
-  --parchment: #efe6d5;
-  --paper: #fbf7ee;
+  --vellum: #faf9f6;
+  --parchment: #f3f0ea;
+  --paper: #ffffff;
   --ink: #2a241c;
   --charcoal: #1a1410;
-  --crimson: #6e1d1d;
+  --crimson: #741e1e;
   --crimson-deep: #7e2222;
   --gold: #b68d3e;
   --gold-bright: #c9a24b;
@@ -153,7 +153,7 @@
   position: absolute;
   width: min(78%, 280px);
   height: 86%;
-  background: #efe6d5;
+  background: #f3f0ea;
   border: 1px solid rgba(182, 141, 62, 0.28);
 }
 
@@ -164,7 +164,7 @@
 
 .paperMid {
   transform: rotate(4deg) translate(12px, 4px);
-  background: #f6f0e4;
+  background: #faf9f6;
   box-shadow: 0 18px 30px -18px rgba(0, 0, 0, 0.5);
 }
 
@@ -526,16 +526,34 @@
   padding: 22px;
 }
 
-.plaque {
-  background: #f6f0e4;
-  border: 1px solid var(--gold-bright);
-  box-shadow: inset 0 0 0 4px #efe6d5, inset 0 0 0 5px var(--gold);
-}
-
 .plaqueDark {
   background: #140f0c;
   border: 1px solid rgba(201, 162, 75, 0.45);
 }
+
+.plaqueLockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.plaqueCross {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.plaqueWord {
+  margin: 0;
+  color: #faf6ee;
+  font-family: var(--lp-serif), "Cormorant Garamond", Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.plaqueWord span { color: #c9a24b; }
 
 .projectLogo { height: 76px; width: auto; }
 .saintEmblem { width: min(280px, 100%); height: auto; }

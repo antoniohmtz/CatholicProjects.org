@@ -336,7 +336,7 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
           </div>
         </section>
 
-        <section className={styles.week} aria-labelledby="week-title">
+        <section className={styles.week} id="this-week" aria-labelledby="week-title">
           <div className={`${styles.vestment} ${colorClass}`} aria-hidden="true" />
           <div className={styles.weekInner}>
             <div className={styles.weekHead}>
@@ -469,8 +469,11 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
             <p className={styles.projectsLede}>{t.projectsLede}</p>
             <div className={styles.projectGrid}>
               <article className={styles.projectCard}>
-                <div className={styles.plaque}>
-                  <Image src={LOGO} alt="CatholicProjects.org" width={900} height={260} className={styles.projectLogo} />
+                <div className={styles.plaqueDark}>
+                  <div className={styles.plaqueLockup}>
+                    <Image src={CRUCIFIX} alt="" width={160} height={160} className={styles.plaqueCross} />
+                    <p className={styles.plaqueWord}>CatholicProjects<span>.org</span></p>
+                  </div>
                 </div>
                 <p className={styles.projectKicker}>{t.projectEduKicker}</p>
                 <h3>{t.projectEduTitle}</h3>
