@@ -116,7 +116,7 @@ export default function SiteNav({ onHome }: SiteNavProps) {
       <div className="cpn-utility">
         <p className="cpn-liturgy">{liturgy}</p>
         <div className="cpn-utilityRight">
-          <div className="cpn-lang" role="group" aria-label={lang === "es" ? "Idioma" : "Language"}>
+          <div className="cpn-lang cpn-langUtility" role="group" aria-label={lang === "es" ? "Idioma" : "Language"}>
             <button type="button" className={lang === "en" ? "cpn-langOn" : "cpn-langBtn"} aria-pressed={lang === "en"} onClick={() => chooseLang("en")}>EN</button>
             <span aria-hidden="true">|</span>
             <button type="button" className={lang === "es" ? "cpn-langOn" : "cpn-langBtn"} aria-pressed={lang === "es"} onClick={() => chooseLang("es")}>ES</button>
@@ -240,7 +240,7 @@ const CSS = `
 }
 @media (max-width:980px){
   .cpn-utility{padding:0 16px;}
-  .cpn-stories{display:none;}
+  .cpn-stories,.cpn-langUtility{display:none;}
   .cpn-bar{min-height:72px;padding:8px 16px;grid-template-columns:1fr auto;gap:10px;}
   .cpn-cross{height:42px;width:42px;}
   .cpn-word{font-size:1.2rem;}

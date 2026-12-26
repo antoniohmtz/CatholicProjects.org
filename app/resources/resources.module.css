@@ -26,11 +26,8 @@
 .page img { max-width: 100%; }
 
 .hero {
-  background:
-    radial-gradient(ellipse 55% 70% at 12% 0%, rgba(126, 34, 34, 0.42), transparent 58%),
-    radial-gradient(ellipse 40% 50% at 92% 18%, rgba(201, 162, 75, 0.12), transparent 62%),
-    var(--charcoal);
-  color: #f6f0e4;
+  background: #faf9f6;
+  color: #1a1410;
 }
 
 .heroInner,
@@ -69,22 +66,25 @@
 .hero h1 {
   margin: 0 0 16px;
   max-width: 16ch;
-  color: #f6f0e4;
+  color: #1a1410;
   font-size: clamp(2.3rem, 4vw, 3.5rem);
   line-height: 1.05;
 }
 
+.hero .kicker { color: #7a1e2b; }
+
 .lede {
   max-width: 40rem;
   margin: 0;
-  color: #d8cbb8;
+  color: #3d342e;
   font-size: 1.08rem;
   line-height: 1.65;
 }
 
 .promise {
-  background: var(--parchment);
-  border-bottom: 1px solid rgba(182, 141, 62, 0.4);
+  background: #ffffff;
+  border-top: 1px solid #e6e0d4;
+  border-bottom: 1px solid #e6e0d4;
 }
 
 .promiseInner {

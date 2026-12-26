@@ -41,9 +41,8 @@ const COPY = {
   en: {
     kicker: "For catechists and parishioners",
     title: "Free sheets for Faith Formation and the parish home.",
-    lede: "Parish catechists, DREs, and families in the pews can open a free printable, keep a short companion nearby, and be ready for CCD, Holy Mass, or the kitchen table. No login. English and Español.",
-    promise:
-      "Always free to print · No login or account · Ready for parish CCD, parishioners & Catholic families, Catholic schools & homeschool · English & Español.",
+    lede: "Parish catechists, DREs, and families in the pews can open a printable and be ready for CCD, Holy Mass, or the kitchen table.",
+    promise: "Always free · No login required · English & Español",
     spotlightTitle: "Teach This Sunday & Next Feast",
     spotlightLead: "A warm one-line tip, then one click to the matching printable or saint story.",
     filterTitle: "Find a sheet in two clicks",
@@ -66,9 +65,8 @@ const COPY = {
   es: {
     kicker: "Para catequistas y feligreses",
     title: "Hojas gratuitas para la catequesis y el hogar parroquial.",
-    lede: "Catequistas, directores de educación religiosa y familias en las bancas pueden abrir una hoja gratuita, tener a mano un compañero breve y llegar listos a la catequesis, a la Santa Misa o a la mesa de casa. Sin registro. English y Español.",
-    promise:
-      "Siempre gratis para imprimir · Sin registro ni cuenta · Listo para la catequesis parroquial, feligreses y familias católicas, escuelas católicas y educación en casa · English y Español.",
+    lede: "Catequistas, directores de educación religiosa y familias en las bancas pueden abrir una hoja y llegar listos a la catequesis, a la Santa Misa o a la mesa de casa.",
+    promise: "Siempre gratis · Sin registro · English y Español",
     spotlightTitle: "Enseña este domingo y la próxima fiesta",
     spotlightLead: "Un consejo breve, y un clic a la hoja o a la historia del santo que corresponde.",
     filterTitle: "Encuentra una hoja en dos clics",
@@ -150,7 +148,6 @@ export default function ResourcesHub({ spotlight }: { spotlight: CatechistSpotli
 
       <main>
         <section className={styles.section} aria-labelledby="spotlight-title">
-          <p className={styles.eyebrow}>{t.spotlightTitle}</p>
           <h2 id="spotlight-title">{t.spotlightTitle}</h2>
           <p className={styles.sectionLead}>{t.spotlightLead}</p>
           <div className={styles.spotlightGrid}>
@@ -173,7 +170,6 @@ export default function ResourcesHub({ spotlight }: { spotlight: CatechistSpotli
         </section>
 
         <section className={styles.section} id="finder" aria-labelledby="filter-title">
-          <p className={styles.eyebrow}>{t.filterTitle}</p>
           <h2 id="filter-title">{t.filterTitle}</h2>
           <div className={styles.filters}>
             <div>

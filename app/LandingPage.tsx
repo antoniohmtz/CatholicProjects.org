@@ -271,22 +271,17 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
         <section className={styles.hero}>
           <div className={styles.heroInner}>
             <div className={styles.heroCopy}>
-              <div className={styles.heroCrest}>
-                <Image
-                  src={CRUCIFIX}
-                  alt=""
-                  width={160}
-                  height={160}
-                  className={styles.heroCrucifix}
-                  priority
-                />
-                <p className={styles.kicker}>{t.heroKicker}</p>
-              </div>
+              <p className={styles.kicker}>{t.heroKicker}</p>
               <h1>
                 <span>{t.heroTitle}</span>
                 <span>{t.heroTitleLine}</span>
               </h1>
               <p className={styles.lede}>{t.heroLede}</p>
+              <div className={styles.heroActions}>
+                <Link href="/resources" className={styles.heroPrimary}>{t.browsePrintables}</Link>
+                <Link href={t.saintsHref} className={styles.heroSecondary}>{t.watchSaints}</Link>
+              </div>
+              <p className={styles.heroTrust}>{t.heroTrust}</p>
             </div>
 
             <aside className={styles.showcase} aria-label={t.tabsLabel}>
@@ -401,7 +396,6 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
               <div>
                 <p className={styles.eyebrow}>{t.libraryEyebrow}</p>
                 <h2>{t.libraryTitle}</h2>
-                <p>{t.libraryLede}</p>
               </div>
               <Link href="/resources" className={styles.textLink}>{t.libraryAll}</Link>
             </div>
@@ -413,7 +407,6 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
                       <LibraryEmblem name={item.emblem} />
                     </span>
                     <strong>{t[item.title]}</strong>
-                    <span>{t[item.text]}</span>
                     <em>{t[item.tag]}</em>
                   </Link>
                 </li>
@@ -428,7 +421,6 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
               <div>
                 <p className={styles.eyebrow}>{t.saintsEyebrow}</p>
                 <h2>{t.saintsTitle}</h2>
-                <p>{t.saintsLede}</p>
               </div>
               <Link href={t.saintsHref} className={styles.textLink}>{t.saintsAll}</Link>
             </div>
@@ -466,7 +458,6 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
           <div className={styles.projectsInner}>
             <p className={styles.eyebrow}>{t.projectsEyebrow}</p>
             <h2>{t.projectsTitle}</h2>
-            <p className={styles.projectsLede}>{t.projectsLede}</p>
             <div className={styles.projectGrid}>
               <article className={styles.projectCard}>
                 <div className={styles.plaqueDark}>
@@ -478,10 +469,6 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
                 <p className={styles.projectKicker}>{t.projectEduKicker}</p>
                 <h3>{t.projectEduTitle}</h3>
                 <p>{t.projectEduBody}</p>
-                <ul className={styles.benefitList}>
-                  <li>{t.projectEduBenefit1}</li>
-                  <li>{t.projectEduBenefit2}</li>
-                </ul>
                 <Link href="/resources" className={styles.goldBtn}>{t.projectEduCta}</Link>
               </article>
               <article className={styles.projectCard}>
@@ -492,10 +479,6 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
                 <h3>{t.projectSaintTitle}</h3>
                 <p className={styles.handle}>@catholicsaintstories</p>
                 <p>{t.projectSaintBody}</p>
-                <ul className={styles.benefitList}>
-                  <li>{t.projectSaintBenefit1}</li>
-                  <li>{t.projectSaintBenefit2}</li>
-                </ul>
                 <Link href={t.saintsHref} className={styles.goldBtn}>{t.projectSaintCta}</Link>
               </article>
             </div>
