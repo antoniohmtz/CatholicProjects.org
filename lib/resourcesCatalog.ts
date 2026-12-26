@@ -1,6 +1,6 @@
 import type { Localized } from "./catechistCompanion";
 
-export type TopicId = "all" | "mass" | "reconciliation" | "communion" | "saints" | "year";
+export type TopicId = "all" | "mass" | "reconciliation" | "communion" | "confirmation" | "saints" | "year";
 export type GradeId = "all" | "k2" | "g35" | "g68";
 export type ResourceKind = "printable" | "story" | "library";
 
@@ -23,6 +23,7 @@ export const TOPICS: { id: TopicId; label: Localized }[] = [
   { id: "mass", label: { en: "Holy Mass", es: "Santa Misa" } },
   { id: "reconciliation", label: { en: "First Reconciliation", es: "Primera Reconciliación" } },
   { id: "communion", label: { en: "First Holy Communion", es: "Primera Comunión" } },
+  { id: "confirmation", label: { en: "Confirmation", es: "Confirmación" } },
   { id: "saints", label: { en: "Lives of the Saints", es: "Vidas de los santos" } },
   { id: "year", label: { en: "Liturgical Year", es: "Año Litúrgico" } },
 ];
@@ -147,6 +148,8 @@ const CATEGORY_TO_TOPIC: Record<string, TopicId> = {
   reconciliation: "reconciliation",
   "first-communion": "communion",
   communion: "communion",
+  confirmation: "confirmation",
+  "first-confirmation": "confirmation",
   saints: "saints",
   "saint-stories": "saints",
   "liturgical-seasons": "year",
@@ -188,7 +191,7 @@ export function matchesFilters(
   sacramentsOnly: boolean,
 ) {
   const topicOk = sacramentsOnly
-    ? item.topics.includes("reconciliation") || item.topics.includes("communion") || item.topics.includes("mass")
+    ? item.topics.includes("reconciliation") || item.topics.includes("communion") || item.topics.includes("confirmation") || item.topics.includes("mass")
     : topic === "all" || item.topics.includes(topic);
   const gradeOk = grade === "all" || item.grades.includes(grade);
   return topicOk && gradeOk;

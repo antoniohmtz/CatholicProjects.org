@@ -13,11 +13,11 @@ export const AUGUSTINE_IMAGE = `${SITE}/resources/st-augustine-mini-stand-up-sai
 
 export const HOME_TITLE = "Free Catholic Worksheets, CCD Printables & Saint Stories | CatholicProjects.org";
 export const HOME_DESCRIPTION =
-  "Free Catholic worksheets and saint stories for CCD and Faith Formation. Parish catechists, DREs, and families can print the St. Augustine sheet, follow liturgical feast days, and prepare for Reconciliation, First Holy Communion, and Confirmation in English and Spanish.";
+  "Free printable Catholic CCD worksheets for Directors of Religious Education, DREs, and parish Faith Formation. Catechists and families can print for First Holy Communion, Reconciliation, and Confirmation, with bilingual saint stories in English and Spanish.";
 
 export const RESOURCES_TITLE = "Free Catholic CCD & Faith Formation Worksheets | CatholicProjects.org";
 export const RESOURCES_DESCRIPTION =
-  "Free Catholic CCD and Faith Formation resources in English and Spanish for parish catechists, DREs, and families. Open the St. Augustine printable, browse saint and feast-day pages, and request Holy Mass, Reconciliation, or First Holy Communion sheets. No login required.";
+  "Free printable Catholic CCD worksheets for Directors of Religious Education and parish Faith Formation. DREs and catechists can print class sets, share one link with volunteer teachers, and find First Holy Communion, Reconciliation, Confirmation, grade, and saint pages. English and Spanish. No login.";
 
 export const AUGUSTINE_TITLE = "St. Augustine Mini Stand-Up Saint Printable | CatholicProjects.org";
 export const AUGUSTINE_DESCRIPTION =
@@ -122,7 +122,7 @@ const educationalAudience = [
   { "@type": "EducationalAudience", educationalRole: "parent" },
   {
     "@type": "PeopleAudience",
-    audienceType: "Parish catechists, DREs, parishioners, and Catholic families",
+    audienceType: "Directors of Religious Education, DREs, parish catechists, parish Faith Formation leaders, and Catholic families",
   },
 ];
 

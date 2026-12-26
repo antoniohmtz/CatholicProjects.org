@@ -310,8 +310,9 @@
 
 .directionCard strong {
   font-family: var(--lp-serif), Georgia, serif;
-  font-size: 1.35rem;
+  font-size: 1.28rem;
   font-weight: 600;
+  line-height: 1.2;
   color: #1a1410;
 }
 

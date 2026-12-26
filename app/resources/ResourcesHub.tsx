@@ -39,10 +39,15 @@ const sans = DM_Sans({
 
 const COPY = {
   en: {
-    kicker: "For catechists and parishioners",
+    kicker: "For DREs, catechists & parish families",
     title: "Free Catholic CCD worksheets for Faith Formation.",
-    lede: "Parish catechists, DREs, and families in the pews can open a printable and be ready for CCD, Holy Mass, or the kitchen table.",
-    promise: "Always free · No login required · English & Español",
+    lede: "Print for a single class or forward to every volunteer catechist in your parish. Always free, no login, English & Español.",
+    quickFindTitle: "Quick Find for Class",
+    quickSacraments: "Sacraments",
+    quickGrades: "Grades",
+    quickYearSaints: "Liturgical Year / Saints",
+    permission:
+      "Parish & DRE Permission — Free to photocopy for every CCD classroom, email to your volunteer catechists, or link from your parish website and weekly bulletin. No license or request needed.",
     spotlightTitle: "Teach This Sunday & Next Feast",
     spotlightLead: "A warm one-line tip, then one click to the matching printable or saint story.",
     filterTitle: "Find a sheet in two clicks",
@@ -63,10 +68,15 @@ const COPY = {
     saints: "Saint stories",
   },
   es: {
-    kicker: "Para catequistas y feligreses",
+    kicker: "Para directores de educación religiosa, catequistas y familias parroquiales",
     title: "Hojas católicas gratuitas para la catequesis.",
-    lede: "Catequistas, directores de educación religiosa y familias en las bancas pueden abrir una hoja y llegar listos a la catequesis, a la Santa Misa o a la mesa de casa.",
-    promise: "Siempre gratis · Sin registro · English y Español",
+    lede: "Imprime para una sola clase o envíalo a cada catequista voluntario de tu parroquia. Siempre gratis, sin registro, English y Español.",
+    quickFindTitle: "Búsqueda rápida para la clase",
+    quickSacraments: "Sacramentos",
+    quickGrades: "Grados",
+    quickYearSaints: "Año Litúrgico / Santos",
+    permission:
+      "Permiso para parroquias y directores de catequesis — Libre para fotocopiar en cada salón, enviar a tus catequistas voluntarios o enlazar desde el boletín parroquial. Sin licencias ni trámites.",
     spotlightTitle: "Enseña este domingo y la próxima fiesta",
     spotlightLead: "Un consejo breve, y un clic a la hoja o a la historia del santo que corresponde.",
     filterTitle: "Encuentra una hoja en dos clics",
@@ -127,6 +137,18 @@ export default function ResourcesHub({ spotlight }: { spotlight: CatechistSpotli
     writeQuery(topic, next, sacramentsOnly);
   };
 
+  const jumpToFinder = () => {
+    document.getElementById("finder")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const quickFind = (nextTopic: TopicId, nextGrade: GradeId, sacraments = false) => {
+    setTopic(nextTopic);
+    setGrade(nextGrade);
+    setSacramentsOnly(sacraments);
+    writeQuery(nextTopic, nextGrade, sacraments);
+    jumpToFinder();
+  };
+
   const visible = useMemo(
     () => CATALOG.filter((item) => matchesFilters(item, topic, grade, sacramentsOnly)),
     [topic, grade, sacramentsOnly],
@@ -140,15 +162,103 @@ export default function ResourcesHub({ spotlight }: { spotlight: CatechistSpotli
 
       <header className={styles.hero}>
         <div className={styles.heroInner}>
-          <p className={styles.kicker}>{t.kicker}</p>
-          <h1>{t.title}</h1>
-          <p className={styles.lede}>{t.lede}</p>
+          <div className={styles.heroCopy}>
+            <p className={styles.kicker}>{t.kicker}</p>
+            <h1>{t.title}</h1>
+            <p className={styles.lede}>{t.lede}</p>
+          </div>
+          <aside className={styles.quickFind} aria-labelledby="quick-find-title">
+            <h2 id="quick-find-title">{t.quickFindTitle}</h2>
+            <div className={styles.quickGroup}>
+              <p>{t.quickSacraments}</p>
+              <div>
+                <Link
+                  href={filterHref("communion", "all", false)}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    quickFind("communion", "all");
+                  }}
+                >
+                  {lang === "es" ? "Primera Comunión" : "First Holy Communion"}
+                </Link>
+                <Link
+                  href={filterHref("reconciliation", "all", false)}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    quickFind("reconciliation", "all");
+                  }}
+                >
+                  {lang === "es" ? "Reconciliación" : "Reconciliation"}
+                </Link>
+                <Link
+                  href={filterHref("confirmation", "all", false)}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    quickFind("confirmation", "all");
+                  }}
+                >
+                  {lang === "es" ? "Confirmación" : "Confirmation"}
+                </Link>
+              </div>
+            </div>
+            <div className={styles.quickGroup}>
+              <p>{t.quickGrades}</p>
+              <div>
+                <Link
+                  href={filterHref("all", "k2", false)}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    quickFind("all", "k2");
+                  }}
+                >
+                  K–2
+                </Link>
+                <Link
+                  href={filterHref("all", "g35", false)}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    quickFind("all", "g35");
+                  }}
+                >
+                  3–5
+                </Link>
+                <Link
+                  href={filterHref("all", "g68", false)}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    quickFind("all", "g68");
+                  }}
+                >
+                  6–8
+                </Link>
+              </div>
+            </div>
+            <div className={styles.quickGroup}>
+              <p>{t.quickYearSaints}</p>
+              <div>
+                <Link
+                  href={filterHref("year", "all", false)}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    quickFind("year", "all");
+                  }}
+                >
+                  {lang === "es" ? "Año Litúrgico" : "Liturgical Year"}
+                </Link>
+                <Link
+                  href={filterHref("saints", "all", false)}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    quickFind("saints", "all");
+                  }}
+                >
+                  {lang === "es" ? "Santos" : "Saints"}
+                </Link>
+              </div>
+            </div>
+          </aside>
         </div>
       </header>
-
-      <div className={styles.promise}>
-        <p className={styles.promiseInner}>{t.promise}</p>
-      </div>
 
       <main>
         <section className={styles.section} aria-labelledby="spotlight-title">
@@ -265,6 +375,10 @@ export default function ResourcesHub({ spotlight }: { spotlight: CatechistSpotli
             </ul>
           )}
         </section>
+
+        <aside className={styles.permission}>
+          <p>{t.permission}</p>
+        </aside>
 
         <div className={styles.tools}>
           <ParishPrepCard />
