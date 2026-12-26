@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import SiteNav from "../components/SiteNav";
 import ParishPrepCard from "../components/ParishPrepCard";
-import CategoryIcon from "../components/CategoryIcon";
+import CategoryBanner from "../components/CategoryBanner";
 import styles from "./landing.module.css";
 import {
   LANDING_COPY,
@@ -468,12 +468,15 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
               {CATEGORIES.map((item) => (
                 <li key={item.kind}>
                   <Link href={item.href[lang]} className={styles.categoryCard}>
-                    <span className={styles.categoryIcon}>
-                      <CategoryIcon kind={item.kind} />
+                    <CategoryBanner kind={item.kind} lang={lang} />
+                    <span className={styles.categoryBody}>
+                      <h3>{t[item.title]}</h3>
+                      <span>{t[item.text]}</span>
+                      <span className={styles.categoryFooter}>
+                        <span className={styles.categoryPill}>{t.categoryPill}</span>
+                        <em>{t.categoryCta}</em>
+                      </span>
                     </span>
-                    <h3>{t[item.title]}</h3>
-                    <span>{t[item.text]}</span>
-                    <em>{t.categoryCta}</em>
                   </Link>
                 </li>
               ))}

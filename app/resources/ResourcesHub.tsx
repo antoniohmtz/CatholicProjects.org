@@ -7,7 +7,7 @@ import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import SiteNav from "../../components/SiteNav";
 import ParishPrepCard from "../../components/ParishPrepCard";
 import WorksheetRequestCard from "../../components/WorksheetRequestCard";
-import CategoryIcon from "../../components/CategoryIcon";
+import CategoryBanner from "../../components/CategoryBanner";
 import type { CatechistSpotlight } from "../../lib/catechistSpotlight";
 import {
   CATALOG,
@@ -124,6 +124,7 @@ const COPY = {
     emptyCta: "Ask for a sheet for your parish",
     saintsNote: "Saint stories already published",
     categoriesTitle: "Browse by Category",
+    categoryPill: "Free PDF · EN/ES",
     categoryCta: "Browse →",
     footer: "Free Catholic resources for every parish and home.",
     footerNote:
@@ -159,6 +160,7 @@ const COPY = {
     emptyCta: "Pedir una hoja para tu parroquia",
     saintsNote: "Historias de santos ya publicadas",
     categoriesTitle: "Buscar por categoría",
+    categoryPill: "PDF gratis · Inglés y Español",
     categoryCta: "Ver →",
     footer: "Recursos católicos gratuitos para cada parroquia y hogar.",
     footerNote:
@@ -355,12 +357,15 @@ export default function ResourcesHub({ spotlight }: { spotlight: CatechistSpotli
                     jumpToFinder();
                   }}
                 >
-                  <span className={styles.categoryIcon}>
-                    <CategoryIcon kind={item.kind} />
+                  <CategoryBanner kind={item.kind} lang={lang} />
+                  <span className={styles.categoryBody}>
+                    <h3>{item.title[lang]}</h3>
+                    <p>{item.text[lang]}</p>
+                    <span className={styles.categoryFooter}>
+                      <span className={styles.categoryPill}>{t.categoryPill}</span>
+                      <em>{t.categoryCta}</em>
+                    </span>
                   </span>
-                  <h3>{item.title[lang]}</h3>
-                  <p>{item.text[lang]}</p>
-                  <em>{t.categoryCta}</em>
                 </Link>
               </li>
             ))}

@@ -591,51 +591,58 @@
   list-style: none;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 24px;
 }
 .categoryCard {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   height: 100%;
-  padding: 18px 18px 16px;
+  overflow: hidden;
   border: 1px solid #e8e2da;
-  border-radius: 12px;
+  border-radius: 14px;
   background: #ffffff;
   transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
-.categoryIcon {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  margin-bottom: 12px;
-  border: 1px solid #e8e2da;
-  border-radius: 10px;
-  background: #fbf6f4;
-  color: #6e1926;
-}
-.categoryIcon svg {
-  display: block;
-  width: 21px;
-  height: 21px;
+.categoryBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+  background: #ffffff;
 }
 .categoryCard h3 {
   margin: 0;
   color: #1c1917;
   font-family: var(--lp-serif), Georgia, serif;
-  font-size: 1.4rem;
+  font-size: 1.45rem;
   font-weight: 700;
 }
-.categoryCard span:not(.categoryIcon) {
+.categoryBody > span:first-of-type {
   margin-top: 6px;
-  color: #57534e;
+  color: #44403c;
   font-size: 14px;
   line-height: 1.4;
 }
-.categoryCard em {
+.categoryFooter {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
   margin-top: auto;
-  padding-top: 12px;
+  padding-top: 14px;
+}
+.categoryPill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #faf5f0;
+  color: #6e1926;
+  font-size: 11px;
+  font-weight: 700;
+}
+.categoryCard em {
   color: #6e1926;
   font-style: normal;
   font-size: 13px;
@@ -643,8 +650,8 @@
 }
 .categoryCard:hover {
   border-color: #6e1926;
-  box-shadow: 0 10px 22px -18px rgba(28, 25, 23, 0.45);
-  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -20px rgba(28, 25, 23, 0.5);
+  transform: translateY(-2px);
 }
 
 .library { background: var(--vellum); scroll-margin-top: 96px; }
@@ -1072,7 +1079,7 @@
 @media (max-width: 620px) {
   .hero h1 { font-size: clamp(1.85rem, 7.4vw, 2.2rem); }
   .hero h1 span { white-space: normal; }
-  .libraryGrid, .saintGrid { grid-template-columns: 1fr; }
+  .libraryGrid, .saintGrid, .categoryGrid { grid-template-columns: 1fr; }
   .libraryInner, .galleryInner, .projectsInner, .missionInner, .weekInner, .footerInner, .footerPrayer, .footerBase, .directionGrid, .directionKicker, .utilityStrip, .heroInner, .categoriesInner {
     padding-left: 18px;
     padding-right: 18px;
