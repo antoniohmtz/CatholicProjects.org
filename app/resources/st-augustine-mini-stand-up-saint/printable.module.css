@@ -97,6 +97,10 @@
   padding: 12px;
 }
 
+.sheetSolo {
+  max-width: 720px;
+}
+
 .sheet img {
   display: block;
   width: 100%;

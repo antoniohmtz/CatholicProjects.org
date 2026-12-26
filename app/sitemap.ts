@@ -34,6 +34,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     },
+    ...[
+      "/resources/st-joseph-worksheet",
+      "/resources/mary-mother-of-god-worksheet",
+      "/resources/our-lady-of-guadalupe-worksheet",
+    ].map((path) => ({
+      url: `${SITE}${path}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${SITE}${path}`,
+          es: `${SITE}${path}`,
+          "x-default": `${SITE}${path}`,
+        },
+      },
+    })),
     { url: `${SITE}${PATHS.en}`, lastModified, changeFrequency: "weekly", priority: 0.9, alternates: { languages: supportLanguages } },
     { url: `${SITE}${PATHS.es}`, lastModified, changeFrequency: "weekly", priority: 0.9, alternates: { languages: supportLanguages } },
     { url: `${SITE}${SAINT_PATHS.en}`, lastModified, changeFrequency: "weekly", priority: 0.8, alternates: { languages: indexLanguages } },

@@ -21,7 +21,6 @@ import {
   type TopicId,
 } from "../../lib/resourcesCatalog";
 import { useSiteLang } from "../../lib/useSiteLang";
-import ClassroomSheet from "../../components/ClassroomSheet";
 import styles from "./resources.module.css";
 
 const serif = Cormorant_Garamond({
@@ -393,13 +392,22 @@ export default function ResourcesHub({ spotlight }: { spotlight: CatechistSpotli
             <ul className={styles.grid}>
               {rest.map((item) => (
                 <li key={item.id} className={styles.card}>
-                  <div className={styles.cardSheet}>
-                    <ClassroomSheet
-                      kind={item.id === "joseph" || item.id === "mary" || item.id === "guadalupe" ? item.id : "library"}
-                      lang={lang}
-                      compact
-                    />
-                  </div>
+                  {item.image ? (
+                    <div className={styles.cardSheet}>
+                      <Image
+                        src={item.image}
+                        alt={item.title[lang]}
+                        width={432}
+                        height={576}
+                        className={styles.cardImage}
+                      />
+                    </div>
+                  ) : (
+                    <div className={styles.cardPlate}>
+                      <p>{t.saintsNote}</p>
+                      <strong>{item.title[lang]}</strong>
+                    </div>
+                  )}
                   <p className={styles.meta}>
                     {gradeLabel(item, lang)} · {item.time[lang]}
                   </p>

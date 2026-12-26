@@ -6,7 +6,6 @@ import { useEffect, useMemo, useState } from "react";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import SiteNav from "../components/SiteNav";
 import ParishPrepCard from "../components/ParishPrepCard";
-import ClassroomSheet from "../components/ClassroomSheet";
 import styles from "./landing.module.css";
 import { SaintStoriesEmblem } from "./landingMarks";
 import {
@@ -63,90 +62,111 @@ const PRINTABLES = [
       en: "/resources/st-augustine-mini-stand-up-saint",
       es: "/resources/st-augustine-mini-stand-up-saint",
     },
-    printable: true,
+    image: "/resources/st-augustine-mini-stand-up-saint.png",
+    width: 420,
+    height: 540,
+    alt: {
+      en: "St. Augustine Mini Stand-Up Saint printable",
+      es: "Hoja para imprimir: San Agustín, santo miniatura para armar",
+    },
   },
   {
     id: "joseph",
     tab: { en: "Saint Joseph", es: "San José" },
-    title: { en: "Saint Joseph, Guardian of the Redeemer", es: "San José, custodio del Redentor" },
+    title: { en: "Saint Joseph Classroom Sheet", es: "Hoja de San José para el aula" },
     href: {
-      en: "/catholic-saint-stories/saints/joseph",
-      es: "/catholic-saint-stories/santos/joseph",
+      en: "/resources/st-joseph-worksheet",
+      es: "/resources/st-joseph-worksheet",
     },
-    printable: false,
+    image: "/resources/st-joseph-worksheet.png",
+    width: 432,
+    height: 576,
+    alt: {
+      en: "Saint Joseph classroom worksheet",
+      es: "Hoja de San José para el aula",
+    },
   },
   {
     id: "mary",
     tab: { en: "Mother of God", es: "Madre de Dios" },
-    title: { en: "Holy Mary, Mother of God", es: "Santa María, Madre de Dios" },
+    title: { en: "Mary, Mother of God Classroom Sheet", es: "Hoja de Santa María, Madre de Dios" },
     href: {
-      en: "/catholic-saint-stories/saints/mary-mother-of-god",
-      es: "/catholic-saint-stories/santos/mary-mother-of-god",
+      en: "/resources/mary-mother-of-god-worksheet",
+      es: "/resources/mary-mother-of-god-worksheet",
     },
-    printable: false,
+    image: "/resources/mary-mother-of-god-worksheet.png",
+    width: 432,
+    height: 576,
+    alt: {
+      en: "Mary, Mother of God classroom worksheet",
+      es: "Hoja de Santa María, Madre de Dios",
+    },
   },
   {
     id: "guadalupe",
     tab: { en: "Guadalupe", es: "Guadalupe" },
-    title: { en: "Our Lady of Guadalupe", es: "Nuestra Señora de Guadalupe" },
+    title: { en: "Our Lady of Guadalupe Classroom Sheet", es: "Hoja de Nuestra Señora de Guadalupe" },
     href: {
-      en: "/catholic-saint-stories/saints/our-lady-of-guadalupe",
-      es: "/catholic-saint-stories/santos/nuestra-senora-de-guadalupe",
+      en: "/resources/our-lady-of-guadalupe-worksheet",
+      es: "/resources/our-lady-of-guadalupe-worksheet",
     },
-    printable: false,
+    image: "/resources/our-lady-of-guadalupe-worksheet.png",
+    width: 432,
+    height: 576,
+    alt: {
+      en: "Our Lady of Guadalupe classroom worksheet",
+      es: "Hoja de Nuestra Señora de Guadalupe",
+    },
   },
 ] as const;
 
 const LIBRARY = [
   {
-    emblem: "mass" as const,
-    title: "libMassTitle",
-    text: "libMassText",
-    tag: "libMassTag",
-    href: { en: "/resources?category=the-mass", es: "/resources?category=the-mass" },
+    title: "libAugustineTitle",
+    text: "libAugustineText",
+    tag: "libAugustineTag",
+    image: "/resources/st-augustine-mini-stand-up-saint.png",
+    alt: { en: "St. Augustine Mini Stand-Up Saint printable", es: "Hoja para imprimir: San Agustín, santo miniatura para armar" },
+    href: { en: "/resources/st-augustine-mini-stand-up-saint", es: "/resources/st-augustine-mini-stand-up-saint" },
   },
   {
-    emblem: "sacraments" as const,
-    title: "libSacramentTitle",
-    text: "libSacramentText",
-    tag: "libSacramentTag",
-    href: { en: "/resources?category=sacraments", es: "/resources?category=sacraments" },
+    title: "libJosephTitle",
+    text: "libJosephText",
+    tag: "libJosephTag",
+    image: "/resources/st-joseph-worksheet.png",
+    alt: { en: "Saint Joseph classroom worksheet", es: "Hoja de San José para el aula" },
+    href: { en: "/resources/st-joseph-worksheet", es: "/resources/st-joseph-worksheet" },
   },
   {
-    emblem: "saints" as const,
-    title: "libSaintsTitle",
-    text: "libSaintsText",
-    tag: "libSaintsTag",
-    href: { en: "/catholic-saint-stories/saints", es: "/catholic-saint-stories/santos" },
+    title: "libMaryTitle",
+    text: "libMaryText",
+    tag: "libMaryTag",
+    image: "/resources/mary-mother-of-god-worksheet.png",
+    alt: { en: "Mary, Mother of God classroom worksheet", es: "Hoja de Santa María, Madre de Dios" },
+    href: { en: "/resources/mary-mother-of-god-worksheet", es: "/resources/mary-mother-of-god-worksheet" },
   },
   {
-    emblem: "year" as const,
-    title: "libYearTitle",
-    text: "libYearText",
-    tag: "libYearTag",
-    href: { en: "/resources?category=liturgical-seasons", es: "/resources?category=liturgical-seasons" },
+    title: "libGuadalupeTitle",
+    text: "libGuadalupeText",
+    tag: "libGuadalupeTag",
+    image: "/resources/our-lady-of-guadalupe-worksheet.png",
+    alt: { en: "Our Lady of Guadalupe classroom worksheet", es: "Hoja de Nuestra Señora de Guadalupe" },
+    href: { en: "/resources/our-lady-of-guadalupe-worksheet", es: "/resources/our-lady-of-guadalupe-worksheet" },
   },
 ] as const;
 
 function PrintablePreview({ id, lang }: { id: (typeof PRINTABLES)[number]["id"]; lang: Lang }) {
-  if (id === "augustine") {
-    return (
-      <div className={styles.letterSheet}>
-        <Image
-          src="/resources/st-augustine-mini-stand-up-saint.png"
-          alt={lang === "es" ? "Hoja para imprimir: San Agustín, santo miniatura para armar" : "St. Augustine Mini Stand-Up Saint printable"}
-          width={420}
-          height={540}
-          className={styles.previewImage}
-          priority
-        />
-      </div>
-    );
-  }
-
+  const item = PRINTABLES.find((entry) => entry.id === id) ?? PRINTABLES[0];
   return (
     <div className={styles.letterSheet}>
-      <ClassroomSheet kind={id} lang={lang} />
+      <Image
+        src={item.image}
+        alt={item.alt[lang]}
+        width={item.width}
+        height={item.height}
+        className={styles.previewImage}
+        priority={item.id === "augustine"}
+      />
     </div>
   );
 }
@@ -292,7 +312,7 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
                 </div>
               </div>
               <p className={styles.showcaseTitle}>{active.title[lang]}</p>
-              <p className={styles.showcaseMeta}>{active.printable ? t.showcasePrintMeta : t.showcaseStoryMeta}</p>
+              <p className={styles.showcaseMeta}>{t.showcasePrintMeta}</p>
               <div className={styles.tabs} role="tablist" aria-label={t.tabsLabel}>
                 {PRINTABLES.map((item) => (
                   <button
@@ -308,7 +328,7 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
                 ))}
               </div>
               <Link href={active.href[lang]} className={styles.showcaseCta}>
-                {active.printable ? t.openPrint : t.openPage}
+                {t.openPrint}
               </Link>
             </aside>
           </div>
@@ -436,10 +456,16 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
             </div>
             <ul className={styles.libraryGrid}>
               {LIBRARY.map((item) => (
-                <li key={item.emblem}>
+                <li key={item.image}>
                   <Link href={item.href[lang]} className={styles.libraryCard}>
                     <span className={styles.libraryArt}>
-                      <ClassroomSheet kind={item.emblem} lang={lang} compact />
+                      <Image
+                        src={item.image}
+                        alt={item.alt[lang]}
+                        width={432}
+                        height={576}
+                        className={styles.libraryImage}
+                      />
                     </span>
                     <h3>{t[item.title]}</h3>
                     <span>{t[item.text]}</span>
