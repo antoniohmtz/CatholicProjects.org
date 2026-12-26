@@ -7,6 +7,7 @@ import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import SiteNav from "../../components/SiteNav";
 import ParishPrepCard from "../../components/ParishPrepCard";
 import WorksheetRequestCard from "../../components/WorksheetRequestCard";
+import CategoryIcon from "../../components/CategoryIcon";
 import type { CatechistSpotlight } from "../../lib/catechistSpotlight";
 import {
   CATALOG,
@@ -39,70 +40,57 @@ const sans = DM_Sans({
 
 const CATEGORIES = [
   {
+    kind: "mass" as const,
     title: { en: "The Mass", es: "La Santa Misa" },
     text: {
-      en: "Help children follow Holy Mass, from the Sign of the Cross to the dismissal.",
-      es: "Ayuda a los niños a seguir la Santa Misa, desde la Señal de la Cruz hasta la despedida.",
+      en: "Follow Holy Mass from the Sign of the Cross to the dismissal.",
+      es: "Sigue la Santa Misa desde la Señal de la Cruz hasta la despedida.",
     },
-    image: "/editorial/cat-icon-mass.jpg",
-    alt: { en: "Chalice, host, and Missal for Holy Mass", es: "Cáliz, hostia y Misal para la Santa Misa" },
-    topic: "mass" as const,
     href: "/resources?category=the-mass",
   },
   {
+    kind: "sacraments" as const,
     title: { en: "The Sacraments", es: "Los Sacramentos" },
     text: {
-      en: "Pages for First Reconciliation, First Holy Communion, and Confirmation.",
-      es: "Páginas para la Primera Reconciliación, la Primera Comunión y la Confirmación.",
+      en: "First Reconciliation, First Holy Communion, and Confirmation.",
+      es: "Primera Reconciliación, Primera Comunión y Confirmación.",
     },
-    image: "/editorial/cat-icon-sacraments.jpg",
-    alt: { en: "Baptismal shell, candle, and stole for the sacraments", es: "Concha bautismal, cirio y estola para los sacramentos" },
-    topic: "all" as const,
-    sacraments: true,
     href: "/resources?category=sacraments",
   },
   {
+    kind: "saints" as const,
     title: { en: "The Saints", es: "Los Santos" },
     text: {
-      en: "Short saint stories for class, the home, and family viewing.",
-      es: "Historias breves de los santos para la clase, el hogar y la familia.",
+      en: "Short saint stories for class and home.",
+      es: "Historias breves de los santos para la clase y el hogar.",
     },
-    image: "/editorial/cat-icon-saints.jpg",
-    alt: { en: "Stand-up saint, coloring page, and pencils", es: "Santo para armar, hoja para colorear y lápices" },
-    topic: "saints" as const,
     href: "/resources?category=saints",
   },
   {
+    kind: "advent" as const,
     title: { en: "Advent & Christmas", es: "Adviento y Navidad" },
     text: {
-      en: "Pages for Advent, Christmas, and the feast days that follow.",
-      es: "Páginas para Adviento, Navidad y las fiestas que siguen.",
+      en: "Pages for Advent and Christmas.",
+      es: "Páginas para Adviento y Navidad.",
     },
-    image: "/editorial/cat-icon-advent-christmas.jpg",
-    alt: { en: "Star of Bethlehem, manger, and Advent wreath", es: "Estrella de Belén, pesebre y corona de Adviento" },
-    topic: "year" as const,
     href: "/resources?category=advent-christmas",
   },
   {
+    kind: "lent" as const,
     title: { en: "Lent & Easter", es: "Cuaresma y Pascua" },
     text: {
       en: "Pages for Lent, Holy Week, and Easter.",
       es: "Páginas para la Cuaresma, la Semana Santa y la Pascua.",
     },
-    image: "/editorial/cat-icon-lent-easter.jpg",
-    alt: { en: "Lenten cross, palm branches, and Easter lilies", es: "Cruz de Cuaresma, palmas y azucenas de Pascua" },
-    topic: "year" as const,
     href: "/resources?category=lent-easter",
   },
   {
+    kind: "year" as const,
     title: { en: "Liturgical Year", es: "Año Litúrgico" },
     text: {
       en: "Pages that follow the whole Church year.",
       es: "Páginas que siguen todo el año de la Iglesia.",
     },
-    image: "/editorial/cat-icon-liturgical-year.jpg",
-    alt: { en: "Church year wheel with Advent, Christmas, Lent, and Easter", es: "Rueda del año de la Iglesia con Adviento, Navidad, Cuaresma y Pascua" },
-    topic: "year" as const,
     href: "/resources?category=liturgical-year",
   },
 ];
@@ -136,7 +124,7 @@ const COPY = {
     emptyCta: "Ask for a sheet for your parish",
     saintsNote: "Saint stories already published",
     categoriesTitle: "Browse by Category",
-    categoryCta: "See the sheets →",
+    categoryCta: "Browse →",
     footer: "Free Catholic resources for every parish and home.",
     footerNote:
       "CatholicProjects is an independent Catholic apostolate and does not claim parish, diocesan, or ecclesial endorsement unless specifically stated.",
@@ -171,7 +159,7 @@ const COPY = {
     emptyCta: "Pedir una hoja para tu parroquia",
     saintsNote: "Historias de santos ya publicadas",
     categoriesTitle: "Buscar por categoría",
-    categoryCta: "Ver las hojas →",
+    categoryCta: "Ver →",
     footer: "Recursos católicos gratuitos para cada parroquia y hogar.",
     footerNote:
       "CatholicProjects es un apostolado católico independiente y no afirma el respaldo de una parroquia, diócesis u otra autoridad eclesial, salvo que se indique expresamente.",
@@ -352,7 +340,7 @@ export default function ResourcesHub({ spotlight }: { spotlight: CatechistSpotli
           <h2 id="categories-title">{t.categoriesTitle}</h2>
           <ul className={styles.categoryGrid}>
             {CATEGORIES.map((item) => (
-              <li key={item.image}>
+              <li key={item.kind}>
                 <Link
                   href={item.href}
                   className={styles.categoryCard}
@@ -368,7 +356,7 @@ export default function ResourcesHub({ spotlight }: { spotlight: CatechistSpotli
                   }}
                 >
                   <span className={styles.categoryIcon}>
-                    <Image src={item.image} alt={item.alt[lang]} width={1024} height={1024} sizes="144px" />
+                    <CategoryIcon kind={item.kind} />
                   </span>
                   <h3>{item.title[lang]}</h3>
                   <p>{item.text[lang]}</p>

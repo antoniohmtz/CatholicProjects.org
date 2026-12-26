@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import SiteNav from "../components/SiteNav";
 import ParishPrepCard from "../components/ParishPrepCard";
+import CategoryIcon from "../components/CategoryIcon";
 import styles from "./landing.module.css";
 import {
   LANDING_COPY,
@@ -121,45 +122,39 @@ const PRINTABLES = [
 
 const CATEGORIES = [
   {
+    kind: "mass" as const,
     title: "catMassTitle",
     text: "catMassText",
-    image: "/editorial/cat-icon-mass.jpg",
-    alt: { en: "Chalice, host, and Missal for Holy Mass", es: "Cáliz, hostia y Misal para la Santa Misa" },
     href: { en: "/resources?category=the-mass", es: "/resources?category=the-mass" },
   },
   {
+    kind: "sacraments" as const,
     title: "catSacramentTitle",
     text: "catSacramentText",
-    image: "/editorial/cat-icon-sacraments.jpg",
-    alt: { en: "Baptismal shell, candle, and stole for the sacraments", es: "Concha bautismal, cirio y estola para los sacramentos" },
     href: { en: "/resources?category=sacraments", es: "/resources?category=sacraments" },
   },
   {
+    kind: "saints" as const,
     title: "catSaintsTitle",
     text: "catSaintsText",
-    image: "/editorial/cat-icon-saints.jpg",
-    alt: { en: "Stand-up saint, coloring page, and pencils", es: "Santo para armar, hoja para colorear y lápices" },
     href: { en: "/resources?category=saints", es: "/resources?category=saints" },
   },
   {
+    kind: "advent" as const,
     title: "catAdventTitle",
     text: "catAdventText",
-    image: "/editorial/cat-icon-advent-christmas.jpg",
-    alt: { en: "Star of Bethlehem, manger, and Advent wreath", es: "Estrella de Belén, pesebre y corona de Adviento" },
     href: { en: "/resources?category=advent-christmas", es: "/resources?category=advent-christmas" },
   },
   {
+    kind: "lent" as const,
     title: "catLentTitle",
     text: "catLentText",
-    image: "/editorial/cat-icon-lent-easter.jpg",
-    alt: { en: "Lenten cross, palm branches, and Easter lilies", es: "Cruz de Cuaresma, palmas y azucenas de Pascua" },
     href: { en: "/resources?category=lent-easter", es: "/resources?category=lent-easter" },
   },
   {
+    kind: "year" as const,
     title: "catYearTitle",
     text: "catYearText",
-    image: "/editorial/cat-icon-liturgical-year.jpg",
-    alt: { en: "Church year wheel with Advent, Christmas, Lent, and Easter", es: "Rueda del año de la Iglesia con Adviento, Navidad, Cuaresma y Pascua" },
     href: { en: "/resources?category=liturgical-year", es: "/resources?category=liturgical-year" },
   },
 ] as const;
@@ -471,16 +466,10 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
             </div>
             <ul className={styles.categoryGrid}>
               {CATEGORIES.map((item) => (
-                <li key={item.image}>
+                <li key={item.kind}>
                   <Link href={item.href[lang]} className={styles.categoryCard}>
                     <span className={styles.categoryIcon}>
-                      <Image
-                        src={item.image}
-                        alt={item.alt[lang]}
-                        width={1024}
-                        height={1024}
-                        sizes="144px"
-                      />
+                      <CategoryIcon kind={item.kind} />
                     </span>
                     <h3>{t[item.title]}</h3>
                     <span>{t[item.text]}</span>

@@ -218,44 +218,46 @@
 .categoryCard {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   height: 100%;
-  padding: 18px 16px 16px;
-  border: 1px solid #e6e0d4;
+  padding: 18px 18px 16px;
+  border: 1px solid #e8e2da;
+  border-radius: 12px;
   background: #ffffff;
-  text-align: center;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
 .categoryIcon {
   display: grid;
   place-items: center;
-  width: 144px;
-  height: 144px;
-  margin-bottom: 8px;
-  background: #ffffff;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
+  border: 1px solid #e8e2da;
+  border-radius: 10px;
+  background: #fbf6f4;
+  color: #6e1926;
 }
 
-.categoryIcon img {
+.categoryIcon svg {
   display: block;
-  width: 144px;
-  height: 144px;
-  object-fit: contain;
-  background: #ffffff;
+  width: 21px;
+  height: 21px;
 }
 
 .categoryCard h3 {
   margin: 0;
-  color: #1a1410;
+  color: #1c1917;
   font-family: var(--rh-serif), Georgia, serif;
-  font-size: 1.45rem;
-  font-weight: 600;
+  font-size: 1.4rem;
+  font-weight: 700;
 }
 
 .categoryCard p {
-  margin: 8px 0 0;
-  color: #5f5348;
-  font-size: 14.5px;
-  line-height: 1.5;
+  margin: 6px 0 0;
+  color: #57534e;
+  font-size: 14px;
+  line-height: 1.4;
 }
 
 .categoryCard em {
@@ -267,7 +269,11 @@
   font-weight: 700;
 }
 
-.categoryCard:hover { border-color: #6e1926; }
+.categoryCard:hover {
+  border-color: #6e1926;
+  box-shadow: 0 10px 22px -18px rgba(28, 25, 23, 0.45);
+  transform: translateY(-1px);
+}
 
 .section h2 {
   margin: 0 0 10px;
@@ -606,11 +612,6 @@
   .utilityStrip { grid-template-columns: 1fr; }
 
   .categoryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .categoryIcon,
-  .categoryIcon img {
-    width: 112px;
-    height: 112px;
-  }
 
   .utilityStrip { padding-left: 18px; padding-right: 18px; }
   .utilityStrip p + p { padding-left: 0; border-left: 0; }
