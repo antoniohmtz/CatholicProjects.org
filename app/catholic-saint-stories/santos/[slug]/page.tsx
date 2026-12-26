@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SaintStoryPage } from "../../_components/SaintPages";
-import { getSaint, SAINTS } from "../../_lib/saints";
+import { getSaint, SAINTS, saintSlug } from "../../_lib/saints";
 import { buildSaintJsonLd, buildSaintMetadata } from "../../_lib/saintSeo";
 
 export function generateStaticParams() {
-  return SAINTS.map((saint) => ({ slug: saint.slug }));
+  return SAINTS.map((saint) => ({ slug: saintSlug(saint, "es") }));
 }
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {

@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { Inter, Cormorant_Garamond } from "next/font/google";
 import type { ReactNode } from "react";
-import { SAINTS, SAINT_PATHS, saintPath, getSaint, type Saint } from "../_lib/saints";
+import { SAINTS, SAINT_PATHS, saintPath, saintSlug, getSaint, type Saint } from "../_lib/saints";
 import { PATHS, SITE, type Lang } from "../_lib/seo";
 import { ShareBar } from "./ShareBar";
+
+const GIVE_ONCE_LINK = "https://buy.stripe.com/28EbJ0ekEa5jdKE3Ks0Ba06";
+const PATRON_LINK = "https://buy.stripe.com/bJe7sK5O8cdr7mggxe0Ba04";
 
 const ui = Inter({ subsets: ["latin"], variable: "--cst-ui", display: "swap" });
 const serif = Cormorant_Garamond({
@@ -20,7 +23,7 @@ const COPY = {
     support: "Support",
     kicker: "Catholic Saint Stories",
     indexH1: "The saints, told from Catholic sources.",
-    indexLede: "Fourteen lives from the litany of this work. Each page gives the feast day, patronage, and a short life drawn from Catholic sources.",
+    indexLede: "Twenty lives from the litany of this work. Each page gives the feast day, patronage, and a short life drawn from Catholic sources.",
     patronage: "Patronage",
     prayer: "Prayer",
     quote: "Words remembered",
@@ -32,6 +35,12 @@ const COPY = {
     x: "X",
     supportCta: "This story is free because of supporters. Help fund the next saint and the free CatholicProjects.org tools.",
     supportBtn: "Support this work",
+    afterPrayerEyebrow: "After the prayer",
+    afterPrayerH2: "Keep these stories free",
+    afterPrayerText: "If this saint has drawn you closer to Christ, you can help carry the next life to someone who has not heard it. A gift keeps the bilingual saint films free, and it helps fund the free Catholic parish and family tools at CatholicProjects.org.",
+    giveOnce: "Give once",
+    patron: "$15/mo Patron",
+    allOptions: "See all monthly options",
     noFilm: "A film for this saint is not on this page yet. The life below is drawn from Catholic sources.",
     watch: "Watch the film",
     instagram: "Instagram",
@@ -50,7 +59,7 @@ const COPY = {
     support: "Apoyar",
     kicker: "Catholic Saint Stories",
     indexH1: "Los santos, contados desde fuentes católicas.",
-    indexLede: "Catorce vidas de la letanía de este trabajo. Cada página da la fiesta, el patrocinio y una vida breve tomada de fuentes católicas.",
+    indexLede: "Veinte vidas de la letanía de este trabajo. Cada página da la fiesta, el patrocinio y una vida breve tomada de fuentes católicas.",
     patronage: "Patrocinio",
     prayer: "Oración",
     quote: "Palabras recordadas",
@@ -62,6 +71,12 @@ const COPY = {
     x: "X",
     supportCta: "Esta historia es gratis gracias a quienes apoyan. Ayuda a financiar el próximo santo y las herramientas gratuitas de CatholicProjects.org.",
     supportBtn: "Apoya este trabajo",
+    afterPrayerEyebrow: "Después de la oración",
+    afterPrayerH2: "Que estas historias sigan gratis",
+    afterPrayerText: "Si este santo te ha acercado a Cristo, puedes ayudar a llevar la próxima vida a alguien que aún no la ha oído. Un aporte mantiene gratis las películas bilingües de los santos, y ayuda a sostener las herramientas católicas gratuitas para parroquias y familias en CatholicProjects.org.",
+    giveOnce: "Donar una vez",
+    patron: "$15/mes Patrono",
+    allOptions: "Ver todas las opciones mensuales",
     noFilm: "Todavía no hay una película de este santo en esta página. La vida de abajo está tomada de fuentes católicas.",
     watch: "Ver la película",
     instagram: "Instagram",
@@ -122,7 +137,7 @@ export function SaintIndexPage({ lang }: { lang: Lang }) {
             const c = saint[lang];
             return (
               <li key={saint.slug}>
-                <Link className="cst-item" href={saintPath(lang, saint.slug)}>
+                <Link className="cst-item" href={saintPath(lang, saintSlug(saint, lang))}>
                   <span className="cst-itemName">{c.name}</span>
                   <span className="cst-itemMeta">{c.feast} · {c.patronage}</span>
                   <span className="cst-itemSum">{c.summary}</span>
@@ -142,7 +157,7 @@ export function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Saint }) {
   const c = saint[lang];
   const others = SAINTS.filter((s) => s.slug !== saint.slug);
   return (
-    <Shell lang={lang} otherHref={saintPath(other, saint.slug)}>
+    <Shell lang={lang} otherHref={saintPath(other, saintSlug(saint, other))}>
       <main className="cst-main">
         <p className="cst-back"><Link href={SAINT_PATHS[lang]}>{t.back}</Link></p>
         <p className="cst-kicker">{c.feast}</p>
@@ -179,6 +194,26 @@ export function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Saint }) {
           <p className="cst-prayer">{c.prayer}</p>
         </section>
 
+        <section className="cst-afterPrayer">
+          <p className="cst-kicker">{t.afterPrayerEyebrow}</p>
+          <h2>{t.afterPrayerH2}</h2>
+          <p>{t.afterPrayerText}</p>
+          <div className="cst-giveRow">
+            <a className="cst-giveBtn" href={GIVE_ONCE_LINK} target="_blank" rel="noopener noreferrer">{t.giveOnce}</a>
+            <a className="cst-giveBtn cst-giveBtnGold" href={PATRON_LINK} target="_blank" rel="noopener noreferrer">{t.patron}</a>
+          </div>
+          <p className="cst-allOptions"><Link href={PATHS[lang]}>{t.allOptions}</Link></p>
+        </section>
+
+        <section className="cst-block">
+          <h2>{t.share}</h2>
+          <ShareBar
+            url={`${SITE}${saintPath(lang, saintSlug(saint, lang))}`}
+            text={`${c.name}. ${c.summary}`}
+            labels={{ share: t.shareNative, copy: t.copyLink, copied: t.copied, whatsapp: t.whatsapp, facebook: t.facebook, x: t.x }}
+          />
+        </section>
+
         <section className="cst-block">
           <h2>{t.sources}</h2>
           <p className="cst-note">{t.sourcesNote}</p>
@@ -190,21 +225,10 @@ export function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Saint }) {
         </section>
 
         <section className="cst-block">
-          <h2>{t.share}</h2>
-          <ShareBar
-            url={`${SITE}${saintPath(lang, saint.slug)}`}
-            text={`${c.name}. ${c.summary}`}
-            labels={{ share: t.shareNative, copy: t.copyLink, copied: t.copied, whatsapp: t.whatsapp, facebook: t.facebook, x: t.x }}
-          />
-        </section>
-
-        <p className="cst-support">{t.supportCta} <Link href={PATHS[lang]}>{t.supportBtn}</Link></p>
-
-        <section className="cst-block">
           <h2>{t.more}</h2>
           <ul className="cst-more">
             {(saint.related.map(getSaint).filter(Boolean) as Saint[]).map((s) => (
-              <li key={s.slug}><Link href={saintPath(lang, s.slug)}>{s[lang].name}</Link></li>
+              <li key={s.slug}><Link href={saintPath(lang, saintSlug(s, lang))}>{s[lang].name}</Link></li>
             ))}
           </ul>
           <p className="cst-all"><Link href={SAINT_PATHS[lang]}>{t.back}</Link> · <Link href={PATHS[lang]}>{t.support}</Link></p>
@@ -275,6 +299,15 @@ const CSS = `
 .cst-note{color:var(--faint)!important;font-size:14px!important;}
 .cst-sources{margin:0;padding:0 0 0 18px;color:var(--muted);}
 .cst-sources a{color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px;}
+.cst-afterPrayer{margin-top:36px;padding:26px 24px;border:1px solid var(--hair);border-radius:20px;background:linear-gradient(180deg,rgba(201,163,86,.12),rgba(31,23,16,.9));}
+.cst-afterPrayer h2{margin:0 0 12px;font-family:var(--serif);font-weight:600;font-size:1.7rem;}
+.cst-afterPrayer p{margin:0 0 16px;color:var(--muted);font-size:16px;line-height:1.7;}
+.cst-giveRow{display:flex;flex-wrap:wrap;gap:10px;}
+.cst-giveBtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 18px;border:1px solid var(--gold-dim);border-radius:999px;color:var(--gold-bright);font-size:14px;font-weight:800;}
+.cst-giveBtn:hover{background:var(--gold);color:#17110A;}
+.cst-giveBtnGold{background:linear-gradient(135deg,#E6C97F,#C9A356 55%,#A8823C);color:#17110A;border-color:transparent;}
+.cst-allOptions{margin:14px 0 0!important;}
+.cst-allOptions a{color:var(--gold-bright);font-weight:700;}
 .cst-support{margin:36px 0 0;color:var(--muted);}
 .cst-support a{color:var(--gold-bright);font-weight:700;}
 .cst-more{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px 18px;}
