@@ -12,7 +12,6 @@ import styles from "./landing.module.css";
 import {
   LANDING_COPY,
   SEASON_LABEL,
-  linkLabel,
   observanceLabel,
   type Lang,
 } from "./landingCopy";
@@ -47,77 +46,22 @@ const FEATURED_SAINTS = [
   "carlo-acutis",
   "joseph",
   "therese-of-lisieux",
-  "francis-of-assisi",
-  "our-lady-of-guadalupe",
-  "maximilian-kolbe",
 ] as const;
 
-const PRINTABLES = [
-  {
-    id: "augustine",
-    tab: { en: "Stand-Up Saint", es: "Santo para armar" },
-    title: { en: "St. Augustine Mini Stand-Up Saint", es: "San Agustín, santo miniatura para armar" },
-    href: {
-      en: "/resources/st-augustine-mini-stand-up-saint",
-      es: "/resources/st-augustine-mini-stand-up-saint",
-    },
-    image: "/resources/st-augustine-mini-stand-up-saint.png",
-    width: 420,
-    height: 540,
-    alt: {
-      en: "St. Augustine Mini Stand-Up Saint printable",
-      es: "Hoja para imprimir: San Agustín, santo miniatura para armar",
-    },
+const FEATURED_PRINTABLE = {
+  title: { en: "St. Augustine Mini Stand-Up Saint", es: "San Agustín, santo miniatura para armar" },
+  href: {
+    en: "/resources/st-augustine-mini-stand-up-saint",
+    es: "/resources/st-augustine-mini-stand-up-saint",
   },
-  {
-    id: "joseph",
-    tab: { en: "Saint Joseph", es: "San José" },
-    title: { en: "Saint Joseph Classroom Sheet", es: "Hoja de San José para el aula" },
-    href: {
-      en: "/resources/st-joseph-worksheet",
-      es: "/resources/st-joseph-worksheet",
-    },
-    image: "/resources/st-joseph-worksheet.png",
-    width: 432,
-    height: 576,
-    alt: {
-      en: "Saint Joseph classroom worksheet",
-      es: "Hoja de San José para el aula",
-    },
+  image: "/resources/st-augustine-mini-stand-up-saint.png",
+  width: 420,
+  height: 540,
+  alt: {
+    en: "St. Augustine Mini Stand-Up Saint printable",
+    es: "Hoja para imprimir: San Agustín, santo miniatura para armar",
   },
-  {
-    id: "mary",
-    tab: { en: "Mother of God", es: "Madre de Dios" },
-    title: { en: "Mary, Mother of God Classroom Sheet", es: "Hoja de Santa María, Madre de Dios" },
-    href: {
-      en: "/resources/mary-mother-of-god-worksheet",
-      es: "/resources/mary-mother-of-god-worksheet",
-    },
-    image: "/resources/mary-mother-of-god-worksheet.png",
-    width: 432,
-    height: 576,
-    alt: {
-      en: "Mary, Mother of God classroom worksheet",
-      es: "Hoja de Santa María, Madre de Dios",
-    },
-  },
-  {
-    id: "guadalupe",
-    tab: { en: "Guadalupe", es: "Guadalupe" },
-    title: { en: "Our Lady of Guadalupe Classroom Sheet", es: "Hoja de Nuestra Señora de Guadalupe" },
-    href: {
-      en: "/resources/our-lady-of-guadalupe-worksheet",
-      es: "/resources/our-lady-of-guadalupe-worksheet",
-    },
-    image: "/resources/our-lady-of-guadalupe-worksheet.png",
-    width: 432,
-    height: 576,
-    alt: {
-      en: "Our Lady of Guadalupe classroom worksheet",
-      es: "Hoja de Nuestra Señora de Guadalupe",
-    },
-  },
-] as const;
+} as const;
 
 const CATEGORIES = [
   {
@@ -160,14 +104,6 @@ const CATEGORIES = [
 
 const LIBRARY = [
   {
-    title: "libAugustineTitle",
-    text: "libAugustineText",
-    tag: "libAugustineTag",
-    image: "/resources/st-augustine-mini-stand-up-saint.png",
-    alt: { en: "St. Augustine Mini Stand-Up Saint printable", es: "Hoja para imprimir: San Agustín, santo miniatura para armar" },
-    href: { en: "/resources/st-augustine-mini-stand-up-saint", es: "/resources/st-augustine-mini-stand-up-saint" },
-  },
-  {
     title: "libJosephTitle",
     text: "libJosephText",
     tag: "libJosephTag",
@@ -193,17 +129,16 @@ const LIBRARY = [
   },
 ] as const;
 
-function PrintablePreview({ id, lang }: { id: (typeof PRINTABLES)[number]["id"]; lang: Lang }) {
-  const item = PRINTABLES.find((entry) => entry.id === id) ?? PRINTABLES[0];
+function PrintablePreview({ lang }: { lang: Lang }) {
   return (
     <div className={styles.letterSheet}>
       <Image
-        src={item.image}
-        alt={item.alt[lang]}
-        width={item.width}
-        height={item.height}
+        src={FEATURED_PRINTABLE.image}
+        alt={FEATURED_PRINTABLE.alt[lang]}
+        width={FEATURED_PRINTABLE.width}
+        height={FEATURED_PRINTABLE.height}
         className={styles.previewImage}
-        priority={item.id === "augustine"}
+        priority
       />
     </div>
   );
@@ -226,10 +161,8 @@ function colorName(lang: Lang, color: WeekInTheChurch["seasonColor"] | WeekInThe
 }
 
 export default function LandingPage({ week }: { week: WeekInTheChurch }) {
-  const [printable, setPrintable] = useState<(typeof PRINTABLES)[number]["id"]>("augustine");
   const [lang, setLang] = useState<Lang>("en");
   const t = LANDING_COPY[lang];
-  const active = PRINTABLES.find((item) => item.id === printable) ?? PRINTABLES[0];
   const featured = FEATURED_SAINTS.map((slug) => SAINTS.find((saint) => saint.slug === slug)).filter(Boolean);
 
   useEffect(() => {
@@ -279,52 +212,22 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
               <p className={styles.heroTrust}>{t.heroTrust}</p>
             </div>
 
-            <aside className={styles.showcase} aria-label={t.tabsLabel}>
+            <aside className={styles.showcase} aria-label={FEATURED_PRINTABLE.title[lang]}>
               <p className={styles.showcaseKicker}>{t.showcaseKicker}</p>
               <div className={styles.paperMat}>
                 <div className={styles.paperStack}>
                   <span className={styles.paperBack} aria-hidden="true" />
                   <span className={styles.paperMid} aria-hidden="true" />
-                  <PrintablePreview id={active.id} lang={lang} />
+                  <PrintablePreview lang={lang} />
                 </div>
               </div>
-              <p className={styles.showcaseTitle}>{active.title[lang]}</p>
+              <p className={styles.showcaseTitle}>{FEATURED_PRINTABLE.title[lang]}</p>
               <p className={styles.showcaseMeta}>{t.showcasePrintMeta}</p>
-              <div className={styles.tabs} role="tablist" aria-label={t.tabsLabel}>
-                {PRINTABLES.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={item.id === printable}
-                    className={item.id === printable ? styles.tabOn : styles.tab}
-                    onClick={() => setPrintable(item.id)}
-                  >
-                    {item.tab[lang]}
-                  </button>
-                ))}
-              </div>
-              <Link href={active.href[lang]} className={styles.showcaseCta}>
+              <Link href={FEATURED_PRINTABLE.href[lang]} className={styles.showcaseCta}>
                 {t.openPrint}
               </Link>
             </aside>
           </div>
-
-          <div className={styles.utilityStrip}>
-            <div>
-              <strong>{t.utilityPrintTitle}</strong>
-              <span>{t.utilityPrintText}</span>
-            </div>
-            <div>
-              <strong>{t.utilityBilingualTitle}</strong>
-              <span>{t.utilityBilingualText}</span>
-            </div>
-            <div>
-              <strong>{t.utilityPermissionTitle}</strong>
-              <span>{t.utilityPermissionText}</span>
-            </div>
-          </div>
-
         </section>
 
         <section className={styles.direction} id="audience" aria-labelledby="audience-title">
@@ -409,16 +312,6 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
                   ))}
                 </ul>
               </article>
-            </div>
-            <div className={styles.weekLinks}>
-              <p className={styles.weekLabel}>{t.weekLinks}</p>
-              <div>
-                {week.links.map((link) => (
-                  <Link key={`${link.id}-${link.hrefEn}`} href={lang === "es" ? link.hrefEs : link.hrefEn}>
-                    {linkLabel(lang, link.id)}
-                  </Link>
-                ))}
-              </div>
             </div>
           </div>
         </section>
@@ -555,18 +448,6 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
               <p className={styles.missionAmdg}>A.M.D.G.</p>
             </div>
             <div className={styles.missionSide}>
-              <article>
-                <h3>{t.pillarFaithTitle}</h3>
-                <p>{t.pillarFaithText}</p>
-              </article>
-              <article>
-                <h3>{t.pillarFreeTitle}</h3>
-                <p>{t.pillarFreeText}</p>
-              </article>
-              <article>
-                <h3>{t.pillarBilingualTitle}</h3>
-                <p>{t.pillarBilingualText}</p>
-              </article>
               <aside className={styles.patronBox}>
                 <h3>{t.patronTitle}</h3>
                 <p>{t.patronText}</p>
