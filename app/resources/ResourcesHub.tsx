@@ -100,7 +100,7 @@ const COPY = {
   en: {
     kicker: "For volunteer catechists, parishes, and families",
     title: "Free Catholic worksheets for your parish.",
-    lede: "Ready-to-print pages that lend a hand to volunteer catechists and families. Print for one class, or share with every catechist. Always free. No sign-up needed. English & Español.",
+    lede: "Most Catholic resource sites have outdated worksheets, charge money for them, and cover only a small number of subjects. We offer fresh, free, wide-ranging pages to support catechists and parish leaders in Religious Education, making it easier for teachers to focus on teaching. No sign-up needed. English & Español.",
     utilityPrint: "Free to Print for Your Parish",
     utilityBilingual: "English and Spanish",
     utilityPermission: "Free to copy and share",
@@ -136,7 +136,7 @@ const COPY = {
   es: {
     kicker: "Para catequistas voluntarios, parroquias y familias",
     title: "Hojas católicas gratuitas para tu parroquia.",
-    lede: "Páginas listas para imprimir que echan una mano a catequistas voluntarios y familias. Imprime para una clase, o compártelas con cada catequista. Siempre gratis. Sin registro. Inglés y Español.",
+    lede: "La mayoría de los sitios de recursos católicos tienen hojas anticuadas, cobran por ellas y cubren solo unos pocos temas. Ofrecemos páginas frescas, gratuitas y de muchos temas para apoyar a catequistas y líderes parroquiales en la educación religiosa, para que a los maestros les sea más fácil concentrarse en enseñar. Sin registro. Inglés y Español.",
     utilityPrint: "Gratis para imprimir en tu parroquia",
     utilityBilingual: "Inglés y Español",
     utilityPermission: "Gratis para copiar y compartir",

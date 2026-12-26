@@ -13,11 +13,11 @@ export const AUGUSTINE_IMAGE = `${SITE}/resources/st-augustine-mini-stand-up-sai
 
 export const HOME_TITLE = "Free Catholic Worksheets, CCD Printables & Saint Stories | CatholicProjects.org";
 export const HOME_DESCRIPTION =
-  "Free ready-to-print pages for volunteer catechists and families, and short saint films that meet young people on social media and point them back to the parish. English and Spanish.";
+  "Fresh, free Catholic resources across subjects for catechists and parish leaders, and short saint films that meet young people on social media and point them back to the parish. English and Spanish.";
 
 export const RESOURCES_TITLE = "Free Catholic CCD Worksheets for Catechists and Families | CatholicProjects.org";
 export const RESOURCES_DESCRIPTION =
-  "Free ready-to-print Catholic pages for volunteer catechists and families. Print a class set, share one link, and find First Holy Communion, Reconciliation, Confirmation, grade, and saint pages. English and Spanish. No login.";
+  "Most Catholic resource sites have outdated worksheets, charge money, and cover only a few subjects. CatholicProjects.org offers fresh, free pages across subjects for catechists and parish leaders. English and Spanish. No login.";
 
 export const AUGUSTINE_TITLE = "St. Augustine Mini Stand-Up Saint Printable | CatholicProjects.org";
 export const AUGUSTINE_DESCRIPTION =
@@ -205,7 +205,7 @@ export function buildHomeJsonLd() {
         "@id": `${SITE}/#faith-formation-resources`,
         name: "Free Catholic CCD printables and saint stories",
         description:
-          "Free ready-to-print pages for volunteer catechists and families, and saint stories that point young people back to the parish.",
+          "Fresh, free resources across subjects for catechists and parish leaders, and saint stories that point young people back to the parish.",
         numberOfItems: CATALOG.length + 2,
         itemListElement: [
           {

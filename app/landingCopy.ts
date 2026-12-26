@@ -6,7 +6,7 @@ export const LANDING_COPY = {
     heroTitle: "Free Catholic worksheets",
     heroTitleLine: "for the parish classroom and the home.",
     heroLede:
-      "Print-ready pages for CCD, First Holy Communion, and Reconciliation, with short saint stories in English and Spanish.",
+      "Most Catholic resource sites have outdated worksheets, charge money for them, and cover only a small number of subjects. We offer fresh, free, wide-ranging pages to support catechists and parish leaders in Religious Education, making it easier for teachers to focus on teaching.",
     browsePrintables: "Browse Free Printables",
     watchSaints: "Explore Saint Stories",
     heroTrust: "Ready to print for class or home",
@@ -104,7 +104,7 @@ export const LANDING_COPY = {
     missionQuote: "Go therefore and make disciples of all nations.",
     missionCite: "Matthew 28:19",
     missionBody:
-      "The Church has been handing on the Faith for two thousand years—but today, too many young people are drifting away while volunteer catechists spend hours each week searching for simple materials. We try to help in two small ways: sharing short saint films on social media to draw people back to their home parish, and offering free, ready-to-print pages to support catechists and families.",
+      "The Church has been handing on the Faith for two thousand years. We try to help in two small ways. Young people live on social media, where almost nothing points them back to God, so we share short, faithful films strictly on the lives of the saints—leaving Scripture and preaching to the Church and her priests—to inspire the youth and draw them back to their home parish. We can all be saints. Most Catholic resource sites have outdated worksheets, charge money for them, and cover only a small number of subjects, so we offer fresh, free, wide-ranging resources to support catechists and parish leaders in Religious Education, making it easier for teachers to focus on teaching.",
     pillarFaithTitle: "Faithful to Scripture and the Catechism",
     pillarFaithText: "Each page follows Sacred Scripture and the Catechism of the Catholic Church.",
     pillarFreeTitle: "Made for the parish classroom",
@@ -113,7 +113,7 @@ export const LANDING_COPY = {
     pillarBilingualText: "English- and Spanish-speaking homes receive the same pages.",
     patronTitle: "Help us evangelize through the digital world.",
     patronText:
-      "Your support keeps the saint films reaching young people on social media and keeps the printable library free for every parish and family.",
+      "Your support keeps the saint films reaching young people on social media, and keeps fresh, free resources available across subjects so catechists and parish leaders can focus on teaching.",
     patronCta: "Support the Mission",
     colorPurple: "Purple",
     colorWhite: "White",
@@ -123,7 +123,7 @@ export const LANDING_COPY = {
     colorRose: "Rose",
     footerTitle: "Free Catholic resources for every parish and home.",
     footerBody:
-      "Free worksheets, feast-day pages, and saint stories for catechists and families.",
+      "Fresh, free pages across subjects for catechists and parish leaders, and saint stories that point young people back to the parish.",
     footerExplore: "Explore",
     footerEdu: "Free CCD printables",
     footerMass: "Holy Mass sheets",
@@ -152,7 +152,7 @@ export const LANDING_COPY = {
     heroTitle: "Hojas católicas gratuitas",
     heroTitleLine: "para el aula parroquial y el hogar.",
     heroLede:
-      "Páginas listas para catequesis, Primera Comunión y Reconciliación, con historias breves de los santos en inglés y español.",
+      "La mayoría de los sitios de recursos católicos tienen hojas anticuadas, cobran por ellas y cubren solo unos pocos temas. Ofrecemos páginas frescas, gratuitas y de muchos temas para apoyar a catequistas y líderes parroquiales en la educación religiosa, para que a los maestros les sea más fácil concentrarse en enseñar.",
     browsePrintables: "Ver las hojas gratuitas",
     watchSaints: "Explorar historias de los santos",
     heroTrust: "Listas para imprimir en clase o en casa",
@@ -250,7 +250,7 @@ export const LANDING_COPY = {
     missionQuote: "Id, pues, y haced discípulos a todas las gentes.",
     missionCite: "Mateo 28:19",
     missionBody:
-      "La Iglesia ha transmitido la Fe durante dos mil años, pero hoy demasiados jóvenes se alejan mientras los catequistas voluntarios dedican horas cada semana buscando materiales sencillos. Buscamos ayudar de dos maneras humildes: compartiendo historias cortas de los santos en redes sociales para acercar a las personas de vuelta a su parroquia, y ofreciendo hojas gratuitas listas para imprimir que apoyen a catequistas y familias.",
+      "La Iglesia ha transmitido la Fe durante dos mil años. Buscamos ayudar de dos maneras humildes. Los jóvenes viven en las redes sociales, donde casi nada los acerca a Dios, así que compartimos películas cortas y fieles estrictamente sobre las vidas de los santos—dejando la Escritura y la predicación a la Iglesia y a sus sacerdotes—para inspirar a la juventud y acercarla de vuelta a su parroquia. Todos podemos ser santos. La mayoría de los sitios de recursos católicos tienen hojas anticuadas, cobran por ellas y cubren solo unos pocos temas, así que ofrecemos recursos frescos, gratuitos y de muchos temas para apoyar a catequistas y líderes parroquiales en la educación religiosa, para que a los maestros les sea más fácil concentrarse en enseñar.",
     pillarFaithTitle: "Fiel a la Escritura y al Catecismo",
     pillarFaithText: "Cada página sigue la Sagrada Escritura y el Catecismo de la Iglesia Católica.",
     pillarFreeTitle: "Hecho para el aula parroquial",
@@ -259,7 +259,7 @@ export const LANDING_COPY = {
     pillarBilingualText: "Los hogares de habla inglesa y española reciben las mismas páginas.",
     patronTitle: "Ayúdanos a evangelizar en el mundo digital.",
     patronText:
-      "Tu apoyo mantiene los videos de los santos llegando a los jóvenes en redes sociales y conserva la biblioteca imprimible gratuita para cada parroquia y familia.",
+      "Tu apoyo mantiene los videos de los santos llegando a los jóvenes en redes sociales, y conserva recursos frescos y gratuitos de muchos temas para que catequistas y líderes parroquiales puedan concentrarse en enseñar.",
     patronCta: "Apoyar la misión",
     colorPurple: "Morado",
     colorWhite: "Blanco",
@@ -269,7 +269,7 @@ export const LANDING_COPY = {
     colorRose: "Rosa",
     footerTitle: "Recursos católicos gratuitos para cada parroquia y hogar.",
     footerBody:
-      "Hojas gratuitas, páginas de las fiestas e historias de santos para catequistas y familias.",
+      "Páginas frescas y gratuitas de muchos temas para catequistas y líderes parroquiales, e historias de los santos que acercan a los jóvenes de vuelta a la parroquia.",
     footerExplore: "Explorar",
     footerEdu: "Hojas de catequesis",
     footerMass: "Hojas de la Santa Misa",

@@ -25,7 +25,7 @@ export default function Image() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div style={{ display: "flex", fontSize: 60, lineHeight: 1.08, fontWeight: 600 }}>
-            Free Catholic CCD worksheets
+            Fresh, free Catholic resources
           </div>
           <div style={{ display: "flex", fontSize: 32, color: "#3D342E" }}>
             Ready-to-print pages in English and Spanish

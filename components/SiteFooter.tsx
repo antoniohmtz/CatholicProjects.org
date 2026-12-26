@@ -18,7 +18,7 @@ const SOCIAL = [
 const COPY = {
   en: {
     mission:
-      "Free ready-to-print pages for catechists and families, and saint stories that point young people back to the parish.",
+      "Fresh, free pages across subjects for catechists and parish leaders, and saint stories that point young people back to the parish.",
     printables: "Printables",
     allPrintables: "All printables",
     mass: "The Mass",
@@ -38,7 +38,7 @@ const COPY = {
   },
   es: {
     mission:
-      "Hojas gratuitas listas para imprimir para catequistas y familias, e historias de los santos que acercan a los jóvenes de vuelta a la parroquia.",
+      "Páginas frescas y gratuitas de muchos temas para catequistas y líderes parroquiales, e historias de los santos que acercan a los jóvenes de vuelta a la parroquia.",
     printables: "Hojas para imprimir",
     allPrintables: "Todas las hojas",
     mass: "La Santa Misa",

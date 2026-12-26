@@ -472,7 +472,7 @@ function LibraryHome({ query, onQuery, band, onBand, onOpen }: {
             Everything you need for<span className="cp-titleGold"> your next class.</span>
           </h1>
           <p className="cp-sub">
-            Print-ready <strong>coloring pages, crafts, worksheets, and activities</strong> for volunteer catechists and families — organized by topic and grade so a class or a home can find a simple page.
+            Most Catholic resource sites have outdated worksheets, charge money for them, and cover only a few subjects. We offer fresh, free <strong>coloring pages, crafts, worksheets, and activities</strong> across subjects so catechists and parish leaders can focus on teaching.
           </p>
 
           <div className="cp-actions2">
@@ -570,7 +570,7 @@ function LibraryHome({ query, onQuery, band, onBand, onOpen }: {
         <div className="cp-principleMark" aria-hidden="true"><Svg sw={1.8}>{UI.book}</Svg></div>
         <div className="cp-principleCopy">
           <strong>Faithful content. Practical resources.</strong>
-          <span>Every page is a simple printable, so volunteer catechists and families spend less time hunting for materials.</span>
+          <span>Fresh, free pages across subjects, so catechists and parish leaders spend less time hunting for materials and more time teaching.</span>
         </div>
       </div>
 

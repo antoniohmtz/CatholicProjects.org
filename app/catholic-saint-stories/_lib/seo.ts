@@ -28,7 +28,7 @@ export const FAQ = {
   en: [
     {
       q: "What is Catholic Saint Stories?",
-      a: "Short, faithful films about the lives of the saints, shared free on Instagram, Facebook, TikTok, and YouTube, so a young person can meet an ordinary life given to Christ and be moved to return to the parish. CatholicProjects.org printables are a separate effort: free pages for volunteer catechists and families.",
+      a: "Short, faithful films about the lives of the saints, shared free on Instagram, Facebook, TikTok, and YouTube, so a young person can meet an ordinary life given to Christ and be moved to return to the parish. CatholicProjects.org is a separate effort: most Catholic resource sites are outdated, paid, and cover only a few subjects, so we offer fresh, free resources across subjects to support catechists and parish leaders.",
     },
     {
       q: "Why do you need support?",
@@ -36,7 +36,7 @@ export const FAQ = {
     },
     {
       q: "How does a gift help?",
-      a: "It keeps the saint stories free and running, and it helps fund longer films, Saint Stories for Kids, more languages, and the free printable pages for catechists and families.",
+      a: "It keeps the saint stories free and running, and it helps fund longer films, Saint Stories for Kids, more languages, and fresh, free resources across subjects for catechists and parish leaders.",
     },
     {
       q: "Are gifts tax-deductible?",
@@ -54,7 +54,7 @@ export const FAQ = {
   es: [
     {
       q: "¿Qué es Catholic Saint Stories?",
-      a: "Películas breves y fieles sobre las vidas de los santos, compartidas gratis en Instagram, Facebook, TikTok y YouTube, para que un joven encuentre una vida común entregada a Cristo y se sienta movido a volver a la parroquia. Las hojas de CatholicProjects.org son un esfuerzo aparte: páginas gratuitas para catequistas voluntarios y familias.",
+      a: "Películas breves y fieles sobre las vidas de los santos, compartidas gratis en Instagram, Facebook, TikTok y YouTube, para que un joven encuentre una vida común entregada a Cristo y se sienta movido a volver a la parroquia. CatholicProjects.org es un esfuerzo aparte: la mayoría de los sitios de recursos católicos están anticuados, cobran y cubren solo unos pocos temas, así que ofrecemos recursos frescos y gratuitos de muchos temas para apoyar a catequistas y líderes parroquiales.",
     },
     {
       q: "¿Por qué necesitan apoyo?",
@@ -62,7 +62,7 @@ export const FAQ = {
     },
     {
       q: "¿En qué ayuda un aporte?",
-      a: "Mantiene las historias de los santos gratis y en marcha, y ayuda a financiar películas más largas, Historias de Santos para Niños, más idiomas y las hojas gratuitas para catequistas y familias.",
+      a: "Mantiene las historias de los santos gratis y en marcha, y ayuda a financiar películas más largas, Historias de Santos para Niños, más idiomas y recursos frescos y gratuitos de muchos temas para catequistas y líderes parroquiales.",
     },
     {
       q: "¿Los aportes son deducibles de impuestos?",
@@ -90,7 +90,7 @@ export const SEO = {
     breadcrumb: "Support",
     donateName: "Support Catholic Saint Stories",
     donateDescription:
-      "A voluntary gift that keeps free saint films reaching young people on social media and helps keep the printable library free for catechists and families.",
+      "A voluntary gift that keeps free saint films reaching young people on social media and helps keep fresh, free resources available across subjects for catechists and parish leaders.",
   },
   es: {
     title: "Apoya Catholic Saint Stories | Mantén gratis las películas de los santos",
@@ -102,7 +102,7 @@ export const SEO = {
     breadcrumb: "Apoyar",
     donateName: "Apoyar Catholic Saint Stories",
     donateDescription:
-      "Un aporte voluntario que mantiene las películas gratuitas de los santos llegando a los jóvenes en redes sociales y ayuda a conservar la biblioteca imprimible gratuita para catequistas y familias.",
+      "Un aporte voluntario que mantiene las películas gratuitas de los santos llegando a los jóvenes en redes sociales y ayuda a conservar recursos frescos y gratuitos de muchos temas para catequistas y líderes parroquiales.",
   },
 } as const;
 
