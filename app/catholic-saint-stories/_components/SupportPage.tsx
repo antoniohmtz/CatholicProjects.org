@@ -97,6 +97,9 @@ const COPY = {
     heroSub: "Cinematic films about the saints, told faithfully and released free on the feeds where people already scroll. The same work also builds free Catholic tools and parish resources at CatholicProjects.org.",
     heroNeed: "This is paid for out of pocket by an independent Catholic creator. There is no parish, diocese, or foundation behind it.",
     ctaPrimary: "Support this work", ctaWatch: "Watch the stories",
+    giveBarLabel: "Give in one tap",
+    giveBarNote: "Secure Stripe checkout. The films stay free.",
+    stickySupport: "Support $15/mo",
     trust: ["Grounded in Tier 1 & Tier 2 Catholic sources", "Free to watch, always", "English & Español"],
     phoneCap: "Now playing", prevFilm: "Previous story", nextFilm: "Next story", stop: "Stop",
     followEyebrow: "Follow & share", followH2: "Watch the stories",
@@ -169,7 +172,7 @@ const COPY = {
       ["First Communion class party", "A simple signup so families can see what is still needed for the class party.", "/first-communion-party"],
     ],
     supportEyebrow: "Support this work", supportH2: "Keep the stories free",
-    supportLede: "A gift keeps the saint films free and running, and helps fund the rest of the free Catholic projects at CatholicProjects.org.",
+    supportLede: "Your gift funds free bilingual saint films in English and Spanish, and the free Catholic parish and family tools at CatholicProjects.org — worksheets, saint activities, and resources that stay free for catechists and homes.",
     once: "One time", monthly: "Monthly", onceLede: "A single gift, charged once.",
     giveTrust: ["Independent Catholic project, not a 501(c)(3)", "Secure checkout with Stripe", "Cancel monthly support anytime"],
     tiers: [["Friend", "Helps keep the weekly stories going."], ["Patron", "Helps carry a story through production."], ["Benefactor", "Helps with narration and translation."], ["Founding Patron", "Helps sustain the work month after month."]],
@@ -191,6 +194,9 @@ const COPY = {
     heroSub: "Películas cinematográficas sobre los santos, contadas con fidelidad y publicadas gratis en las redes donde la gente ya pasa el tiempo. El mismo trabajo también crea herramientas católicas y recursos parroquiales gratuitos en CatholicProjects.org.",
     heroNeed: "Esto lo paga de su bolsillo un creador católico independiente. No hay parroquia, diócesis ni fundación detrás.",
     ctaPrimary: "Apoya este trabajo", ctaWatch: "Ver las historias",
+    giveBarLabel: "Dona con un toque",
+    giveBarNote: "Pago seguro con Stripe. Las películas siguen gratis.",
+    stickySupport: "Apoyar $15/mes",
     trust: ["Fuentes católicas de Nivel 1 y 2", "Gratis, siempre", "Español e inglés"],
     phoneCap: "En reproducción", prevFilm: "Historia anterior", nextFilm: "Siguiente historia", stop: "Detener",
     followEyebrow: "Sigue y comparte", followH2: "Mira las historias",
@@ -263,7 +269,7 @@ const COPY = {
       ["Fiesta de Primera Comunión", "Una inscripción sencilla para que las familias vean lo que aún hace falta.", "/first-communion-party"],
     ],
     supportEyebrow: "Apoya este trabajo", supportH2: "Que las historias sigan gratis",
-    supportLede: "Un aporte mantiene las películas de los santos gratis y en marcha, y ayuda a sostener el resto de los proyectos católicos gratuitos de CatholicProjects.org.",
+    supportLede: "Tu aporte financia películas bilingües y gratuitas de los santos, en español e inglés, y las herramientas católicas gratuitas para parroquias y familias en CatholicProjects.org — fichas, actividades de santos y recursos que siguen gratis para catequistas y hogares.",
     once: "Una vez", monthly: "Cada mes", onceLede: "Un solo aporte, cobrado una vez.",
     giveTrust: ["Proyecto católico independiente, no es una 501(c)(3)", "Pago seguro con Stripe", "Cancela el apoyo mensual cuando quieras"],
     tiers: [["Amigo", "Ayuda a que las historias semanales sigan saliendo."], ["Patrono", "Ayuda a llevar una historia hasta su producción."], ["Benefactor", "Ayuda con la narración y la traducción."], ["Patrono fundador", "Ayuda a sostener el trabajo mes tras mes."]],
@@ -518,11 +524,20 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
   const [lang, otherPath, rememberChoice] = useLang(initialLang);
   const t = COPY[lang];
   const faq = FAQ[lang];
+  const heroRef = useRef<HTMLElement>(null);
+  const [stickyGive, setStickyGive] = useState(false);
   useReveal(lang);
   useFacebookSdk();
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(([entry]) => setStickyGive(!entry.isIntersecting), { threshold: 0.08 });
+    io.observe(hero);
+    return () => io.disconnect();
+  }, [lang]);
 
   return (
-    <div className={`cst ${ui.variable} ${serif.variable}`}>
+    <div className={`cst ${ui.variable} ${serif.variable}${stickyGive ? " has-sticky" : ""}`}>
       <style>{CSS}</style>
       <div className="cst-grain" aria-hidden="true" />
 
@@ -543,7 +558,7 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
 
       <main>
         {/* ═══ HERO ═══ */}
-        <section className="cst-hero">
+        <section className="cst-hero" ref={heroRef}>
           <div className="cst-heroDawn" aria-hidden="true" />
           <div className="cst-heroRays" aria-hidden="true" />
           <div className="cst-heroGrid">
@@ -551,10 +566,21 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
               <p className="cst-kicker">{t.kicker}</p>
               <h1 className="cst-h1">{t.h1a}<em>{t.h1b}</em></h1>
               <p className="cst-heroSub">{t.heroSub}</p>
-              <p className="cst-heroNeed">{t.heroNeed}</p>
+              <div className="cst-giveBar">
+                <p className="cst-giveBarLabel">{t.giveBarLabel}</p>
+                <div className="cst-giveBarBtns">
+                  <a className="cst-giveChip" href={TIER_LINKS[0]} target="_blank" rel="noopener noreferrer">$5<span>{t.perMo}</span></a>
+                  <a className="cst-giveChip is-rec" href={TIER_LINKS[1]} target="_blank" rel="noopener noreferrer">
+                    <em>{t.featured}</em>$15<span>{t.perMo}</span>
+                  </a>
+                  <a className="cst-giveChip" href={TIER_LINKS[2]} target="_blank" rel="noopener noreferrer">$25<span>{t.perMo}</span></a>
+                  <a className="cst-giveChip cst-giveOnce" href={GIVE_ONCE_LINK} target="_blank" rel="noopener noreferrer">{t.giveOnce}</a>
+                </div>
+                <p className="cst-giveBarNote">{t.giveBarNote}</p>
+              </div>
               <div className="cst-heroCtas">
-                <a className="cst-cta" href="#support">{t.ctaPrimary} <Svg sw={2}>{I.arrow}</Svg></a>
                 <a className="cst-ghost" href="#films"><Svg sw={2} className="cst-ghostIcon">{I.play}</Svg>{t.ctaWatch}</a>
+                <a className="cst-ghost" href="#support">{t.ctaPrimary}</a>
               </div>
               <ul className="cst-trust">
                 {t.trust.map((line) => <li key={line}><i aria-hidden="true">✠</i>{line}</li>)}
@@ -843,6 +869,13 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
 
       </main>
 
+      {stickyGive && (
+        <div className="cst-stickyGive" role="region" aria-label={t.giveBarLabel}>
+          <a className="cst-stickyOnce" href={GIVE_ONCE_LINK} target="_blank" rel="noopener noreferrer">{t.giveOnce}</a>
+          <a className="cst-stickySupport" href={TIER_LINKS[1]} target="_blank" rel="noopener noreferrer">{t.stickySupport}</a>
+        </div>
+      )}
+
       <footer className="cst-foot">
         <img className="cst-footLogo" src={CP_LOGO} alt="CatholicProjects.org" />
         <p className="cst-footLine">{t.footLine}</p>
@@ -933,7 +966,20 @@ const CSS = `
 .cst-faq p{margin:10px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
 .cst-askLine{margin:22px 0 0;text-align:center;}
 .cst-askLine a{color:var(--gold-bright);font-weight:700;}
-.cst-heroCtas{margin:34px 0 0;display:flex;flex-wrap:wrap;gap:14px;}
+.cst-giveBar{margin:22px 0 0;padding:14px;border:1px solid var(--hair);border-radius:18px;background:rgba(18,13,9,.5);backdrop-filter:blur(10px);}
+.cst-giveBarLabel{margin:0 0 10px;color:var(--gold-bright);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;}
+.cst-giveBarBtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+.cst-giveChip{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;padding:10px 8px;border:1px solid var(--gold-dim);border-radius:14px;color:var(--gold-bright);font-family:var(--serif);font-weight:600;font-size:22px;line-height:1;text-align:center;}
+.cst-giveChip span{margin-top:3px;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--muted);}
+.cst-giveChip em{position:absolute;top:-8px;left:50%;transform:translateX(-50%);padding:2px 7px;border-radius:999px;background:var(--gold);color:#17110A;font-family:var(--sans);font-style:normal;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;}
+.cst-giveChip.is-rec{background:linear-gradient(135deg,#E6C97F,#C9A356 55%,#A8823C);color:#17110A;border-color:transparent;}
+.cst-giveChip.is-rec span{color:#3A2A12;}
+.cst-giveChip:hover{border-color:var(--gold);background:rgba(201,163,86,.14);}
+.cst-giveChip.is-rec:hover{filter:brightness(1.04);}
+.cst-giveOnce{font-family:var(--sans);font-size:13px;font-weight:800;letter-spacing:.02em;}
+.cst-giveBarNote{margin:10px 0 0;color:var(--faint);font-size:12px;line-height:1.45;}
+.cst-heroCtas{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:14px;}
+.cst-stickyGive{display:none;}
 .cst-trust{margin:30px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px 26px;}
 .cst-trust li{display:inline-flex;align-items:center;gap:9px;color:var(--muted);font-size:13px;font-weight:600;}
 .cst-trust i{font-style:normal;font-size:11px;color:var(--gold);}
@@ -1210,10 +1256,11 @@ const CSS = `
   .cst-rowText{grid-column:2;}
 }
 @media (max-width:900px){
-  .cst-heroGrid{grid-template-columns:1fr;padding:100px 0 140px;gap:48px;text-align:center;}
+  .cst-heroGrid{grid-template-columns:1fr;padding:92px 0 120px;gap:36px;text-align:center;}
   .cst-heroCopy{max-width:640px;margin:0 auto;}
   .cst-heroSub,.cst-heroNeed{margin-left:auto;margin-right:auto;}
   .cst-heroCtas,.cst-trust{justify-content:center;}
+  .cst-giveBar{text-align:center;}
   .cst-phone{width:min(260px,70vw);}
   .cst-chipA{left:calc(50% - min(260px,70vw)/2 - 60px);}
   .cst-chipB{left:calc(50% - min(260px,70vw)/2 - 46px);}
@@ -1232,14 +1279,30 @@ const CSS = `
   .cst-cpLogoWrap{width:fit-content;margin:0 auto;}
   .cst-cpText{margin-left:auto;margin-right:auto;}
 }
+@media (max-width:800px){
+  .cst-stickyGive{position:fixed;left:12px;right:12px;bottom:12px;z-index:55;display:flex;gap:8px;padding:8px;border:1px solid var(--gold-dim);border-radius:999px;background:rgba(18,13,9,.94);backdrop-filter:blur(12px);box-shadow:0 18px 44px -16px rgba(0,0,0,.95);}
+  .cst-stickyOnce,.cst-stickySupport{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;font-size:13px;font-weight:800;}
+  .cst-stickyOnce{border:1px solid var(--gold-dim);color:var(--gold-bright);}
+  .cst-stickySupport{background:linear-gradient(135deg,#E6C97F,#C9A356 55%,#A8823C);color:#17110A;}
+  .cst.has-sticky{padding-bottom:88px;}
+  .cst.has-sticky .cst-foot{padding-bottom:96px;}
+  .cst.has-sticky .cst-nowBar{bottom:78px;}
+}
 @media (max-width:600px){
   .cst-markText,.cst-markDivider,.cst-barLink{display:none;}
   .cst-markLogo{height:30px;}
   .cst-markTile{padding:3px 5px;}
-  .cst-heroGrid{padding:96px 0 130px;}
-  .cst-kicker{letter-spacing:.22em;font-size:11px;}
-  .cst-heroCtas{flex-direction:column;align-items:stretch;}
-  .cst-cta,.cst-ghost{justify-content:center;width:100%;}
+  .cst-hero{min-height:0;}
+  .cst-heroGrid{padding:84px 0 108px;}
+  .cst-kicker{margin-bottom:12px;letter-spacing:.22em;font-size:11px;}
+  .cst-h1{margin-bottom:12px;font-size:clamp(2.15rem,9.4vw,2.8rem);}
+  .cst-h1 em{margin-top:6px;}
+  .cst-heroSub{font-size:15px;line-height:1.55;}
+  .cst-giveBar{margin-top:16px;padding:12px;}
+  .cst-giveBarBtns{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .cst-heroCtas{flex-direction:row;align-items:stretch;margin-top:12px;}
+  .cst-cta,.cst-ghost{justify-content:center;width:auto;flex:1;min-height:46px;padding:12px 10px;white-space:nowrap;font-size:13.5px;}
+  .cst-trust{margin-top:14px;}
   .cst-trust{flex-direction:column;align-items:center;gap:8px;}
   .cst-chipA,.cst-chipB{display:none;}
   .cst-heroPhoneWrap{padding-bottom:70px;}

@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { BRAND, PARENT, PARENT_URL, SITE, type Lang } from "./seo";
-import { SAINTS, SAINT_PATHS, saintPath, type Saint } from "./saints";
+import { SAINTS, SAINT_PATHS, saintPath, saintSlug, type Saint } from "./saints";
 
 export function buildSaintIndexMetadata(lang: Lang): Metadata {
   const title = lang === "en"
     ? "Saint Stories | Catholic Saint Stories"
     : "Historias de santos | Catholic Saint Stories";
   const description = lang === "en"
-    ? "Short lives of the saints, drawn from Catholic sources, with the films from Catholic Saint Stories."
-    : "Vidas breves de los santos, tomadas de fuentes católicas, con las películas de Catholic Saint Stories.";
+    ? "Twenty short lives of the saints, drawn from Catholic sources, with the films from Catholic Saint Stories."
+    : "Veinte vidas breves de los santos, tomadas de fuentes católicas, con las películas de Catholic Saint Stories.";
   const other: Lang = lang === "en" ? "es" : "en";
   return {
     metadataBase: new URL(SITE),
@@ -34,7 +34,7 @@ export function buildSaintMetadata(lang: Lang, saint: Saint): Metadata {
     title: { absolute: title },
     description,
     alternates: {
-      canonical: saintPath(lang, saint.slug),
+      canonical: saintPath(lang, saintSlug(saint, lang)),
       languages: {
         en: saintPath("en", saint.slug),
         es: saintPath("es", saint.slug),
@@ -44,7 +44,7 @@ export function buildSaintMetadata(lang: Lang, saint: Saint): Metadata {
     openGraph: {
       type: "article",
       siteName: BRAND,
-      url: saintPath(lang, saint.slug),
+      url: saintPath(lang, saintSlug(saint, lang)),
       title,
       description,
       locale: lang === "en" ? "en_US" : "es_LA",
@@ -74,7 +74,7 @@ export function buildSaintIndexJsonLd(lang: Lang) {
         itemListElement: SAINTS.map((saint, i) => ({
           "@type": "ListItem",
           position: i + 1,
-          url: `${SITE}${saintPath(lang, saint.slug)}`,
+          url: `${SITE}${saintPath(lang, saintSlug(saint, lang))}`,
           name: saint[lang].name,
         })),
       },
@@ -84,7 +84,7 @@ export function buildSaintIndexJsonLd(lang: Lang) {
 
 export function buildSaintJsonLd(lang: Lang, saint: Saint) {
   const c = saint[lang];
-  const url = `${SITE}${saintPath(lang, saint.slug)}`;
+  const url = `${SITE}${saintPath(lang, saintSlug(saint, lang))}`;
   return {
     "@context": "https://schema.org",
     "@graph": [

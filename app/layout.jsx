@@ -1,6 +1,6 @@
 export const metadata = {
   title: 'Catholic Projects',
-  description: 'Projects by Antonio Martinez for Catholic parishes.',
+  description: 'Free Catholic projects for parishes and families.',
 };
 
 export default function RootLayout({ children }) {
