@@ -1,0 +1,89 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { SAINTS, saintPath, saintSlug, type Saint } from "../_lib/saints";
+import type { Lang } from "../_lib/seo";
+import {
+  CATEGORY_LABELS,
+  CATEGORY_ORDER,
+  SAINT_EDITORIAL,
+  saintMatchesQuery,
+  type SaintCategory,
+} from "../_lib/saintEditorial";
+
+export function SaintDirectory({
+  lang,
+  labels,
+}: {
+  lang: Lang;
+  labels: { search: string; searchPlaceholder: string; empty: string; feast: string };
+}) {
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState<SaintCategory | "all">("all");
+
+  const saints = useMemo(() => {
+    return SAINTS.filter((saint) => {
+      const ed = SAINT_EDITORIAL[saint.slug];
+      const inCategory = category === "all" || (ed?.categories ?? []).includes(category);
+      return inCategory && saintMatchesQuery(saint, lang, query);
+    });
+  }, [category, lang, query]);
+
+  return (
+    <section className="cst-discover" aria-label={labels.search}>
+      <div className="cst-discoverBar">
+        <label className="cst-search">
+          <span className="cst-sr">{labels.search}</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={labels.searchPlaceholder}
+            autoComplete="off"
+          />
+        </label>
+        <div className="cst-filters" role="tablist" aria-label={labels.search}>
+          <button type="button" className={category === "all" ? "is-on" : ""} onClick={() => setCategory("all")}>
+            {CATEGORY_LABELS[lang].all}
+          </button>
+          {CATEGORY_ORDER.map((id) => (
+            <button key={id} type="button" className={category === id ? "is-on" : ""} onClick={() => setCategory(id)}>
+              {CATEGORY_LABELS[lang][id]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {saints.length === 0 ? (
+        <p className="cst-empty">{labels.empty}</p>
+      ) : (
+        <ul className="cst-grid">
+          {saints.map((saint) => (
+            <li key={saint.slug}>
+              <SaintCard lang={lang} saint={saint} feastLabel={labels.feast} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+export function SaintCard({ lang, saint, feastLabel }: { lang: Lang; saint: Saint; feastLabel: string }) {
+  const c = saint[lang];
+  const ed = SAINT_EDITORIAL[saint.slug];
+  return (
+    <Link className="cst-card" href={saintPath(lang, saintSlug(saint, lang))}>
+      <span className="cst-cardTop">
+        <span className="cst-feastBadge">{c.feast}</span>
+        <span className="cst-mono" aria-hidden="true">{ed?.monogram ?? c.name.slice(0, 1)}</span>
+      </span>
+      <span className="cst-cardName">{c.name}</span>
+      <span className="cst-cardTitle">{c.title}</span>
+      <span className="cst-patronPill">{c.patronage}</span>
+      <span className="cst-cardHook">{ed?.[lang].hook ?? c.summary}</span>
+      <span className="cst-sr">{feastLabel}: {c.feast}</span>
+    </Link>
+  );
+}
