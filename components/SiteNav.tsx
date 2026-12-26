@@ -8,10 +8,10 @@ import { getWeekInTheChurch } from "../lib/liturgicalCalendar";
 import { SEASON_LABEL, observanceLabel } from "../app/landingCopy";
 
 /* -----------------------------------------------------------
-   SiteNav — deep sanctuary header for every CatholicProjects page.
+   SiteNav — welcoming white header for every CatholicProjects page.
 
-   Slim liturgical utility bar + dark main bar. The crucifix crest
-   and wordmark sit directly on #1A1410, with no cream tile.
+   Razor-thin crimson liturgical bar + pure white main bar. The
+   crucifix crest and wordmark sit directly on white, with no tile.
 ------------------------------------------------------------ */
 
 const CROSS_SRC = "/brand/catholicprojects-crucifix.png";
@@ -167,70 +167,74 @@ export default function SiteNav({ onHome }: SiteNavProps) {
 
 const CSS = `
 .cpn{
-  --n-gold:#B68D3E;--n-gold-bright:#C9A24B;--n-crimson:#7C2222;--n-charcoal:#1A1410;--n-ivory:#FAF6EE;
+  --n-gold:#9E7328;--n-crimson:#6E1926;--n-charcoal:#1A1410;--n-ivory:#FAF9F6;--n-line:#E8E3DC;
   position:sticky;top:0;z-index:50;
   font-family:Georgia,"Times New Roman",serif;
-  background:var(--n-charcoal);
+  background:#FFFFFF;
 }
 .cpn,.cpn *,.cpn *::before,.cpn *::after{box-sizing:border-box;}
 .cpn :where(button){font-family:inherit;color:inherit;}
 .cpn a{color:inherit;text-decoration:none;}
-.cpn a.cpn-link,.cpn a.cpn-sheetRow{color:#F3EBDD;}
-.cpn a.cpn-cta,.cpn a.cpn-sheetCta{color:#1A1410;}
-.cpn a.cpn-stories{color:#C9A24B;}
-.cpn a.cpn-brand{color:#FAF6EE;}
-.cpn a:focus-visible,.cpn button:focus-visible{outline:2px solid var(--n-gold-bright);outline-offset:3px;}
+.cpn a.cpn-link,.cpn a.cpn-sheetRow{color:#1A1410;}
+.cpn a.cpn-cta,.cpn a.cpn-sheetCta{color:#FFFFFF;}
+.cpn a.cpn-stories{color:#FAF9F6;}
+.cpn a.cpn-brand{color:#1A1410;}
+.cpn a:focus-visible,.cpn button:focus-visible{outline:2px solid var(--n-crimson);outline-offset:3px;}
 
 .cpn-utility{
-  min-height:30px;padding:0 28px;
+  min-height:34px;padding:0 28px;
   display:flex;align-items:center;justify-content:space-between;gap:16px;
-  background:#120D0A;border-bottom:1px solid rgba(201,162,75,.22);
+  background:#6E1926;border-bottom:0;
 }
 .cpn-liturgy{
   margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  color:#E8D7B0;font-family:"DM Sans",system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:.04em;
+  color:#FAF9F6;font-family:"DM Sans",system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:.04em;
 }
 .cpn-utilityRight{display:flex;align-items:center;gap:16px;flex:0 0 auto;}
 .cpn-stories{
-  color:#C9A24B;font-family:"DM Sans",system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.04em;white-space:nowrap;
+  color:#FAF9F6;font-family:"DM Sans",system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.04em;white-space:nowrap;
 }
-.cpn a.cpn-stories:hover{color:var(--n-ivory);}
+.cpn a.cpn-stories:hover{color:#FFFFFF;box-shadow:inset 0 -1px 0 rgba(250,249,246,.7);}
 
 .cpn-bar{
   position:relative;max-width:1240px;min-height:86px;margin:0 auto;padding:10px 28px;
   display:grid;grid-template-columns:minmax(220px,1fr) auto minmax(220px,1fr);align-items:center;gap:18px;
-  background:var(--n-charcoal);border-bottom:1px solid rgba(201,162,75,.38);
+  background:#FFFFFF;border-bottom:1px solid #E8E3DC;
 }
 
 .cpn-brand{display:flex;align-items:center;gap:12px;padding:0;border:0;background:none;cursor:pointer;justify-self:start;}
-.cpn-cross{height:58px;width:58px;object-fit:contain;display:block;padding:0;}
+.cpn-cross{height:58px;width:58px;object-fit:contain;display:block;padding:0;background:transparent;}
 .cpn-word{
-  color:var(--n-ivory);font-family:"Cormorant Garamond",Georgia,serif;
+  color:#1A1410;font-family:"Cormorant Garamond",Georgia,serif;
   font-size:1.7rem;font-weight:600;letter-spacing:-.02em;line-height:1;white-space:nowrap;
 }
-.cpn-word span{color:var(--n-gold-bright);}
+.cpn-word span{color:#9E7328;}
 
 .cpn-nav{display:flex;align-items:center;justify-content:center;gap:8px;}
 .cpn-link{
   position:relative;display:inline-flex;align-items:center;height:40px;padding:0 12px;
-  color:#F3EBDD;font-family:"DM Sans",system-ui,sans-serif;font-size:14.5px;font-weight:650;letter-spacing:.02em;white-space:nowrap;
+  color:#1A1410;font-family:"DM Sans",system-ui,sans-serif;font-size:14.5px;font-weight:650;letter-spacing:.02em;white-space:nowrap;
 }
-.cpn a.cpn-link:hover{color:var(--n-ivory);box-shadow:inset 0 -1px 0 var(--n-gold-bright);}
+.cpn a.cpn-link:hover{color:#6E1926;box-shadow:inset 0 -1px 0 #9E7328;}
 
 .cpn-actions{justify-self:end;display:flex;align-items:center;gap:12px;}
-.cpn-lang{display:inline-flex;align-items:center;gap:7px;color:#C9BBA6;font-family:"DM Sans",system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;}
-.cpn-langBtn,.cpn-langOn{border:0;background:none;padding:4px 1px;cursor:pointer;color:#C9BBA6;font:inherit;font-weight:700;}
-.cpn-langOn{color:var(--n-ivory);box-shadow:inset 0 -1px 0 var(--n-gold-bright);}
-.cpn-langMobile{display:none;}
+.cpn-lang{display:inline-flex;align-items:center;gap:7px;font-family:"DM Sans",system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;}
+.cpn-langUtility{color:rgba(250,249,246,.78);}
+.cpn-langUtility .cpn-langBtn,.cpn-langUtility .cpn-langOn{color:rgba(250,249,246,.78);}
+.cpn-langUtility .cpn-langOn{color:#FAF9F6;box-shadow:inset 0 -1px 0 #FAF9F6;}
+.cpn-langMobile{display:none;color:#5F5348;}
+.cpn-langBtn,.cpn-langOn{border:0;background:none;padding:4px 1px;cursor:pointer;font:inherit;font-weight:700;}
+.cpn-langMobile .cpn-langBtn,.cpn-langMobile .cpn-langOn{color:#5F5348;}
+.cpn-langMobile .cpn-langOn{color:#1A1410;box-shadow:inset 0 -1px 0 #6E1926;}
 
 .cpn-cta{
   height:42px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;
-  border:1px solid #8A6A28;background:var(--n-gold-bright);color:#1A1410;
+  border:1px solid #6E1926;background:#6E1926;color:#FFFFFF;
   font-family:"DM Sans",system-ui,sans-serif;font-size:14px;font-weight:700;white-space:nowrap;
 }
-.cpn-cta:hover{background:#B68D3E;}
+.cpn-cta:hover{background:#5A1420;border-color:#5A1420;}
 
-.cpn-burger{display:none;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid rgba(201,162,75,.35);background:transparent;cursor:pointer;color:var(--n-ivory);}
+.cpn-burger{display:none;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid #E8E3DC;background:#FFFFFF;cursor:pointer;color:#1A1410;}
 .cpn-burger svg{width:22px;height:22px;}
 .cpn-sheet{display:none;}
 
@@ -249,20 +253,20 @@ const CSS = `
   .cpn-burger{display:inline-flex;}
   .cpn-sheet{
     position:absolute;top:100%;left:0;right:0;display:flex;flex-direction:column;
-    padding:8px 16px 16px;background:#1A1410;border-bottom:1px solid rgba(201,162,75,.38);
+    padding:8px 16px 16px;background:#FFFFFF;border-bottom:1px solid #E8E3DC;
   }
   .cpn-sheetRow{
     display:flex;align-items:center;min-height:46px;padding:0 4px;
-    color:var(--n-ivory);font-family:"DM Sans",system-ui,sans-serif;font-size:16px;font-weight:650;
+    color:#1A1410;font-family:"DM Sans",system-ui,sans-serif;font-size:16px;font-weight:650;
   }
   .cpn-sheetCta{
     margin-top:8px;min-height:46px;display:flex;align-items:center;justify-content:center;
-    border:1px solid #8A6A28;background:var(--n-gold-bright);color:#1A1410;
+    border:1px solid #6E1926;background:#6E1926;color:#FFFFFF;
     font-family:"DM Sans",system-ui,sans-serif;font-size:15px;font-weight:700;
   }
 }
 @media (max-width:520px){
-  .cpn-utility{min-height:28px;}
+  .cpn-utility{min-height:32px;}
   .cpn-liturgy{font-size:11px;}
   .cpn-word{font-size:1.05rem;}
 }
