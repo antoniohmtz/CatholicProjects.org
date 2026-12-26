@@ -132,8 +132,8 @@ export const CATALOG: CatalogItem[] = [
       es: "Biblioteca de Catholic Saint Stories",
     },
     summary: {
-      en: "Every saint page already published, in English and Spanish, with feast, patronage, and prayer.",
-      es: "Todas las páginas de santos ya publicadas, en inglés y en español, con fiesta, patrocinio y oración.",
+      en: "Short lives of the saints, in English and Spanish, shared so their witness can lead someone back to the parish.",
+      es: "Vidas breves de los santos, en inglés y en español, compartidas para que su testimonio pueda llevar a alguien de vuelta a la parroquia.",
     },
     href: {
       en: "/catholic-saint-stories/saints",

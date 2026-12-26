@@ -18,7 +18,7 @@ const SOCIAL = [
 const COPY = {
   en: {
     mission:
-      "Free bilingual Catholic classroom printables and saint stories for parishes and homes.",
+      "Free ready-to-print pages for catechists and families, and saint stories that point young people back to the parish.",
     printables: "Printables",
     allPrintables: "All printables",
     mass: "The Mass",
@@ -38,7 +38,7 @@ const COPY = {
   },
   es: {
     mission:
-      "Hojas católicas bilingües para el aula e historias de los santos, gratuitas para parroquias y hogares.",
+      "Hojas gratuitas listas para imprimir para catequistas y familias, e historias de los santos que acercan a los jóvenes de vuelta a la parroquia.",
     printables: "Hojas para imprimir",
     allPrintables: "Todas las hojas",
     mass: "La Santa Misa",

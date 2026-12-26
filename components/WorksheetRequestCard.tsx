@@ -8,7 +8,7 @@ const COPY = {
   en: {
     kicker: "Parish request",
     title: "Request a worksheet for your parish",
-    body: "Teaching or praying with a saint, feast day, or sacrament we do not have yet? Tell us. We will make the sheet free for every parish.",
+    body: "Preparing a class or praying at home with a saint, feast day, or sacrament we do not have yet? Tell us. We will make the sheet free for every parish.",
     topic: "Saint, feast day, or sacrament",
     grade: "Grade",
     gradeNone: "Choose a grade",
@@ -29,7 +29,7 @@ const COPY = {
   es: {
     kicker: "Pedido parroquial",
     title: "Pide una hoja para tu parroquia",
-    body: "¿Enseñas o rezas con un santo, una fiesta o un sacramento que aún no tenemos? Dínoslo. Haremos la hoja gratis para cada parroquia.",
+    body: "¿Preparas una clase o rezas en casa con un santo, una fiesta o un sacramento que aún no tenemos? Dínoslo. Haremos la hoja gratis para cada parroquia.",
     topic: "Santo, fiesta o sacramento",
     grade: "Grado",
     gradeNone: "Elige un grado",

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "nodejs";
-export const alt = "Free Catholic CCD and Faith Formation worksheets from CatholicProjects.org";
+export const alt = "Free Catholic CCD worksheets for catechists and families from CatholicProjects.org";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -28,7 +28,7 @@ export default function Image() {
             Free Catholic CCD worksheets
           </div>
           <div style={{ display: "flex", fontSize: 32, color: "#3D342E" }}>
-            Faith Formation printables in English and Spanish
+            Ready-to-print pages in English and Spanish
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 24, color: "#7A1E2B" }}>

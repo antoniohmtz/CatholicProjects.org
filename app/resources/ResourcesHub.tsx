@@ -98,9 +98,9 @@ const CATEGORIES = [
 
 const COPY = {
   en: {
-    kicker: "For catechists, parish directors, and families",
+    kicker: "For volunteer catechists, parishes, and families",
     title: "Free Catholic worksheets for your parish.",
-    lede: "Print for one class, or share with every catechist. Always free. No sign-up needed. English & Español.",
+    lede: "Ready-to-print pages that lend a hand to volunteer catechists and families. Print for one class, or share with every catechist. Always free. No sign-up needed. English & Español.",
     utilityPrint: "Free to Print for Your Parish",
     utilityBilingual: "English and Spanish",
     utilityPermission: "Free to copy and share",
@@ -112,7 +112,7 @@ const COPY = {
     permissionItems: ["Photocopy for every CCD class", "Email to your catechists", "Share the link in the bulletin"],
     permissionNote: "No sign-up needed.",
     spotlightTitle: "This Sunday and the next feast",
-    spotlightLead: "A short idea for class, then one click to the matching sheet or saint story.",
+    spotlightLead: "A short idea for the volunteer catechist or the home, then one click to the matching sheet or saint story.",
     filterTitle: "Find a sheet",
     topicLabel: "By sacrament or topic",
     gradeLabel: "By grade",
@@ -129,14 +129,14 @@ const COPY = {
     categoryCta: "Browse →",
     footer: "Free Catholic resources for every parish and home.",
     footerNote:
-      "CatholicProjects is an independent Catholic apostolate and does not claim parish, diocesan, or ecclesial endorsement unless specifically stated.",
+      "CatholicProjects is an independent Catholic project and does not claim parish, diocesan, or ecclesial endorsement unless specifically stated.",
     home: "CatholicProjects.org",
     saints: "Saint stories",
   },
   es: {
-    kicker: "Para catequistas, directores parroquiales y familias",
+    kicker: "Para catequistas voluntarios, parroquias y familias",
     title: "Hojas católicas gratuitas para tu parroquia.",
-    lede: "Imprime para una clase, o compártelas con cada catequista. Siempre gratis. Sin registro. Inglés y Español.",
+    lede: "Páginas listas para imprimir que echan una mano a catequistas voluntarios y familias. Imprime para una clase, o compártelas con cada catequista. Siempre gratis. Sin registro. Inglés y Español.",
     utilityPrint: "Gratis para imprimir en tu parroquia",
     utilityBilingual: "Inglés y Español",
     utilityPermission: "Gratis para copiar y compartir",
@@ -148,7 +148,7 @@ const COPY = {
     permissionItems: ["Fotocopia para cada clase de catequesis", "Envía a tus catequistas", "Comparte el enlace en el boletín"],
     permissionNote: "Sin registro.",
     spotlightTitle: "Este domingo y la próxima fiesta",
-    spotlightLead: "Una idea breve para la clase, y un clic a la hoja o a la historia del santo.",
+    spotlightLead: "Una idea breve para el catequista voluntario o el hogar, y un clic a la hoja o a la historia del santo.",
     filterTitle: "Encuentra una hoja",
     topicLabel: "Por sacramento o tema",
     gradeLabel: "Por grado",
@@ -165,7 +165,7 @@ const COPY = {
     categoryCta: "Ver →",
     footer: "Recursos católicos gratuitos para cada parroquia y hogar.",
     footerNote:
-      "CatholicProjects es un apostolado católico independiente y no afirma el respaldo de una parroquia, diócesis u otra autoridad eclesial, salvo que se indique expresamente.",
+      "CatholicProjects es un proyecto católico independiente y no afirma el respaldo de una parroquia, diócesis u otra autoridad eclesial, salvo que se indique expresamente.",
     home: "CatholicProjects.org",
     saints: "Historias de los santos",
   },
