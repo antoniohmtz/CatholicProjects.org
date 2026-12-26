@@ -4,7 +4,7 @@ export const metadata = {
   metadataBase: new URL('https://catholicprojects.org'),
   title: 'CatholicProjects.org',
   description:
-    'Free printable Catholic CCD worksheets for Directors of Religious Education, parish Faith Formation, and families, with bilingual saint stories in English and Spanish.',
+    'Fresh, free Catholic resources across subjects for catechists and parish leaders, and short saint films that meet young people on social media. English and Spanish.',
 };
 
 export default function RootLayout({ children }) {

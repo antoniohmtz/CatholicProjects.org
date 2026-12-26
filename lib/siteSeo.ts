@@ -13,15 +13,15 @@ export const AUGUSTINE_IMAGE = `${SITE}/resources/st-augustine-mini-stand-up-sai
 
 export const HOME_TITLE = "Free Catholic Worksheets, CCD Printables & Saint Stories | CatholicProjects.org";
 export const HOME_DESCRIPTION =
-  "Free printable Catholic CCD worksheets for Directors of Religious Education, DREs, and parish Faith Formation. Catechists and families can print for First Holy Communion, Reconciliation, and Confirmation, with bilingual saint stories in English and Spanish.";
+  "Fresh, free Catholic resources across subjects for catechists and parish leaders, and short saint films that meet young people on social media and point them back to the parish. English and Spanish.";
 
-export const RESOURCES_TITLE = "Free Catholic CCD & Faith Formation Worksheets | CatholicProjects.org";
+export const RESOURCES_TITLE = "Free Catholic CCD Worksheets for Catechists and Families | CatholicProjects.org";
 export const RESOURCES_DESCRIPTION =
-  "Free printable Catholic CCD worksheets for Directors of Religious Education and parish Faith Formation. DREs and catechists can print class sets, share one link with volunteer teachers, and find First Holy Communion, Reconciliation, Confirmation, grade, and saint pages. English and Spanish. No login.";
+  "Most Catholic resource sites have outdated worksheets, charge money, and cover only a few subjects. CatholicProjects.org offers fresh, free pages across subjects for catechists and parish leaders. English and Spanish. No login.";
 
 export const AUGUSTINE_TITLE = "St. Augustine Mini Stand-Up Saint Printable | CatholicProjects.org";
 export const AUGUSTINE_DESCRIPTION =
-  "Free printable St. Augustine stand-up saint for parish CCD, Faith Formation, and the home. Color, cut, fold, and stand, with a 30-second Catechist’s Companion. English and Spanish. No login required.";
+  "Free printable St. Augustine stand-up saint for volunteer catechists and the home. Color, cut, fold, and stand, with a 30-second Catechist’s Companion. English and Spanish. No login required.";
 
 const HOME_LANGUAGES = { en: "/", es: "/", "x-default": "/" } as const;
 const RESOURCES_LANGUAGES = { en: "/resources", es: "/resources", "x-default": "/resources" } as const;
@@ -90,7 +90,7 @@ export const homeMetadata = pageMetadata({
   path: "/",
   languages: HOME_LANGUAGES,
   image: "/opengraph-image",
-  imageAlt: "CatholicProjects.org — free Catholic CCD worksheets and saint stories",
+  imageAlt: "CatholicProjects.org — free Catholic printables and saint stories",
   imageWidth: 1200,
   imageHeight: 630,
 });
@@ -101,7 +101,7 @@ export const resourcesMetadata = pageMetadata({
   path: "/resources",
   languages: RESOURCES_LANGUAGES,
   image: "/resources/opengraph-image",
-  imageAlt: "Free Catholic CCD and Faith Formation worksheets from CatholicProjects.org",
+  imageAlt: "Free Catholic CCD worksheets for catechists and families from CatholicProjects.org",
   imageWidth: 1200,
   imageHeight: 630,
 });
@@ -122,7 +122,7 @@ const educationalAudience = [
   { "@type": "EducationalAudience", educationalRole: "parent" },
   {
     "@type": "PeopleAudience",
-    audienceType: "Directors of Religious Education, DREs, parish catechists, parish Faith Formation leaders, and Catholic families",
+    audienceType: "Volunteer parish catechists, parish leaders, and Catholic families",
   },
 ];
 
@@ -203,16 +203,16 @@ export function buildHomeJsonLd() {
       {
         "@type": "ItemList",
         "@id": `${SITE}/#faith-formation-resources`,
-        name: "Free Catholic Faith Formation and CCD resources",
+        name: "Free Catholic CCD printables and saint stories",
         description:
-          "Free Catholic Faith Formation and CCD resources for parish catechists, DREs, and parish families.",
+          "Fresh, free resources across subjects for catechists and parish leaders, and saint stories that point young people back to the parish.",
         numberOfItems: CATALOG.length + 2,
         itemListElement: [
           {
             "@type": "ListItem",
             position: 1,
             item: learningResource({
-              name: "Free Catholic CCD and Faith Formation worksheets",
+              name: "Free Catholic CCD worksheets",
               url: `${SITE}/resources`,
               description: RESOURCES_DESCRIPTION,
               educationalLevel: "Grades K–8",
@@ -225,7 +225,7 @@ export function buildHomeJsonLd() {
             item: learningResource({
               name: "Catholic Saint Stories",
               url: `${SITE}${SAINT_PATHS.en}`,
-              description: "Bilingual Catholic saint stories for the parish classroom and the home.",
+              description: "Bilingual films of the saints for the feeds where young people live, pointing them back to the parish.",
               educationalLevel: "All ages",
               learningResourceType: "Saint story",
             }),
@@ -269,7 +269,7 @@ export function buildResourcesJsonLd() {
       },
       {
         "@type": "ItemList",
-        name: "Free Catholic CCD and Faith Formation worksheets",
+        name: "Free Catholic CCD worksheets",
         numberOfItems: CATALOG.length,
         itemListElement: CATALOG.map((item, index) => ({
           "@type": "ListItem",

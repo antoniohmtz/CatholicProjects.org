@@ -7,8 +7,8 @@ export function buildSaintIndexMetadata(lang: Lang): Metadata {
     ? "Saint Stories | Catholic Saint Stories"
     : "Historias de santos | Catholic Saint Stories";
   const description = lang === "en"
-    ? "Twenty short lives of the saints, drawn from Catholic sources, with the films from Catholic Saint Stories."
-    : "Veinte vidas breves de los santos, tomadas de fuentes católicas, con las películas de Catholic Saint Stories.";
+    ? "Twenty short lives of the saints, drawn from Catholic sources, with the films from Catholic Saint Stories. Shared so an ordinary life given to Christ can inspire a return to the parish."
+    : "Veinte vidas breves de los santos, tomadas de fuentes católicas, con las películas de Catholic Saint Stories. Compartidas para que una vida común entregada a Cristo inspire el regreso a la parroquia.";
   const other: Lang = lang === "en" ? "es" : "en";
   return {
     metadataBase: new URL(SITE),

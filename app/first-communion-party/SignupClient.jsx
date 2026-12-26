@@ -60,7 +60,7 @@ export default function SignupClient() {
           <div className="eyebrow">Saint Joseph Catholic Church · Diocese of Fresno</div>
           <h1>Our First Communion Class Party</h1>
           <p className="sub">
-            1st Year · 5th Grade · Mr. Hipolito's Class
+            1st Year · 5th Grade · First Communion class
           </p>
           <p className="lede">
             Pick one thing you'd like to bring. Write your name, tap <em>Claim</em>,
@@ -73,7 +73,7 @@ export default function SignupClient() {
             <span className="emoji">🍕</span>
             <div>
               <div className="given-label">Pizza</div>
-              <div className="given-sub">Provided by Mr. Hipolito</div>
+              <div className="given-sub">Already provided</div>
             </div>
             <span className="pill">Taken care of</span>
           </div>

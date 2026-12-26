@@ -64,8 +64,8 @@ const TIPS: Record<string, Localized> = {
     es: "Invita a los niños a nombrar un modo en que su propia familia puede orar junta esta semana, como Jesús, María y José vivieron en Nazaret.",
   },
   "mary-mother-of-god": {
-    en: "Begin the new year by teaching the children Mary’s own words: “Behold the handmaid of the Lord.”",
-    es: "Comienza el año nuevo enseñando a los niños las palabras de María: “He aquí la esclava del Señor.”",
+    en: "On this solemnity, a simple page can help the children hear Mary’s own words: “Behold the handmaid of the Lord.”",
+    es: "En esta solemnidad, una hoja sencilla puede ayudar a que los niños escuchen las palabras de María: “He aquí la esclava del Señor.”",
   },
   epiphany: {
     en: "Let the children follow the Magi: they sought Christ, found Him with Mary, and went home by another way.",
@@ -255,7 +255,7 @@ export function getCatechistSpotlight(input: Date = new Date()): CatechistSpotli
   return {
     sunday: cardFor(
       week.sunday,
-      { en: "Teach this Sunday", es: "Enseña este domingo" },
+      { en: "This Sunday", es: "Este domingo" },
       week.season,
     ),
     feast: cardFor(

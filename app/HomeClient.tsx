@@ -81,7 +81,7 @@ const CATEGORIES: Category[] = [
   },
   {
     slug: "the-mass", name: "The Mass", kind: "mass", accent: "#A87425", tint: "#F7EEDC",
-    description: "Help children understand what happens at Mass, and why every part of it matters.",
+    description: "Simple pages that follow Holy Mass from the Sign of the Cross to the dismissal.",
     bands: ["early", "middle", "upper"], formats: ["worksheet", "activity", "coloring"],
     topics: ["Parts of the Mass", "Sacred vessels", "Liturgical colors", "Mass responses"],
     verse: "Do this for a commemoration of me.", reference: "Luke 22:19",
@@ -109,14 +109,14 @@ const CATEGORIES: Category[] = [
   },
   {
     slug: "the-rosary", name: "The Rosary", kind: "rosary", accent: "#D9785F", tint: "#FCECE6",
-    description: "Bead-by-bead coloring and mystery pages that teach children how to pray the Rosary.",
+    description: "Bead-by-bead coloring and mystery pages for praying the Rosary at home or in class.",
     bands: ["early", "middle", "upper"], formats: ["coloring", "craft", "worksheet"],
     topics: ["Joyful Mysteries", "Luminous Mysteries", "Sorrowful Mysteries", "Glorious Mysteries"],
     verse: "Hail, full of grace, the Lord is with thee.", reference: "Luke 1:28",
   },
   {
     slug: "virtues", name: "Virtues & Kindness", kind: "virtues", accent: "#C8453A", tint: "#FBEAE7",
-    description: "Everyday lessons in kindness, honesty, and mercy, rooted in the Commandments.",
+    description: "Simple pages on kindness, honesty, and mercy, rooted in the Commandments.",
     bands: ["prek", "early", "middle", "upper"], formats: ["worksheet", "activity", "coloring"],
     topics: ["Ten Commandments", "Fruits of the Spirit", "Works of mercy", "Loving our neighbor"],
     verse: "And now there remain faith, hope, and charity, these three.", reference: "1 Corinthians 13:13",
@@ -472,7 +472,7 @@ function LibraryHome({ query, onQuery, band, onBand, onOpen }: {
             Everything you need for<span className="cp-titleGold"> your next class.</span>
           </h1>
           <p className="cp-sub">
-            Print-ready <strong>coloring pages, crafts, worksheets, and activities</strong> for catechists, teachers, and parents — organized by topic and grade so lesson planning feels simple.
+            Most Catholic resource sites have outdated worksheets, charge money for them, and cover only a few subjects. We offer fresh, free <strong>coloring pages, crafts, worksheets, and activities</strong> across subjects so catechists and parish leaders can focus on teaching.
           </p>
 
           <div className="cp-actions2">
@@ -497,7 +497,7 @@ function LibraryHome({ query, onQuery, band, onBand, onOpen }: {
           <div className="cp-previewGlow" aria-hidden="true" />
           <div className="cp-finder" id="finder">
             <span className="cp-finderEyebrow">Resource finder</span>
-            <h2 className="cp-finderTitle">What are you teaching?</h2>
+            <h2 className="cp-finderTitle">Which sheet do you need?</h2>
             <p className="cp-finderSub">Search the library, then narrow it to the grade you need.</p>
 
             <label className="cp-search">
@@ -527,7 +527,7 @@ function LibraryHome({ query, onQuery, band, onBand, onOpen }: {
           <div>
             <div className="tp-eyebrow">Browse by topic</div>
             <h2 id="tp-title" className="tp-titleH">
-              {query ? <>Results for “{query}”</> : activeBand ? <>Resources for {activeBand.label}</> : <>Something for every lesson and season</>}
+              {query ? <>Results for “{query}”</> : activeBand ? <>Resources for {activeBand.label}</> : <>Something for every feast and season</>}
             </h2>
             <p className="tp-sub">
               {filtered
@@ -547,7 +547,7 @@ function LibraryHome({ query, onQuery, band, onBand, onOpen }: {
           <div className="cp-empty">
             <span className="cp-emptyMark" aria-hidden="true">✠</span>
             <p className="cp-emptyTitle">We don’t have that yet.</p>
-            <p className="cp-emptyText">Tell us what you’re teaching and we’ll make it a priority.</p>
+            <p className="cp-emptyText">Tell us the saint, feast, or sacrament you need and we’ll make it a priority.</p>
             <a className="cp-cta" href={`mailto:${CONTACT}?subject=${encodeURIComponent("Worksheet idea: " + query)}`}>Request “{query || "a topic"}”</a>
           </div>
         ) : (
@@ -561,23 +561,23 @@ function LibraryHome({ query, onQuery, band, onBand, onOpen }: {
 
       {/* ===== FIND · PRINT · TEACH ===== */}
       <div id="how" className="cp-pillars" role="list">
-        <Pillar n="01" icon={UI.search} title="Find" text="Search by the topic, Bible story, Saint, feast day, sacrament, or prayer you're teaching." />
+        <Pillar n="01" icon={UI.search} title="Find" text="Search by saint, feast day, sacrament, prayer, or Church season." />
         <Pillar n="02" icon={UI.print} title="Print" text="Download a ready-to-use printable — no prep or design work needed." />
-        <Pillar n="03" icon={UI.sparkle} title="Teach" text="Bring it straight into your parish program, classroom, or home." />
+        <Pillar n="03" icon={UI.sparkle} title="Share" text="Bring the page to class or home. The parish and the family remain the ones who hand on the Faith." />
       </div>
 
       <div className="cp-principle">
         <div className="cp-principleMark" aria-hidden="true"><Svg sw={1.8}>{UI.book}</Svg></div>
         <div className="cp-principleCopy">
           <strong>Faithful content. Practical resources.</strong>
-          <span>Every resource starts from researched Catholic content, so catechists spend less time building materials from scratch and more time teaching the Faith.</span>
+          <span>Fresh, free pages across subjects, so catechists and parish leaders spend less time hunting for materials and more time teaching.</span>
         </div>
       </div>
 
       <AskBand
         id="ask"
-        title="Teaching something we don’t have yet?"
-        text="Tell us the lesson, the grade, and the date you need it. Real classroom requests decide what gets made next."
+        title="Need a sheet we don’t have yet?"
+        text="Tell us the saint, feast, or sacrament, the grade, and the date you need it. Real classroom and home requests decide what gets made next."
         href={`mailto:${CONTACT}?subject=Worksheet%20idea`}
         cta="Request a worksheet"
       />
@@ -677,7 +677,7 @@ function CategoryPage({ c, onHome, onOpen }: { c: Category; onHome: () => void; 
 
       <AskBand
         title={`Need ${c.name.toLowerCase()} for your class?`}
-        text="Tell us the lesson, the grade, and when you need it. We build what teachers ask for first."
+        text="Tell us the saint, feast, or sacrament, the grade, and when you need it. We make what catechists and families ask for first."
         href={`mailto:${CONTACT}?subject=${encodeURIComponent(`Worksheet idea: ${c.name}`)}`}
         cta="Tell us what you need"
       />

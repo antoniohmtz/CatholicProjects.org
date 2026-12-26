@@ -49,8 +49,8 @@ export const AUGUSTINE_COMPANION: CatechistCompanionData = {
       es: "Agustín buscó la felicidad en muchos lugares antes de encontrar a Cristo. ¿Dónde busca el mundo la felicidad, y adónde nos invita a mirar la Iglesia?",
     },
     {
-      en: "How can our Faith Formation class help one another seek God this week, at home and at Holy Mass?",
-      es: "¿Cómo puede nuestra clase de catequesis ayudarse a buscar a Dios esta semana, en casa y en la Santa Misa?",
+      en: "How can our class help one another seek God this week, at home and at Holy Mass?",
+      es: "¿Cómo puede nuestra clase ayudarse a buscar a Dios esta semana, en casa y en la Santa Misa?",
     },
   ],
   faithAnchor: {
