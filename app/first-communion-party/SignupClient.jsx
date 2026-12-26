@@ -73,7 +73,7 @@ export default function SignupClient() {
             <span className="emoji">🍕</span>
             <div>
               <div className="given-label">Pizza</div>
-              <div className="given-sub">Already provided</div
+              <div className="given-sub">Already provided</div>
             </div>
             <span className="pill">Taken care of</span>
           </div>
