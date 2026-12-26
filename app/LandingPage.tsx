@@ -4,7 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import SiteNav from "../components/SiteNav";
 import styles from "./landing.module.css";
+import { LibraryEmblem, SaintStoriesEmblem } from "./landingMarks";
 import {
   LANDING_COPY,
   SEASON_LABEL,
@@ -13,6 +15,7 @@ import {
   type Lang,
 } from "./landingCopy";
 import { formatLongDate, type WeekInTheChurch } from "../lib/liturgicalCalendar";
+import { SAINTS, saintPath } from "./catholic-saint-stories/_lib/saints";
 
 const serif = Cormorant_Garamond({
   subsets: ["latin"],
@@ -29,6 +32,7 @@ const sans = DM_Sans({
 });
 
 const LOGO = "/brand/catholicprojects-logo.png";
+const CRUCIFIX = "/brand/catholicprojects-crucifix.png";
 const CONTACT = "team@catholicprojects.org";
 const LANG_KEY = "cp-lang";
 
@@ -39,19 +43,20 @@ const SOCIAL = {
   youtube: "https://youtube.com/@catholicsaintstories2",
 };
 
+const FEATURED_SAINTS = [
+  "carlo-acutis",
+  "joseph",
+  "therese-of-lisieux",
+  "francis-of-assisi",
+  "our-lady-of-guadalupe",
+  "maximilian-kolbe",
+] as const;
+
 const PRINTABLES = [
   {
     id: "augustine",
-    tab: { en: "Stand-up Saint", es: "Santo para armar" },
-    kicker: { en: "Saints · Printable", es: "Santos · Para imprimir" },
+    tab: { en: "Stand-Up Saint", es: "Santo para armar" },
     title: { en: "St. Augustine Mini Stand-Up Saint", es: "San Agustín, santo miniatura para armar" },
-    copy: {
-      en: "Color, cut, fold, and stand. A classroom sheet children can keep on a desk or home altar.",
-      es: "Colorea, recorta, dobla y ponlo de pie. Una hoja de clase que el niño puede dejar en el pupitre o en el altar de casa.",
-    },
-    grade: "K–2",
-    time: { en: "20 min", es: "20 min" },
-    citation: { en: "Confessions I · CCC 27", es: "Confesiones I · CIC 27" },
     href: {
       en: "/resources/st-augustine-mini-stand-up-saint",
       es: "/resources/st-augustine-mini-stand-up-saint",
@@ -61,15 +66,7 @@ const PRINTABLES = [
   {
     id: "joseph",
     tab: { en: "Saint Joseph", es: "San José" },
-    kicker: { en: "Saints · Feast day", es: "Santos · Fiesta" },
     title: { en: "Saint Joseph, Guardian of the Redeemer", es: "San José, custodio del Redentor" },
-    copy: {
-      en: "A short life from Scripture for the classroom: the just man who took Mary into his home and guarded the Child.",
-      es: "Una vida breve desde la Escritura para el aula: el hombre justo que recibió a María en su casa y custodió al Niño.",
-    },
-    grade: "3–5",
-    time: { en: "15 min", es: "15 min" },
-    citation: { en: "Matthew 1:18–25", es: "Mateo 1:18–25" },
     href: {
       en: "/catholic-saint-stories/saints/joseph",
       es: "/catholic-saint-stories/santos/joseph",
@@ -79,15 +76,7 @@ const PRINTABLES = [
   {
     id: "mary",
     tab: { en: "Mother of God", es: "Madre de Dios" },
-    kicker: { en: "Mary · Solemnity", es: "María · Solemnidad" },
     title: { en: "Holy Mary, Mother of God", es: "Santa María, Madre de Dios" },
-    copy: {
-      en: "The Church keeps this solemnity on the octave day of Christmas. A quiet page for prayer and class.",
-      es: "La Iglesia celebra esta solemnidad en la octava de Navidad. Una página serena para la oración y la clase.",
-    },
-    grade: "K–2",
-    time: { en: "15 min", es: "15 min" },
-    citation: { en: "Luke 1:26–38 · CCC 495", es: "Lucas 1:26–38 · CIC 495" },
     href: {
       en: "/catholic-saint-stories/saints/mary-mother-of-god",
       es: "/catholic-saint-stories/santos/mary-mother-of-god",
@@ -97,15 +86,7 @@ const PRINTABLES = [
   {
     id: "guadalupe",
     tab: { en: "Guadalupe", es: "Guadalupe" },
-    kicker: { en: "Mary · Feast day", es: "María · Fiesta" },
     title: { en: "Our Lady of Guadalupe", es: "Nuestra Señora de Guadalupe" },
-    copy: {
-      en: "The Mother of the true God, who left her image on the tilma of Saint Juan Diego. A page for Advent and home prayer.",
-      es: "La Madre del Dios verdadero, que dejó su imagen en la tilma de San Juan Diego. Una página para Adviento y la oración en casa.",
-    },
-    grade: "3–5",
-    time: { en: "20 min", es: "20 min" },
-    citation: { en: "Luke 1:39–45", es: "Lucas 1:39–45" },
     href: {
       en: "/catholic-saint-stories/saints/our-lady-of-guadalupe",
       es: "/catholic-saint-stories/santos/nuestra-senora-de-guadalupe",
@@ -114,159 +95,36 @@ const PRINTABLES = [
   },
 ] as const;
 
-const TOPICS = [
+const LIBRARY = [
   {
-    name: { en: "Saint Stories", es: "Historias de los santos" },
-    desc: {
-      en: "Heroes of the faith, told simply, with a prayer: pray for us.",
-      es: "Héroes de la fe, contados con sencillez, con la oración: ruega por nosotros.",
-    },
-    href: { en: "/catholic-saint-stories/saints", es: "/catholic-saint-stories/santos" },
-    tint: "#f3ead6",
-    icon: "saint",
+    emblem: "mass" as const,
+    title: "libMassTitle",
+    text: "libMassText",
+    tag: "libMassTag",
+    href: { en: "/resources?category=the-mass", es: "/resources?category=the-mass" },
   },
   {
-    name: { en: "Coloring Pages", es: "Páginas para colorear" },
-    desc: {
-      en: "Saints, sacraments, and Bible stories children can color.",
-      es: "Santos, sacramentos e historias bíblicas para colorear.",
-    },
-    href: { en: "/resources?category=saints", es: "/resources?category=saints" },
-    tint: "#f6e8e2",
-    icon: "color",
-  },
-  {
-    name: { en: "Advent", es: "Adviento" },
-    desc: {
-      en: "Wreaths, candles, and waiting for the birth of Jesus.",
-      es: "Coronas, velas y la espera del nacimiento de Jesús.",
-    },
-    href: { en: "/resources?category=liturgical-seasons", es: "/resources?category=liturgical-seasons" },
-    tint: "#eee8f4",
-    icon: "advent",
-  },
-  {
-    name: { en: "Christmas", es: "Navidad" },
-    desc: {
-      en: "The Nativity, the shepherds, and the Holy Family.",
-      es: "El Nacimiento, los pastores y la Sagrada Familia.",
-    },
-    href: { en: "/resources?category=liturgical-seasons", es: "/resources?category=liturgical-seasons" },
-    tint: "#e8efe4",
-    icon: "star",
-  },
-  {
-    name: { en: "Lent", es: "Cuaresma" },
-    desc: {
-      en: "Prayer, fasting, and almsgiving, made simple for children.",
-      es: "Oración, ayuno y limosna, explicados con sencillez a los niños.",
-    },
-    href: { en: "/resources?category=liturgical-seasons", es: "/resources?category=liturgical-seasons" },
-    tint: "#efe6f2",
-    icon: "lent",
-  },
-  {
-    name: { en: "Easter", es: "Pascua" },
-    desc: {
-      en: "Alleluia. Jesus is risen, and every child should hear it.",
-      es: "Aleluya. Jesús ha resucitado, y todo niño debe oírlo.",
-    },
-    href: { en: "/resources?category=liturgical-seasons", es: "/resources?category=liturgical-seasons" },
-    tint: "#e6eef4",
-    icon: "easter",
-  },
-  {
-    name: { en: "Sacraments", es: "Sacramentos" },
-    desc: {
-      en: "First Reconciliation, First Holy Communion, and more.",
-      es: "Primera Reconciliación, Primera Comunión y más.",
-    },
+    emblem: "sacraments" as const,
+    title: "libSacramentTitle",
+    text: "libSacramentText",
+    tag: "libSacramentTag",
     href: { en: "/resources?category=sacraments", es: "/resources?category=sacraments" },
-    tint: "#f4eedc",
-    icon: "chalice",
   },
   {
-    name: { en: "Bible Stories", es: "Historias bíblicas" },
-    desc: {
-      en: "Stories from Scripture, told so children can retell them.",
-      es: "Relatos de la Escritura, para que los niños puedan contarlos.",
-    },
-    href: { en: "/resources?category=bible-stories", es: "/resources?category=bible-stories" },
-    tint: "#f1eadc",
-    icon: "bible",
+    emblem: "saints" as const,
+    title: "libSaintsTitle",
+    text: "libSaintsText",
+    tag: "libSaintsTag",
+    href: { en: "/catholic-saint-stories/saints", es: "/catholic-saint-stories/santos" },
+  },
+  {
+    emblem: "year" as const,
+    title: "libYearTitle",
+    text: "libYearText",
+    tag: "libYearTag",
+    href: { en: "/resources?category=liturgical-seasons", es: "/resources?category=liturgical-seasons" },
   },
 ] as const;
-
-function CrossMark({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 3v18M7 8h10" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function TopicIcon({ name }: { name: (typeof TOPICS)[number]["icon"] }) {
-  const common = { viewBox: "0 0 64 64", fill: "none", "aria-hidden": true as const };
-  switch (name) {
-    case "saint":
-      return (
-        <svg {...common}>
-          <circle cx="32" cy="16" r="11" stroke="#b08d3e" strokeWidth="1.8" />
-          <path d="M20 54c2.4-13 7.4-19 12-21.5 4.6 2.5 9.6 8.5 12 21.5" fill="#8d6a28" />
-        </svg>
-      );
-    case "color":
-      return (
-        <svg {...common}>
-          <path d="M18 46c8 0 12-5 12-12a8 8 0 0 0-16 0" stroke="#b45a48" strokeWidth="2" />
-          <path d="m30 34 18-18a5 5 0 0 1 7 7L37 41" stroke="#8d6a28" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-      );
-    case "advent":
-      return (
-        <svg {...common}>
-          <path d="M14 42c6-8 30-8 36 0" stroke="#4e7a47" strokeWidth="5" strokeLinecap="round" />
-          <rect x="20" y="22" width="6" height="18" rx="1.5" fill="#6f5894" />
-          <rect x="29" y="18" width="6" height="22" rx="1.5" fill="#6f5894" />
-          <rect x="38" y="24" width="6" height="16" rx="1.5" fill="#c4849c" />
-          <path d="M32 12c2 3 2 6 0 8-2-2-2-5 0-8Z" fill="#d4ae55" />
-        </svg>
-      );
-    case "star":
-      return (
-        <svg {...common}>
-          <path d="M32 12 35.4 24H48l-10 7.4 3.8 12.2L32 36.4 22.2 43.6 26 31.4 16 24h12.6Z" fill="#b08d3e" />
-        </svg>
-      );
-    case "lent":
-      return (
-        <svg {...common}>
-          <path d="M32 12v40M20 24h24" stroke="#6f5894" strokeWidth="3.2" strokeLinecap="round" />
-        </svg>
-      );
-    case "easter":
-      return (
-        <svg {...common}>
-          <path d="M18 42c0-12 6-22 14-22s14 10 14 22" stroke="#4e7a47" strokeWidth="2.4" />
-          <path d="M16 44h32" stroke="#b08d3e" strokeWidth="2.4" strokeLinecap="round" />
-        </svg>
-      );
-    case "chalice":
-      return (
-        <svg {...common}>
-          <path d="M20 18h24c0 12-6 18-12 18s-12-6-12-18Z" fill="#b08d3e" />
-          <path d="M32 36v10M24 50h16" stroke="#8d6a28" strokeWidth="2.6" strokeLinecap="round" />
-        </svg>
-      );
-    default:
-      return (
-        <svg {...common}>
-          <path d="M32 18c-8-4-18-3-22 0v28c6-3 14-3 22 2 8-5 16-5 22-2V18c-4-3-14-4-22 0Z" fill="#8a5a33" />
-          <path d="M32 20v26" stroke="#f5efe3" strokeWidth="1.8" />
-        </svg>
-      );
-  }
-}
 
 function PrintablePreview({ id, lang }: { id: (typeof PRINTABLES)[number]["id"]; lang: Lang }) {
   if (id === "augustine") {
@@ -377,15 +235,22 @@ function colorName(lang: Lang, color: WeekInTheChurch["seasonColor"] | WeekInThe
 }
 
 export default function LandingPage({ week }: { week: WeekInTheChurch }) {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [printable, setPrintable] = useState<(typeof PRINTABLES)[number]["id"]>("augustine");
   const [lang, setLang] = useState<Lang>("en");
   const t = LANDING_COPY[lang];
   const active = PRINTABLES.find((item) => item.id === printable) ?? PRINTABLES[0];
+  const featured = FEATURED_SAINTS.map((slug) => SAINTS.find((saint) => saint.slug === slug)).filter(Boolean);
 
   useEffect(() => {
     const stored = window.localStorage.getItem(LANG_KEY);
     if (stored === "es" || stored === "en") setLang(stored);
+
+    const onLang = (event: Event) => {
+      const next = (event as CustomEvent<Lang>).detail;
+      if (next === "es" || next === "en") setLang(next);
+    };
+    window.addEventListener("cp-lang", onLang);
+    return () => window.removeEventListener("cp-lang", onLang);
   }, []);
 
   useEffect(() => {
@@ -397,110 +262,40 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
     return styles[`color_${color}`] ?? styles.color_gold;
   }, [week.seasonColor]);
 
-  const chooseLang = (next: Lang) => {
-    setLang(next);
-    window.localStorage.setItem(LANG_KEY, next);
-    setMenuOpen(false);
-  };
-
   return (
     <div className={`${styles.page} ${serif.variable} ${sans.variable}`}>
-      <header className={styles.header}>
-        <div className={styles.headerInner}>
-          <Link href="/" className={styles.brand} aria-label="CatholicProjects.org home">
-            <Image src={LOGO} alt="CatholicProjects.org" width={900} height={260} priority className={styles.logo} />
-          </Link>
-
-          <nav className={styles.nav} aria-label="Primary">
-            <Link href="/resources">{t.navResources}</Link>
-            <Link href={t.saintsHref}>{t.navSaints}</Link>
-            <Link href={t.supportHref}>{t.navSupport}</Link>
-            <a href="#mission">{t.navAbout}</a>
-          </nav>
-
-          <div className={styles.langSwitch} role="group" aria-label={t.langGroup}>
-            <button type="button" className={lang === "en" ? styles.langOn : styles.langBtn} aria-pressed={lang === "en"} onClick={() => chooseLang("en")}>
-              EN
-            </button>
-            <span aria-hidden="true">|</span>
-            <button type="button" className={lang === "es" ? styles.langOn : styles.langBtn} aria-pressed={lang === "es"} onClick={() => chooseLang("es")}>
-              ES
-            </button>
-          </div>
-
-          <Link href={t.saintsHref} className={styles.headerCta}>
-            {t.headerCta}
-          </Link>
-
-          <button
-            className={styles.burger}
-            type="button"
-            aria-expanded={menuOpen}
-            aria-label={menuOpen ? t.menuClose : t.menuOpen}
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            <span />
-            <span />
-          </button>
-        </div>
-
-        {menuOpen && (
-          <div className={styles.sheet}>
-            <Link href="/resources" onClick={() => setMenuOpen(false)}>{t.navResources}</Link>
-            <Link href={t.saintsHref} onClick={() => setMenuOpen(false)}>{t.navSaints}</Link>
-            <Link href={t.supportHref} onClick={() => setMenuOpen(false)}>{t.navSupport}</Link>
-            <a href="#mission" onClick={() => setMenuOpen(false)}>{t.navAbout}</a>
-            <Link href={t.saintsHref} className={styles.headerCta} onClick={() => setMenuOpen(false)}>
-              {t.headerCta}
-            </Link>
-          </div>
-        )}
-      </header>
+      <SiteNav variant="site" />
 
       <main>
         <section className={styles.hero}>
-          <div className={styles.heroFrame} aria-hidden="true" />
           <div className={styles.heroInner}>
             <div className={styles.heroCopy}>
-              <p className={styles.kicker}>
-                <CrossMark className={styles.kickerCross} />
-                {t.heroKicker}
-              </p>
+              <div className={styles.heroCrest}>
+                <Image
+                  src={CRUCIFIX}
+                  alt=""
+                  width={160}
+                  height={160}
+                  className={styles.heroCrucifix}
+                  priority
+                />
+                <p className={styles.kicker}>{t.heroKicker}</p>
+              </div>
               <h1>
-                {t.heroTitle} <em>{t.heroTitleEm}</em>
+                <span>{t.heroTitle}</span>
+                <span>{t.heroTitleLine}</span>
               </h1>
-              <div className={styles.ornament} aria-hidden="true">
-                <span />
-                <CrossMark />
-                <span />
-              </div>
               <p className={styles.lede}>{t.heroLede}</p>
-              <div className={styles.heroActions}>
-                <Link href="/resources" className={styles.primaryBtn}>
-                  {t.heroPrimary}
-                </Link>
-                <Link href={t.supportHref} className={styles.secondaryBtn}>
-                  {t.heroSecondary}
-                </Link>
-              </div>
-              <ul className={styles.trust}>
-                <li>{t.trustMass}</li>
-                <li>{t.trustCommunion}</li>
-                <li>{t.trustYear}</li>
-              </ul>
             </div>
 
             <aside className={styles.showcase} aria-label={t.tabsLabel}>
-              <Link href={active.href[lang]} className={styles.paperStage} aria-label={active.title[lang]}>
+              <p className={styles.showcaseKicker}>{t.showcaseKicker}</p>
+              <div className={styles.paperStack}>
+                <span className={styles.paperBack} aria-hidden="true" />
+                <span className={styles.paperMid} aria-hidden="true" />
                 <PrintablePreview id={active.id} lang={lang} />
-              </Link>
-              <div className={styles.showcaseMeta}>
-                <h2>{active.title[lang]}</h2>
-                <p>{active.printable ? t.showcaseNote : t.showcasePageNote}</p>
-                <Link href={active.href[lang]} className={styles.primaryBtn}>
-                  {active.printable ? t.openPrintable : t.openPage}
-                </Link>
               </div>
+              <p className={styles.showcaseTitle}>{active.title[lang]}</p>
               <div className={styles.tabs} role="tablist" aria-label={t.tabsLabel}>
                 {PRINTABLES.map((item) => (
                   <button
@@ -515,7 +310,28 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
                   </button>
                 ))}
               </div>
+              <Link href={active.href[lang]} className={styles.goldBtn}>
+                {active.printable ? t.openPrint : t.openPage}
+              </Link>
             </aside>
+          </div>
+
+          <div className={styles.direction}>
+            <p className={styles.directionKicker}>{t.directionKicker}</p>
+            <div className={styles.directionGrid}>
+              <Link href="/resources" className={styles.directionCard}>
+                <strong>{t.dirCatechistTitle}</strong>
+                <span>{t.dirCatechistText}</span>
+              </Link>
+              <Link href={t.familyHref} className={styles.directionCard}>
+                <strong>{t.dirFamilyTitle}</strong>
+                <span>{t.dirFamilyText}</span>
+              </Link>
+              <Link href={t.supportHref} className={styles.directionCard}>
+                <strong>{t.dirSupportTitle}</strong>
+                <span>{t.dirSupportText}</span>
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -528,18 +344,15 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
             </div>
             <div className={styles.weekGrid}>
               <div className={styles.weekSeason}>
-                <span className={`${styles.colorDot} ${colorClass}`} aria-hidden="true" />
+                <span className={`${styles.colorBadge} ${colorClass}`}>
+                  {week.seasonColor === "white" ? `${t.colorWhite} / ${t.colorGold}` : colorName(lang, week.seasonColor)}
+                </span>
                 <div>
                   <p className={styles.weekLabel}>{t.weekSeason}</p>
                   <strong>{SEASON_LABEL[lang][week.season]}</strong>
-                  <span>
-                    {week.seasonColor === "white"
-                      ? `${t.colorWhite} / ${t.colorGold}`
-                      : colorName(lang, week.seasonColor)}
-                    {week.todayColor !== week.seasonColor
-                      ? ` · ${t.weekToday}: ${colorName(lang, week.todayColor)}`
-                      : ""}
-                  </span>
+                  {week.todayColor !== week.seasonColor ? (
+                    <span>{t.weekToday}: {colorName(lang, week.todayColor)}</span>
+                  ) : null}
                 </div>
               </div>
               <div>
@@ -581,64 +394,69 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
           </div>
         </section>
 
-        <section className={styles.mission} id="mission">
-          <div className={styles.missionInner}>
-            <CrossMark className={styles.missionCross} />
-            <p className={styles.eyebrow}>{t.missionEyebrow}</p>
-            <h2>{t.missionTitle}</h2>
-            <p>{t.missionP1}</p>
-            <p>{t.missionP2}</p>
-            <blockquote className={styles.pullQuote}>
-              <p>“{t.missionQuote}”</p>
-              <cite>{t.missionCite}</cite>
-            </blockquote>
-            <Link href={t.supportHref} className={styles.textLink}>{t.missionCta}</Link>
-          </div>
-        </section>
-
-        <section className={styles.topics} id="topics">
-          <div className={styles.topicsInner}>
+        <section className={styles.library} id="library">
+          <div className={styles.libraryInner}>
             <div className={styles.sectionHead}>
               <div>
-                <p className={styles.eyebrow}>{t.topicsEyebrow}</p>
-                <h2>{t.topicsTitle}</h2>
-                <p>{t.topicsLede}</p>
+                <p className={styles.eyebrow}>{t.libraryEyebrow}</p>
+                <h2>{t.libraryTitle}</h2>
+                <p>{t.libraryLede}</p>
               </div>
-              <Link href="/resources" className={styles.textLink}>{t.topicsAll}</Link>
+              <Link href="/resources" className={styles.textLink}>{t.libraryAll}</Link>
             </div>
-            <ul className={styles.topicGrid}>
-              {TOPICS.map((topic) => (
-                <li key={topic.name.en}>
-                  <Link href={topic.href[lang]} className={styles.topicCard}>
-                    <span className={styles.topicArt} style={{ background: topic.tint }}>
-                      <TopicIcon name={topic.icon} />
+            <ul className={styles.libraryGrid}>
+              {LIBRARY.map((item) => (
+                <li key={item.emblem}>
+                  <Link href={item.href[lang]} className={styles.libraryCard}>
+                    <span className={styles.libraryArt}>
+                      <LibraryEmblem name={item.emblem} />
                     </span>
-                    <span className={styles.topicBody}>
-                      <strong>{topic.name[lang]}</strong>
-                      <span>{topic.desc[lang]}</span>
-                      <em>{t.explore}</em>
-                    </span>
+                    <strong>{t[item.title]}</strong>
+                    <span>{t[item.text]}</span>
+                    <em>{t[item.tag]}</em>
                   </Link>
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
 
-            <div className={styles.steps} aria-label={lang === "es" ? "Cómo usarlo" : "How to use these pages"}>
-              <article>
-                <span>01</span>
-                <h3>{t.stepFind}</h3>
-                <p>{t.stepFindText}</p>
-              </article>
-              <article>
-                <span>02</span>
-                <h3>{t.stepPrint}</h3>
-                <p>{t.stepPrintText}</p>
-              </article>
-              <article>
-                <span>03</span>
-                <h3>{t.stepTeach}</h3>
-                <p>{t.stepTeachText}</p>
-              </article>
+        <section className={styles.gallery} id="saints">
+          <div className={styles.galleryInner}>
+            <div className={styles.sectionHead}>
+              <div>
+                <p className={styles.eyebrow}>{t.saintsEyebrow}</p>
+                <h2>{t.saintsTitle}</h2>
+                <p>{t.saintsLede}</p>
+              </div>
+              <Link href={t.saintsHref} className={styles.textLink}>{t.saintsAll}</Link>
+            </div>
+            <ul className={styles.saintGrid}>
+              {featured.map((saint) => {
+                if (!saint) return null;
+                const copy = saint[lang];
+                return (
+                  <li key={saint.slug}>
+                    <Link href={saintPath(lang, saint.slug)} className={styles.saintCard}>
+                      <p className={styles.saintFeast}>{t.feastLabel} · {copy.feast}</p>
+                      <h3>{copy.name}</h3>
+                      <p className={styles.saintTitle}>{copy.title}</p>
+                      <p className={styles.saintHook}>{copy.summary}</p>
+                      <p className={styles.saintPatron}>{t.patronageLabel}: {copy.patronage}</p>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className={styles.gallerySocial}>
+              <p>{t.saintsFollow}</p>
+              <div className={styles.socials}>
+                {(Object.keys(SOCIAL) as Array<keyof typeof SOCIAL>).map((key) => (
+                  <a key={key} href={SOCIAL[key]} target="_blank" rel="noreferrer" aria-label={key}>
+                    <SocialIcon name={key} />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -646,56 +464,71 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
         <section className={styles.projects} id="projects">
           <div className={styles.projectsInner}>
             <p className={styles.eyebrow}>{t.projectsEyebrow}</p>
-            <h2>
-              {t.projectsTitle} <em>{t.projectsTitleEm}</em>
-            </h2>
+            <h2>{t.projectsTitle}</h2>
             <p className={styles.projectsLede}>{t.projectsLede}</p>
-
             <div className={styles.projectGrid}>
               <article className={styles.projectCard}>
-                <div className={styles.projectVisual}>
+                <div className={styles.plaque}>
                   <Image src={LOGO} alt="CatholicProjects.org" width={900} height={260} className={styles.projectLogo} />
                 </div>
                 <p className={styles.projectKicker}>{t.projectEduKicker}</p>
                 <h3>{t.projectEduTitle}</h3>
-                <p className={styles.projectTag}>{t.projectEduTag}</p>
                 <p>{t.projectEduBody}</p>
-                <p className={styles.projectMeta}>{t.projectEduMeta}</p>
-                <Link href="/resources" className={styles.goldBtn}>
-                  {t.projectEduCta}
-                </Link>
+                <ul className={styles.benefitList}>
+                  <li>{t.projectEduBenefit1}</li>
+                  <li>{t.projectEduBenefit2}</li>
+                </ul>
+                <Link href="/resources" className={styles.goldBtn}>{t.projectEduCta}</Link>
               </article>
-
               <article className={styles.projectCard}>
-                <div className={styles.projectVisual}>
-                  <p className={styles.darkTitle}>Catholic Saint Stories</p>
-                  <p className={styles.darkSub}>CatholicProjects.org</p>
+                <div className={styles.plaqueDark}>
+                  <SaintStoriesEmblem className={styles.saintEmblem} />
                 </div>
                 <p className={styles.projectKicker}>{t.projectSaintKicker}</p>
                 <h3>{t.projectSaintTitle}</h3>
                 <p className={styles.handle}>@catholicsaintstories</p>
-                <p className={styles.projectTag}>{t.projectSaintTag}</p>
                 <p>{t.projectSaintBody}</p>
-                <p className={styles.projectMeta}>{t.projectSaintMeta}</p>
-                <div className={styles.darkActions}>
-                  <Link href={t.saintsHref} className={styles.goldBtn}>
-                    {t.projectSaintCta}
-                  </Link>
-                  <div className={styles.socials}>
-                    {(Object.keys(SOCIAL) as Array<keyof typeof SOCIAL>).map((key) => (
-                      <a key={key} href={SOCIAL[key]} target="_blank" rel="noreferrer" aria-label={key}>
-                        <SocialIcon name={key} />
-                      </a>
-                    ))}
-                  </div>
-                </div>
-                <Link href={t.supportHref} className={styles.supportLink}>
-                  {t.projectSaintSupport}
-                </Link>
+                <ul className={styles.benefitList}>
+                  <li>{t.projectSaintBenefit1}</li>
+                  <li>{t.projectSaintBenefit2}</li>
+                </ul>
+                <Link href={t.saintsHref} className={styles.goldBtn}>{t.projectSaintCta}</Link>
               </article>
             </div>
+          </div>
+        </section>
 
-            <p className={styles.serviceLine}>{t.serviceTitle}</p>
+        <section className={styles.mission} id="mission">
+          <div className={styles.missionInner}>
+            <div className={styles.missionCopy}>
+              <Image src={CRUCIFIX} alt="" width={180} height={180} className={styles.missionCrucifix} />
+              <p className={styles.eyebrow}>{t.missionEyebrow}</p>
+              <blockquote className={styles.pullQuote}>
+                <p>“{t.missionQuote}”</p>
+                <cite>{t.missionCite}</cite>
+              </blockquote>
+              <h2>{t.missionTitle}</h2>
+              <p>{t.missionBody}</p>
+            </div>
+            <div className={styles.missionSide}>
+              <article>
+                <h3>{t.pillarFaithTitle}</h3>
+                <p>{t.pillarFaithText}</p>
+              </article>
+              <article>
+                <h3>{t.pillarFreeTitle}</h3>
+                <p>{t.pillarFreeText}</p>
+              </article>
+              <article>
+                <h3>{t.pillarBilingualTitle}</h3>
+                <p>{t.pillarBilingualText}</p>
+              </article>
+              <aside className={styles.patronBox}>
+                <h3>{t.patronTitle}</h3>
+                <p>{t.patronText}</p>
+                <Link href={t.supportHref} className={styles.goldBtn}>{t.patronCta}</Link>
+              </aside>
+            </div>
           </div>
         </section>
       </main>
@@ -703,25 +536,22 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
       <footer className={styles.footer}>
         <div className={styles.footerInner}>
           <div className={styles.footerBrand}>
-            <Image src={LOGO} alt="CatholicProjects.org" width={900} height={260} className={styles.logo} />
+            <Image src={LOGO} alt="CatholicProjects.org" width={900} height={260} className={styles.footerLogo} />
             <h2>{t.footerTitle}</h2>
             <p>{t.footerBody}</p>
-            <Link href="/resources" className={styles.textLink}>{t.footerExploreCta}</Link>
           </div>
-
           <div>
             <p className={styles.footerLabel}>{t.footerExplore}</p>
             <Link href="/resources">{t.footerEdu}</Link>
             <Link href={t.saintsHref}>{t.footerSaints}</Link>
             <a href="#mission">{t.footerAbout}</a>
           </div>
-
           <div>
             <p className={styles.footerLabel}>{t.footerProjects}</p>
             <Link href="/">CatholicProjects.org</Link>
             <Link href={t.saintsHref}>Catholic Saint Stories</Link>
+            <Link href={t.supportHref}>{t.patronCta}</Link>
           </div>
-
           <div>
             <p className={styles.footerLabel}>{t.footerConnect}</p>
             <div className={styles.footerSocials}>
@@ -734,12 +564,10 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
             <a href={`mailto:${CONTACT}`}>{CONTACT}</a>
           </div>
         </div>
-
         <div className={styles.footerPrayer}>
           <p className={styles.amdg}>A.M.D.G.</p>
           <p>{t.footerHolySpirit}</p>
         </div>
-
         <div className={styles.footerBase}>
           <p>© {new Date().getFullYear()} {t.footerCopy}</p>
           <p>{t.footerNote}</p>
