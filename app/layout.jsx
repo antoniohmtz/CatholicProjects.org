@@ -1,3 +1,5 @@
+import { Analytics } from '@vercel/analytics/next';
+
 export const metadata = {
   metadataBase: new URL('https://catholicprojects.org'),
   title: 'CatholicProjects.org',
@@ -16,7 +18,10 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body style={{ margin: 0, background: '#faf9f6' }}>{children}</body>
+      <body style={{ margin: 0, background: '#faf9f6' }}>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
