@@ -24,6 +24,15 @@ export const RESOURCE_VARIANTS = ["color", "bw"] as const;
 
 export type ResourceVariant = (typeof RESOURCE_VARIANTS)[number];
 
+export const RESOURCE_TYPES = ["worksheet", "reference"] as const;
+
+export type ResourceType = (typeof RESOURCE_TYPES)[number];
+
+export const RESOURCE_TYPE_LABELS: Record<ResourceType, { en: string; es: string }> = {
+  worksheet: { en: "Worksheet", es: "Hoja de trabajo" },
+  reference: { en: "Reference Sheet", es: "Hoja de referencia" },
+};
+
 export const RESOURCE_SLOTS = [
   "en-color",
   "en-bw",
@@ -98,6 +107,37 @@ export function isResourceLang(value: unknown): value is ResourceLang {
 
 export function isResourceVariant(value: unknown): value is ResourceVariant {
   return value === "color" || value === "bw";
+}
+
+export function isResourceType(value: unknown): value is ResourceType {
+  return typeof value === "string" && (RESOURCE_TYPES as readonly string[]).includes(value);
+}
+
+function titleCaseResourceType(value: string) {
+  return value
+    .trim()
+    .replace(/[_-]+/g, " ")
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(" ");
+}
+
+export function resourceTypeLabel(type: string | null | undefined, lang: ResourceLang) {
+  const raw = typeof type === "string" ? type.trim() : "";
+  if (!raw) return RESOURCE_TYPE_LABELS.worksheet[lang];
+  if (isResourceType(raw)) return RESOURCE_TYPE_LABELS[raw][lang];
+  const normalized = raw.toLowerCase();
+  if (isResourceType(normalized)) return RESOURCE_TYPE_LABELS[normalized][lang];
+  return titleCaseResourceType(raw) || RESOURCE_TYPE_LABELS.worksheet[lang];
+}
+
+export function slugWithoutResourceType(slug: string) {
+  return slug.replace(/-(ref|wks)$/i, "");
+}
+
+export function titleFromResourceSlug(slug: string) {
+  return titleFromSlug(slugWithoutResourceType(slug));
 }
 
 export function isResourceSlot(value: unknown): value is ResourceSlot {

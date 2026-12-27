@@ -4,10 +4,11 @@ import {
   isResourceSlot,
   makeSlot,
   slugifyResource,
-  titleFromSlug,
+  titleFromResourceSlug,
   type ResourceCategory,
   type ResourceLang,
   type ResourceSlot,
+  type ResourceType,
   type ResourceVariant,
 } from "./resources";
 
@@ -29,6 +30,7 @@ export type ParsedPackage = {
   slug: string;
   titleEn: string;
   category: ResourceCategory | null;
+  resourceType: ResourceType | null;
   files: PackagePdf[];
   covers: PackageCover[];
 };
@@ -59,6 +61,11 @@ const COVER_SUFFIX = /[-_]+cover$/i;
 const IMAGE_EXT = /\.(png|jpe?g|webp)$/i;
 const PDF_EXT = /\.pdf$/i;
 const ZIP_EXT = /\.zip$/i;
+const RESOURCE_TYPE_TOKEN = "(?:^|[-_])(ref|wks)(?=$|[-_])";
+
+function resourceTypeTokenPattern() {
+  return new RegExp(RESOURCE_TYPE_TOKEN, "gi");
+}
 
 function basename(path: string) {
   const parts = path.replace(/\\/g, "/").split("/").filter(Boolean);
@@ -165,9 +172,59 @@ function identityFromStem(stem: string) {
   };
 }
 
+function detectResourceTypeToken(value: string): "ref" | "wks" | null {
+  const matches = Array.from(value.toLowerCase().matchAll(resourceTypeTokenPattern()));
+  if (!matches.length) return null;
+  const token = matches[matches.length - 1]?.[1];
+  return token === "ref" || token === "wks" ? token : null;
+}
+
+function stripResourceTypeTokens(value: string) {
+  return value
+    .replace(resourceTypeTokenPattern(), "")
+    .replace(/[-_]{2,}/g, (sep) => sep[0] || "-")
+    .replace(/^[-_]+|[-_]+$/g, "");
+}
+
+function resourceTypeFromToken(token: "ref" | "wks" | null): ResourceType | null {
+  if (token === "ref") return "reference";
+  if (token === "wks") return "worksheet";
+  return null;
+}
+
+function resourceTypeSuffix(type: ResourceType | null) {
+  if (type === "reference") return "ref";
+  if (type === "worksheet") return "wks";
+  return "";
+}
+
+function withResourceTypeSlug(slug: string, type: ResourceType | null) {
+  const base = slugifyResource(slug.replace(/-(ref|wks)$/i, ""));
+  const suffix = resourceTypeSuffix(type);
+  if (!base) return suffix;
+  return suffix ? `${base}-${suffix}` : base;
+}
+
+export function resourceTypeFromFilename(filename: string): ResourceType | null {
+  const stem = stemFromFilename(filename).replace(COVER_SUFFIX, "");
+  const { rest } = identityFromStem(stem);
+  return resourceTypeFromToken(detectResourceTypeToken(rest) || detectResourceTypeToken(stem));
+}
+
+function identityWithoutType(filename: string) {
+  const stem = stemFromFilename(filename);
+  const identity = identityFromStem(stem);
+  const typeToken = detectResourceTypeToken(identity.rest) || detectResourceTypeToken(stem);
+  return {
+    ...identity,
+    rest: stripResourceTypeTokens(identity.rest),
+    resourceType: resourceTypeFromToken(typeToken),
+  };
+}
+
 export function slotFromFilename(filename: string): ResourceSlot | null {
   if (!isPdfFilename(filename)) return null;
-  const { rest } = identityFromStem(stemFromFilename(filename));
+  const { rest } = identityWithoutType(filename);
   const parsed = parseLangVariant(rest);
   if (!parsed) return null;
   const slot = makeSlot(parsed.lang, parsed.variant);
@@ -175,21 +232,20 @@ export function slotFromFilename(filename: string): ResourceSlot | null {
 }
 
 export function prefixFromFilename(filename: string) {
-  const stem = stemFromFilename(filename);
-  const { rest } = identityFromStem(stem);
+  const { rest, resourceType } = identityWithoutType(filename);
   const withoutCover = rest.replace(COVER_SUFFIX, "");
   const parsed = parseLangVariant(withoutCover);
-  if (parsed?.base) return slugifyResource(parsed.base);
-  const langOnly = withoutCover.match(LANG_ONLY);
-  if (langOnly?.[1]) return slugifyResource(langOnly[1]);
-  return slugifyResource(withoutCover);
+  const base = parsed?.base
+    ? slugifyResource(parsed.base)
+    : slugifyResource(withoutCover.match(LANG_ONLY)?.[1] || withoutCover);
+  return withResourceTypeSlug(base, resourceType);
 }
 
 export function coverFromFilename(filename: string): Omit<PackageCover, "file" | "sourceName"> | null {
   if (!isCoverFilename(filename)) return null;
   const stem = stemFromFilename(filename);
   if (!COVER_SUFFIX.test(stem) && !/cover$/i.test(stem)) return null;
-  const { rest } = identityFromStem(stem);
+  const { rest } = identityWithoutType(filename);
   if (!COVER_SUFFIX.test(rest) && rest.toLowerCase() !== "cover") return null;
   const withoutCover = rest.replace(COVER_SUFFIX, "").replace(/^cover$/i, "");
   if (!withoutCover) return { kind: "generic" };
@@ -215,15 +271,21 @@ function firstSlug(values: Array<string | null | undefined>) {
   return values.find((value) => Boolean(value && !categoryFromName(value))) || "";
 }
 
+function firstResourceType(values: Array<ResourceType | null | undefined>) {
+  return values.find((value): value is ResourceType => value === "reference" || value === "worksheet") || null;
+}
+
 export function parseDroppedFiles(files: File[], fallbackSlug = "", fallbackCategory: ResourceCategory | null = null): ParsedPackage {
   const mapped: PackagePdf[] = [];
   const covers: PackageCover[] = [];
   const prefixes: string[] = [];
   const categories: Array<ResourceCategory | null> = [fallbackCategory];
+  const resourceTypes: Array<ResourceType | null> = [];
 
   for (const file of files) {
     const category = stripCategoryPrefix(stemFromFilename(file.name)).category;
     if (category) categories.push(category);
+    resourceTypes.push(resourceTypeFromFilename(file.name));
 
     if (isPdfFilename(file.name) || file.type === "application/pdf") {
       const slot = slotFromFilename(file.name);
@@ -241,11 +303,14 @@ export function parseDroppedFiles(files: File[], fallbackSlug = "", fallbackCate
     if (prefix) prefixes.push(prefix);
   }
 
-  const slug = firstSlug([prefixes[0], slugifyResource(fallbackSlug)]) || prefixes[0] || slugifyResource(fallbackSlug);
+  const resourceType = firstResourceType(resourceTypes);
+  const rawSlug = firstSlug([prefixes[0], slugifyResource(fallbackSlug)]) || prefixes[0] || slugifyResource(fallbackSlug);
+  const slug = rawSlug ? withResourceTypeSlug(rawSlug, resourceType || resourceTypeFromToken(detectResourceTypeToken(rawSlug))) : "";
   return {
     slug,
-    titleEn: slug ? titleFromSlug(slug) : "",
+    titleEn: slug ? titleFromResourceSlug(slug) : "",
     category: firstCategory(categories),
+    resourceType,
     files: mapped,
     covers,
   };
@@ -289,11 +354,16 @@ export async function parseZipPackage(file: File): Promise<ParsedPackage> {
   ]);
   const zipSlug = slugifyResource(zipIdentity.rest);
   const parsed = parseDroppedFiles(dropped, folderSlug || zipSlug, folderCategory || zipCategory);
+  const zipType = resourceTypeFromFilename(file.name);
+  const resourceType = parsed.resourceType || zipType;
+  const slugSource = parsed.slug || folderSlug || zipSlug;
+  const slug = slugSource ? withResourceTypeSlug(slugSource, resourceType || resourceTypeFromToken(detectResourceTypeToken(slugSource))) : "";
   return {
     ...parsed,
     category: parsed.category || folderCategory || zipCategory,
-    slug: parsed.slug || folderSlug || zipSlug,
-    titleEn: parsed.titleEn || (parsed.slug || folderSlug || zipSlug ? titleFromSlug(parsed.slug || folderSlug || zipSlug) : ""),
+    resourceType,
+    slug,
+    titleEn: parsed.titleEn || (slug ? titleFromResourceSlug(slug) : ""),
   };
 }
 

@@ -14,8 +14,11 @@ import {
   RESOURCE_CATEGORY_ACCENTS,
   RESOURCE_CATEGORY_LABELS,
   RESOURCE_SLOTS,
+  RESOURCE_TYPE_LABELS,
+  RESOURCE_TYPES,
   asResourceRecord,
   isResourceCategory,
+  isResourceType,
   pdfColumn,
   pdfStoragePath,
   previewColumn,
@@ -25,8 +28,9 @@ import {
   resourceHasVariant,
   resourcePdfPaths,
   resourcePreviewPaths,
+  resourceTypeLabel,
   slugifyResource,
-  titleFromSlug,
+  titleFromResourceSlug,
   type ResourceCategory,
   type ResourceRecord,
   type ResourceSlot,
@@ -44,6 +48,7 @@ import {
   parseZipPackage,
   mimeFromFilename,
   prefixFromFilename,
+  resourceTypeFromFilename,
   slotFromFilename,
   type ParsedPackage,
 } from "../../../lib/zipPackage";
@@ -110,7 +115,7 @@ const COPY = {
     manage: "Upload & Manage",
     preview: "Member Library Preview",
     drop: "Drop a .zip package or PDF files here",
-    dropHint: "e.g. prayers_the-hail-mary_en_color.pdf or a .zip package",
+    dropHint: "e.g. prayers_the-hail-mary_en_color.pdf, optional …-en-color-ref.pdf or …-en-color-wks.pdf, or a .zip package",
     browse: "Choose files",
     manual: "Or enter manually",
     addMore: "Drop more files to add or replace slots",
@@ -153,7 +158,7 @@ const COPY = {
     loading: "Loading resources…",
     none: "No resources uploaded yet.",
     footer: "Free for parish, school & home use · CatholicProjects.org · Not for resale · A.M.D.G.",
-    unmatched: "Those files didn’t match a language and Color or B&W slot. Try names like prayers_the-hail-mary_en_color.pdf.",
+    unmatched: "Those files didn’t match a language and Color or B&W slot. Try names like prayers_the-hail-mary_en_color.pdf, or add -ref / -wks such as hail-mary-en-color-ref.pdf.",
   },
   es: {
     kicker: "Administración",
@@ -162,7 +167,7 @@ const COPY = {
     manage: "Cargar y administrar",
     preview: "Vista de la biblioteca",
     drop: "Suelta aquí un paquete .zip o archivos PDF",
-    dropHint: "e.g. prayers_the-hail-mary_en_color.pdf or a .zip package",
+    dropHint: "p. ej. prayers_the-hail-mary_en_color.pdf, opcional …-en-color-ref.pdf o …-en-color-wks.pdf, o un paquete .zip",
     browse: "Elegir archivos",
     manual: "O ingresar manualmente",
     addMore: "Suelta más archivos para agregar o reemplazar casillas",
@@ -205,7 +210,7 @@ const COPY = {
     loading: "Cargando recursos…",
     none: "Todavía no hay recursos cargados.",
     footer: "Gratis para uso parroquial, escolar y familiar · CatholicProjects.org · Prohibida su reventa · A.M.D.G.",
-    unmatched: "Esos archivos no coinciden con un idioma y Color o B/N. Prueba nombres como prayers_the-hail-mary_en_color.pdf.",
+    unmatched: "Esos archivos no coinciden con un idioma y Color o B/N. Prueba nombres como prayers_the-hail-mary_en_color.pdf, o agrega -ref / -wks como hail-mary-en-color-ref.pdf.",
   },
 } as const;
 
@@ -426,6 +431,7 @@ export default function AdminLibrary() {
       slug: replaceForm && !editing ? parsed.slug || current.slug : current.slug || parsed.slug,
       title_en: replaceForm && !editing ? parsed.titleEn || current.title_en : current.title_en || parsed.titleEn,
       category: parsed.category || current.category || "prayers",
+      resource_type: parsed.resourceType || current.resource_type,
     }));
     setReviewing(true);
     setProgress("");
@@ -461,8 +467,9 @@ export default function AdminLibrary() {
       await applyPackage(
         {
           slug,
-          titleEn: slug ? titleFromSlug(slug) : "",
+          titleEn: slug ? titleFromResourceSlug(slug) : "",
           category: parsed.category,
+          resourceType: parsed.resourceType || resourceTypeFromFilename(firstPdf.name),
           files: [{ slot, file: firstPdf, sourceName: firstPdf.name }],
           covers: [],
         },
@@ -480,8 +487,9 @@ export default function AdminLibrary() {
     await applyPackage(
       {
         slug,
-        titleEn: slug ? titleFromSlug(slug) : "",
+        titleEn: slug ? titleFromResourceSlug(slug) : "",
         category: null,
+        resourceType: resourceTypeFromFilename(file.name),
         files: [{ slot, file, sourceName: file.name }],
         covers: [],
       },
@@ -851,10 +859,19 @@ export default function AdminLibrary() {
                         </label>
                         <label>
                           {t.type}
-                          <input
-                            value={form.resource_type}
+                          <select
+                            value={form.resource_type || "worksheet"}
                             onChange={(event) => setForm((current) => ({ ...current, resource_type: event.target.value }))}
-                          />
+                          >
+                            {RESOURCE_TYPES.map((id) => (
+                              <option key={id} value={id}>
+                                {RESOURCE_TYPE_LABELS[id][lang]}
+                              </option>
+                            ))}
+                            {form.resource_type && !isResourceType(form.resource_type) ? (
+                              <option value={form.resource_type}>{resourceTypeLabel(form.resource_type, lang)}</option>
+                            ) : null}
+                          </select>
                         </label>
                         <label>
                           {t.sort}
