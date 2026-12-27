@@ -25,6 +25,7 @@ import {
   type ResourceRecord,
 } from "../../lib/resources";
 import PrintablePreviewToggle from "./PrintablePreviewToggle";
+import ProtectedWorksheetPreview from "./ProtectedWorksheetPreview";
 import { PrintableBreadcrumbs, PrintableLangSwitch } from "./PrintableChrome";
 import styles from "./printables.module.css";
 
@@ -104,12 +105,16 @@ export function PrintablesHubView({ lang, printables, populatedCategories }: Hub
                   <Link href={printableDetailPath(lang, item.category, item.slug)} className={styles.card}>
                     <div className={styles.cardArt}>
                       {preview.color ? (
-                        <Image
-                          src={preview.color}
-                          alt={`${title} printable worksheet`}
-                          fill
-                          sizes="(max-width: 900px) 45vw, 280px"
-                        />
+                        <ProtectedWorksheetPreview lang={lang}>
+                          <Image
+                            src={preview.color}
+                            alt={`${title} printable worksheet`}
+                            fill
+                            sizes="(max-width: 900px) 45vw, 280px"
+                            draggable={false}
+                            className={styles.sheetProtected}
+                          />
+                        </ProtectedWorksheetPreview>
                       ) : (
                         <span className={styles.previewFallback}>{title}</span>
                       )}
@@ -207,6 +212,7 @@ export function PrintablesCategoryView({ lang, category, printables, populatedCa
                       colorLabel={editorial.colorLabel}
                       bwLabel={editorial.bwLabel}
                       toggleLabel={editorial.toggleLabel}
+                      lang={lang}
                       size="card"
                     />
                     <div className={styles.worksheetCopy}>

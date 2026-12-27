@@ -1,0 +1,64 @@
+.root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+}
+
+.media :global(img) {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+
+.shield {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: default;
+  background: transparent;
+  /* Soft wash so the stamp reads without muddying the sheet */
+  background-image: linear-gradient(
+    135deg,
+    rgba(110, 25, 38, 0.018) 0%,
+    transparent 42%,
+    rgba(59, 46, 42, 0.02) 100%
+  );
+}
+
+.watermark {
+  position: absolute;
+  inset: -30%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18% 8%;
+  align-content: center;
+  justify-items: center;
+  transform: rotate(-28deg);
+  pointer-events: none;
+  user-select: none;
+}
+
+.stamp {
+  color: #6e1926;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(0.58rem, 2.1vw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0.12;
+  text-shadow: 0 0 1px rgba(59, 46, 42, 0.08);
+}
+
+/* Alternate charcoal tint for quieter rhythm */
+.stamp:nth-child(even) {
+  color: #3b2e2a;
+  opacity: 0.1;
+}

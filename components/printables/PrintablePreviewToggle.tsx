@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import ProtectedWorksheetPreview from "./ProtectedWorksheetPreview";
 import styles from "./printables.module.css";
 
 type Props = {
@@ -11,6 +12,7 @@ type Props = {
   colorLabel: string;
   bwLabel: string;
   toggleLabel: string;
+  lang?: "en" | "es";
   priority?: boolean;
   size?: "hero" | "card";
 };
@@ -22,6 +24,7 @@ export default function PrintablePreviewToggle({
   colorLabel,
   bwLabel,
   toggleLabel,
+  lang = "en",
   priority = false,
   size = "hero",
 }: Props) {
@@ -59,14 +62,15 @@ export default function PrintablePreviewToggle({
         onMouseLeave={() => setHovering(false)}
       >
         {restSrc ? (
-          <>
+          <ProtectedWorksheetPreview lang={lang}>
             {colorSrc ? (
               <Image
                 src={colorSrc}
                 alt={showBw ? "" : colorAlt}
                 fill
                 sizes={sizes}
-                className={`${styles.sheetLayer} ${showBw ? styles.sheetLayerHidden : styles.sheetLayerVisible}`}
+                draggable={false}
+                className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerHidden : styles.sheetLayerVisible}`}
                 priority={priority}
               />
             ) : null}
@@ -76,11 +80,12 @@ export default function PrintablePreviewToggle({
                 alt={showBw ? bwAlt : ""}
                 fill
                 sizes={sizes}
-                className={`${styles.sheetLayer} ${showBw ? styles.sheetLayerVisible : styles.sheetLayerHidden}`}
+                draggable={false}
+                className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerVisible : styles.sheetLayerHidden}`}
                 priority={priority}
               />
             ) : null}
-          </>
+          </ProtectedWorksheetPreview>
         ) : (
           <span className={styles.previewFallback}>{title}</span>
         )}

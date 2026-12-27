@@ -13,6 +13,7 @@ import {
 } from "../../lib/publicPrintables";
 import { resourceTitle, type ResourceLang, type ResourceRecord } from "../../lib/resources";
 import PrintablePreviewToggle from "./PrintablePreviewToggle";
+import ProtectedWorksheetPreview from "./ProtectedWorksheetPreview";
 import { PrintableBreadcrumbs, PrintableLangSwitch } from "./PrintableChrome";
 import styles from "./printables.module.css";
 
@@ -30,6 +31,7 @@ const UI = {
     signIn: "Already have an account? Sign in to download",
     reassure: "Free forever for catechists, parishes, and families. No credit card.",
     open: "View printable",
+    previewNote: "Clean, print-ready PDF available free with an account.",
   },
   es: {
     home: "Inicio",
@@ -41,6 +43,7 @@ const UI = {
     signIn: "¿Ya tienes cuenta? Inicia sesión para descargar",
     reassure: "Gratis para siempre para catequistas, parroquias y familias. Sin tarjeta de crédito.",
     open: "Ver hoja",
+    previewNote: "PDF limpio y listo para imprimir, gratis con tu cuenta.",
   },
 } as const;
 
@@ -84,8 +87,10 @@ export default function DiscoverView({ lang, resource, related, content }: Props
               colorLabel={t.color}
               bwLabel={t.bw}
               toggleLabel={t.toggle}
+              lang={lang}
               priority
             />
+            <p className={styles.previewNote}>{t.previewNote}</p>
           </div>
 
           <div className={styles.convertCard}>
@@ -147,7 +152,16 @@ export default function DiscoverView({ lang, resource, related, content }: Props
                     >
                       <span className={styles.relatedThumb}>
                         {relatedPreview ? (
-                          <Image src={relatedPreview} alt="" fill sizes="72px" />
+                          <ProtectedWorksheetPreview lang={lang}>
+                            <Image
+                              src={relatedPreview}
+                              alt=""
+                              fill
+                              sizes="72px"
+                              draggable={false}
+                              className={styles.sheetProtected}
+                            />
+                          </ProtectedWorksheetPreview>
                         ) : null}
                       </span>
                       <span className={styles.relatedCopy}>
