@@ -144,5 +144,7 @@ const CSS = `
 @media (max-width:720px){
   .cst-reachStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;}
   .cst-langBadge{top:7px;left:7px;font-size:10.5px;padding:3px 7px;}
+  .cst-reachPlatforms{gap:4px 14px;}
+  .cst-reachDot{display:none;}
 }
 `;
