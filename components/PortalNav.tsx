@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { getWeekInTheChurch } from "../lib/liturgicalCalendar";
 import { SEASON_LABEL, observanceLabel } from "../app/landingCopy";
 import {
+  PORTAL_ADMIN,
   PORTAL_FEEDBACK,
   PORTAL_HOME,
   PORTAL_LOGIN,
@@ -14,7 +15,9 @@ import {
   PORTAL_SAINT_STORIES,
   PORTAL_SUPPORT,
 } from "../lib/portal";
+import { writePortalAccessCookie } from "../lib/portalAuth";
 import { getSupabaseBrowser } from "../lib/supabaseBrowser";
+import { usePortalUser } from "../lib/usePortalUser";
 import { useSiteLang, type Lang } from "../lib/useSiteLang";
 import styles from "./portalNav.module.css";
 
@@ -28,6 +31,7 @@ const COPY = {
     profile: "Edit Profile",
     feedback: "Contact / Feedback",
     saints: "Saint Stories",
+    admin: "Admin",
     support: "Support the Mission",
     donate: "Donate",
     signOut: "Sign out",
@@ -42,6 +46,7 @@ const COPY = {
     profile: "Editar perfil",
     feedback: "Contacto",
     saints: "Historias de los santos",
+    admin: "Admin",
     support: "Apoyar la misión",
     donate: "Donar",
     signOut: "Salir",
@@ -62,6 +67,8 @@ export default function PortalNav() {
   const lang = useSiteLang();
   const t = COPY[lang];
   const pathname = usePathname();
+  const { profile } = usePortalUser();
+  const isAdmin = "account_role" in profile && profile.account_role === "admin";
   const [open, setOpen] = useState(false);
   const [liturgy, setLiturgy] = useState("†");
 
@@ -77,6 +84,7 @@ export default function PortalNav() {
   async function signOut() {
     const supabase = getSupabaseBrowser();
     if (supabase) await supabase.auth.signOut();
+    writePortalAccessCookie(null);
     close();
     window.location.assign(PORTAL_LOGIN);
   }
@@ -121,6 +129,11 @@ export default function PortalNav() {
             <Link className={styles.link} href={PORTAL_SAINT_STORIES}>
               {t.saints}
             </Link>
+            {isAdmin ? (
+              <Link className={pathname === PORTAL_ADMIN ? styles.linkOn : styles.link} href={PORTAL_ADMIN}>
+                {t.admin}
+              </Link>
+            ) : null}
           </nav>
 
           <div className={styles.actions}>
@@ -156,6 +169,11 @@ export default function PortalNav() {
               <Link className={styles.sheetRow} href={PORTAL_SAINT_STORIES} onClick={close}>
                 {t.saints}
               </Link>
+              {isAdmin ? (
+                <Link className={styles.sheetRow} href={PORTAL_ADMIN} onClick={close}>
+                  {t.admin}
+                </Link>
+              ) : null}
               <Link className={styles.sheetDonate} href={PORTAL_SUPPORT} onClick={close}>
                 {t.support}
               </Link>

@@ -19,6 +19,46 @@
   padding: 42px 28px 28px;
 }
 
+.adminBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1px solid #e8e3dc;
+  border-left: 3px solid #6e1926;
+}
+
+.adminBar strong {
+  display: block;
+  color: #6e1926;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.adminBar p {
+  margin: 4px 0 0;
+  color: #5f5348;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.adminBar a {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #6e1926;
+  background: #6e1926;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
 .hero { max-width: 46rem; }
 
 .kicker {
@@ -374,4 +414,5 @@
   .launch, .formCard { padding: 24px 18px; }
   .grid, .actionGrid, .formRow { grid-template-columns: 1fr; }
   .footer { padding-left: 18px; padding-right: 18px; }
+  .adminBar { flex-direction: column; align-items: flex-start; }
 }

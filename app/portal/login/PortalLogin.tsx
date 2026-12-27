@@ -13,6 +13,7 @@ import {
   type PortalRole,
 } from "../../../lib/portal";
 import { isValidEmail, normalizeEmail } from "../../../lib/parishForms";
+import { writePortalAccessCookie } from "../../../lib/portalAuth";
 import { getSupabaseBrowser } from "../../../lib/supabaseBrowser";
 import { useSiteLang, type Lang } from "../../../lib/useSiteLang";
 import styles from "./portalLogin.module.css";
@@ -142,8 +143,9 @@ export default function PortalLogin() {
     if (!supabase) return;
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) {
+        writePortalAccessCookie(data.session.access_token);
         setNotice(COPY[lang].signedIn);
-        window.location.replace(PORTAL_HOME);
+        window.location.replace(safeNextPath(new URLSearchParams(window.location.search).get("next"), PORTAL_HOME));
       }
     });
   }, [lang]);
@@ -246,7 +248,9 @@ export default function PortalLogin() {
           return;
         }
         setNotice(t.signedIn);
-        window.location.replace(PORTAL_HOME);
+        const session = (await supabase.auth.getSession()).data.session;
+        writePortalAccessCookie(session?.access_token ?? null);
+        window.location.replace(nextPath);
         return;
       }
 
@@ -268,8 +272,9 @@ export default function PortalLogin() {
       await maybeJoinThursday(address);
 
       if (data.session) {
+        writePortalAccessCookie(data.session.access_token);
         setNotice(t.signedIn);
-        window.location.replace(PORTAL_HOME);
+        window.location.replace(nextPath);
         return;
       }
 

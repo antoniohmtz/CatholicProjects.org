@@ -11,6 +11,7 @@ import {
   portalLoginHref,
   portalOnboardingSkipped,
 } from "../lib/portal";
+import { writePortalAccessCookie } from "../lib/portalAuth";
 import { getSupabaseBrowser } from "../lib/supabaseBrowser";
 import { useSiteLang } from "../lib/useSiteLang";
 
@@ -52,6 +53,7 @@ export default function PortalGate({ children }: { children: ReactNode }) {
       const supabase = getSupabaseBrowser();
 
       if (!supabase) {
+        writePortalAccessCookie(null);
         window.location.replace(portalLoginHref(next));
         return;
       }
@@ -60,6 +62,7 @@ export default function PortalGate({ children }: { children: ReactNode }) {
       if (cancelled) return;
 
       if (data.session?.user) {
+        writePortalAccessCookie(data.session.access_token);
         const onPortalHome = path === PORTAL_HOME || path === `${PORTAL_HOME}/`;
         if (onPortalHome && !portalOnboardingSkipped()) {
           const needsOnboarding = await needsPortalOnboarding(supabase, data.session.user);
@@ -73,6 +76,7 @@ export default function PortalGate({ children }: { children: ReactNode }) {
         return;
       }
 
+      writePortalAccessCookie(null);
       setMessage(COPY[lang].redirect);
       window.location.replace(portalLoginHref(next));
     }

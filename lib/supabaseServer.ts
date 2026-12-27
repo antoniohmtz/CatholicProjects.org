@@ -17,3 +17,12 @@ export function getSupabaseUserServer(accessToken: string): SupabaseClient | nul
     global: { headers: { Authorization: `Bearer ${accessToken}` } },
   });
 }
+
+export function getSupabaseService(): SupabaseClient | null {
+  const { url, configured } = getSupabasePublicConfig();
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() || "";
+  if (!configured || !serviceKey) return null;
+  return createClient(url, serviceKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}

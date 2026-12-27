@@ -1,0 +1,238 @@
+import { getSupabasePublicConfig } from "./supabaseConfig";
+
+export const RESOURCE_CATEGORIES = [
+  "mass",
+  "sacraments",
+  "saints",
+  "advent-christmas",
+  "lent-easter",
+  "liturgical-year",
+] as const;
+
+export type ResourceCategory = (typeof RESOURCE_CATEGORIES)[number];
+
+export const RESOURCE_STATUSES = ["draft", "published", "archived"] as const;
+
+export type ResourceStatus = (typeof RESOURCE_STATUSES)[number];
+
+export const RESOURCE_LANGS = ["en", "es"] as const;
+
+export type ResourceLang = (typeof RESOURCE_LANGS)[number];
+
+export const RESOURCE_VARIANTS = ["color", "bw"] as const;
+
+export type ResourceVariant = (typeof RESOURCE_VARIANTS)[number];
+
+export const RESOURCE_SLOTS = [
+  "en-color",
+  "en-bw",
+  "es-color",
+  "es-bw",
+] as const;
+
+export type ResourceSlot = (typeof RESOURCE_SLOTS)[number];
+
+export const PDF_BUCKET = "printable-pdfs";
+export const PREVIEW_BUCKET = "printable-previews";
+export const MAX_PDF_BYTES = 25 * 1024 * 1024;
+export const MAX_PREVIEW_BYTES = 5 * 1024 * 1024;
+export const PREVIEW_WIDTH = 900;
+
+export const RESOURCE_CATEGORY_LABELS: Record<ResourceCategory, { en: string; es: string }> = {
+  mass: { en: "The Mass", es: "La Santa Misa" },
+  sacraments: { en: "The Sacraments", es: "Los Sacramentos" },
+  saints: { en: "The Saints", es: "Los Santos" },
+  "advent-christmas": { en: "Advent & Christmas", es: "Adviento y Navidad" },
+  "lent-easter": { en: "Lent & Easter", es: "Cuaresma y Pascua" },
+  "liturgical-year": { en: "Liturgical Year", es: "Año Litúrgico" },
+};
+
+export type ResourceRecord = {
+  id: string;
+  slug: string;
+  category: ResourceCategory;
+  title_en: string;
+  title_es: string | null;
+  description_en: string | null;
+  description_es: string | null;
+  grade_range: string | null;
+  resource_type: string;
+  en_color_pdf_path: string | null;
+  en_bw_pdf_path: string | null;
+  es_color_pdf_path: string | null;
+  es_bw_pdf_path: string | null;
+  en_color_preview_path: string | null;
+  en_bw_preview_path: string | null;
+  es_color_preview_path: string | null;
+  es_bw_preview_path: string | null;
+  status: ResourceStatus;
+  sort_order: number;
+  created_by: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+};
+
+export function isResourceCategory(value: unknown): value is ResourceCategory {
+  return typeof value === "string" && (RESOURCE_CATEGORIES as readonly string[]).includes(value);
+}
+
+export function isResourceStatus(value: unknown): value is ResourceStatus {
+  return typeof value === "string" && (RESOURCE_STATUSES as readonly string[]).includes(value);
+}
+
+export function isResourceLang(value: unknown): value is ResourceLang {
+  return value === "en" || value === "es";
+}
+
+export function isResourceVariant(value: unknown): value is ResourceVariant {
+  return value === "color" || value === "bw";
+}
+
+export function isResourceSlot(value: unknown): value is ResourceSlot {
+  return typeof value === "string" && (RESOURCE_SLOTS as readonly string[]).includes(value);
+}
+
+export function slotLang(slot: ResourceSlot): ResourceLang {
+  return slot.startsWith("es-") ? "es" : "en";
+}
+
+export function slotVariant(slot: ResourceSlot): ResourceVariant {
+  return slot.endsWith("-bw") ? "bw" : "color";
+}
+
+export function makeSlot(lang: ResourceLang, variant: ResourceVariant): ResourceSlot {
+  return `${lang}-${variant}`;
+}
+
+export function pdfColumn(slot: ResourceSlot) {
+  return `${slot.replace("-", "_")}_pdf_path` as
+    | "en_color_pdf_path"
+    | "en_bw_pdf_path"
+    | "es_color_pdf_path"
+    | "es_bw_pdf_path";
+}
+
+export function previewColumn(slot: ResourceSlot) {
+  return `${slot.replace("-", "_")}_preview_path` as
+    | "en_color_preview_path"
+    | "en_bw_preview_path"
+    | "es_color_preview_path"
+    | "es_bw_preview_path";
+}
+
+export function pdfStoragePath(slug: string, slot: ResourceSlot) {
+  return `${slug}/${slug}-${slot}.pdf`;
+}
+
+export function previewStoragePath(slug: string, slot: ResourceSlot, ext: "webp" | "png" | "jpg" = "webp") {
+  return `${slug}/${slug}-${slot}.${ext}`;
+}
+
+export function slugifyResource(value: string) {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/\.zip$/i, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80);
+}
+
+export function titleFromSlug(slug: string) {
+  return slug
+    .split("-")
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
+export function previewPublicUrl(path: string | null | undefined) {
+  if (!path) return "";
+  if (path.startsWith("/")) return path;
+  const { url, configured } = getSupabasePublicConfig();
+  if (!configured) return "";
+  const clean = path.replace(/^\/+/, "");
+  return `${url.replace(/\/+$/, "")}/storage/v1/object/public/${PREVIEW_BUCKET}/${clean}`;
+}
+
+export function resourceTitle(resource: ResourceRecord, lang: ResourceLang) {
+  if (lang === "es" && resource.title_es?.trim()) return resource.title_es.trim();
+  return resource.title_en;
+}
+
+export function resourceDescription(resource: ResourceRecord, lang: ResourceLang) {
+  if (lang === "es" && resource.description_es?.trim()) return resource.description_es.trim();
+  return resource.description_en?.trim() || "";
+}
+
+export function resourceHasLang(resource: ResourceRecord, lang: ResourceLang) {
+  return Boolean(
+    resource[pdfColumn(makeSlot(lang, "color"))] || resource[pdfColumn(makeSlot(lang, "bw"))],
+  );
+}
+
+export function resourceHasVariant(resource: ResourceRecord, lang: ResourceLang, variant: ResourceVariant) {
+  return Boolean(resource[pdfColumn(makeSlot(lang, variant))]);
+}
+
+export function preferredLang(resource: ResourceRecord, siteLang: ResourceLang): ResourceLang {
+  if (resourceHasLang(resource, siteLang)) return siteLang;
+  if (resourceHasLang(resource, siteLang === "en" ? "es" : "en")) {
+    return siteLang === "en" ? "es" : "en";
+  }
+  return siteLang;
+}
+
+export function preferredVariant(
+  resource: ResourceRecord,
+  lang: ResourceLang,
+  variant: ResourceVariant,
+): ResourceVariant {
+  if (resourceHasVariant(resource, lang, variant)) return variant;
+  const other = variant === "color" ? "bw" : "color";
+  if (resourceHasVariant(resource, lang, other)) return other;
+  return variant;
+}
+
+export function downloadHref(slug: string, lang: ResourceLang, variant: ResourceVariant) {
+  const params = new URLSearchParams({ lang, variant });
+  return `/api/portal/resources/${encodeURIComponent(slug)}/download?${params.toString()}`;
+}
+
+export function asResourceRecord(row: Record<string, unknown> | null | undefined): ResourceRecord | null {
+  if (!row || typeof row.slug !== "string" || typeof row.title_en !== "string") return null;
+  if (!isResourceCategory(row.category) || !isResourceStatus(row.status)) return null;
+  const text = (value: unknown) => (typeof value === "string" && value.trim() ? value : null);
+  return {
+    id: typeof row.id === "string" ? row.id : "",
+    slug: row.slug,
+    category: row.category,
+    title_en: row.title_en,
+    title_es: text(row.title_es),
+    description_en: text(row.description_en),
+    description_es: text(row.description_es),
+    grade_range: text(row.grade_range),
+    resource_type: typeof row.resource_type === "string" && row.resource_type.trim() ? row.resource_type : "worksheet",
+    en_color_pdf_path: text(row.en_color_pdf_path),
+    en_bw_pdf_path: text(row.en_bw_pdf_path),
+    es_color_pdf_path: text(row.es_color_pdf_path),
+    es_bw_pdf_path: text(row.es_bw_pdf_path),
+    en_color_preview_path: text(row.en_color_preview_path),
+    en_bw_preview_path: text(row.en_bw_preview_path),
+    es_color_preview_path: text(row.es_color_preview_path),
+    es_bw_preview_path: text(row.es_bw_preview_path),
+    status: row.status,
+    sort_order: typeof row.sort_order === "number" ? row.sort_order : 0,
+    created_by: text(row.created_by),
+    created_at: text(row.created_at),
+    updated_at: text(row.updated_at),
+  };
+}
+
+export function resourcePdfPaths(resource: ResourceRecord) {
+  return RESOURCE_SLOTS.map((slot) => resource[pdfColumn(slot)]).filter((path): path is string => Boolean(path));
+}
+
+export function resourcePreviewPaths(resource: ResourceRecord) {
+  return RESOURCE_SLOTS.map((slot) => resource[previewColumn(slot)]).filter((path): path is string => Boolean(path));
+}

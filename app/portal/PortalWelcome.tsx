@@ -2,8 +2,15 @@
 
 import Link from "next/link";
 import CategoryBanner from "../../components/CategoryBanner";
+import MemberLibrary from "../../components/MemberLibrary";
 import PortalNav from "../../components/PortalNav";
-import { PORTAL_FEEDBACK, PORTAL_PROFILE, PORTAL_SUPPORT } from "../../lib/portal";
+import {
+  PORTAL_ADMIN,
+  PORTAL_FEEDBACK,
+  PORTAL_LIBRARY_LAUNCHED,
+  PORTAL_PROFILE,
+  PORTAL_SUPPORT,
+} from "../../lib/portal";
 import { usePortalUser } from "../../lib/usePortalUser";
 import { useSiteLang } from "../../lib/useSiteLang";
 import styles from "./portal.module.css";
@@ -38,6 +45,8 @@ const COPY = {
     supportText:
       "CatholicProjects.org stays 100% free through the generosity of donors. A gift, large or small, helps keep every page open to the parish, the school, and the home.",
     supportCta: "Support the Mission",
+    adminBar: "Admin Upload & Preview",
+    adminLead: "Prepare Wave 1 printables, generate covers, and preview the member library before launch.",
     footer: "Free for parish, school & home use · CatholicProjects.org · Not for resale · A.M.D.G.",
     categories: [
       { id: "mass", title: "The Mass", text: "Follow Holy Mass from the Sign of the Cross to the dismissal." },
@@ -77,6 +86,8 @@ const COPY = {
     supportText:
       "CatholicProjects.org permanece 100% gratuito gracias a la generosidad de los donantes. Un donativo, grande o pequeño, ayuda a mantener cada página abierta a la parroquia, la escuela y el hogar.",
     supportCta: "Apoyar la misión",
+    adminBar: "Carga y vista previa",
+    adminLead: "Prepara las hojas de la Oleada 1, genera las portadas y revisa la biblioteca antes de abrirla.",
     footer: "Gratis para uso parroquial, escolar y familiar · CatholicProjects.org · Prohibida su reventa · A.M.D.G.",
     categories: [
       { id: "mass", title: "La Santa Misa", text: "Sigue la Santa Misa desde la Señal de la Cruz hasta la despedida." },
@@ -97,11 +108,39 @@ export default function PortalWelcome() {
   const { displayName, profile } = usePortalUser();
   const greetingName = profile.full_name.trim() || displayName;
   const greeting = greetingName ? t.greetingNamed.replace("{name}", greetingName) : t.greetingPlain;
+  const isAdmin = "account_role" in profile && profile.account_role === "admin";
+
+  if (PORTAL_LIBRARY_LAUNCHED) {
+    return (
+      <div className={styles.page}>
+        <PortalNav />
+        <main className={styles.main}>
+          <section className={styles.hero}>
+            <p className={styles.kicker}>{t.kicker}</p>
+            <h1>{greeting}</h1>
+            <p className={styles.thanks}>{t.thanks}</p>
+          </section>
+          <MemberLibrary />
+        </main>
+        <footer className={styles.footer}>{t.footer}</footer>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.page}>
       <PortalNav />
       <main className={styles.main}>
+        {isAdmin ? (
+          <aside className={styles.adminBar}>
+            <div>
+              <strong>{t.adminBar}</strong>
+              <p>{t.adminLead}</p>
+            </div>
+            <Link href={PORTAL_ADMIN}>{t.adminBar}</Link>
+          </aside>
+        ) : null}
+
         <section className={styles.hero}>
           <p className={styles.kicker}>{t.kicker}</p>
           <h1>{greeting}</h1>
