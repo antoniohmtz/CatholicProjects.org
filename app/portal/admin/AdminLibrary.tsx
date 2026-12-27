@@ -3,6 +3,7 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import MemberLibrary from "../../../components/MemberLibrary";
 import PortalNav from "../../../components/PortalNav";
+import ResourceCard from "../../../components/ResourceCard";
 import { renderPdfCover, readImageFile } from "../../../lib/pdfPreview";
 import {
   MAX_PDF_BYTES,
@@ -15,7 +16,6 @@ import {
   RESOURCE_SLOTS,
   asResourceRecord,
   isResourceCategory,
-  isResourceStatus,
   pdfColumn,
   pdfStoragePath,
   previewColumn,
@@ -35,7 +35,18 @@ import {
 import { getSupabaseBrowser } from "../../../lib/supabaseBrowser";
 import { usePortalUser } from "../../../lib/usePortalUser";
 import { useSiteLang } from "../../../lib/useSiteLang";
-import { parsePdfFiles, parseZipPackage, slotFromFilename } from "../../../lib/zipPackage";
+import {
+  coverForSlot,
+  isCoverFilename,
+  isPdfFilename,
+  isZipFilename,
+  parseDroppedFiles,
+  parseZipPackage,
+  mimeFromFilename,
+  prefixFromFilename,
+  slotFromFilename,
+  type ParsedPackage,
+} from "../../../lib/zipPackage";
 import styles from "./admin.module.css";
 
 type TabId = "manage" | "preview";
@@ -83,22 +94,26 @@ const EMPTY_FORM: FormState = {
 };
 
 const SLOT_LABELS: Record<ResourceSlot, { en: string; es: string }> = {
-  "en-color": { en: "English Color", es: "Inglés a color" },
-  "en-bw": { en: "English B&W", es: "Inglés B/N" },
-  "es-color": { en: "Español Color", es: "Español a color" },
-  "es-bw": { en: "Español B&W", es: "Español B/N" },
+  "en-color": { en: "EN Color", es: "EN Color" },
+  "en-bw": { en: "EN B&W", es: "EN B/N" },
+  "es-color": { en: "ES Color", es: "ES Color" },
+  "es-bw": { en: "ES B&W", es: "ES B/N" },
 };
+
+const FILE_ACCEPT = ".zip,.pdf,.png,.jpg,.jpeg,.webp,application/zip,application/pdf,image/png,image/jpeg,image/webp";
 
 const COPY = {
   en: {
     kicker: "Admin",
     title: "Admin Upload & Preview",
-    lead: "Upload a zip package or the four PDF slots, generate cover previews in the browser, and keep drafts hidden until you publish.",
+    lead: "Drop a zip package or PDF files. We’ll match the slots, fill in the details, and show the member card before you save.",
     manage: "Upload & Manage",
     preview: "Member Library Preview",
     drop: "Drop a .zip package or PDF files here",
-    dropHint: "Example: the-hail-mary.zip with the-hail-mary-en-color.pdf, the-hail-mary-en-bw.pdf, the-hail-mary-es-color.pdf, and the-hail-mary-es-bw.pdf.",
+    dropHint: "e.g. prayers_the-hail-mary_en_color.pdf or a .zip package",
     browse: "Choose files",
+    manual: "Or enter manually",
+    addMore: "Drop more files to add or replace slots",
     slug: "Slug",
     category: "Category",
     titleEn: "Title (EN)",
@@ -107,11 +122,11 @@ const COPY = {
     descEs: "Description (ES)",
     grade: "Grade range",
     type: "Resource type",
-    status: "Status",
     sort: "Sort order",
-    save: "Save resource",
+    saveDraft: "Save Draft",
+    savePublish: "Save & Publish",
     saving: "Saving…",
-    reset: "Clear form",
+    reset: "Clear",
     empty: "Empty",
     ready: "PDF ready",
     previewReady: "Preview ready",
@@ -120,6 +135,7 @@ const COPY = {
     savingRow: "Saving resource…",
     override: "Override cover",
     choosePdf: "Choose PDF",
+    more: "More details (optional)",
     listTitle: "Uploaded resources",
     publish: "Publish",
     draft: "Set to Draft",
@@ -127,6 +143,7 @@ const COPY = {
     remove: "Delete",
     confirmDelete: "Delete this resource and its stored files?",
     saved: "Resource saved as a draft until you publish it.",
+    published: "Resource saved and published.",
     updated: "Resource updated.",
     deleted: "Resource deleted.",
     needPdf: "Add at least one PDF before saving.",
@@ -136,18 +153,19 @@ const COPY = {
     loading: "Loading resources…",
     none: "No resources uploaded yet.",
     footer: "Free for parish, school & home use · CatholicProjects.org · Not for resale · A.M.D.G.",
-    cancel: "Cancel",
-    editTitle: "Edit resource",
+    unmatched: "Those files didn’t match a language and Color or B&W slot. Try names like prayers_the-hail-mary_en_color.pdf.",
   },
   es: {
     kicker: "Administración",
     title: "Carga y vista previa",
-    lead: "Sube un paquete zip o las cuatro casillas de PDF, genera las portadas en el navegador y deja los borradores ocultos hasta publicarlos.",
+    lead: "Suelta un paquete zip o archivos PDF. Identificamos las casillas, completamos los datos y mostramos la tarjeta antes de guardar.",
     manage: "Cargar y administrar",
     preview: "Vista de la biblioteca",
     drop: "Suelta aquí un paquete .zip o archivos PDF",
-    dropHint: "Ejemplo: the-hail-mary.zip con the-hail-mary-en-color.pdf, the-hail-mary-en-bw.pdf, the-hail-mary-es-color.pdf y the-hail-mary-es-bw.pdf.",
+    dropHint: "e.g. prayers_the-hail-mary_en_color.pdf or a .zip package",
     browse: "Elegir archivos",
+    manual: "O ingresar manualmente",
+    addMore: "Suelta más archivos para agregar o reemplazar casillas",
     slug: "Slug",
     category: "Categoría",
     titleEn: "Título (EN)",
@@ -156,11 +174,11 @@ const COPY = {
     descEs: "Descripción (ES)",
     grade: "Rango de grados",
     type: "Tipo de recurso",
-    status: "Estado",
     sort: "Orden",
-    save: "Guardar recurso",
+    saveDraft: "Guardar borrador",
+    savePublish: "Guardar y publicar",
     saving: "Guardando…",
-    reset: "Limpiar formulario",
+    reset: "Limpiar",
     empty: "Vacío",
     ready: "PDF listo",
     previewReady: "Vista lista",
@@ -169,6 +187,7 @@ const COPY = {
     savingRow: "Guardando el recurso…",
     override: "Cambiar portada",
     choosePdf: "Elegir PDF",
+    more: "Más detalles (opcional)",
     listTitle: "Recursos cargados",
     publish: "Publicar",
     draft: "Pasar a borrador",
@@ -176,6 +195,7 @@ const COPY = {
     remove: "Eliminar",
     confirmDelete: "¿Eliminar este recurso y sus archivos guardados?",
     saved: "El recurso quedó guardado como borrador hasta que lo publiques.",
+    published: "El recurso quedó guardado y publicado.",
     updated: "Recurso actualizado.",
     deleted: "Recurso eliminado.",
     needPdf: "Agrega al menos un PDF antes de guardar.",
@@ -185,8 +205,7 @@ const COPY = {
     loading: "Cargando recursos…",
     none: "Todavía no hay recursos cargados.",
     footer: "Gratis para uso parroquial, escolar y familiar · CatholicProjects.org · Prohibida su reventa · A.M.D.G.",
-    cancel: "Cancelar",
-    editTitle: "Editar recurso",
+    unmatched: "Esos archivos no coinciden con un idioma y Color o B/N. Prueba nombres como prayers_the-hail-mary_en_color.pdf.",
   },
 } as const;
 
@@ -194,10 +213,52 @@ function emptySlot(): SlotState {
   return { pdf: null, previewBlob: null, previewUrl: "", previewExt: "webp", status: "empty", message: "" };
 }
 
+function blankSlots(): Record<ResourceSlot, SlotState> {
+  return {
+    "en-color": emptySlot(),
+    "en-bw": emptySlot(),
+    "es-color": emptySlot(),
+    "es-bw": emptySlot(),
+  };
+}
+
 function revokeSlots(slots: Record<ResourceSlot, SlotState>) {
   for (const slot of RESOURCE_SLOTS) {
     if (slots[slot].previewUrl.startsWith("blob:")) URL.revokeObjectURL(slots[slot].previewUrl);
   }
+}
+
+function slotsFromResource(resource: ResourceRecord): Record<ResourceSlot, SlotState> {
+  const next = blankSlots();
+  for (const slot of RESOURCE_SLOTS) {
+    const previewUrl = previewPublicUrl(resource[previewColumn(slot)]);
+    const hasPdf = Boolean(resource[pdfColumn(slot)]);
+    if (!previewUrl && !hasPdf) continue;
+    next[slot] = {
+      pdf: null,
+      previewBlob: null,
+      previewUrl,
+      previewExt: "webp",
+      status: previewUrl ? "preview" : "ready",
+      message: "",
+    };
+  }
+  return next;
+}
+
+function formFromResource(resource: ResourceRecord): FormState {
+  return {
+    slug: resource.slug,
+    category: resource.category,
+    title_en: resource.title_en,
+    title_es: resource.title_es || "",
+    description_en: resource.description_en || "",
+    description_es: resource.description_es || "",
+    grade_range: resource.grade_range || "",
+    resource_type: resource.resource_type || "worksheet",
+    status: resource.status,
+    sort_order: String(resource.sort_order || 0),
+  };
 }
 
 export default function AdminLibrary() {
@@ -214,6 +275,7 @@ export default function AdminLibrary() {
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const [editing, setEditing] = useState<ResourceRecord | null>(null);
+  const [reviewing, setReviewing] = useState(false);
   const [dragOver, setDragOver] = useState(false);
 
   const loadResources = useCallback(async () => {
@@ -250,76 +312,181 @@ export default function AdminLibrary() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const filledSlots = useMemo(() => RESOURCE_SLOTS.filter((slot) => slots[slot].pdf), [slots]);
+  const slotFilled = useCallback(
+    (slot: ResourceSlot) => Boolean(slots[slot].pdf || editing?.[pdfColumn(slot)]),
+    [editing, slots],
+  );
 
-  async function applyPdfs(files: { slot: ResourceSlot; file: File }[], slugHint: string, titleHint: string) {
+  const filledSlots = useMemo(() => RESOURCE_SLOTS.filter((slot) => slotFilled(slot)), [slotFilled]);
+
+  const previewResource = useMemo<ResourceRecord>(() => {
+    const record: ResourceRecord = {
+      id: editing?.id || "draft-preview",
+      slug: form.slug || "preview",
+      category: form.category,
+      title_en: form.title_en || "Untitled",
+      title_es: form.title_es.trim() || null,
+      description_en: form.description_en.trim() || null,
+      description_es: form.description_es.trim() || null,
+      grade_range: form.grade_range.trim() || null,
+      resource_type: form.resource_type.trim() || "worksheet",
+      en_color_pdf_path: null,
+      en_bw_pdf_path: null,
+      es_color_pdf_path: null,
+      es_bw_pdf_path: null,
+      en_color_preview_path: null,
+      en_bw_preview_path: null,
+      es_color_preview_path: null,
+      es_bw_preview_path: null,
+      status: form.status,
+      sort_order: Number.parseInt(form.sort_order, 10) || 0,
+      created_by: editing?.created_by || null,
+      created_at: editing?.created_at || null,
+      updated_at: editing?.updated_at || null,
+    };
+    for (const slot of RESOURCE_SLOTS) {
+      if (slotFilled(slot)) record[pdfColumn(slot)] = slots[slot].pdf?.name || editing?.[pdfColumn(slot)] || "preview";
+      record[previewColumn(slot)] = slots[slot].previewUrl || editing?.[previewColumn(slot)] || null;
+    }
+    return record;
+  }, [editing, form, slotFilled, slots]);
+
+  async function previewForSlot(pdf: File | null, cover: File | null) {
+    if (cover) {
+      if (cover.size > MAX_PREVIEW_BYTES) throw new Error("too_big");
+      const typed = cover.type ? cover : new File([cover], cover.name, { type: mimeFromFilename(cover.name) });
+      const preview = await readImageFile(typed);
+      return {
+        previewBlob: preview.blob,
+        previewUrl: preview.previewUrl,
+        previewExt: preview.ext,
+        status: "preview" as const,
+      };
+    }
+    if (!pdf) {
+      return { previewBlob: null, previewUrl: "", previewExt: "webp" as const, status: "empty" as const };
+    }
+    try {
+      const preview = await renderPdfCover(pdf);
+      return {
+        previewBlob: preview.blob,
+        previewUrl: preview.previewUrl,
+        previewExt: preview.ext,
+        status: "preview" as const,
+      };
+    } catch {
+      return { previewBlob: null, previewUrl: "", previewExt: "webp" as const, status: "ready" as const };
+    }
+  }
+
+  async function applyPackage(parsed: ParsedPackage, replaceForm: boolean) {
     setError("");
     setNotice("");
     setProgress(t.generating);
-    const next = { ...slots };
-    for (const item of files) {
-      if (item.file.size > MAX_PDF_BYTES) {
+
+    const next = replaceForm && !editing ? blankSlots() : { ...slots };
+    if (replaceForm && !editing) revokeSlots(slots);
+
+    const incoming = new Map(parsed.files.map((item) => [item.slot, item.file]));
+    const slotsToRefresh = new Set<ResourceSlot>([
+      ...parsed.files.map((item) => item.slot),
+      ...RESOURCE_SLOTS.filter((slot) => coverForSlot(slot, parsed.covers, { hasPdf: incoming.has(slot) || Boolean(next[slot].pdf) })),
+    ]);
+
+    for (const slot of Array.from(slotsToRefresh)) {
+      const pdf = incoming.get(slot) || next[slot].pdf;
+      if (pdf && pdf.size > MAX_PDF_BYTES) {
         setError(t.tooBig);
         setProgress("");
         return;
       }
-      if (next[item.slot].previewUrl.startsWith("blob:")) URL.revokeObjectURL(next[item.slot].previewUrl);
+      const cover = coverForSlot(slot, parsed.covers, { hasPdf: Boolean(pdf || editing?.[pdfColumn(slot)]) });
+      if (!pdf && !cover && !editing?.[pdfColumn(slot)]) continue;
+      if (next[slot].previewUrl.startsWith("blob:")) URL.revokeObjectURL(next[slot].previewUrl);
       try {
-        const preview = await renderPdfCover(item.file);
-        next[item.slot] = {
-          pdf: item.file,
-          previewBlob: preview.blob,
+        const preview = await previewForSlot(pdf, cover?.file || null);
+        next[slot] = {
+          pdf: pdf || next[slot].pdf,
+          previewBlob: preview.previewBlob,
           previewUrl: preview.previewUrl,
-          previewExt: preview.ext,
-          status: "preview",
+          previewExt: preview.previewExt,
+          status: preview.status === "empty" ? next[slot].status : preview.status,
           message: "",
         };
-      } catch {
-        next[item.slot] = {
-          pdf: item.file,
-          previewBlob: null,
-          previewUrl: "",
-          previewExt: "webp",
-          status: "ready",
-          message: "",
-        };
+      } catch (caught) {
+        setError(caught instanceof Error && caught.message === "too_big" ? t.tooBig : t.failed);
+        setProgress("");
+        return;
       }
     }
+
     setSlots(next);
     setForm((current) => ({
       ...current,
-      slug: current.slug || slugHint,
-      title_en: current.title_en || titleHint,
+      slug: replaceForm && !editing ? parsed.slug || current.slug : current.slug || parsed.slug,
+      title_en: replaceForm && !editing ? parsed.titleEn || current.title_en : current.title_en || parsed.titleEn,
+      category: parsed.category || current.category || "prayers",
     }));
+    setReviewing(true);
     setProgress("");
   }
 
   async function handleIncoming(fileList: FileList | File[]) {
     const files = Array.from(fileList);
-    const zip = files.find((file) => /\.zip$/i.test(file.name) || file.type === "application/zip");
+    const zip = files.find((file) => isZipFilename(file.name) || file.type === "application/zip");
+    const replaceForm = !reviewing;
     if (zip) {
       const parsed = await parseZipPackage(zip);
-      await applyPdfs(parsed.files, parsed.slug, parsed.titleEn);
+      if (!parsed.files.length && !parsed.covers.length) {
+        setError(t.unmatched);
+        return;
+      }
+      await applyPackage(parsed, replaceForm);
       return;
     }
-    const pdfs = files.filter((file) => /\.pdf$/i.test(file.name) || file.type === "application/pdf");
-    const parsed = parsePdfFiles(pdfs);
-    if (parsed.files.length) {
-      await applyPdfs(parsed.files, parsed.slug, parsed.titleEn);
+
+    const usable = files.filter(
+      (file) => isPdfFilename(file.name) || file.type === "application/pdf" || isCoverFilename(file.name) || file.type.startsWith("image/"),
+    );
+    const parsed = parseDroppedFiles(usable);
+    if (parsed.files.length || parsed.covers.length) {
+      await applyPackage(parsed, replaceForm);
       return;
     }
-    const first = pdfs[0];
-    if (first) {
-      const slot = slotFromFilename(first.name) || "en-color";
-      const slug = slugifyResource(first.name.replace(/\.pdf$/i, "").replace(/-(en|es)-(color|bw)$/i, ""));
-      await applyPdfs([{ slot, file: first }], slug, slug ? titleFromSlug(slug) : "");
+
+    const firstPdf = usable.find((file) => isPdfFilename(file.name) || file.type === "application/pdf");
+    if (firstPdf) {
+      const slot = slotFromFilename(firstPdf.name) || "en-color";
+      const slug = prefixFromFilename(firstPdf.name) || slugifyResource(firstPdf.name.replace(/\.pdf$/i, ""));
+      await applyPackage(
+        {
+          slug,
+          titleEn: slug ? titleFromSlug(slug) : "",
+          category: parsed.category,
+          files: [{ slot, file: firstPdf, sourceName: firstPdf.name }],
+          covers: [],
+        },
+        replaceForm,
+      );
+      return;
     }
+
+    if (usable.length) setError(t.unmatched);
   }
 
   async function chooseSlotPdf(slot: ResourceSlot, file: File | undefined) {
     if (!file) return;
-    const slug = form.slug || slugifyResource(file.name.replace(/\.pdf$/i, "").replace(/-(en|es)-(color|bw)$/i, ""));
-    await applyPdfs([{ slot, file }], slug, slug ? titleFromSlug(slug) : "");
+    const slug = form.slug || prefixFromFilename(file.name);
+    await applyPackage(
+      {
+        slug,
+        titleEn: slug ? titleFromSlug(slug) : "",
+        category: null,
+        files: [{ slot, file, sourceName: file.name }],
+        covers: [],
+      },
+      false,
+    );
   }
 
   async function overrideCover(slot: ResourceSlot, file: File | undefined) {
@@ -339,10 +506,11 @@ export default function AdminLibrary() {
             previewBlob: preview.blob,
             previewUrl: preview.previewUrl,
             previewExt: preview.ext,
-            status: current[slot].pdf ? "preview" : current[slot].status,
+            status: current[slot].pdf || editing?.[pdfColumn(slot)] ? "preview" : current[slot].status,
           },
         };
       });
+      setReviewing(true);
     } catch {
       setError(t.failed);
     }
@@ -350,20 +518,34 @@ export default function AdminLibrary() {
 
   function resetForm() {
     revokeSlots(slots);
-    setSlots({
-      "en-color": emptySlot(),
-      "en-bw": emptySlot(),
-      "es-color": emptySlot(),
-      "es-bw": emptySlot(),
-    });
+    setSlots(blankSlots());
     setForm(EMPTY_FORM);
+    setEditing(null);
+    setReviewing(false);
     setProgress("");
   }
 
-  async function saveResource(event: FormEvent) {
-    event.preventDefault();
+  function startManual() {
+    setError("");
+    setNotice("");
+    setReviewing(true);
+  }
+
+  function startEdit(resource: ResourceRecord) {
+    revokeSlots(slots);
+    setEditing(resource);
+    setForm(formFromResource(resource));
+    setSlots(slotsFromResource(resource));
+    setReviewing(true);
+    setError("");
+    setNotice("");
+    setTab("manage");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  async function saveResource(status: ResourceStatus) {
     const supabase = getSupabaseBrowser();
-    const slug = slugifyResource(form.slug);
+    const slug = slugifyResource(form.slug) || slugifyResource(form.title_en);
     if (!supabase || !user) {
       setError(t.failed);
       return;
@@ -372,7 +554,7 @@ export default function AdminLibrary() {
       setError(t.needTitle);
       return;
     }
-    if (!filledSlots.length && !editing) {
+    if (!filledSlots.length) {
       setError(t.needPdf);
       return;
     }
@@ -403,6 +585,12 @@ export default function AdminLibrary() {
 
       setProgress(t.uploading);
       const paths: Record<string, string | null> = {};
+      if (editing) {
+        for (const slot of RESOURCE_SLOTS) {
+          paths[pdfColumn(slot)] = editing[pdfColumn(slot)];
+          paths[previewColumn(slot)] = editing[previewColumn(slot)];
+        }
+      }
       for (const slot of RESOURCE_SLOTS) {
         const pdf = prepared[slot].pdf;
         if (pdf) {
@@ -440,14 +628,16 @@ export default function AdminLibrary() {
         description_es: form.description_es.trim() || null,
         grade_range: form.grade_range.trim() || null,
         resource_type: form.resource_type.trim() || "worksheet",
-        status: form.status,
+        status,
         sort_order: Number.parseInt(form.sort_order, 10) || 0,
-        created_by: user.id,
+        created_by: editing?.created_by || user.id,
         ...paths,
       };
-      const saved = await supabase.from("resources").upsert(row, { onConflict: "slug" });
+      const saved = editing
+        ? await supabase.from("resources").update(row).eq("id", editing.id)
+        : await supabase.from("resources").upsert(row, { onConflict: "slug" });
       if (saved.error) throw saved.error;
-      setNotice(form.status === "draft" ? t.saved : t.updated);
+      setNotice(editing ? t.updated : status === "published" ? t.published : t.saved);
       resetForm();
       await loadResources();
     } catch (caught) {
@@ -482,37 +672,44 @@ export default function AdminLibrary() {
       setError(t.failed);
       return;
     }
+    if (editing?.id === resource.id) resetForm();
     setNotice(t.deleted);
     await loadResources();
   }
 
-  async function saveEdit(event: FormEvent) {
+  function onSubmit(event: FormEvent) {
     event.preventDefault();
-    if (!editing) return;
-    const supabase = getSupabaseBrowser();
-    if (!supabase) return;
-    const { error: updateError } = await supabase
-      .from("resources")
-      .update({
-        category: editing.category,
-        title_en: editing.title_en.trim(),
-        title_es: editing.title_es?.trim() || null,
-        description_en: editing.description_en?.trim() || null,
-        description_es: editing.description_es?.trim() || null,
-        grade_range: editing.grade_range?.trim() || null,
-        resource_type: editing.resource_type.trim() || "worksheet",
-        status: editing.status,
-        sort_order: editing.sort_order || 0,
-      })
-      .eq("id", editing.id);
-    if (updateError) {
-      setError(t.failed);
-      return;
-    }
-    setEditing(null);
-    setNotice(t.updated);
-    await loadResources();
+    void saveResource("draft");
   }
+
+  const dropZone = (compact: boolean) => (
+    <label
+      className={`${compact ? styles.dropCompact : styles.drop} ${dragOver ? styles.dropOn : ""}`}
+      onDragOver={(event) => {
+        event.preventDefault();
+        setDragOver(true);
+      }}
+      onDragLeave={() => setDragOver(false)}
+      onDrop={(event) => {
+        event.preventDefault();
+        setDragOver(false);
+        void handleIncoming(event.dataTransfer.files);
+      }}
+    >
+      <strong>{compact ? t.addMore : t.drop}</strong>
+      {compact ? null : <span>{t.dropHint}</span>}
+      <input
+        type="file"
+        accept={FILE_ACCEPT}
+        multiple
+        onChange={(event) => {
+          if (event.target.files) void handleIncoming(event.target.files);
+          event.target.value = "";
+        }}
+      />
+      <em>{t.browse}</em>
+    </label>
+  );
 
   return (
     <div className={styles.page}>
@@ -549,183 +746,173 @@ export default function AdminLibrary() {
           <MemberLibrary includeDrafts preview />
         ) : (
           <>
-            <form className={styles.panel} onSubmit={saveResource}>
-              <label
-                className={`${styles.drop} ${dragOver ? styles.dropOn : ""}`}
-                onDragOver={(event) => {
-                  event.preventDefault();
-                  setDragOver(true);
-                }}
-                onDragLeave={() => setDragOver(false)}
-                onDrop={(event) => {
-                  event.preventDefault();
-                  setDragOver(false);
-                  void handleIncoming(event.dataTransfer.files);
-                }}
-              >
-                <strong>{t.drop}</strong>
-                <span>{t.dropHint}</span>
-                <input
-                  type="file"
-                  accept=".zip,application/zip,application/pdf,.pdf"
-                  multiple
-                  onChange={(event) => {
-                    if (event.target.files) void handleIncoming(event.target.files);
-                    event.target.value = "";
-                  }}
-                />
-                <em>{t.browse}</em>
-              </label>
+            <form className={styles.panel} onSubmit={onSubmit}>
+              {reviewing ? dropZone(true) : dropZone(false)}
 
-              <div className={styles.grid}>
-                <label>
-                  {t.slug}
-                  <input
-                    value={form.slug}
-                    onChange={(event) => setForm((current) => ({ ...current, slug: slugifyResource(event.target.value) }))}
-                    required
-                  />
-                </label>
-                <label>
-                  {t.category}
-                  <select
-                    value={form.category}
-                    onChange={(event) =>
-                      setForm((current) => ({
-                        ...current,
-                        category: isResourceCategory(event.target.value) ? event.target.value : "prayers",
-                      }))
-                    }
-                  >
-                    {RESOURCE_CATEGORIES.map((id) => (
-                      <option key={id} value={id}>
-                        {RESOURCE_CATEGORY_LABELS[id][lang]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  {t.titleEn}
-                  <input
-                    value={form.title_en}
-                    onChange={(event) => setForm((current) => ({ ...current, title_en: event.target.value }))}
-                    required
-                  />
-                </label>
-                <label>
-                  {t.titleEs}
-                  <input
-                    value={form.title_es}
-                    onChange={(event) => setForm((current) => ({ ...current, title_es: event.target.value }))}
-                  />
-                </label>
-                <label className={styles.wide}>
-                  {t.descEn}
-                  <textarea
-                    value={form.description_en}
-                    onChange={(event) => setForm((current) => ({ ...current, description_en: event.target.value }))}
-                  />
-                </label>
-                <label className={styles.wide}>
-                  {t.descEs}
-                  <textarea
-                    value={form.description_es}
-                    onChange={(event) => setForm((current) => ({ ...current, description_es: event.target.value }))}
-                  />
-                </label>
-                <label>
-                  {t.grade}
-                  <input
-                    value={form.grade_range}
-                    onChange={(event) => setForm((current) => ({ ...current, grade_range: event.target.value }))}
-                  />
-                </label>
-                <label>
-                  {t.type}
-                  <input
-                    value={form.resource_type}
-                    onChange={(event) => setForm((current) => ({ ...current, resource_type: event.target.value }))}
-                  />
-                </label>
-                <label>
-                  {t.status}
-                  <select
-                    value={form.status}
-                    onChange={(event) =>
-                      setForm((current) => ({
-                        ...current,
-                        status: isResourceStatus(event.target.value) ? event.target.value : "draft",
-                      }))
-                    }
-                  >
-                    <option value="draft">draft</option>
-                    <option value="published">published</option>
-                    <option value="archived">archived</option>
-                  </select>
-                </label>
-                <label>
-                  {t.sort}
-                  <input
-                    value={form.sort_order}
-                    onChange={(event) => setForm((current) => ({ ...current, sort_order: event.target.value }))}
-                  />
-                </label>
-              </div>
-
-              <div className={styles.slots}>
-                {RESOURCE_SLOTS.map((slot) => (
-                  <article key={slot} className={styles.slot}>
-                    <div className={styles.slotHead}>
-                      <h2>{SLOT_LABELS[slot][lang]}</h2>
-                      <span className={slots[slot].status === "preview" ? styles.badgeOn : styles.badge}>
-                        {slots[slot].status === "preview"
-                          ? t.previewReady
-                          : slots[slot].status === "ready"
-                            ? t.ready
-                            : t.empty}
-                      </span>
+              {!reviewing ? (
+                <p className={styles.manualWrap}>
+                  <button type="button" className={styles.manual} onClick={startManual}>
+                    {t.manual}
+                  </button>
+                </p>
+              ) : (
+                <div className={styles.review}>
+                  <div className={styles.previewCol}>
+                    <ResourceCard resource={previewResource} lang={lang} showDraftBadge />
+                  </div>
+                  <div className={styles.fields}>
+                    <div className={styles.statusPills} aria-label={lang === "es" ? "Archivos" : "Matched files"}>
+                      {RESOURCE_SLOTS.map((slot) => (
+                        <span key={slot} className={slotFilled(slot) ? styles.pillOn : styles.pillOff}>
+                          {SLOT_LABELS[slot][lang]}
+                          {slotFilled(slot) ? " ✓" : ""}
+                        </span>
+                      ))}
                     </div>
-                    <div className={styles.cover}>
-                      {slots[slot].previewUrl ? <img src={slots[slot].previewUrl} alt="" /> : <span>{t.empty}</span>}
-                    </div>
-                    <label className={styles.fileBtn}>
-                      {t.choosePdf}
+                    <label>
+                      {t.category}
+                      <select
+                        value={form.category}
+                        onChange={(event) =>
+                          setForm((current) => ({
+                            ...current,
+                            category: isResourceCategory(event.target.value) ? event.target.value : "prayers",
+                          }))
+                        }
+                      >
+                        {RESOURCE_CATEGORIES.map((id) => (
+                          <option key={id} value={id}>
+                            {RESOURCE_CATEGORY_LABELS[id][lang]}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label>
+                      {t.titleEn}
                       <input
-                        type="file"
-                        accept="application/pdf,.pdf"
-                        onChange={(event) => {
-                          void chooseSlotPdf(slot, event.target.files?.[0]);
-                          event.target.value = "";
-                        }}
+                        value={form.title_en}
+                        onChange={(event) => setForm((current) => ({ ...current, title_en: event.target.value }))}
                       />
                     </label>
-                    <label className={styles.fileBtnGhost}>
-                      {t.override}
+                    <label>
+                      {t.titleEs}
                       <input
-                        type="file"
-                        accept="image/png,image/jpeg,image/webp"
-                        onChange={(event) => {
-                          void overrideCover(slot, event.target.files?.[0]);
-                          event.target.value = "";
-                        }}
+                        value={form.title_es}
+                        onChange={(event) => setForm((current) => ({ ...current, title_es: event.target.value }))}
                       />
                     </label>
-                  </article>
-                ))}
-              </div>
+                    <div className={styles.actions}>
+                      <button type="button" className={styles.primary} disabled={busy} onClick={() => void saveResource("draft")}>
+                        {busy ? t.saving : t.saveDraft}
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.secondary}
+                        disabled={busy}
+                        onClick={() => void saveResource("published")}
+                      >
+                        {t.savePublish}
+                      </button>
+                      <button type="button" className={styles.ghost} onClick={resetForm} disabled={busy}>
+                        {t.reset}
+                      </button>
+                    </div>
+
+                    <details className={styles.more}>
+                      <summary>{t.more}</summary>
+                      <div className={styles.moreGrid}>
+                        <label>
+                          {t.slug}
+                          <input
+                            value={form.slug}
+                            onChange={(event) => setForm((current) => ({ ...current, slug: slugifyResource(event.target.value) }))}
+                          />
+                        </label>
+                        <label>
+                          {t.grade}
+                          <input
+                            value={form.grade_range}
+                            onChange={(event) => setForm((current) => ({ ...current, grade_range: event.target.value }))}
+                          />
+                        </label>
+                        <label className={styles.wide}>
+                          {t.descEn}
+                          <textarea
+                            value={form.description_en}
+                            onChange={(event) => setForm((current) => ({ ...current, description_en: event.target.value }))}
+                          />
+                        </label>
+                        <label className={styles.wide}>
+                          {t.descEs}
+                          <textarea
+                            value={form.description_es}
+                            onChange={(event) => setForm((current) => ({ ...current, description_es: event.target.value }))}
+                          />
+                        </label>
+                        <label>
+                          {t.type}
+                          <input
+                            value={form.resource_type}
+                            onChange={(event) => setForm((current) => ({ ...current, resource_type: event.target.value }))}
+                          />
+                        </label>
+                        <label>
+                          {t.sort}
+                          <input
+                            value={form.sort_order}
+                            onChange={(event) => setForm((current) => ({ ...current, sort_order: event.target.value }))}
+                          />
+                        </label>
+                      </div>
+                      <div className={styles.slots}>
+                        {RESOURCE_SLOTS.map((slot) => (
+                          <article key={slot} className={styles.slot}>
+                            <div className={styles.slotHead}>
+                              <h2>{SLOT_LABELS[slot][lang]}</h2>
+                              <span className={slots[slot].status === "preview" ? styles.badgeOn : styles.badge}>
+                                {slots[slot].status === "preview"
+                                  ? t.previewReady
+                                  : slots[slot].status === "ready" || slotFilled(slot)
+                                    ? t.ready
+                                    : t.empty}
+                              </span>
+                            </div>
+                            <div className={styles.cover}>
+                              {slots[slot].previewUrl ? <img src={slots[slot].previewUrl} alt="" /> : <span>{t.empty}</span>}
+                            </div>
+                            <label className={styles.fileBtn}>
+                              {t.choosePdf}
+                              <input
+                                type="file"
+                                accept="application/pdf,.pdf"
+                                onChange={(event) => {
+                                  void chooseSlotPdf(slot, event.target.files?.[0]);
+                                  event.target.value = "";
+                                }}
+                              />
+                            </label>
+                            <label className={styles.fileBtnGhost}>
+                              {t.override}
+                              <input
+                                type="file"
+                                accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp"
+                                onChange={(event) => {
+                                  void overrideCover(slot, event.target.files?.[0]);
+                                  event.target.value = "";
+                                }}
+                              />
+                            </label>
+                          </article>
+                        ))}
+                      </div>
+                    </details>
+                  </div>
+                </div>
+              )}
 
               {progress ? <p className={styles.progress}>{progress}</p> : null}
               {notice ? <p className={styles.notice}>{notice}</p> : null}
               {error ? <p className={styles.error}>{error}</p> : null}
-
-              <div className={styles.actions}>
-                <button type="submit" className={styles.primary} disabled={busy}>
-                  {busy ? t.saving : t.save}
-                </button>
-                <button type="button" className={styles.ghost} onClick={resetForm} disabled={busy}>
-                  {t.reset}
-                </button>
-              </div>
             </form>
 
             <section className={styles.list}>
@@ -772,7 +959,7 @@ export default function AdminLibrary() {
                           {t.publish}
                         </button>
                       )}
-                      <button type="button" onClick={() => setEditing(resource)}>
+                      <button type="button" onClick={() => startEdit(resource)}>
                         {t.edit}
                       </button>
                       <button type="button" className={styles.danger} onClick={() => void deleteResource(resource)}>
@@ -787,78 +974,6 @@ export default function AdminLibrary() {
         )}
       </main>
       <footer className={styles.footer}>{t.footer}</footer>
-
-      {editing ? (
-        <div className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="edit-title">
-          <form className={styles.modalCard} onSubmit={saveEdit}>
-            <h2 id="edit-title">{t.editTitle}</h2>
-            <label>
-              {t.titleEn}
-              <input
-                value={editing.title_en}
-                onChange={(event) => setEditing({ ...editing, title_en: event.target.value })}
-                required
-              />
-            </label>
-            <label>
-              {t.titleEs}
-              <input
-                value={editing.title_es || ""}
-                onChange={(event) => setEditing({ ...editing, title_es: event.target.value })}
-              />
-            </label>
-            <label>
-              {t.category}
-              <select
-                value={editing.category}
-                onChange={(event) =>
-                  setEditing({
-                    ...editing,
-                    category: isResourceCategory(event.target.value) ? event.target.value : editing.category,
-                  })
-                }
-              >
-                {RESOURCE_CATEGORIES.map((id) => (
-                  <option key={id} value={id}>
-                    {RESOURCE_CATEGORY_LABELS[id][lang]}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              {t.descEn}
-              <textarea
-                value={editing.description_en || ""}
-                onChange={(event) => setEditing({ ...editing, description_en: event.target.value })}
-              />
-            </label>
-            <label>
-              {t.status}
-              <select
-                value={editing.status}
-                onChange={(event) =>
-                  setEditing({
-                    ...editing,
-                    status: isResourceStatus(event.target.value) ? event.target.value : editing.status,
-                  })
-                }
-              >
-                <option value="draft">draft</option>
-                <option value="published">published</option>
-                <option value="archived">archived</option>
-              </select>
-            </label>
-            <div className={styles.actions}>
-              <button type="submit" className={styles.primary}>
-                {t.save}
-              </button>
-              <button type="button" className={styles.ghost} onClick={() => setEditing(null)}>
-                {t.cancel}
-              </button>
-            </div>
-          </form>
-        </div>
-      ) : null}
     </div>
   );
 }

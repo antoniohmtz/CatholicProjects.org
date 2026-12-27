@@ -160,7 +160,9 @@ export function titleFromSlug(slug: string) {
 
 export function previewPublicUrl(path: string | null | undefined) {
   if (!path) return "";
-  if (path.startsWith("/")) return path;
+  if (path.startsWith("/") || path.startsWith("blob:") || path.startsWith("data:") || path.startsWith("http://") || path.startsWith("https://")) {
+    return path;
+  }
   const { url, configured } = getSupabasePublicConfig();
   if (!configured) return "";
   const clean = path.replace(/^\/+/, "");
