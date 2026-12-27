@@ -1,9 +1,9 @@
 import PortalLogin from "./PortalLogin";
 
 export const metadata = {
-  title: "Member Sign In | CatholicProjects.org",
+  title: "Sign in | CatholicProjects.org",
   description:
-    "Sign in to the free Catholic printable library. Catholic Prayers and other bilingual sheets are ready for catechists, parish leaders, and families.",
+    "Sign in or create a free account for Catholic printables for catechists, parishes, and families.",
   robots: { index: false, follow: false },
 };
 

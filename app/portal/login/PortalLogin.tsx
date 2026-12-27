@@ -4,13 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import {
-  PORTAL_ROLES,
-  PORTAL_ROLE_LABELS,
-  parishPrepRoleFromPortal,
   PORTAL_HOME,
   rememberPortalNext,
   safeNextPath,
-  type PortalRole,
 } from "../../../lib/portal";
 import { isValidEmail, normalizeEmail } from "../../../lib/parishForms";
 import { writePortalAccessCookie } from "../../../lib/portalAuth";
@@ -23,32 +19,29 @@ const LANG_KEY = "cp-lang";
 
 const COPY = {
   en: {
-    kicker: "Member Library",
-    title: "The free Catholic printable library is open.",
-    lead: "Sign in to download Catholic Prayers and other bilingual sheets for Religious Education. Create a free account if you are new, and ask for the printables your class, parish, or family needs.",
-    points: [
-      "Catholic Prayers and other published sheets are ready to download",
-      "English and Español, Color and Black & White, for class and home",
-      "Ask for the printables your class, parish, or family needs",
-    ],
-    google: "Continue with Google",
-    or: "or use email",
+    language: "Language",
+    mode: "Account",
     signInTab: "Sign in",
     createTab: "Create free account",
+    signInTitle: "Sign in",
+    createTitle: "Create a free account",
+    resetTitle: "Reset password",
+    subtitle: "Free Catholic printables for catechists, parishes, and families.",
     email: "Email",
     password: "Password",
+    showPassword: "Show",
+    hidePassword: "Hide",
+    showPasswordAria: "Show password",
+    hidePasswordAria: "Hide password",
     forgot: "Forgot password?",
     sendReset: "Send reset link",
     cancelReset: "Back to sign in",
-    role: "I am a (optional)",
-    roleNone: "Choose if you wish",
-    thursday: "Also send me the free Thursday Parish Prep email",
     signIn: "Sign in",
     create: "Create free account",
+    google: "Continue with Google",
+    or: "or",
     working: "Please wait…",
-    home: "Back to CatholicProjects.org",
-    saints: "Explore Catholic Saint Stories today",
-    confirm: "Check your email to confirm your free account",
+    confirm: "Check your email to confirm your free account.",
     resetSent: "If that email has an account, a reset link is on its way.",
     signedIn: "You are signed in. Opening your account…",
     missing: "Sign-in is being connected. Please try again shortly.",
@@ -57,35 +50,31 @@ const COPY = {
     badLogin: "That email or password did not match. Please try again.",
     exists: "That email already has an account. Please sign in.",
     generic: "Something went quiet on our side. Please try again.",
-    language: "Language",
   },
   es: {
-    kicker: "Biblioteca",
-    title: "La biblioteca católica gratuita para imprimir ya está abierta.",
-    lead: "Inicia sesión para descargar Oraciones Católicas y otras hojas bilingües de educación religiosa. Crea una cuenta gratuita si eres nuevo, y pide las hojas que necesita tu clase, parroquia o familia.",
-    points: [
-      "Oraciones Católicas y otras hojas publicadas ya se pueden descargar",
-      "Inglés y Español, a color y en blanco y negro, para la clase y el hogar",
-      "Pide las hojas que necesita tu clase, parroquia o familia",
-    ],
-    google: "Continuar con Google",
-    or: "o usa tu correo",
+    language: "Idioma",
+    mode: "Cuenta",
     signInTab: "Iniciar sesión",
-    createTab: "Crear cuenta gratuita",
+    createTab: "Crear cuenta gratis",
+    signInTitle: "Iniciar sesión",
+    createTitle: "Crear una cuenta gratis",
+    resetTitle: "Restablecer contraseña",
+    subtitle: "Materiales católicos gratuitos para imprimir, para catequistas, parroquias y familias.",
     email: "Correo electrónico",
     password: "Contraseña",
+    showPassword: "Mostrar",
+    hidePassword: "Ocultar",
+    showPasswordAria: "Mostrar contraseña",
+    hidePasswordAria: "Ocultar contraseña",
     forgot: "¿Olvidaste la contraseña?",
     sendReset: "Enviar enlace",
     cancelReset: "Volver a iniciar sesión",
-    role: "Soy (opcional)",
-    roleNone: "Elige si lo deseas",
-    thursday: "También quiero recibir el correo gratuito de Preparación parroquial del jueves",
     signIn: "Iniciar sesión",
-    create: "Crear cuenta gratuita",
+    create: "Crear cuenta gratis",
+    google: "Continuar con Google",
+    or: "o",
     working: "Espera un momento…",
-    home: "Volver a CatholicProjects.org",
-    saints: "Explora hoy Catholic Saint Stories",
-    confirm: "Revisa tu correo para confirmar tu cuenta gratuita",
+    confirm: "Revisa tu correo para confirmar tu cuenta gratuita.",
     resetSent: "Si ese correo tiene una cuenta, el enlace de restablecimiento ya va en camino.",
     signedIn: "Ya iniciaste sesión. Abriendo tu cuenta…",
     missing: "El inicio de sesión se está conectando. Inténtalo de nuevo en un momento.",
@@ -94,7 +83,6 @@ const COPY = {
     badLogin: "Ese correo o esa contraseña no coinciden. Inténtalo de nuevo.",
     exists: "Ese correo ya tiene una cuenta. Inicia sesión.",
     generic: "Algo se detuvo de nuestro lado. Inténtalo de nuevo.",
-    language: "Idioma",
   },
 } as const;
 
@@ -118,8 +106,7 @@ export default function PortalLogin() {
   const [tab, setTab] = useState<Tab>("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState<PortalRole | "">("");
-  const [thursday, setThursday] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [resetMode, setResetMode] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -162,6 +149,8 @@ export default function PortalLogin() {
     return `${window.location.origin}/auth/callback?next=%2Fportal`;
   }, []);
 
+  const formTitle = resetMode ? t.resetTitle : tab === "create" ? t.createTitle : t.signInTitle;
+
   async function continueWithGoogle() {
     setError("");
     setNotice("");
@@ -180,23 +169,6 @@ export default function PortalLogin() {
     if (oauthError) {
       setBusy(false);
       setError(oauthError.message || t.generic);
-    }
-  }
-
-  async function maybeJoinThursday(address: string) {
-    if (!thursday) return;
-    try {
-      await fetch("/api/parish-prep", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: address,
-          role: parishPrepRoleFromPortal(role),
-          language: lang,
-        }),
-      });
-    } catch {
-      // Thursday Prep is optional and must never block account creation.
     }
   }
 
@@ -259,7 +231,6 @@ export default function PortalLogin() {
         password,
         options: {
           emailRedirectTo: redirectTo || `${window.location.origin}/auth/callback?next=%2Fportal`,
-          data: role ? { role } : undefined,
         },
       });
 
@@ -268,8 +239,6 @@ export default function PortalLogin() {
         setError(message.includes("already") ? t.exists : signUpError.message || t.generic);
         return;
       }
-
-      await maybeJoinThursday(address);
 
       if (data.session) {
         writePortalAccessCookie(data.session.access_token);
@@ -288,89 +257,80 @@ export default function PortalLogin() {
     <div className={styles.page}>
       <header className={styles.top}>
         <Link href="/" className={styles.brand}>
-          <Image src={CROSS} alt="" width={72} height={72} priority className={styles.cross} />
+          <Image src={CROSS} alt="" width={48} height={48} priority className={styles.cross} />
           <span>
             CatholicProjects<span className={styles.gold}>.org</span>
           </span>
         </Link>
         <div className={styles.lang} role="group" aria-label={t.language}>
-          <button type="button" className={lang === "en" ? styles.langOn : styles.langBtn} aria-pressed={lang === "en"} onClick={() => chooseLang("en")}>
+          <button
+            type="button"
+            className={lang === "en" ? styles.langOn : styles.langBtn}
+            aria-pressed={lang === "en"}
+            onClick={() => chooseLang("en")}
+          >
             EN
           </button>
           <span aria-hidden="true">|</span>
-          <button type="button" className={lang === "es" ? styles.langOn : styles.langBtn} aria-pressed={lang === "es"} onClick={() => chooseLang("es")}>
+          <button
+            type="button"
+            className={lang === "es" ? styles.langOn : styles.langBtn}
+            aria-pressed={lang === "es"}
+            onClick={() => chooseLang("es")}
+          >
             ES
           </button>
         </div>
       </header>
 
       <main className={styles.main}>
-        <section className={styles.panel} aria-labelledby="portal-value-title">
-          <p className={styles.kicker}>{t.kicker}</p>
-          <h1 id="portal-value-title">{t.title}</h1>
-          <p className={styles.lead}>{t.lead}</p>
-          <ul>
-            {t.points.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
-          </ul>
-          <p className={styles.quietLinks}>
-            <Link href="/">{t.home}</Link>
-            <span aria-hidden="true"> · </span>
-            <Link href={lang === "es" ? "/catholic-saint-stories/santos" : "/catholic-saint-stories/saints"}>{t.saints}</Link>
-          </p>
-        </section>
-
         <section className={styles.card} aria-labelledby="portal-form-title">
-          <h2 id="portal-form-title">{tab === "create" ? t.createTab : t.signInTab}</h2>
+          {!resetMode ? (
+            <div className={styles.tabs} role="tablist" aria-label={t.mode}>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={tab === "signin"}
+                className={tab === "signin" ? styles.tabOn : styles.tab}
+                onClick={() => {
+                  setTab("signin");
+                  setResetMode(false);
+                  setError("");
+                  setNotice("");
+                }}
+              >
+                {t.signInTab}
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={tab === "create"}
+                className={tab === "create" ? styles.tabOn : styles.tab}
+                onClick={() => {
+                  setTab("create");
+                  setResetMode(false);
+                  setError("");
+                  setNotice("");
+                }}
+              >
+                {t.createTab}
+              </button>
+            </div>
+          ) : null}
 
-          <button type="button" className={styles.google} onClick={continueWithGoogle} disabled={busy}>
-            <GoogleMark />
-            {t.google}
-          </button>
-
-          <p className={styles.or}>
-            <span>{t.or}</span>
-          </p>
-
-          <div className={styles.tabs} role="tablist" aria-label={t.kicker}>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === "signin"}
-              className={tab === "signin" ? styles.tabOn : styles.tab}
-              onClick={() => {
-                setTab("signin");
-                setResetMode(false);
-                setError("");
-                setNotice("");
-              }}
-            >
-              {t.signInTab}
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === "create"}
-              className={tab === "create" ? styles.tabOn : styles.tab}
-              onClick={() => {
-                setTab("create");
-                setResetMode(false);
-                setError("");
-                setNotice("");
-              }}
-            >
-              {t.createTab}
-            </button>
-          </div>
+          <h1 id="portal-form-title" className={styles.title}>
+            {formTitle}
+          </h1>
+          <p className={styles.subtitle}>{t.subtitle}</p>
 
           <form className={styles.form} onSubmit={onSubmit}>
-            <label>
-              {t.email}
+            <label className={styles.field}>
+              <span>{t.email}</span>
               <input
                 type="email"
                 name="email"
                 autoComplete="email"
+                inputMode="email"
                 required
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
@@ -378,17 +338,28 @@ export default function PortalLogin() {
             </label>
 
             {!resetMode ? (
-              <label>
-                {t.password}
-                <input
-                  type="password"
-                  name="password"
-                  autoComplete={tab === "create" ? "new-password" : "current-password"}
-                  required
-                  minLength={8}
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                />
+              <label className={styles.field}>
+                <span>{t.password}</span>
+                <span className={styles.passwordWrap}>
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    name="password"
+                    autoComplete={tab === "create" ? "new-password" : "current-password"}
+                    required
+                    minLength={8}
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                  />
+                  <button
+                    type="button"
+                    className={styles.reveal}
+                    aria-label={showPassword ? t.hidePasswordAria : t.showPasswordAria}
+                    aria-pressed={showPassword}
+                    onClick={() => setShowPassword((value) => !value)}
+                  >
+                    {showPassword ? t.hidePassword : t.showPassword}
+                  </button>
+                </span>
               </label>
             ) : null}
 
@@ -404,26 +375,6 @@ export default function PortalLogin() {
               >
                 {t.forgot}
               </button>
-            ) : null}
-
-            {tab === "create" && !resetMode ? (
-              <>
-                <label>
-                  {t.role}
-                  <select name="role" value={role} onChange={(event) => setRole(event.target.value as PortalRole | "")}>
-                    <option value="">{t.roleNone}</option>
-                    {PORTAL_ROLES.map((item) => (
-                      <option key={item} value={item}>
-                        {PORTAL_ROLE_LABELS[item][lang]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className={styles.check}>
-                  <input type="checkbox" checked={thursday} onChange={(event) => setThursday(event.target.checked)} />
-                  <span>{t.thursday}</span>
-                </label>
-              </>
             ) : null}
 
             <button type="submit" className={styles.submit} disabled={busy}>
@@ -444,6 +395,18 @@ export default function PortalLogin() {
               </button>
             ) : null}
           </form>
+
+          {!resetMode ? (
+            <>
+              <p className={styles.or}>
+                <span>{t.or}</span>
+              </p>
+              <button type="button" className={styles.google} onClick={continueWithGoogle} disabled={busy}>
+                <GoogleMark />
+                {t.google}
+              </button>
+            </>
+          ) : null}
 
           {notice ? (
             <p className={styles.notice} role="status">
