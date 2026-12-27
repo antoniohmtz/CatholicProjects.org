@@ -78,7 +78,7 @@ export const LANDING_COPY = {
     saintsFollow: "Follow @catholicsaintstories",
     feastLabel: "Feast",
     patronageLabel: "Patronage",
-    storiesEyebrow: "Catholic Saint Stories",
+    storiesEyebrow: "Projects by CatholicProjects.org",
     storiesTitle: "Bringing the saints to the feeds where young people live.",
     storiesBody:
       "Most young people live on social media, where almost nothing points them back to God. We share short, faithful saint films in English and Spanish right in their feeds—so the true story of an ordinary person who converted or gave everything for Christ can inspire the youth and move them to walk back into their local parish. We can all be saints.",
@@ -224,7 +224,7 @@ export const LANDING_COPY = {
     saintsFollow: "Sigue @catholicsaintstories",
     feastLabel: "Fiesta",
     patronageLabel: "Patrocinio",
-    storiesEyebrow: "Catholic Saint Stories",
+    storiesEyebrow: "Proyectos de CatholicProjects.org",
     storiesTitle: "Llevando a los santos a las redes donde viven los jóvenes.",
     storiesBody:
       "La mayoría de los jóvenes pasan el día en las redes sociales, donde casi nada los acerca a Dios. Compartimos videos cortos y fieles de los santos en inglés y español directamente en sus redes, para que la historia real de una persona común que se convirtió o lo dio todo por Cristo inspire a la juventud y la motive a volver a su parroquia. Todos podemos ser santos.",

@@ -380,8 +380,8 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
               </div>
               <nav className={styles.storiesLinks} aria-label={t.storiesEyebrow}>
                 {SOCIAL.map((item, index) => (
-                  <span key={item.name}>
-                    {index > 0 ? <span aria-hidden="true"> · </span> : null}
+                  <span className={styles.storiesLinkItem} key={item.name}>
+                    {index > 0 ? <span className={styles.storiesDot} aria-hidden="true">·</span> : null}
                     <a href={item.href} target="_blank" rel="noreferrer">{item.name}</a>
                   </span>
                 ))}

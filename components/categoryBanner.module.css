@@ -3,84 +3,41 @@
   display: grid;
   place-items: center;
   width: 100%;
-  height: 176px;
+  height: 220px;
   overflow: hidden;
 }
 
-.mass { background: linear-gradient(180deg, #7d1d2b 0%, #56111b 100%); }
-.sacraments { background: linear-gradient(180deg, #b8841e 0%, #8c6010 100%); }
-.saints { background: linear-gradient(180deg, #6a1f38 0%, #461224 100%); }
-.advent { background: linear-gradient(180deg, #1e4d3b 0%, #123326 100%); }
-.lent { background: linear-gradient(180deg, #5b2c6f 0%, #3b1b4a 100%); }
-.year { background: linear-gradient(180deg, #1e3a4c 0%, #132633 100%); }
-
-.goldLine {
-  position: absolute;
-  top: 10px;
-  left: 16px;
-  right: 16px;
-  height: 2px;
-  background: #c59328;
-}
-
-.ribbon {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  height: 6px;
-}
-
-.ribbon i:nth-child(1) { background: #5b2c6f; }
-.ribbon i:nth-child(2) { background: #c59328; }
-.ribbon i:nth-child(3) { background: #1e5c42; }
-.ribbon i:nth-child(4) { background: #8b1e2d; }
+.mass { background: #5e1721; }
+.sacraments { background: #6f511a; }
+.saints { background: #4d192b; }
+.advent { background: #1c3a2b; }
+.lent { background: #3d2054; }
+.year { background: #1b2b3c; }
 
 .medallion {
-  display: grid;
-  place-items: center;
-  width: 152px;
-  height: 152px;
-  padding: 20px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.2),
-    inset 0 2px 10px rgba(0, 0, 0, 0.16),
-    0 0 24px rgba(255, 253, 248, 0.12);
-}
-
-.emblem {
   display: block;
-  width: 96px;
-  height: 96px;
+  width: min(188px, 78%);
+  height: min(188px, 78%);
+  object-fit: contain;
+  object-position: center;
 }
 
 .compact {
-  height: 118px;
+  height: 156px;
 }
 
 .compact .medallion {
-  width: 96px;
-  height: 96px;
-  padding: 10px;
-}
-
-.compact .emblem {
-  width: 74px;
-  height: 74px;
+  width: min(132px, 78%);
+  height: min(132px, 78%);
 }
 
 @media (max-width: 639px) {
   .banner:not(.compact) {
-    height: 160px;
+    height: 200px;
   }
 
   .banner:not(.compact) .medallion {
-    width: 140px;
-    height: 140px;
-    padding: 14px;
+    width: min(168px, 76%);
+    height: min(168px, 76%);
   }
 }
