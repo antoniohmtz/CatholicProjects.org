@@ -4,7 +4,7 @@
   place-items: center;
   flex: none;
   width: 100%;
-  height: 200px;
+  height: 176px;
   overflow: hidden;
   background: var(--liturgical, #5A1C28);
 }
@@ -19,8 +19,8 @@
 
 .medallion {
   display: block;
-  width: min(168px, 78%);
-  height: min(168px, 78%);
+  width: min(152px, 78%);
+  height: min(152px, 78%);
   object-fit: contain;
   object-position: center;
 }
@@ -29,13 +29,13 @@
   width: auto;
   min-width: 240px;
   height: 100%;
-  min-height: 220px;
-  padding: 28px 36px;
+  min-height: 204px;
+  padding: 22px 36px;
 }
 
 .featured .medallion {
-  width: min(176px, 78%);
-  height: min(176px, 78%);
+  width: 160px;
+  height: 160px;
 }
 
 .compact {

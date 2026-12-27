@@ -1,22 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-hidden="true">
   <defs>
     <radialGradient id="g" cx="50%" cy="42%" r="58%">
-      <stop offset="0%" stop-color="#8a2432"/>
-      <stop offset="100%" stop-color="#4a1018"/>
+      <stop offset="0%" stop-color="#902A38"/>
+      <stop offset="100%" stop-color="#50111C"/>
     </radialGradient>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="160">
+      <rect width="160" height="160" fill="#fff"/>
+      <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round"><path d="M80 34.5V46M75.5 38.5H84.5" stroke-width="2.8"/><path d="M56 65C68 67 92 67 104 65" stroke-width="1.8"/><path d="M55 124H105M55 128.5H105" stroke-width="1.6"/></g>
+    </mask>
   </defs>
   <circle cx="256" cy="256" r="236" fill="url(#g)" stroke="#C5A059" stroke-width="10"/>
   <circle cx="256" cy="256" r="208" fill="none" stroke="rgba(197,160,89,0.35)" stroke-width="2"/>
-  <circle cx="256" cy="146" r="44" fill="#F4EFE6"/>
-  <g fill="#6E1926">
-    <rect x="249" y="126" width="14" height="40" rx="3"/>
-    <rect x="236" y="139" width="40" height="14" rx="3"/>
-  </g>
-  <g fill="#F4EFE6">
-    <path d="M176 198c0 58 36 96 80 96s80-38 80-96H176z"/>
-    <circle cx="256" cy="300" r="24"/>
-    <rect x="238" y="292" width="36" height="56" rx="8"/>
-    <path d="M186 388c14-20 38-32 70-32s56 12 70 32H186z"/>
-    <rect x="176" y="388" width="160" height="22" rx="10"/>
+  <g transform="scale(3.2)">
+    <g fill="#F4EFE6" mask="url(#cut)">
+      <circle cx="80" cy="40" r="13"/>
+      <path d="M59 59H101C102.5 59 103 60 103 61.5L102 70C100 81 93 88 84 91V97C89 98 90.5 100 90.5 102.5S89 107 84 108V115C85 119 92 120.5 97 122V126H103V132H57V126H63V122C68 120.5 75 119 76 115V108C71 107 69.5 105 69.5 102.5S71 98 76 97V91C67 88 60 81 58 70L57 61.5C57 60 57.5 59 59 59Z"/>
+    </g>
   </g>
 </svg>
