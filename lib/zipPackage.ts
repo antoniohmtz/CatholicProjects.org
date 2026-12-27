@@ -1,9 +1,14 @@
 import JSZip from "jszip";
 import {
+  isResourceCategory,
   isResourceSlot,
+  makeSlot,
   slugifyResource,
   titleFromSlug,
+  type ResourceCategory,
+  type ResourceLang,
   type ResourceSlot,
+  type ResourceVariant,
 } from "./resources";
 
 export type PackagePdf = {
@@ -12,73 +17,302 @@ export type PackagePdf = {
   sourceName: string;
 };
 
+export type PackageCover = {
+  file: File;
+  sourceName: string;
+  kind: "slot" | "lang" | "generic";
+  slot?: ResourceSlot;
+  lang?: ResourceLang;
+};
+
 export type ParsedPackage = {
   slug: string;
   titleEn: string;
+  category: ResourceCategory | null;
   files: PackagePdf[];
+  covers: PackageCover[];
 };
 
-const SLOT_SUFFIX = /-(en|es)-(color|bw)\.pdf$/i;
+const CATEGORY_PREFIXES: { prefix: string; category: ResourceCategory; alias?: boolean }[] = [
+  { prefix: "advent-christmas", category: "advent-christmas" },
+  { prefix: "advent_christmas", category: "advent-christmas" },
+  { prefix: "liturgical-year", category: "liturgical-year" },
+  { prefix: "liturgical_year", category: "liturgical-year" },
+  { prefix: "lent-easter", category: "lent-easter" },
+  { prefix: "lent_easter", category: "lent-easter" },
+  { prefix: "sacraments", category: "sacraments" },
+  { prefix: "prayers", category: "prayers" },
+  { prefix: "saints", category: "saints" },
+  { prefix: "advent", category: "advent-christmas", alias: true },
+  { prefix: "liturgical", category: "liturgical-year", alias: true },
+  { prefix: "mass", category: "mass" },
+  { prefix: "lent", category: "lent-easter", alias: true },
+];
+
+const LANG_TOKEN = "en|es";
+const VARIANT_TOKEN = "color|colour|bw|b&w|black[-_ ]?and[-_ ]?white";
+const SEP = "[-_]+";
+const LANG_THEN_VARIANT = new RegExp(`^(.*?)(?:${SEP})(${LANG_TOKEN})(?:${SEP})(${VARIANT_TOKEN})$`, "i");
+const VARIANT_THEN_LANG = new RegExp(`^(.*?)(?:${SEP})(${VARIANT_TOKEN})(?:${SEP})(${LANG_TOKEN})$`, "i");
+const LANG_ONLY = new RegExp(`^(.*?)(?:${SEP})(${LANG_TOKEN})$`, "i");
+const COVER_SUFFIX = /[-_]+cover$/i;
+const IMAGE_EXT = /\.(png|jpe?g|webp)$/i;
+const PDF_EXT = /\.pdf$/i;
+const ZIP_EXT = /\.zip$/i;
 
 function basename(path: string) {
   const parts = path.replace(/\\/g, "/").split("/").filter(Boolean);
   return parts[parts.length - 1] || path;
 }
 
-function folderName(path: string) {
-  const parts = path.replace(/\\/g, "/").split("/").filter(Boolean);
-  return parts.length > 1 ? parts[0] : "";
+function pathParts(path: string) {
+  return path.replace(/\\/g, "/").split("/").filter(Boolean);
+}
+
+function stemFromFilename(filename: string) {
+  return basename(filename).replace(/\.[^.]+$/, "");
+}
+
+function normalizeToken(value: string) {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/b\s*&\s*w/g, "bw")
+    .replace(/black[-_ ]?and[-_ ]?white/g, "bw")
+    .replace(/colour/g, "color");
+}
+
+function asLang(value: string): ResourceLang | null {
+  const token = value.toLowerCase();
+  return token === "en" || token === "es" ? token : null;
+}
+
+function asVariant(value: string): ResourceVariant | null {
+  const token = normalizeToken(value);
+  if (token === "color") return "color";
+  if (token === "bw") return "bw";
+  return null;
+}
+
+export function mimeFromFilename(filename: string) {
+  const name = basename(filename).toLowerCase();
+  if (name.endsWith(".pdf")) return "application/pdf";
+  if (name.endsWith(".png")) return "image/png";
+  if (name.endsWith(".webp")) return "image/webp";
+  if (name.endsWith(".jpg") || name.endsWith(".jpeg")) return "image/jpeg";
+  if (name.endsWith(".zip")) return "application/zip";
+  return "";
+}
+
+export function isPdfFilename(filename: string) {
+  return PDF_EXT.test(basename(filename));
+}
+
+export function isCoverFilename(filename: string) {
+  return IMAGE_EXT.test(basename(filename));
+}
+
+export function isZipFilename(filename: string) {
+  return ZIP_EXT.test(basename(filename));
+}
+
+export function categoryFromName(value: string): ResourceCategory | null {
+  const raw = value.trim().toLowerCase().replace(/\.zip$/i, "");
+  if (!raw) return null;
+  const slug = slugifyResource(raw);
+  if (isResourceCategory(slug)) return slug;
+  for (const entry of CATEGORY_PREFIXES) {
+    if (raw === entry.prefix || slug === slugifyResource(entry.prefix)) return entry.category;
+  }
+  return null;
+}
+
+export function stripCategoryPrefix(value: string): { category: ResourceCategory | null; rest: string } {
+  const stem = value.trim();
+  const lower = stem.toLowerCase();
+  for (const entry of CATEGORY_PREFIXES) {
+    const prefix = entry.prefix.toLowerCase();
+    const underscored = lower.startsWith(`${prefix}_`);
+    const hyphenated = !entry.alias && lower.startsWith(`${prefix}-`);
+    if (underscored || hyphenated) {
+      return { category: entry.category, rest: stem.slice(prefix.length + 1) };
+    }
+  }
+  return { category: null, rest: stem };
+}
+
+function parseLangVariant(stem: string): { base: string; lang: ResourceLang; variant: ResourceVariant } | null {
+  const langFirst = stem.match(LANG_THEN_VARIANT);
+  if (langFirst) {
+    const lang = asLang(langFirst[2]);
+    const variant = asVariant(langFirst[3]);
+    if (lang && variant) return { base: langFirst[1], lang, variant };
+  }
+  const variantFirst = stem.match(VARIANT_THEN_LANG);
+  if (variantFirst) {
+    const variant = asVariant(variantFirst[2]);
+    const lang = asLang(variantFirst[3]);
+    if (lang && variant) return { base: variantFirst[1], lang, variant };
+  }
+  return null;
+}
+
+function identityFromStem(stem: string) {
+  const stripped = stripCategoryPrefix(stem);
+  return {
+    category: stripped.category,
+    rest: stripped.rest,
+  };
 }
 
 export function slotFromFilename(filename: string): ResourceSlot | null {
-  const match = basename(filename).match(SLOT_SUFFIX);
-  if (!match) return null;
-  const slot = `${match[1].toLowerCase()}-${match[2].toLowerCase()}`;
+  if (!isPdfFilename(filename)) return null;
+  const { rest } = identityFromStem(stemFromFilename(filename));
+  const parsed = parseLangVariant(rest);
+  if (!parsed) return null;
+  const slot = makeSlot(parsed.lang, parsed.variant);
   return isResourceSlot(slot) ? slot : null;
 }
 
 export function prefixFromFilename(filename: string) {
-  const base = basename(filename).replace(/\.pdf$/i, "");
-  return slugifyResource(base.replace(SLOT_SUFFIX, ""));
+  const stem = stemFromFilename(filename);
+  const { rest } = identityFromStem(stem);
+  const withoutCover = rest.replace(COVER_SUFFIX, "");
+  const parsed = parseLangVariant(withoutCover);
+  if (parsed?.base) return slugifyResource(parsed.base);
+  const langOnly = withoutCover.match(LANG_ONLY);
+  if (langOnly?.[1]) return slugifyResource(langOnly[1]);
+  return slugifyResource(withoutCover);
 }
 
-export function parsePdfFiles(files: File[], fallbackSlug = ""): ParsedPackage {
+export function coverFromFilename(filename: string): Omit<PackageCover, "file" | "sourceName"> | null {
+  if (!isCoverFilename(filename)) return null;
+  const stem = stemFromFilename(filename);
+  if (!COVER_SUFFIX.test(stem) && !/cover$/i.test(stem)) return null;
+  const { rest } = identityFromStem(stem);
+  if (!COVER_SUFFIX.test(rest) && rest.toLowerCase() !== "cover") return null;
+  const withoutCover = rest.replace(COVER_SUFFIX, "").replace(/^cover$/i, "");
+  if (!withoutCover) return { kind: "generic" };
+
+  const slotted = parseLangVariant(withoutCover);
+  if (slotted) {
+    return { kind: "slot", slot: makeSlot(slotted.lang, slotted.variant), lang: slotted.lang };
+  }
+
+  const langOnly = withoutCover.match(LANG_ONLY);
+  const lang = langOnly ? asLang(langOnly[2]) : null;
+  if (lang && langOnly?.[1]) return { kind: "lang", lang };
+  if (lang && !langOnly?.[1]) return { kind: "lang", lang };
+
+  return { kind: "generic" };
+}
+
+function firstCategory(values: Array<ResourceCategory | null | undefined>) {
+  return values.find((value): value is ResourceCategory => Boolean(value)) || null;
+}
+
+function firstSlug(values: Array<string | null | undefined>) {
+  return values.find((value) => Boolean(value && !categoryFromName(value))) || "";
+}
+
+export function parseDroppedFiles(files: File[], fallbackSlug = "", fallbackCategory: ResourceCategory | null = null): ParsedPackage {
   const mapped: PackagePdf[] = [];
+  const covers: PackageCover[] = [];
   const prefixes: string[] = [];
+  const categories: Array<ResourceCategory | null> = [fallbackCategory];
 
   for (const file of files) {
-    const slot = slotFromFilename(file.name);
-    if (!slot) continue;
-    mapped.push({ slot, file, sourceName: file.name });
+    const category = stripCategoryPrefix(stemFromFilename(file.name)).category;
+    if (category) categories.push(category);
+
+    if (isPdfFilename(file.name) || file.type === "application/pdf") {
+      const slot = slotFromFilename(file.name);
+      if (!slot) continue;
+      mapped.push({ slot, file, sourceName: file.name });
+      const prefix = prefixFromFilename(file.name);
+      if (prefix) prefixes.push(prefix);
+      continue;
+    }
+
+    const cover = coverFromFilename(file.name);
+    if (!cover) continue;
+    covers.push({ ...cover, file, sourceName: file.name });
     const prefix = prefixFromFilename(file.name);
     if (prefix) prefixes.push(prefix);
   }
 
-  const slug = slugifyResource(fallbackSlug) || prefixes[0] || "";
+  const slug = firstSlug([prefixes[0], slugifyResource(fallbackSlug)]) || prefixes[0] || slugifyResource(fallbackSlug);
   return {
     slug,
     titleEn: slug ? titleFromSlug(slug) : "",
+    category: firstCategory(categories),
     files: mapped,
+    covers,
   };
+}
+
+export function parsePdfFiles(files: File[], fallbackSlug = ""): ParsedPackage {
+  return parseDroppedFiles(files, fallbackSlug);
+}
+
+function zipEntryFile(name: string, blob: Blob) {
+  const type = mimeFromFilename(name) || blob.type;
+  return new File([blob], basename(name), { type });
 }
 
 export async function parseZipPackage(file: File): Promise<ParsedPackage> {
   const zip = await JSZip.loadAsync(file);
-  const pdfs: File[] = [];
-  const folders = new Set<string>();
+  const dropped: File[] = [];
+  const topFolders = new Set<string>();
+  const nestedFolders = new Set<string>();
 
   const entries = Object.values(zip.files).filter((entry) => !entry.dir);
   for (const entry of entries) {
     const name = entry.name.replace(/\\/g, "/");
     if (name.startsWith("__MACOSX/") || basename(name).startsWith(".")) continue;
-    if (!/\.pdf$/i.test(name)) continue;
+    if (!isPdfFilename(name) && !isCoverFilename(name)) continue;
     const blob = await entry.async("blob");
-    pdfs.push(new File([blob], basename(name), { type: "application/pdf" }));
-    const folder = folderName(name);
-    if (folder) folders.add(folder);
+    dropped.push(zipEntryFile(name, blob));
+    const parts = pathParts(name);
+    if (parts.length > 1) topFolders.add(parts[0]);
+    if (parts.length > 2) nestedFolders.add(parts[1]);
   }
 
-  const zipSlug = slugifyResource(file.name);
-  const folderSlug = folders.size === 1 ? slugifyResource(Array.from(folders)[0]) : "";
-  return parsePdfFiles(pdfs, folderSlug || zipSlug);
+  const zipIdentity = identityFromStem(stemFromFilename(file.name));
+  const folderCategory = firstCategory(Array.from(topFolders).map((folder) => categoryFromName(folder)));
+  const zipCategory = zipIdentity.category || categoryFromName(stemFromFilename(file.name));
+  const folderSlug = firstSlug([
+    ...Array.from(nestedFolders).map((folder) => slugifyResource(stripCategoryPrefix(folder).rest || folder)),
+    ...Array.from(topFolders)
+      .filter((folder) => !categoryFromName(folder))
+      .map((folder) => slugifyResource(stripCategoryPrefix(folder).rest || folder)),
+  ]);
+  const zipSlug = slugifyResource(zipIdentity.rest);
+  const parsed = parseDroppedFiles(dropped, folderSlug || zipSlug, folderCategory || zipCategory);
+  return {
+    ...parsed,
+    category: parsed.category || folderCategory || zipCategory,
+    slug: parsed.slug || folderSlug || zipSlug,
+    titleEn: parsed.titleEn || (parsed.slug || folderSlug || zipSlug ? titleFromSlug(parsed.slug || folderSlug || zipSlug) : ""),
+  };
+}
+
+export function coverForSlot(
+  slot: ResourceSlot,
+  covers: PackageCover[],
+  options: { hasPdf: boolean } = { hasPdf: true },
+): PackageCover | null {
+  const lang: ResourceLang = slot.startsWith("es-") ? "es" : "en";
+  const variant: ResourceVariant = slot.endsWith("-bw") ? "bw" : "color";
+  const slotCover = covers.find((cover) => cover.kind === "slot" && cover.slot === slot);
+  if (slotCover) return slotCover;
+
+  const langCover = covers.find((cover) => cover.kind === "lang" && cover.lang === lang);
+  if (variant === "color" && langCover) return langCover;
+  if (variant === "bw" && langCover && !options.hasPdf) return langCover;
+
+  const generic = covers.find((cover) => cover.kind === "generic");
+  const hasLangCover = Boolean(langCover) || covers.some((cover) => cover.kind === "slot" && cover.lang === lang);
+  if (generic && !hasLangCover) return generic;
+  return null;
 }
