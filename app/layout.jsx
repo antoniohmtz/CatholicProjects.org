@@ -1,16 +1,22 @@
 import { Analytics } from '@vercel/analytics/next';
+import { headers } from 'next/headers';
 import './globals.css';
 
 export const metadata = {
-  metadataBase: new URL('https://catholicprojects.org'),
+  metadataBase: new URL('https://www.catholicprojects.org'),
   title: 'CatholicProjects.org',
   description:
     'Fresh, free Catholic resources across subjects for catechists and parish leaders, and short saint films that meet young people on social media. English and Spanish.',
+  icons: {
+    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    apple: [{ url: '/apple-icon' }],
+  },
 };
 
 export default function RootLayout({ children }) {
+  const lang = headers().get('x-cp-lang') === 'es' ? 'es' : 'en';
   return (
-    <html lang="en">
+    <html lang={lang}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

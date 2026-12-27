@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { getWeekInTheChurch } from "../lib/liturgicalCalendar";
 import { SEASON_LABEL, observanceLabel } from "../app/landingCopy";
+import { isSpanishPath, languageSwitchHref } from "../lib/languageRoutes";
 import PortalAccount from "./PortalAccount";
 
 /* -----------------------------------------------------------
@@ -73,7 +74,7 @@ export default function SiteNav({ onHome }: SiteNavProps) {
     const path = window.location.pathname;
     const query = new URLSearchParams(window.location.search).get("lang");
     const stored = window.localStorage.getItem(LANG_KEY);
-    if (path.includes("/santos") || path.includes("/apoyo")) setLang("es");
+    if (isSpanishPath(path)) setLang("es");
     else if (query === "es" || query === "en") {
       setLang(query);
       window.localStorage.setItem(LANG_KEY, query);
@@ -103,6 +104,10 @@ export default function SiteNav({ onHome }: SiteNavProps) {
     window.dispatchEvent(new CustomEvent("cp-lang", { detail: next }));
     document.documentElement.lang = next;
     close();
+    const destination = languageSwitchHref(window.location.pathname, next);
+    if (destination && destination !== window.location.pathname) {
+      window.location.assign(destination);
+    }
   };
 
   const brand = (
@@ -180,9 +185,11 @@ const CSS = `
   position:sticky;top:0;z-index:50;
   font-family:Georgia,"Times New Roman",serif;
   background:#FFFFFF;
+  color:#1F1A17;
 }
 .cpn,.cpn *,.cpn *::before,.cpn *::after{box-sizing:border-box;}
 .cpn :where(button){font-family:inherit;color:inherit;}
+.cpn button.cpn-burger,.cpn button.cpn-langBtn,.cpn button.cpn-langOn{color:inherit;}
 .cpn a{color:inherit;text-decoration:none;}
 .cpn a.cpn-link,.cpn a.cpn-sheetRow{color:#1A1410;}
 .cpn a.cpn-cta,.cpn a.cpn-sheetCta{color:#FFFFFF;}
@@ -245,10 +252,10 @@ const CSS = `
 .cpn-cta:hover{background:#5A1420;border-color:#5A1420;}
 .cpn-portalLink,.cpn-accountLink,.cpn-accountOut{
   border:0;background:none;padding:0;cursor:pointer;
-  color:#6E1926;font-family:"DM Sans",system-ui,sans-serif;font-size:13.5px;font-weight:700;white-space:nowrap;flex-shrink:0;
+  color:#1F1A17;font-family:"DM Sans",system-ui,sans-serif;font-size:13.5px;font-weight:700;white-space:nowrap;flex-shrink:0;
 }
-.cpn a.cpn-accountLink{color:#6E1926;}
-.cpn a.cpn-portalLink:hover,.cpn a.cpn-accountLink:hover,.cpn-accountOut:hover{box-shadow:inset 0 -1px 0 #9E7328;}
+.cpn a.cpn-portalLink,.cpn a.cpn-accountLink{color:#1F1A17;}
+.cpn a.cpn-portalLink:hover,.cpn a.cpn-accountLink:hover,.cpn-accountOut:hover{color:#5C1822;box-shadow:inset 0 -1px 0 #9E7328;}
 .cpn-portalGhost{display:inline-block;width:72px;height:18px;flex-shrink:0;}
 .cpn-account{
   display:flex;align-items:center;gap:12px;flex-shrink:0;white-space:nowrap;

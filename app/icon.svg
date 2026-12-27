@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CatholicProjects.org">
+  <rect width="64" height="64" rx="12" fill="#6E1926"/>
+  <path d="M29.2 8.5h5.6v11.2H46v5.6H34.8V40H29.2V25.3H18v-5.6h11.2V8.5Z" fill="#C9A24D"/>
+  <path d="M12.5 44.2c6.6-3.2 12.4-4.4 19.5-4.4s12.9 1.2 19.5 4.4v9.2c-6.6-2.6-12.4-3.6-19.5-3.6s-12.9 1-19.5 3.6v-9.2Z" fill="#C9A24D"/>
+  <path d="M32 39.8v13.6" fill="none" stroke="#6E1926" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

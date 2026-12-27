@@ -16,6 +16,9 @@ import {
 } from "./landingCopy";
 import { formatLongDate, type WeekInTheChurch } from "../lib/liturgicalCalendar";
 import { SAINTS, saintPath } from "./catholic-saint-stories/_lib/saints";
+import { PORTAL_LIBRARY_LAUNCHED } from "../lib/portal";
+
+const PRINTABLES_HREF = PORTAL_LIBRARY_LAUNCHED ? "/resources" : "/portal/login?tab=create";
 
 const CRUCIFIX = "/brand/catholicprojects-crucifix.png";
 const LANG_KEY = "cp-lang";
@@ -36,8 +39,8 @@ const FEATURED_SAINTS = [
 const FEATURED_PRINTABLE = {
   title: { en: "St. Augustine Mini Stand-Up Saint", es: "San Agustín, santo miniatura para armar" },
   href: {
-    en: "/resources/st-augustine-mini-stand-up-saint",
-    es: "/resources/st-augustine-mini-stand-up-saint",
+    en: PRINTABLES_HREF,
+    es: PRINTABLES_HREF,
   },
   image: "/resources/st-augustine-mini-stand-up-saint.png",
   width: 420,
@@ -53,37 +56,37 @@ const CATEGORIES = [
     kind: "mass" as const,
     title: "catMassTitle",
     text: "catMassText",
-    href: { en: "/resources?category=the-mass", es: "/resources?category=the-mass" },
+    href: { en: PRINTABLES_HREF, es: PRINTABLES_HREF },
   },
   {
     kind: "sacraments" as const,
     title: "catSacramentTitle",
     text: "catSacramentText",
-    href: { en: "/resources?category=sacraments", es: "/resources?category=sacraments" },
+    href: { en: PRINTABLES_HREF, es: PRINTABLES_HREF },
   },
   {
     kind: "saints" as const,
     title: "catSaintsTitle",
     text: "catSaintsText",
-    href: { en: "/resources?category=saints", es: "/resources?category=saints" },
+    href: { en: PRINTABLES_HREF, es: PRINTABLES_HREF },
   },
   {
     kind: "advent" as const,
     title: "catAdventTitle",
     text: "catAdventText",
-    href: { en: "/resources?category=advent-christmas", es: "/resources?category=advent-christmas" },
+    href: { en: PRINTABLES_HREF, es: PRINTABLES_HREF },
   },
   {
     kind: "lent" as const,
     title: "catLentTitle",
     text: "catLentText",
-    href: { en: "/resources?category=lent-easter", es: "/resources?category=lent-easter" },
+    href: { en: PRINTABLES_HREF, es: PRINTABLES_HREF },
   },
   {
     kind: "year" as const,
     title: "catYearTitle",
     text: "catYearText",
-    href: { en: "/resources?category=liturgical-year", es: "/resources?category=liturgical-year" },
+    href: { en: PRINTABLES_HREF, es: PRINTABLES_HREF },
   },
 ] as const;
 
@@ -94,7 +97,7 @@ const LIBRARY = [
     tag: "libJosephTag",
     image: "/resources/st-joseph-worksheet.png",
     alt: { en: "Saint Joseph classroom worksheet", es: "Hoja de San José para el aula" },
-    href: { en: "/resources/st-joseph-worksheet", es: "/resources/st-joseph-worksheet" },
+    href: { en: PRINTABLES_HREF, es: PRINTABLES_HREF },
   },
   {
     title: "libMaryTitle",
@@ -102,7 +105,7 @@ const LIBRARY = [
     tag: "libMaryTag",
     image: "/resources/mary-mother-of-god-worksheet.png",
     alt: { en: "Mary, Mother of God classroom worksheet", es: "Hoja de Santa María, Madre de Dios" },
-    href: { en: "/resources/mary-mother-of-god-worksheet", es: "/resources/mary-mother-of-god-worksheet" },
+    href: { en: PRINTABLES_HREF, es: PRINTABLES_HREF },
   },
   {
     title: "libGuadalupeTitle",
@@ -110,7 +113,7 @@ const LIBRARY = [
     tag: "libGuadalupeTag",
     image: "/resources/our-lady-of-guadalupe-worksheet.png",
     alt: { en: "Our Lady of Guadalupe classroom worksheet", es: "Hoja de Nuestra Señora de Guadalupe" },
-    href: { en: "/resources/our-lady-of-guadalupe-worksheet", es: "/resources/our-lady-of-guadalupe-worksheet" },
+    href: { en: PRINTABLES_HREF, es: PRINTABLES_HREF },
   },
 ] as const;
 
@@ -191,7 +194,7 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
               </h1>
               <p className={styles.lede}>{t.heroLede}</p>
               <div className={styles.heroActions}>
-                <Link href="/resources" className={styles.heroPrimary}>{t.browsePrintables}</Link>
+                <Link href={PRINTABLES_HREF} className={styles.heroPrimary}>{t.browsePrintables}</Link>
                 <Link href={t.storiesHref} className={styles.heroSecondary}>{t.watchSaints}</Link>
               </div>
               <p className={styles.heroTrust}>{t.heroTrust}</p>
@@ -218,7 +221,7 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
         <section className={styles.direction} id="audience" aria-labelledby="audience-title">
           <h2 className={styles.directionKicker} id="audience-title">{t.directionKicker}</h2>
           <div className={styles.directionGrid}>
-            <Link href="/resources" className={styles.directionCard}>
+            <Link href={PRINTABLES_HREF} className={styles.directionCard}>
               <span className={styles.directionBadge} aria-hidden="true">✠</span>
               <strong>{t.dirCatechistTitle}</strong>
               <span>{t.dirCatechistText}</span>
@@ -336,7 +339,7 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
                 <p className={styles.eyebrow}>{t.libraryEyebrow}</p>
                 <h2>{t.libraryTitle}</h2>
               </div>
-              <Link href="/resources" className={styles.textLink}>{t.libraryAll}</Link>
+              <Link href={PRINTABLES_HREF} className={styles.textLink}>{t.libraryAll}</Link>
             </div>
             <ul className={styles.libraryGrid}>
               {LIBRARY.map((item) => (
@@ -377,8 +380,8 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
               </div>
               <nav className={styles.storiesLinks} aria-label={t.storiesEyebrow}>
                 {SOCIAL.map((item, index) => (
-                  <span key={item.name}>
-                    {index > 0 ? <span aria-hidden="true"> · </span> : null}
+                  <span className={styles.storiesLinkItem} key={item.name}>
+                    {index > 0 ? <span className={styles.storiesDot} aria-hidden="true">·</span> : null}
                     <a href={item.href} target="_blank" rel="noreferrer">{item.name}</a>
                   </span>
                 ))}
