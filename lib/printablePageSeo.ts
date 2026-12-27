@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getCategoryEditorial } from "./categoryEditorial";
 import {
   absoluteUrl,
   categoryLabel,
@@ -53,15 +54,9 @@ export function buildPrintablesHubMetadata(lang: ResourceLang): Metadata {
 }
 
 export function buildPrintablesCategoryMetadata(lang: ResourceLang, category: ResourceCategory): Metadata {
-  const label = categoryLabel(category, lang);
-  const title =
-    lang === "es"
-      ? `Hojas de ${label} Gratis para Imprimir | CatholicProjects.org`
-      : `Free ${label} Printable Worksheets | CatholicProjects.org`;
-  const description =
-    lang === "es"
-      ? `Hojas gratis de ${label.toLowerCase()} para catequesis y Formación en la Fe. Portada a color y actividad en blanco y negro. Inglés y español.`
-      : `Free ${label.toLowerCase()} worksheets for CCD and Faith Formation. Color Cover and B&W Activity PDFs in English and Spanish.`;
+  const editorial = getCategoryEditorial(category, lang);
+  const title = editorial.seoTitle;
+  const description = editorial.seoDescription;
   const path = printableCategoryPath(lang, category);
   const languages = printableLanguageAlternates(category);
   return {
@@ -161,7 +156,7 @@ export function buildPrintablesCategoryJsonLd(
 ) {
   const url = absoluteUrl(printableCategoryPath(lang, category));
   const label = categoryLabel(category, lang);
-  const name = lang === "es" ? `Hojas de ${label}` : `${label} Printables`;
+  const editorial = getCategoryEditorial(category, lang);
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -169,7 +164,8 @@ export function buildPrintablesCategoryJsonLd(
         "@type": "CollectionPage",
         "@id": url,
         url,
-        name,
+        name: editorial.h1,
+        description: editorial.seoDescription,
         inLanguage: lang,
         isAccessibleForFree: true,
         isPartOf: { "@id": `${SITE}/#website` },

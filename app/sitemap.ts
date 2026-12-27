@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 import { PORTAL_LIBRARY_LAUNCHED } from "../lib/portal";
 import {
   absoluteUrl,
-  categoriesWithPrintables,
   getPublishedPrintables,
   printableCategoryPath,
   printableDetailPath,
@@ -10,6 +9,7 @@ import {
   printableHubPath,
   printableLanguageAlternates,
 } from "../lib/publicPrintables";
+import { RESOURCE_CATEGORIES } from "../lib/resources";
 import { SITE, PATHS } from "./catholic-saint-stories/_lib/seo";
 import { SAINTS, SAINT_PATHS, saintPath } from "./catholic-saint-stories/_lib/saints";
 
@@ -100,7 +100,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   );
 
-  for (const category of categoriesWithPrintables(printables)) {
+  for (const category of RESOURCE_CATEGORIES) {
     const alts = printableLanguageAlternates(category);
     entries.push(
       {

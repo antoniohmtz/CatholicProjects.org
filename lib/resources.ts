@@ -43,10 +43,10 @@ export const RESOURCE_CATEGORY_LABELS: Record<ResourceCategory, { en: string; es
   prayers: { en: "Catholic Prayers", es: "Oraciones Católicas" },
   mass: { en: "The Mass", es: "La Santa Misa" },
   sacraments: { en: "The Sacraments", es: "Los Sacramentos" },
-  saints: { en: "The Saints", es: "Los Santos" },
+  saints: { en: "Lives of the Saints", es: "Vidas de los Santos" },
   "advent-christmas": { en: "Advent & Christmas", es: "Adviento y Navidad" },
   "lent-easter": { en: "Lent & Easter", es: "Cuaresma y Pascua" },
-  "liturgical-year": { en: "Liturgical Year", es: "Año Litúrgico" },
+  "liturgical-year": { en: "The Liturgical Year", es: "El Año Litúrgico" },
 };
 
 export const RESOURCE_CATEGORY_ACCENTS: Record<ResourceCategory, string> = {

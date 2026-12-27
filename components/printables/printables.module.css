@@ -522,6 +522,163 @@
   font-weight: 600;
 }
 
+.sectionTitle {
+  margin: 0 0 18px;
+  color: var(--charcoal);
+  font-family: var(--lp-serif), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.worksheetsSection {
+  margin: 0 0 40px;
+}
+
+.worksheetGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.worksheetItem {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 18px 20px;
+  align-items: start;
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.worksheetItem .sheetFrame {
+  width: 100%;
+  max-width: 220px;
+}
+
+.worksheetCopy {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding-top: 4px;
+}
+
+.worksheetCopy h3 {
+  margin: 0;
+  color: var(--charcoal);
+  font-family: var(--lp-serif), "Cormorant Garamond", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.worksheetCopy h3 a {
+  text-decoration: none;
+}
+
+.worksheetCopy h3 a:hover {
+  color: var(--crimson);
+}
+
+.worksheetCopy p {
+  margin: 0;
+  color: var(--sub);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.sectionFollow {
+  margin-top: 14px !important;
+}
+
+.buildingList,
+.howList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.buildingList li,
+.howList li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--sub);
+  line-height: 1.55;
+}
+
+.buildingList li::before,
+.howList li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.howList {
+  counter-reset: how;
+}
+
+.howList li {
+  padding-left: 28px;
+}
+
+.howList li::before {
+  content: counter(how);
+  counter-increment: how;
+  top: 0;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  color: var(--crimson);
+  font-family: var(--lp-serif), "Cormorant Garamond", Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.convertTitle {
+  margin: 0 0 16px;
+  color: var(--charcoal);
+  font-family: var(--lp-serif), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.exploreList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exploreList a {
+  color: var(--crimson);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.exploreList a:hover {
+  border-bottom-color: rgba(110, 25, 38, 0.35);
+}
+
+.page .convertCard {
+  margin: 0 0 36px;
+}
+
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;
@@ -537,8 +694,18 @@
     margin: 0 auto;
   }
 
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .grid,
+  .worksheetGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .worksheetItem {
+    grid-template-columns: 1fr;
+  }
+
+  .worksheetItem .sheetFrame {
+    max-width: 280px;
+    margin: 0 auto;
   }
 }
 
@@ -553,7 +720,8 @@
   }
 
   .relatedGrid,
-  .grid {
+  .grid,
+  .exploreList {
     grid-template-columns: 1fr;
   }
 }

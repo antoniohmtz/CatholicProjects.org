@@ -1,8 +1,9 @@
 import styles from "./categoryBanner.module.css";
 
-export type CategoryKind = "mass" | "sacraments" | "saints" | "advent" | "lent" | "year";
+export type CategoryKind = "prayers" | "mass" | "sacraments" | "saints" | "advent" | "lent" | "year";
 
 const MEDALLIONS: Record<CategoryKind, string> = {
+  prayers: "/images/categories/prayers.svg",
   mass: "/images/categories/mass.webp",
   sacraments: "/images/categories/sacraments.webp",
   saints: "/images/categories/saints.webp",

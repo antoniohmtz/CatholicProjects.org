@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { printableCategoryPath, printableHubPath } from "../lib/publicPrintables";
 import { useSiteLang, type Lang } from "../lib/useSiteLang";
 import styles from "./siteFooter.module.css";
 
@@ -21,10 +22,11 @@ const COPY = {
       "Fresh, free pages across subjects for catechists and parish leaders, and saint stories that point young people back to the parish.",
     printables: "Printables",
     allPrintables: "All printables",
+    prayers: "Catholic Prayers",
     mass: "The Mass",
     sacraments: "The Sacraments",
-    saints: "The Saints",
-    year: "Liturgical Year",
+    saints: "Lives of the Saints",
+    year: "The Liturgical Year",
     stories: "Saint Stories",
     storiesHome: "Catholic Saint Stories",
     santos: "Historias de santos",
@@ -41,10 +43,11 @@ const COPY = {
       "Páginas frescas y gratuitas de muchos temas para catequistas y líderes parroquiales, e historias de los santos que acercan a los jóvenes de vuelta a la parroquia.",
     printables: "Hojas para imprimir",
     allPrintables: "Todas las hojas",
+    prayers: "Oraciones Católicas",
     mass: "La Santa Misa",
     sacraments: "Los Sacramentos",
-    saints: "Los Santos",
-    year: "Año Litúrgico",
+    saints: "Vidas de los Santos",
+    year: "El Año Litúrgico",
     stories: "Historias de los santos",
     storiesHome: "Catholic Saint Stories",
     santos: "Historias de santos",
@@ -83,11 +86,12 @@ export default function SiteFooter() {
 
         <nav className={styles.column} aria-label={t.printables}>
           <p className={styles.label}>{t.printables}</p>
-          <Link href="/resources">{t.allPrintables}</Link>
-          <Link href="/resources?category=the-mass">{t.mass}</Link>
-          <Link href="/resources?category=sacraments">{t.sacraments}</Link>
-          <Link href="/resources?category=saints">{t.saints}</Link>
-          <Link href="/resources?category=liturgical-year">{t.year}</Link>
+          <Link href={printableHubPath(lang)}>{t.allPrintables}</Link>
+          <Link href={printableCategoryPath(lang, "prayers")}>{t.prayers}</Link>
+          <Link href={printableCategoryPath(lang, "mass")}>{t.mass}</Link>
+          <Link href={printableCategoryPath(lang, "sacraments")}>{t.sacraments}</Link>
+          <Link href={printableCategoryPath(lang, "saints")}>{t.saints}</Link>
+          <Link href={printableCategoryPath(lang, "liturgical-year")}>{t.year}</Link>
         </nav>
 
         <nav className={styles.column} aria-label={t.stories}>
