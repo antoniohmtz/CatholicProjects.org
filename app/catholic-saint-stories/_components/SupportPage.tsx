@@ -37,16 +37,19 @@ const VIDEOS = [
     id: "f3Asd9aBMhE",
     titleEn: "St. John Berchmans",
     titleEs: "San Juan Berchmans",
+    cover: "/images/saint-stories/john-berchmans.webp",
   },
   {
     id: "pohNCoMmal0",
     titleEn: "St. Stanislaus Kostka",
     titleEs: "San Estanislao Kostka",
+    cover: "/images/saint-stories/stanislaus-kostka.webp",
   },
   {
     id: "5IcgeeDwpSs",
     titleEn: "Saints Perpetua & Felicity",
     titleEs: "Santas Perpetua y Felicidad",
+    cover: "/images/saint-stories/perpetua-felicity.webp",
   },
 ] as const;
 
@@ -214,8 +217,10 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
                           aria-label={`${t.play}: ${title}`}
                         >
                           <img
-                            src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                            src={video.cover}
                             alt=""
+                            width={1080}
+                            height={1920}
                             loading="lazy"
                             decoding="async"
                           />
