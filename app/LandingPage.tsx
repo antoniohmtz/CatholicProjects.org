@@ -20,6 +20,7 @@ import { PORTAL_LIBRARY_LAUNCHED } from "../lib/portal";
 import type { LandingPrintable } from "../lib/landingPrintables";
 import { printableCategoryPath, printableDetailPath, printableHubPath } from "../lib/publicPrintables";
 import type { ResourceCategory } from "../lib/resources";
+import ProtectedWorksheetPreview from "../components/printables/ProtectedWorksheetPreview";
 
 const PRINTABLES_HREF = PORTAL_LIBRARY_LAUNCHED ? "/portal" : "/portal/login?tab=create";
 const CREATE_ACCOUNT_HREF = "/portal/login?tab=create";
@@ -174,14 +175,15 @@ function PrintableSheet({
         onMouseLeave={() => setHovering(false)}
       >
         {restSrc ? (
-          <>
+          <ProtectedWorksheetPreview lang={lang}>
             {colorSrc ? (
               <Image
                 src={colorSrc}
                 alt={showBw ? "" : colorAlt}
                 fill
                 sizes={size === "hero" ? "(max-width: 980px) 80vw, 340px" : "(max-width: 767px) 90vw, 420px"}
-                className={`${styles.sheetLayer} ${showBw ? styles.sheetLayerHidden : styles.sheetLayerVisible}`}
+                draggable={false}
+                className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerHidden : styles.sheetLayerVisible}`}
                 priority={priority}
               />
             ) : null}
@@ -191,11 +193,12 @@ function PrintableSheet({
                 alt={showBw ? bwAlt : ""}
                 fill
                 sizes={size === "hero" ? "(max-width: 980px) 80vw, 340px" : "(max-width: 767px) 90vw, 420px"}
-                className={`${styles.sheetLayer} ${showBw ? styles.sheetLayerVisible : styles.sheetLayerHidden}`}
+                draggable={false}
+                className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerVisible : styles.sheetLayerHidden}`}
                 priority={priority}
               />
             ) : null}
-          </>
+          </ProtectedWorksheetPreview>
         ) : (
           <span className={styles.previewFallback}>{title}</span>
         )}
