@@ -23,6 +23,7 @@ import {
 } from "../../lib/resourcesCatalog";
 import { useSiteLang } from "../../lib/useSiteLang";
 import styles from "./resources.module.css";
+import categoryStyles from "../../components/categoryCards.module.css";
 
 const CATEGORIES = [
   {
@@ -111,8 +112,8 @@ const COPY = {
     emptyCta: "Ask for a sheet for your parish",
     saintsNote: "Saint stories already published",
     categoriesTitle: "Browse by Category",
-    categoryPill: "Free PDF · EN/ES",
-    categoryCta: "Browse →",
+    categoryPill: "Free · EN / ES",
+    categoryCta: "Open category →",
     footer: "Free Catholic resources for every parish and home.",
     footerNote:
       "CatholicProjects is an independent Catholic project and does not claim parish, diocesan, or ecclesial endorsement unless specifically stated.",
@@ -148,8 +149,8 @@ const COPY = {
     emptyCta: "Pedir una hoja para tu parroquia",
     saintsNote: "Historias de santos ya publicadas",
     categoriesTitle: "Buscar por categoría",
-    categoryPill: "PDF gratis · Inglés y Español",
-    categoryCta: "Ver →",
+    categoryPill: "Gratis · EN / ES",
+    categoryCta: "Ver categoría →",
     footer: "Recursos católicos gratuitos para cada parroquia y hogar.",
     footerNote:
       "CatholicProjects es un proyecto católico independiente y no afirma el respaldo de una parroquia, diócesis u otra autoridad eclesial, salvo que se indique expresamente.",
@@ -326,14 +327,15 @@ export default function ResourcesHub({ spotlight }: { spotlight: CatechistSpotli
       </header>
 
       <main>
-        <section className={styles.section} aria-labelledby="categories-title">
+        <section className={`${styles.section} ${styles.categorySection}`} aria-labelledby="categories-title">
           <h2 id="categories-title">{t.categoriesTitle}</h2>
-          <ul className={styles.categoryGrid}>
+          <ul className={categoryStyles.grid}>
             {CATEGORIES.map((item) => (
               <li key={item.kind}>
                 <Link
                   href={item.href}
-                  className={styles.categoryCard}
+                  className={categoryStyles.card}
+                  data-category={item.kind}
                   onClick={(event) => {
                     event.preventDefault();
                     const category = new URL(item.href, window.location.origin).searchParams.get("category");
@@ -346,12 +348,12 @@ export default function ResourcesHub({ spotlight }: { spotlight: CatechistSpotli
                   }}
                 >
                   <CategoryBanner kind={item.kind} lang={lang} />
-                  <span className={styles.categoryBody}>
-                    <h3>{item.title[lang]}</h3>
-                    <p>{item.text[lang]}</p>
-                    <span className={styles.categoryFooter}>
-                      <span className={styles.categoryPill}>{t.categoryPill}</span>
-                      <em>{t.categoryCta}</em>
+                  <span className={categoryStyles.body}>
+                    <h3 className={categoryStyles.title}>{item.title[lang]}</h3>
+                    <p className={categoryStyles.description}>{item.text[lang]}</p>
+                    <span className={categoryStyles.footer}>
+                      <span className={categoryStyles.meta}>{t.categoryPill}</span>
+                      <em className={categoryStyles.cta}>{t.categoryCta}</em>
                     </span>
                   </span>
                 </Link>

@@ -136,57 +136,19 @@
   font-size: clamp(1.8rem, 3vw, 2.3rem);
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
 .card {
-  position: relative;
-  min-height: 280px;
-  padding: 0 0 20px;
-  color: #fffdf8;
-  overflow: hidden;
   pointer-events: none;
   user-select: none;
 }
 
-.card h3 {
-  margin: 16px 20px 10px;
-  font-family: var(--pp-serif), "Cormorant Garamond", Georgia, serif;
-  font-size: 1.7rem;
-  font-weight: 600;
-  line-height: 1.1;
-}
-
-.card p {
-  margin: 0 20px;
-  max-width: 28ch;
-  color: rgba(255, 253, 248, 0.88);
-  line-height: 1.55;
-}
-
 .badge {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  padding: 5px 9px;
-  border: 1px solid rgba(255, 253, 248, 0.45);
-  background: rgba(26, 20, 16, 0.18);
-  color: #fffdf8;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #eee8df;
+  color: #75695c;
+  font-size: 12px;
+  font-weight: 400;
 }
-
-.mass { background: #5e1721; }
-.sacraments { background: #6f511a; }
-.saints { background: #4d192b; }
-.advent { background: #1c3a2b; }
-.lent { background: #3d2054; }
-.year { background: #1b2b3c; }
 
 .actionGrid {
   display: grid;
@@ -410,7 +372,6 @@
 }
 
 @media (max-width: 900px) {
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .actionGrid { grid-template-columns: 1fr; }
 }
 
@@ -419,7 +380,7 @@
   .libraryMain { padding: 28px 18px 20px; }
   .libraryMain { padding-top: 16px; }
   .launch, .formCard { padding: 24px 18px; }
-  .grid, .actionGrid, .formRow { grid-template-columns: 1fr; }
+  .actionGrid, .formRow { grid-template-columns: 1fr; }
   .footer { padding-left: 18px; padding-right: 18px; }
   .adminBar { flex-direction: column; align-items: flex-start; }
 }

@@ -15,6 +15,7 @@ import {
 import { usePortalUser } from "../../lib/usePortalUser";
 import { useSiteLang } from "../../lib/useSiteLang";
 import styles from "./portal.module.css";
+import categoryStyles from "../../components/categoryCards.module.css";
 
 const COPY = {
   en: {
@@ -101,8 +102,6 @@ const COPY = {
   },
 } as const;
 
-const TONES = ["mass", "sacraments", "saints", "advent", "lent", "year"] as const;
-
 export default function PortalWelcome() {
   const lang = useSiteLang();
   const t = COPY[lang];
@@ -156,17 +155,20 @@ export default function PortalWelcome() {
             <h2 id="wave-title">{t.categoriesTitle}</h2>
             <p>{t.categoriesLead}</p>
           </div>
-          <div className={styles.grid}>
-            {t.categories.map((category, index) => (
+          <div className={categoryStyles.grid}>
+            {t.categories.map((category) => (
               <article
                 key={category.id}
-                className={`${styles.card} ${styles[TONES[index]]}`}
+                className={`${styles.card} ${categoryStyles.card}`}
+                data-category={category.id}
                 aria-disabled="true"
               >
-                <span className={styles.badge}>{t.coming}</span>
                 <CategoryBanner kind={category.id} lang={lang} compact />
-                <h3>{category.title}</h3>
-                <p>{category.text}</p>
+                <div className={categoryStyles.body}>
+                  <h3 className={categoryStyles.title}>{category.title}</h3>
+                  <p className={categoryStyles.description}>{category.text}</p>
+                  <span className={styles.badge}>{t.coming}</span>
+                </div>
               </article>
             ))}
           </div>

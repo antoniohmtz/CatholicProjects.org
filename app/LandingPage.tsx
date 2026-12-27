@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import SiteNav from "../components/SiteNav";
 import SiteFooter from "../components/SiteFooter";
 import ParishPrepCard from "../components/ParishPrepCard";
-import CategoryBanner from "../components/CategoryBanner";
+import CategoryCollection from "../components/CategoryCollection";
 import styles from "./landing.module.css";
 import {
   LANDING_COPY,
@@ -18,8 +18,7 @@ import { formatLongDate, type WeekInTheChurch } from "../lib/liturgicalCalendar"
 import { SAINTS, saintPath } from "./catholic-saint-stories/_lib/saints";
 import { PORTAL_LIBRARY_LAUNCHED } from "../lib/portal";
 import type { LandingPrintable } from "../lib/landingPrintables";
-import { printableCategoryPath, printableDetailPath, printableHubPath } from "../lib/publicPrintables";
-import type { ResourceCategory } from "../lib/resources";
+import { printableDetailPath, printableHubPath } from "../lib/publicPrintables";
 import ProtectedWorksheetPreview from "../components/printables/ProtectedWorksheetPreview";
 
 const PRINTABLES_HREF = PORTAL_LIBRARY_LAUNCHED ? "/portal" : "/portal/login?tab=create";
@@ -31,10 +30,6 @@ function discoverHref(item: LandingPrintable, lang: Lang) {
 
 function printablesDirectoryHref(lang: Lang) {
   return printableHubPath(lang);
-}
-
-function categoryHref(category: ResourceCategory, lang: Lang) {
-  return printableCategoryPath(lang, category);
 }
 
 const CRUCIFIX = "/brand/catholicprojects-crucifix.png";
@@ -51,51 +46,6 @@ const FEATURED_SAINTS = [
   "carlo-acutis",
   "joseph",
   "therese-of-lisieux",
-] as const;
-
-const CATEGORIES = [
-  {
-    kind: "prayers" as const,
-    category: "prayers" as const,
-    title: "catPrayersTitle",
-    text: "catPrayersText",
-  },
-  {
-    kind: "mass" as const,
-    category: "mass" as const,
-    title: "catMassTitle",
-    text: "catMassText",
-  },
-  {
-    kind: "sacraments" as const,
-    category: "sacraments" as const,
-    title: "catSacramentTitle",
-    text: "catSacramentText",
-  },
-  {
-    kind: "saints" as const,
-    category: "saints" as const,
-    title: "catSaintsTitle",
-    text: "catSaintsText",
-  },
-  {
-    kind: "advent" as const,
-    category: "advent-christmas" as const,
-    title: "catAdventTitle",
-    text: "catAdventText",
-  },
-  {
-    kind: "lent" as const,
-    category: "lent-easter" as const,
-    title: "catLentTitle",
-    text: "catLentText",
-  },
-  {
-    kind: "year" as const,
-    category: "liturgical-year" as const,
-    title: "catYearTitle",
-    text: "catYearText",
-  },
 ] as const;
 
 function printableTitle(item: LandingPrintable, lang: Lang) {
@@ -432,29 +382,12 @@ export default function LandingPage({
 
         <section className={styles.categories} id="categories">
           <div className={styles.categoriesInner}>
-            <div className={styles.sectionHead}>
+            <div className={`${styles.sectionHead} ${styles.categoriesHead}`}>
               <div>
-                <p className={styles.eyebrow}>{t.categoriesEyebrow}</p>
                 <h2>{t.categoriesTitle}</h2>
               </div>
             </div>
-            <ul className={styles.categoryGrid}>
-              {CATEGORIES.map((item) => (
-                <li key={item.kind}>
-                  <Link href={categoryHref(item.category, lang)} className={styles.categoryCard}>
-                    <CategoryBanner kind={item.kind} lang={lang} />
-                    <span className={styles.categoryBody}>
-                      <h3>{t[item.title]}</h3>
-                      <span>{t[item.text]}</span>
-                      <span className={styles.categoryFooter}>
-                        <span className={styles.categoryPill}>{t.categoryPill}</span>
-                        <em>{t.categoryCta}</em>
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <CategoryCollection lang={lang} />
           </div>
         </section>
 

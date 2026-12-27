@@ -24,6 +24,8 @@ import {
   type ResourceLang,
   type ResourceRecord,
 } from "../../lib/resources";
+import CategoryBanner, { CATEGORY_KINDS } from "../CategoryBanner";
+import CategoryCollection from "../CategoryCollection";
 import PrintablePreviewToggle from "./PrintablePreviewToggle";
 import ProtectedWorksheetPreview from "./ProtectedWorksheetPreview";
 import { PrintableBreadcrumbs, PrintableLangSwitch } from "./PrintableChrome";
@@ -80,19 +82,9 @@ export function PrintablesHubView({ lang, printables, populatedCategories }: Hub
           <p>{t.lede}</p>
         </header>
 
-        <ul className={styles.categoryNav}>
-          {RESOURCE_CATEGORIES.map((category) => {
-            const populated = populatedCategories.includes(category);
-            return (
-              <li key={category}>
-                <Link href={printableCategoryPath(lang, category)}>
-                  {categoryLabel(category, lang)}
-                  {!populated ? " · …" : ""}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <nav className={styles.hubCategories} aria-label={lang === "es" ? "Categorías" : "Categories"}>
+          <CategoryCollection lang={lang} headingLevel={2} />
+        </nav>
 
         {featured.length ? (
           <ul className={styles.grid}>
@@ -173,9 +165,12 @@ export function PrintablesCategoryView({ lang, category, printables, populatedCa
           />
         </div>
 
-        <header className={styles.hubHead}>
-          <h1>{editorial.h1}</h1>
-          <p>{editorial.lede}</p>
+        <header className={`${styles.hubHead} ${styles.categoryHead}`} data-category={CATEGORY_KINDS[category]}>
+          <CategoryBanner kind={CATEGORY_KINDS[category]} lang={lang} variant="featured" />
+          <div className={styles.categoryHeadCopy}>
+            <h1>{editorial.h1}</h1>
+            <p>{editorial.lede}</p>
+          </div>
         </header>
 
         <ul className={styles.categoryNav}>
@@ -186,6 +181,7 @@ export function PrintablesCategoryView({ lang, category, printables, populatedCa
                 className={item === category ? styles.categoryNavCurrent : undefined}
                 aria-current={item === category ? "page" : undefined}
               >
+                <CategoryBanner kind={CATEGORY_KINDS[item]} lang={lang} variant="small" />
                 {categoryLabel(item, lang)}
                 {!populatedCategories.includes(item) ? " · …" : ""}
               </Link>
@@ -286,7 +282,10 @@ export function PrintablesCategoryView({ lang, category, printables, populatedCa
           <ul className={styles.exploreList}>
             {explore.map((item) => (
               <li key={item.category}>
-                <Link href={item.href}>{categoryLabel(item.category, lang)}</Link>
+                <Link href={item.href} className={styles.exploreCategory}>
+                  <CategoryBanner kind={CATEGORY_KINDS[item.category]} lang={lang} variant="small" />
+                  {categoryLabel(item.category, lang)}
+                </Link>
               </li>
             ))}
             <li>

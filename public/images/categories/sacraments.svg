@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-hidden="true">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#8C6D2B"/>
+      <stop offset="100%" stop-color="#533D12"/>
+    </radialGradient>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="160">
+      <rect width="160" height="160" fill="#fff"/>
+      <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round"><path d="M74.96 97.74L45.6 69.4" stroke-width="2.6"/><path d="M76.62 96.04L56.93 52.88" stroke-width="2.6"/><path d="M78.81 95.12L71.89 43.91" stroke-width="2.6"/><path d="M81.19 95.12L88.11 43.91" stroke-width="2.6"/><path d="M83.38 96.04L103.07 52.88" stroke-width="2.6"/><path d="M85.04 97.74L114.4 69.4" stroke-width="2.6"/><path d="M72 104.5Q80 106 88 104.5" stroke-width="2"/></g>
+    </mask>
+  </defs>
+  <circle cx="256" cy="256" r="236" fill="url(#g)" stroke="#C5A059" stroke-width="10"/>
+  <circle cx="256" cy="256" r="208" fill="none" stroke="rgba(197,160,89,0.35)" stroke-width="2"/>
+  <g transform="scale(3.2)">
+    <path fill="#F4EFE6" stroke="#F4EFE6" stroke-width="1.5" stroke-linejoin="round" mask="url(#cut)" d="M73.5 104C65 101 48 96 35.68 89.89A13.96 13.96 0 0 1 42.2 66.28A12.55 12.55 0 0 1 54.65 48.12A10.92 10.92 0 0 1 71.08 38.27A10.16 10.16 0 0 1 88.92 38.27A10.92 10.92 0 0 1 105.35 48.12A12.55 12.55 0 0 1 117.8 66.28A13.96 13.96 0 0 1 124.32 89.89C112 96 95 101 86.5 104L90 110Q80 112 70 110Z"/>
+    <g fill="#F4EFE6"><path d="M65 117C63.67 119.47 62.15 121.28 62.15 122.98A2.85 2.85 0 0 0 67.85 122.98C67.85 121.28 66.33 119.47 65 117Z"/><path d="M80 120.5C78.46 123.36 76.7 125.45 76.7 127.43A3.3 3.3 0 0 0 83.3 127.43C83.3 125.45 81.54 123.36 80 120.5Z"/><path d="M95 117C93.67 119.47 92.15 121.28 92.15 122.98A2.85 2.85 0 0 0 97.85 122.98C97.85 121.28 96.33 119.47 95 117Z"/></g>
+  </g>
+</svg>

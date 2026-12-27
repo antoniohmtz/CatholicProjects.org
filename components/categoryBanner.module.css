@@ -2,25 +2,40 @@
   position: relative;
   display: grid;
   place-items: center;
+  flex: none;
   width: 100%;
-  height: 220px;
+  height: 176px;
   overflow: hidden;
+  background: var(--liturgical, #5A1C28);
 }
 
-.prayers { background: #5b2333; }
-.mass { background: #5e1721; }
-.sacraments { background: #6f511a; }
-.saints { background: #4d192b; }
-.advent { background: #1c3a2b; }
-.lent { background: #3d2054; }
-.year { background: #1b2b3c; }
+.prayers { --liturgical: #5A1C28; background: #5A1C28; }
+.mass { --liturgical: #6E1926; background: #6E1926; }
+.sacraments { --liturgical: #73571A; background: #73571A; }
+.saints { --liturgical: #1F3452; background: #1F3452; }
+.advent { --liturgical: #1C402D; background: #1C402D; }
+.lent { --liturgical: #3F2259; background: #3F2259; }
+.year { --liturgical: #223542; background: #223542; }
 
 .medallion {
   display: block;
-  width: min(188px, 78%);
-  height: min(188px, 78%);
+  width: min(152px, 78%);
+  height: min(152px, 78%);
   object-fit: contain;
   object-position: center;
+}
+
+.featured {
+  width: auto;
+  min-width: 240px;
+  height: 100%;
+  min-height: 204px;
+  padding: 22px 36px;
+}
+
+.featured .medallion {
+  width: 160px;
+  height: 160px;
 }
 
 .compact {
@@ -32,13 +47,63 @@
   height: min(132px, 78%);
 }
 
-@media (max-width: 639px) {
-  .banner:not(.compact) {
-    height: 200px;
+.small {
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  background: transparent !important;
+}
+
+.small .medallion {
+  width: 36px;
+  height: 36px;
+}
+
+@media (max-width: 980px) {
+  .featured {
+    width: 100%;
+    min-width: 0;
+    min-height: 180px;
+    height: 180px;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 620px) {
+  .banner:not(.small) {
+    width: 100%;
+    height: 188px;
   }
 
-  .banner:not(.compact) .medallion {
-    width: min(168px, 76%);
-    height: min(168px, 76%);
+  .banner:not(.small) .medallion {
+    width: min(152px, 76%);
+    height: min(152px, 76%);
+  }
+
+  .featured {
+    height: 188px;
+    min-height: 188px;
+    padding: 18px;
+  }
+
+  .featured .medallion {
+    width: min(152px, 76%);
+    height: min(152px, 76%);
+  }
+
+  .compact {
+    height: 156px;
+  }
+
+  .small {
+    width: auto;
+    height: auto;
+    padding: 0;
+  }
+
+  .small .medallion {
+    width: 32px;
+    height: 32px;
   }
 }
