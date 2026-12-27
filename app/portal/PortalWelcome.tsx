@@ -4,6 +4,7 @@ import Link from "next/link";
 import CategoryBanner from "../../components/CategoryBanner";
 import MemberLibrary from "../../components/MemberLibrary";
 import PortalNav from "../../components/PortalNav";
+import { BUNDLED_PRINTABLES } from "../../lib/bundledPrintables";
 import {
   PORTAL_ADMIN,
   PORTAL_FEEDBACK,
@@ -115,7 +116,7 @@ export default function PortalWelcome() {
       <div className={styles.page}>
         <PortalNav />
         <main className={styles.libraryMain}>
-          <MemberLibrary />
+          <MemberLibrary bundledResources={BUNDLED_PRINTABLES} />
         </main>
         <footer className={styles.footer}>{t.footer}</footer>
       </div>

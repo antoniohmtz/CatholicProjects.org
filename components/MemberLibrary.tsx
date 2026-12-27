@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { BUNDLED_PRINTABLES, mergePublishedWithBundled } from "../lib/bundledPrintables";
 import {
   RESOURCE_CATEGORIES,
   RESOURCE_CATEGORY_LABELS,
@@ -51,13 +52,15 @@ function chooseLang(next: Lang) {
 export default function MemberLibrary({
   includeDrafts = false,
   preview = false,
+  bundledResources = BUNDLED_PRINTABLES,
 }: {
   includeDrafts?: boolean;
   preview?: boolean;
+  bundledResources?: ResourceRecord[];
 }) {
   const lang = useSiteLang();
   const t = COPY[lang];
-  const [resources, setResources] = useState<ResourceRecord[]>([]);
+  const [resources, setResources] = useState<ResourceRecord[]>(() => mergePublishedWithBundled(bundledResources));
   const [category, setCategory] = useState<ResourceCategory | "all">("prayers");
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(true);
@@ -71,7 +74,8 @@ export default function MemberLibrary({
       const supabase = getSupabaseBrowser();
       if (!supabase) {
         if (active) {
-          setUnavailable(true);
+          setResources(mergePublishedWithBundled(bundledResources));
+          setUnavailable(false);
           setLoading(false);
         }
         return;
@@ -84,16 +88,18 @@ export default function MemberLibrary({
       const { data, error } = await request;
       if (!active) return;
       if (error) {
-        setUnavailable(true);
+        setResources(mergePublishedWithBundled(bundledResources));
+        setUnavailable(false);
         setLoading(false);
         return;
       }
 
-      setResources(
-        (data || [])
-          .map((row) => asResourceRecord(row as Record<string, unknown>))
-          .filter((row): row is ResourceRecord => Boolean(row)),
-      );
+      const published = (data || [])
+        .map((row) => asResourceRecord(row as Record<string, unknown>))
+        .filter((row): row is ResourceRecord => Boolean(row));
+
+      setResources(mergePublishedWithBundled(published));
+      setUnavailable(false);
       setLoading(false);
     }
 
@@ -101,7 +107,7 @@ export default function MemberLibrary({
     return () => {
       active = false;
     };
-  }, [includeDrafts]);
+  }, [bundledResources, includeDrafts]);
 
   const counts = useMemo(() => {
     const next = Object.fromEntries(RESOURCE_CATEGORIES.map((id) => [id, 0])) as Record<ResourceCategory, number>;
