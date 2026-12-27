@@ -16,6 +16,7 @@ import {
 } from "./landingCopy";
 import { formatLongDate, type WeekInTheChurch } from "../lib/liturgicalCalendar";
 import { SAINTS, saintPath } from "./catholic-saint-stories/_lib/saints";
+import ReachStrip from "./catholic-saint-stories/_components/ReachStrip";
 import type { LandingPrintable } from "../lib/landingPrintables";
 import { printableCategoryPath, printableDetailPath, printableHubPath } from "../lib/publicPrintables";
 import type { ResourceCategory } from "../lib/resources";
@@ -542,6 +543,7 @@ export default function LandingPage({
               <p className={styles.eyebrow}>{t.storiesEyebrow}</p>
               <h2 id="saint-stories-title">{t.storiesTitle}</h2>
               <p>{t.storiesBody}</p>
+              <ReachStrip lang={lang} compact />
               <div className={styles.storiesActions}>
                 <Link href={t.storiesHref} className={styles.storiesPrimary}>{t.storiesCta}</Link>
                 <Link href={t.supportHref} className={styles.storiesSecondary}>{t.storiesSupport}</Link>

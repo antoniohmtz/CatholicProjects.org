@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { PATHS } from "../_lib/seo";
 import SiteNav from "../../../components/SiteNav";
 import SiteFooter from "../../../components/SiteFooter";
+import ReachStrip, { LangBadge } from "./ReachStrip";
 
 /* =============================================================
    Catholic Saint Stories — Support / Apoyo
@@ -38,18 +39,21 @@ const VIDEOS = [
     titleEn: "St. John Berchmans",
     titleEs: "San Juan Berchmans",
     cover: "/images/saint-stories/john-berchmans.webp",
+    lang: "en",
   },
   {
     id: "pohNCoMmal0",
     titleEn: "St. Stanislaus Kostka",
     titleEs: "San Estanislao Kostka",
     cover: "/images/saint-stories/stanislaus-kostka.webp",
+    lang: "es",
   },
   {
     id: "5IcgeeDwpSs",
     titleEn: "Saints Perpetua & Felicity",
     titleEs: "Santas Perpetua y Felicidad",
     cover: "/images/saint-stories/perpetua-felicity.webp",
+    lang: "en",
   },
 ] as const;
 
@@ -162,6 +166,7 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
           <h1 className="sp-h1">{t.h1}</h1>
           <p className="sp-lead">{t.p1}</p>
           <p className="sp-lead">{t.p2}</p>
+          <ReachStrip lang={initialLang} />
 
           <section className="sp-give" aria-labelledby="sp-give-label">
             <p id="sp-give-label" className="sp-giveLabel">
@@ -224,6 +229,7 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
                             loading="lazy"
                             decoding="async"
                           />
+                          <LangBadge videoLang={video.lang} />
                           <PlayIcon />
                         </button>
                       )}
