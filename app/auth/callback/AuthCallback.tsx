@@ -2,10 +2,17 @@
 
 import Image from "next/image";
 import { FormEvent, useEffect, useState } from "react";
-import { PORTAL_HOME, takePortalNext } from "../../../lib/portal";
+import { PORTAL_HOME, safeNextPath, takePortalNext } from "../../../lib/portal";
 import { writePortalAccessCookie } from "../../../lib/portalAuth";
 import { getSupabaseBrowser } from "../../../lib/supabaseBrowser";
 import { useSiteLang } from "../../../lib/useSiteLang";
+
+function readCallbackNext() {
+  const params = new URLSearchParams(window.location.search);
+  const raw = params.get("next");
+  if (raw) return safeNextPath(raw, PORTAL_HOME);
+  return takePortalNext(PORTAL_HOME);
+}
 
 const CROSS = "/brand/catholicprojects-crucifix.png";
 const GRACE_MS = 3000;
@@ -66,7 +73,7 @@ export default function AuthCallback() {
     let cancelled = false;
     let redirected = false;
     let recovered = isRecoveryUrl();
-    const next = takePortalNext(PORTAL_HOME);
+    const next = readCallbackNext();
     setNextPath(next);
 
     const supabase = getSupabaseBrowser();
@@ -85,7 +92,7 @@ export default function AuthCallback() {
       }
       redirected = true;
       writePortalAccessCookie(session.access_token ?? null);
-      window.location.replace(PORTAL_HOME);
+      window.location.replace(next);
     };
 
     const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
@@ -173,7 +180,7 @@ export default function AuthCallback() {
     setMessage(t.saved);
     const session = (await supabase.auth.getSession()).data.session;
     writePortalAccessCookie(session?.access_token ?? null);
-    window.location.replace(PORTAL_HOME);
+    window.location.replace(nextPath);
   }
 
   return (

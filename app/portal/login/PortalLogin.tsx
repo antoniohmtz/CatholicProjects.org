@@ -5,6 +5,7 @@ import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import {
   PORTAL_HOME,
+  portalCallbackUrl,
   rememberPortalNext,
   safeNextPath,
 } from "../../../lib/portal";
@@ -146,8 +147,8 @@ export default function PortalLogin() {
 
   const redirectTo = useMemo(() => {
     if (typeof window === "undefined") return "";
-    return `${window.location.origin}/auth/callback?next=%2Fportal`;
-  }, []);
+    return portalCallbackUrl(nextPath);
+  }, [nextPath]);
 
   const formTitle = resetMode ? t.resetTitle : tab === "create" ? t.createTitle : t.signInTitle;
 
@@ -164,7 +165,7 @@ export default function PortalLogin() {
     rememberPortalNext(next);
     const { error: oauthError } = await supabase.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: `${window.location.origin}/auth/callback?next=%2Fportal` },
+      options: { redirectTo: portalCallbackUrl(next) },
     });
     if (oauthError) {
       setBusy(false);
@@ -195,7 +196,7 @@ export default function PortalLogin() {
       if (resetMode) {
         rememberPortalNext(nextPath);
         const { error: resetError } = await supabase.auth.resetPasswordForEmail(address, {
-          redirectTo: `${window.location.origin}/auth/callback?next=%2Fportal`,
+          redirectTo: portalCallbackUrl(nextPath),
         });
         if (resetError) {
           setError(resetError.message || t.generic);
@@ -230,7 +231,7 @@ export default function PortalLogin() {
         email: address,
         password,
         options: {
-          emailRedirectTo: redirectTo || `${window.location.origin}/auth/callback?next=%2Fportal`,
+          emailRedirectTo: redirectTo || portalCallbackUrl(nextPath),
         },
       });
 

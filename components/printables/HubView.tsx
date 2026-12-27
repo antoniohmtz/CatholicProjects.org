@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "../SiteFooter";
 import SiteNav from "../SiteNav";
+import WorksheetRequestCard from "../WorksheetRequestCard";
 import {
   categoryAccountHref,
   categoryExploreLinks,
@@ -134,6 +135,10 @@ export function PrintablesHubView({ lang, printables, populatedCategories }: Hub
             {t.comingBody}
           </div>
         )}
+
+        <div className={styles.requestBlock}>
+          <WorksheetRequestCard />
+        </div>
       </main>
       <SiteFooter />
     </div>

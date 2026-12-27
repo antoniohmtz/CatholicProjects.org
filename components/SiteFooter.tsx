@@ -110,7 +110,7 @@ export default function SiteFooter() {
         <nav className={styles.column} aria-label={t.supportParish}>
           <p className={styles.label}>{t.supportParish}</p>
           <Link href={t.supportHref}>{t.support}</Link>
-          <Link href="/resources#ask">{t.request}</Link>
+          <Link href={lang === "es" ? "/es/imprimibles#ask" : "/printables#ask"}>{t.request}</Link>
           <div className={styles.lang} role="group" aria-label={t.language}>
             <button
               type="button"

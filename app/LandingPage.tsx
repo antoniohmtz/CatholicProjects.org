@@ -16,14 +16,10 @@ import {
 } from "./landingCopy";
 import { formatLongDate, type WeekInTheChurch } from "../lib/liturgicalCalendar";
 import { SAINTS, saintPath } from "./catholic-saint-stories/_lib/saints";
-import { PORTAL_LIBRARY_LAUNCHED } from "../lib/portal";
 import type { LandingPrintable } from "../lib/landingPrintables";
 import { printableCategoryPath, printableDetailPath, printableHubPath } from "../lib/publicPrintables";
 import type { ResourceCategory } from "../lib/resources";
 import ProtectedWorksheetPreview from "../components/printables/ProtectedWorksheetPreview";
-
-const PRINTABLES_HREF = PORTAL_LIBRARY_LAUNCHED ? "/portal" : "/portal/login?tab=create";
-const CREATE_ACCOUNT_HREF = "/portal/login?tab=create";
 
 function discoverHref(item: LandingPrintable, lang: Lang) {
   return printableDetailPath(lang, item.category, item.slug);
@@ -31,6 +27,10 @@ function discoverHref(item: LandingPrintable, lang: Lang) {
 
 function printablesDirectoryHref(lang: Lang) {
   return printableHubPath(lang);
+}
+
+function createAccountHref(lang: Lang) {
+  return `/portal/login?tab=create&next=${encodeURIComponent(printableHubPath(lang))}`;
 }
 
 function categoryHref(category: ResourceCategory, lang: Lang) {
@@ -321,8 +321,8 @@ export default function LandingPage({
               </h1>
               <p className={styles.lede}>{t.heroLede}</p>
               <div className={styles.heroActions}>
-                <Link href={PRINTABLES_HREF} className={styles.heroPrimary}>{t.browsePrintables}</Link>
-                <Link href={CREATE_ACCOUNT_HREF} className={styles.heroSecondary}>{t.createAccount}</Link>
+                <Link href={printablesDirectoryHref(lang)} className={styles.heroPrimary}>{t.browsePrintables}</Link>
+                <Link href={createAccountHref(lang)} className={styles.heroSecondary}>{t.createAccount}</Link>
               </div>
               <p className={styles.heroTrust}>{t.heroTrust}</p>
             </div>
@@ -337,7 +337,7 @@ export default function LandingPage({
                 </div>
               </div>
               <p className={styles.showcaseTitle}>{featuredTitle}</p>
-              <Link href={PRINTABLES_HREF} className={styles.showcaseCta}>
+              <Link href={printablesDirectoryHref(lang)} className={styles.showcaseCta}>
                 {t.openPrint}
               </Link>
             </aside>
@@ -347,7 +347,7 @@ export default function LandingPage({
         <section className={styles.direction} id="audience" aria-labelledby="audience-title">
           <h2 className={styles.directionKicker} id="audience-title">{t.directionKicker}</h2>
           <div className={styles.directionGrid}>
-            <Link href={PRINTABLES_HREF} className={styles.directionCard}>
+            <Link href={printablesDirectoryHref(lang)} className={styles.directionCard}>
               <span className={styles.directionBadge} aria-hidden="true">✠</span>
               <strong>{t.dirCatechistTitle}</strong>
               <span>{t.dirCatechistText}</span>
@@ -490,7 +490,7 @@ export default function LandingPage({
                   {printableDescription(printables[0], lang) ? (
                     <p>{printableDescription(printables[0], lang)}</p>
                   ) : null}
-                  <Link href={PRINTABLES_HREF} className={styles.libraryFeatureCta}>
+                  <Link href={printablesDirectoryHref(lang)} className={styles.libraryFeatureCta}>
                     {t.libraryFree}
                   </Link>
                   <p className={styles.libraryMore}>{t.libraryMoreSoon}</p>
@@ -520,7 +520,7 @@ export default function LandingPage({
                           <Link href={discoverHref(item, lang)}>{printableTitle(item, lang)}</Link>
                         </h3>
                         {printableDescription(item, lang) ? <span>{printableDescription(item, lang)}</span> : null}
-                        <Link href={PRINTABLES_HREF} className={styles.libraryCardCta}>
+                        <Link href={printablesDirectoryHref(lang)} className={styles.libraryCardCta}>
                           {t.libraryFree} →
                         </Link>
                       </article>

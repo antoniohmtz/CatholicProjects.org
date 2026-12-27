@@ -1,0 +1,114 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { portalLoginHref } from "../../lib/portal";
+import { writePortalAccessCookie } from "../../lib/portalAuth";
+import {
+  downloadHref,
+  resourceHasVariant,
+  type ResourceLang,
+  type ResourceRecord,
+} from "../../lib/resources";
+import { getSupabaseBrowser } from "../../lib/supabaseBrowser";
+import styles from "./printables.module.css";
+
+const COPY = {
+  en: {
+    download: "Download Free PDF (Create Free Account)",
+    signIn: "Already have an account? Sign in to download",
+    color: "Download Color Cover PDF",
+    bw: "Download B&W Activity PDF",
+    reassure: "Free forever for catechists, parishes, and families. No credit card.",
+    checking: "Checking your account…",
+  },
+  es: {
+    download: "Descargar PDF Gratis (Crear Cuenta Gratis)",
+    signIn: "¿Ya tienes cuenta? Inicia sesión para descargar",
+    color: "Descargar portada a color (PDF)",
+    bw: "Descargar actividad B&N (PDF)",
+    reassure: "Gratis para siempre para catequistas, parroquias y familias. Sin tarjeta de crédito.",
+    checking: "Comprobando tu cuenta…",
+  },
+} as const;
+
+type Props = {
+  lang: ResourceLang;
+  resource: ResourceRecord;
+  returnPath: string;
+};
+
+export default function DiscoverDownloadCta({ lang, resource, returnPath }: Props) {
+  const t = COPY[lang];
+  const [ready, setReady] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
+
+  useEffect(() => {
+    const supabase = getSupabaseBrowser();
+    if (!supabase) {
+      setReady(true);
+      return;
+    }
+
+    let active = true;
+    supabase.auth.getSession().then(({ data }) => {
+      if (!active) return;
+      writePortalAccessCookie(data.session?.access_token ?? null);
+      setSignedIn(Boolean(data.session?.user));
+      setReady(true);
+    });
+
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+      writePortalAccessCookie(session?.access_token ?? null);
+      setSignedIn(Boolean(session?.user));
+      setReady(true);
+    });
+
+    return () => {
+      active = false;
+      data.subscription.unsubscribe();
+    };
+  }, []);
+
+  const hasColor = resourceHasVariant(resource, lang, "color");
+  const hasBw = resourceHasVariant(resource, lang, "bw");
+  const createAccountHref = `/portal/login?tab=create&next=${encodeURIComponent(returnPath)}`;
+  const signInHref = portalLoginHref(returnPath);
+
+  if (!ready) {
+    return <p className={styles.reassure}>{t.checking}</p>;
+  }
+
+  if (signedIn) {
+    return (
+      <div className={styles.downloadStack}>
+        {hasColor ? (
+          <a className={styles.ctaPrimary} href={downloadHref(resource.slug, lang, "color")}>
+            {t.color}
+          </a>
+        ) : null}
+        {hasBw ? (
+          <a
+            className={hasColor ? styles.ctaSecondaryBtn : styles.ctaPrimary}
+            href={downloadHref(resource.slug, lang, "bw")}
+          >
+            {t.bw}
+          </a>
+        ) : null}
+        <p className={styles.reassure}>{t.reassure}</p>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <Link href={createAccountHref} className={styles.ctaPrimary}>
+        {t.download}
+      </Link>
+      <Link href={signInHref} className={styles.ctaSecondary}>
+        {t.signIn}
+      </Link>
+      <p className={styles.reassure}>{t.reassure}</p>
+    </>
+  );
+}
