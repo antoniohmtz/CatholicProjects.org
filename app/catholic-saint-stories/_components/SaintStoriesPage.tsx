@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { PATHS, SOCIAL, type Lang } from "../_lib/seo";
+import { SAINT_VIDEOS as VIDEOS } from "../_lib/videos";
 import SiteNav from "../../../components/SiteNav";
 import SiteFooter from "../../../components/SiteFooter";
 import ReachStrip, { LangBadge } from "./ReachStrip";
@@ -20,85 +21,10 @@ const PRINTABLES = {
   es: "/es/imprimibles",
 } as const;
 
-const VIDEOS = [
-  {
-    id: "f3Asd9aBMhE",
-    titleEn: "St. John Berchmans",
-    titleEs: "San Juan Berchmans",
-    capEn: "Jesuit novice who lived ordinary holiness",
-    capEs: "Novicio jesuita de santidad cotidiana",
-    cover: "/images/saint-stories/john-berchmans.webp",
-    lang: "en",
-  },
-  {
-    id: "pohNCoMmal0",
-    titleEn: "St. Stanislaus Kostka",
-    titleEs: "San Estanislao de Kostka",
-    capEn: "Young Jesuit who fled for his vocation",
-    capEs: "Joven jesuita que huyó por su vocación",
-    cover: "/images/saint-stories/stanislaus-kostka.webp",
-    lang: "es",
-  },
-  {
-    id: "5IcgeeDwpSs",
-    titleEn: "Saints Perpetua & Felicity",
-    titleEs: "Santas Perpetua y Felicidad",
-    capEn: "Martyrs of Carthage who died together",
-    capEs: "Mártires de Cartago que murieron juntas",
-    cover: "/images/saint-stories/perpetua-felicity.webp",
-    lang: "en",
-  },
-  {
-    id: "8HtfK_rAPTc",
-    titleEn: "St. Gabriel of Our Lady of Sorrows",
-    titleEs: "San Gabriel de la Dolorosa",
-    capEn: "Passionist youth devoted to Mary",
-    capEs: "Joven pasionista dedicado a María",
-    cover: "/images/saint-stories/gabriel-sorrows.webp",
-    lang: "es",
-  },
-  {
-    id: "ct-cVfDcT3Q",
-    titleEn: "St. Nunzio Sulprizio",
-    titleEs: "San Nunzio Sulprizio",
-    capEn: "Blacksmith apprentice who offered suffering",
-    capEs: "Aprendiz de herrero que ofreció su dolor",
-    cover: "/images/saint-stories/nunzio-sulprizio.webp",
-    lang: "es",
-  },
-  {
-    id: "8hsPKzz4ptk",
-    titleEn: "St. Rose of Viterbo",
-    titleEs: "Santa Rosa de Viterbo",
-    capEn: "Young preacher who defended the faith",
-    capEs: "Joven predicadora que defendió la fe",
-    cover: "/images/saint-stories/rose-of-viterbo.webp",
-    lang: "es",
-  },
-  {
-    id: "f4M2yXgXuC8",
-    titleEn: "St. Roque González",
-    titleEs: "San Roque González",
-    capEn: "Jesuit missionary martyr of Paraguay",
-    capEs: "Misionero jesuita mártir del Paraguay",
-    cover: "/images/saint-stories/roque-gonzalez.webp",
-    lang: "es",
-  },
-  {
-    id: "T_5SurPYGFo",
-    titleEn: "St. Fidelis of Sigmaringen",
-    titleEs: "San Fiel de Sigmaringa",
-    capEn: "Capuchin preacher slain for the faith",
-    capEs: "Predicador capuchino muerto por la fe",
-    cover: "/images/saint-stories/fidelis-sigmaringen.webp",
-    lang: "es",
-  },
-] as const;
-
 const COPY = {
   en: {
     h1: "Catholic Saint Stories",
-    p1: "Short saint videos made for social media, so more people come across the lives of the saints in their daily feed.",
+    p1: "Short saint videos made for social media, so these stories keep reaching people in their daily feed and bringing them back to Christ.",
     p2: "Tap a story to watch. Follow along on the channels below.",
     play: "Play",
     follow: "Follow on",
@@ -107,7 +33,7 @@ const COPY = {
     facebook: "Facebook",
     tiktok: "TikTok",
     supportH: "Support the Mission",
-    supportP: "A gift helps keep these saint videos free and running.",
+    supportP: "Be part of the impact we are making across social media. Your support helps keep these saint stories reaching people and bringing them back to Christ and back to the Catholic Faith.",
     supportCta: "Support the Mission",
     printablesH: "Browse free Catholic printables",
     printablesP: "English and Spanish worksheets for catechists and families.",
@@ -119,7 +45,7 @@ const COPY = {
   },
   es: {
     h1: "Historias de los Santos",
-    p1: "Videos cortos de los santos hechos para redes sociales, para que más gente encuentre las vidas de los santos en su día a día.",
+    p1: "Videos cortos de los santos hechos para redes sociales, para que estas historias sigan llegando a más personas y las acerquen a Cristo.",
     p2: "Toca una historia para verla. Síguenos en los canales de abajo.",
     play: "Reproducir",
     follow: "Síguenos en",
@@ -128,13 +54,13 @@ const COPY = {
     facebook: "Facebook",
     tiktok: "TikTok",
     supportH: "Apoyar la misión",
-    supportP: "Un aporte ayuda a mantener estos videos de los santos gratis y en marcha.",
+    supportP: "Sé parte del impacto que estamos logrando en las redes sociales. Tu apoyo ayuda a que estas historias de santos sigan llegando a más personas para acercarlas a Cristo y de vuelta a la Fe católica.",
     supportCta: "Apoyar la misión",
     printablesH: "Ver hojas católicas gratis",
     printablesP: "Hojas en inglés y español para catequistas y familias.",
     printablesCta: "Ver imprimibles",
     filterAll: "Todos",
-    filterEn: "Inglés",
+    filterEn: "English",
     filterEs: "Español",
     filterLabel: "Filtrar videos por idioma",
   },
