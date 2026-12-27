@@ -44,7 +44,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 20px 28px 24px;
+  padding: 18px 28px 22px;
   text-align: center;
 }
 
@@ -60,7 +60,7 @@
 
 .card .description {
   display: block;
-  margin: 10px 0 22px;
+  margin: 8px 0 18px;
   color: #62574c;
   font-size: 14px;
   line-height: 1.6;
@@ -73,7 +73,7 @@
   justify-content: space-between;
   gap: 8px 12px;
   margin-top: auto;
-  padding-top: 16px;
+  padding-top: 14px;
   border-top: 1px solid #eee8df;
 }
 
@@ -251,10 +251,17 @@ a.card:focus-visible {
   }
 
   .card.featured .cta {
-    margin-left: auto;
+    margin-left: 0;
     padding: 0;
     border: 0;
     font-size: 13px;
+  }
+
+  .featured .footer {
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
   }
 }
 
@@ -279,5 +286,12 @@ a.card:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .card {
     transition: none;
+  }
+}
+
+@media (min-width: 981px) {
+  .card:not(.featured) .description {
+    min-height: 2.8em;
+    text-wrap: balance;
   }
 }

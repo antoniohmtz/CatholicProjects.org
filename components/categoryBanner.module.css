@@ -4,7 +4,7 @@
   justify-content: center;
   flex: none;
   width: 100%;
-  padding: 28px 24px 0;
+  padding: 24px 24px 0;
   background: transparent;
 }
 
@@ -41,8 +41,8 @@
 }
 
 .small .medallion {
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
 }
 
 @media (max-width: 620px) {

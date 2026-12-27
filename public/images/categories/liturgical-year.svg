@@ -2,7 +2,7 @@
   <circle cx="80" cy="80" r="77" fill="#FBF8F2" stroke="#B5945B" stroke-width="1.25"/>
   <circle cx="80" cy="80" r="68" stroke="#B5945B" stroke-width="1.25"/>
   <circle cx="80" cy="7.5" r="1.35" fill="#8A6B3E" stroke="none"/><circle cx="152.5" cy="80" r="1.35" fill="#8A6B3E" stroke="none"/><circle cx="80" cy="152.5" r="1.35" fill="#8A6B3E" stroke="none"/><circle cx="7.5" cy="80" r="1.35" fill="#8A6B3E" stroke="none"/>
-  <g stroke="#8A6B3E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="#8A6B3E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="80" cy="80" r="53" stroke="#B5945B"/>
     <path d="M80 31L80 22"/>
     <path d="M129 80L138 80"/>
