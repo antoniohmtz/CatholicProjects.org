@@ -1,10 +1,22 @@
 import { PATHS } from "../app/catholic-saint-stories/_lib/seo";
 import { getSaint, SAINT_PATHS, saintPath } from "../app/catholic-saint-stories/_lib/saints";
+import {
+  categoryFromEsSlug,
+  isResourceCategorySlug,
+  printableCategoryPath,
+  printableDetailPath,
+  printableHubPath,
+} from "./publicPrintables";
 
 export type SiteLang = "en" | "es";
 
 export function isSpanishPath(pathname: string) {
-  return pathname.includes("/santos") || pathname.includes("/apoyo");
+  return (
+    pathname.includes("/santos") ||
+    pathname.includes("/apoyo") ||
+    pathname === "/es" ||
+    pathname.startsWith("/es/")
+  );
 }
 
 export function languageSwitchHref(pathname: string, next: SiteLang): string | null {
@@ -20,6 +32,34 @@ export function languageSwitchHref(pathname: string, next: SiteLang): string | n
   if (saintMatch) {
     const saint = getSaint(decodeURIComponent(saintMatch[2]));
     if (saint) return saintPath(next, saint.slug);
+  }
+
+  if (path === "/printables" || path === "/es/imprimibles") {
+    return printableHubPath(next);
+  }
+
+  const enCategoryMatch = path.match(/^\/printables\/([^/]+)$/);
+  if (enCategoryMatch && isResourceCategorySlug(enCategoryMatch[1])) {
+    return printableCategoryPath(next, enCategoryMatch[1]);
+  }
+
+  const esCategoryMatch = path.match(/^\/es\/imprimibles\/([^/]+)$/);
+  if (esCategoryMatch) {
+    const category = categoryFromEsSlug(esCategoryMatch[1]);
+    if (category) return printableCategoryPath(next, category);
+  }
+
+  const enDetailMatch = path.match(/^\/printables\/([^/]+)\/([^/]+)$/);
+  if (enDetailMatch && isResourceCategorySlug(enDetailMatch[1])) {
+    return printableDetailPath(next, enDetailMatch[1], decodeURIComponent(enDetailMatch[2]));
+  }
+
+  const esDetailMatch = path.match(/^\/es\/imprimibles\/([^/]+)\/([^/]+)$/);
+  if (esDetailMatch) {
+    const category = categoryFromEsSlug(esDetailMatch[1]);
+    if (category) {
+      return printableDetailPath(next, category, decodeURIComponent(esDetailMatch[2]));
+    }
   }
 
   return null;

@@ -3,7 +3,12 @@ import type { NextRequest } from "next/server";
 import { PORTAL_HOME, PORTAL_LIBRARY_LAUNCHED, isResourcesPath } from "./lib/portal";
 
 function isSpanishPath(pathname: string) {
-  return pathname.includes("/santos") || pathname.includes("/apoyo");
+  return (
+    pathname.includes("/santos") ||
+    pathname.includes("/apoyo") ||
+    pathname === "/es" ||
+    pathname.startsWith("/es/")
+  );
 }
 
 const RESOURCE_PREVIEW_IMAGE = /\.(?:png|jpe?g|webp|gif|svg|avif)$/i;

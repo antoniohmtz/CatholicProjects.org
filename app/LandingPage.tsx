@@ -18,9 +18,18 @@ import { formatLongDate, type WeekInTheChurch } from "../lib/liturgicalCalendar"
 import { SAINTS, saintPath } from "./catholic-saint-stories/_lib/saints";
 import { PORTAL_LIBRARY_LAUNCHED } from "../lib/portal";
 import type { LandingPrintable } from "../lib/landingPrintables";
+import { printableDetailPath, printableHubPath } from "../lib/publicPrintables";
 
 const PRINTABLES_HREF = PORTAL_LIBRARY_LAUNCHED ? "/portal" : "/portal/login?tab=create";
 const CREATE_ACCOUNT_HREF = "/portal/login?tab=create";
+
+function discoverHref(item: LandingPrintable, lang: Lang) {
+  return printableDetailPath(lang, item.category, item.slug);
+}
+
+function printablesDirectoryHref(lang: Lang) {
+  return printableHubPath(lang);
+}
 
 const CRUCIFIX = "/brand/catholicprojects-crucifix.png";
 const LANG_KEY = "cp-lang";
@@ -442,7 +451,7 @@ export default function LandingPage({
                 <p className={styles.eyebrow}>{t.libraryEyebrow}</p>
                 <h2>{t.libraryTitle}</h2>
               </div>
-              <Link href={PRINTABLES_HREF} className={styles.textLink}>{t.libraryAll}</Link>
+              <Link href={printablesDirectoryHref(lang)} className={styles.textLink}>{t.libraryAll}</Link>
             </div>
             {printables.length === 0 ? (
               <p className={styles.libraryEmpty}>{t.libraryEmpty}</p>
@@ -459,7 +468,11 @@ export default function LandingPage({
                 </div>
                 <div className={styles.libraryFeatureCopy}>
                   <p className={styles.libraryBadge}>{printableCategory(printables[0], lang)}</p>
-                  <h3>{printableTitle(printables[0], lang)}</h3>
+                  <h3>
+                    <Link href={discoverHref(printables[0], lang)}>
+                      {printableTitle(printables[0], lang)}
+                    </Link>
+                  </h3>
                   {printableDescription(printables[0], lang) ? (
                     <p>{printableDescription(printables[0], lang)}</p>
                   ) : null}
@@ -489,7 +502,9 @@ export default function LandingPage({
                           />
                         </div>
                         <p className={styles.libraryBadge}>{printableCategory(item, lang)}</p>
-                        <h3>{printableTitle(item, lang)}</h3>
+                        <h3>
+                          <Link href={discoverHref(item, lang)}>{printableTitle(item, lang)}</Link>
+                        </h3>
                         {printableDescription(item, lang) ? <span>{printableDescription(item, lang)}</span> : null}
                         <Link href={PRINTABLES_HREF} className={styles.libraryCardCta}>
                           {t.libraryFree} →

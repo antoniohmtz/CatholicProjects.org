@@ -32,6 +32,7 @@ const COPY = {
     storiesLink: "Catholic Saint Stories",
     saintsHref: "/catholic-saint-stories/saints",
     supportHref: "/catholic-saint-stories/support",
+    printablesHref: "/printables",
     yearHref: "/#this-week",
     missionHref: "/#mission",
     weekday: "Weekday in the Church year",
@@ -45,6 +46,7 @@ const COPY = {
     storiesLink: "Catholic Saint Stories",
     saintsHref: "/catholic-saint-stories/santos",
     supportHref: "/catholic-saint-stories/apoyo",
+    printablesHref: "/es/imprimibles",
     yearHref: "/#this-week",
     missionHref: "/#mission",
     weekday: "Día de semana del año de la Iglesia",
@@ -144,7 +146,7 @@ export default function SiteNav({ onHome }: SiteNavProps) {
         )}
 
         <nav className="cpn-nav" aria-label="Primary">
-          <Link className="cpn-link" href="/resources">{t.printables}</Link>
+          <Link className="cpn-link" href={t.printablesHref}>{t.printables}</Link>
           <Link className="cpn-link" href={t.saintsHref}>{t.saints}</Link>
           <Link className="cpn-link" href={t.yearHref}>{t.year}</Link>
           <Link className="cpn-link" href={t.missionHref}>{t.mission}</Link>
@@ -165,7 +167,7 @@ export default function SiteNav({ onHome }: SiteNavProps) {
 
         {open && (
           <div className="cpn-sheet">
-            <Link className="cpn-sheetRow" href="/resources" onClick={close}>{t.printables}</Link>
+            <Link className="cpn-sheetRow" href={t.printablesHref} onClick={close}>{t.printables}</Link>
             <Link className="cpn-sheetRow" href={t.saintsHref} onClick={close}>{t.saints}</Link>
             <Link className="cpn-sheetRow" href={t.yearHref} onClick={close}>{t.year}</Link>
             <Link className="cpn-sheetRow" href={t.missionHref} onClick={close}>{t.mission}</Link>
