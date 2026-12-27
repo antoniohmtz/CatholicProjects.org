@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { loadMemberProfile, type MemberProfileRecord } from "./memberProfile";
 import { portalDisplayName, readPortalProfile, type PortalProfileData } from "./portal";
+import { writePortalAccessCookie } from "./portalAuth";
 import { getSupabaseBrowser } from "./supabaseBrowser";
 
 function profileFromUser(user: User | null): PortalProfileData {
@@ -43,10 +44,12 @@ export function usePortalUser() {
     };
 
     supabase.auth.getSession().then(({ data }) => {
+      writePortalAccessCookie(data.session?.access_token ?? null);
       void apply(data.session?.user ?? null);
     });
 
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+      writePortalAccessCookie(session?.access_token ?? null);
       void apply(session?.user ?? null);
     });
 

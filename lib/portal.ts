@@ -2,6 +2,7 @@ export const PORTAL_HOME = "/portal";
 export const PORTAL_PROFILE = "/portal/profile";
 export const PORTAL_ONBOARDING = "/portal/onboarding";
 export const PORTAL_FEEDBACK = "/portal/feedback";
+export const PORTAL_ADMIN = "/portal/admin";
 export const PORTAL_LOGIN = "/portal/login";
 export const PORTAL_CALLBACK = "/auth/callback";
 export const PORTAL_SUPPORT = "/catholic-saint-stories/support";

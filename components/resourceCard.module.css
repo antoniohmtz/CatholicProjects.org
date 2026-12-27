@@ -1,0 +1,145 @@
+.card {
+  display: grid;
+  background: #ffffff;
+  border: 1px solid #e8e3dc;
+  box-shadow: 0 18px 40px -32px rgba(26, 20, 16, 0.45);
+  overflow: hidden;
+}
+
+.coverBtn {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding: 16px 16px 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.coverBtn:disabled {
+  cursor: default;
+}
+
+.cover {
+  display: block;
+  aspect-ratio: 8.5 / 11;
+  overflow: hidden;
+  background: #f7f4ee;
+  border: 1px solid #e8e3dc;
+  box-shadow: 0 10px 24px -20px rgba(26, 20, 16, 0.55);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 16px;
+  color: #8a7d70;
+  font-size: 13px;
+  text-align: center;
+}
+
+.draft {
+  justify-self: start;
+  padding: 5px 9px;
+  border: 1px solid rgba(110, 25, 38, 0.25);
+  background: #ffffff;
+  color: #6e1926;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.body {
+  display: grid;
+  gap: 10px;
+  padding: 16px 16px 18px;
+}
+
+.category {
+  margin: 0;
+  color: #9e7328;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.body h3 {
+  margin: 0;
+  font-family: var(--pp-serif), "Cormorant Garamond", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #1a1410;
+}
+
+.grade,
+.description {
+  margin: 0;
+  color: #5f5348;
+  line-height: 1.55;
+}
+
+.grade {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toggle {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid #e8e3dc;
+  background: #faf9f6;
+}
+
+.pill,
+.pillOn {
+  min-height: 30px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: #5f5348;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pillOn {
+  background: #6e1926;
+  color: #ffffff;
+}
+
+.download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #6e1926;
+  background: #6e1926;
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+.download:hover {
+  background: #5a1420;
+  border-color: #5a1420;
+}

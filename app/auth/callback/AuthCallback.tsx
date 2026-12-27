@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { FormEvent, useEffect, useState } from "react";
 import { PORTAL_HOME, takePortalNext } from "../../../lib/portal";
+import { writePortalAccessCookie } from "../../../lib/portalAuth";
 import { getSupabaseBrowser } from "../../../lib/supabaseBrowser";
 import { useSiteLang } from "../../../lib/useSiteLang";
 
@@ -75,7 +76,7 @@ export default function AuthCallback() {
       return;
     }
 
-    const go = (session: unknown) => {
+    const go = (session: { access_token?: string } | null) => {
       if (cancelled || redirected || !session) return;
       if (recovered || isRecoveryUrl()) {
         recovered = true;
@@ -83,6 +84,7 @@ export default function AuthCallback() {
         return;
       }
       redirected = true;
+      writePortalAccessCookie(session.access_token ?? null);
       window.location.replace(PORTAL_HOME);
     };
 
@@ -169,6 +171,8 @@ export default function AuthCallback() {
       return;
     }
     setMessage(t.saved);
+    const session = (await supabase.auth.getSession()).data.session;
+    writePortalAccessCookie(session?.access_token ?? null);
     window.location.replace(PORTAL_HOME);
   }
 
