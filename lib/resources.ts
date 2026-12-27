@@ -50,13 +50,13 @@ export const RESOURCE_CATEGORY_LABELS: Record<ResourceCategory, { en: string; es
 };
 
 export const RESOURCE_CATEGORY_ACCENTS: Record<ResourceCategory, string> = {
-  prayers: "#5B2333",
-  mass: "#5E1721",
-  sacraments: "#6F511A",
-  saints: "#4D192B",
-  "advent-christmas": "#1C3A2B",
-  "lent-easter": "#3D2054",
-  "liturgical-year": "#1B2B3C",
+  prayers: "#5A1C28",
+  mass: "#6E1926",
+  sacraments: "#73571A",
+  saints: "#1F3452",
+  "advent-christmas": "#1C402D",
+  "lent-easter": "#3F2259",
+  "liturgical-year": "#223542",
 };
 
 export type ResourceRecord = {

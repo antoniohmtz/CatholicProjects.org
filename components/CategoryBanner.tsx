@@ -35,8 +35,8 @@ export default function CategoryBanner({
 }) {
   const variantClass = variant === "default" ? "" : styles[variant];
   return (
-    <span className={`${styles.banner} ${variantClass} ${compact ? styles.compact : ""}`}>
-      <img className={styles.medallion} src={MEDALLIONS[kind]} alt="" width={160} height={160} />
+    <span className={`${styles.banner} ${styles[kind]} ${variantClass} ${compact ? styles.compact : ""}`}>
+      <img className={styles.medallion} src={MEDALLIONS[kind]} alt="" width={512} height={512} />
     </span>
   );
 }
