@@ -213,81 +213,17 @@
 
 .section { padding-top: 48px; padding-bottom: 12px; scroll-margin-top: 96px; }
 
-.categoryGrid {
-  margin: 18px 0 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+.categorySection {
+  padding: 36px 28px;
+  background: #faf8f4;
+  border: 1px solid #e6dfd5;
+  border-radius: 4px;
 }
 
-.categoryCard {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-  border: 1px solid #e8e2da;
-  border-radius: 14px;
-  background: #ffffff;
-  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
-}
-
-.categoryBody {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 20px;
-  background: #ffffff;
-}
-
-.categoryCard h3 {
-  margin: 0;
-  color: #1c1917;
-  font-family: var(--rh-serif), Georgia, serif;
-  font-size: 1.45rem;
-  font-weight: 700;
-}
-
-.categoryCard p {
-  margin: 6px 0 0;
-  color: #44403c;
-  font-size: 14px;
-  line-height: 1.4;
-}
-
-.categoryFooter {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  align-items: center;
-  margin-top: auto;
-  padding-top: 14px;
-}
-
-.categoryPill {
-  display: inline-flex;
-  align-items: center;
-  min-height: 26px;
-  padding: 0 8px;
-  border-radius: 999px;
-  background: #faf5f0;
-  color: #6e1926;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.categoryCard em {
-  color: #6e1926;
-  font-style: normal;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.categoryCard:hover {
-  border-color: #6e1926;
-  box-shadow: 0 14px 28px -20px rgba(28, 25, 23, 0.5);
-  transform: translateY(-2px);
+@media (max-width: 620px) {
+  .categorySection {
+    padding: 24px 12px;
+  }
 }
 
 .section h2 {
@@ -626,7 +562,6 @@
   .tools,
   .utilityStrip { grid-template-columns: 1fr; }
 
-  .categoryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .utilityStrip { padding-left: 18px; padding-right: 18px; }
   .utilityStrip p + p { padding-left: 0; border-left: 0; }
@@ -635,6 +570,3 @@
   .goldBtn { width: 100%; }
 }
 
-@media (max-width: 639px) {
-  .categoryGrid { grid-template-columns: 1fr; }
-}

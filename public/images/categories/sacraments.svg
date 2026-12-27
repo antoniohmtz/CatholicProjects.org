@@ -1,21 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-hidden="true">
-  <defs>
-    <radialGradient id="g" cx="50%" cy="42%" r="58%">
-      <stop offset="0%" stop-color="#8a6828"/>
-      <stop offset="100%" stop-color="#4a3612"/>
-    </radialGradient>
-  </defs>
-  <circle cx="256" cy="256" r="236" fill="url(#g)" stroke="#c9a24b" stroke-width="10"/>
-  <circle cx="256" cy="256" r="208" fill="none" stroke="rgba(201,162,75,0.35)" stroke-width="2"/>
-  <!-- Solid baptismal scallop shell -->
-  <path fill="#f7f1e6" d="M256 118c8 48 92 88 138 108-30 10-62 16-90 16h-96c-28 0-60-6-90-16 46-20 130-60 138-108z"/>
-  <path fill="#f7f1e6" d="M118 234c20 86 58 158 138 188 80-30 118-102 138-188-28 12-60 18-90 18h-96c-30 0-62-6-90-18z"/>
-  <!-- Ridge cutouts -->
-  <g stroke="#6f511a" stroke-linecap="round" fill="none">
-    <path d="M256 140v266" stroke-width="12"/>
-    <path d="M212 164c8 74 20 140 44 206" stroke-width="9"/>
-    <path d="M300 164c-8 74-20 140-44 206" stroke-width="9"/>
-    <path d="M174 192c22 64 48 122 78 166" stroke-width="8"/>
-    <path d="M338 192c-22 64-48 122-78 166" stroke-width="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+  <circle cx="80" cy="80" r="77" fill="#FBF8F2" stroke="#B5945B" stroke-width="1.25"/>
+  <circle cx="80" cy="80" r="68" stroke="#B5945B" stroke-width="1.25"/>
+  <circle cx="80" cy="7.5" r="1.35" fill="#8A6B3E" stroke="none"/><circle cx="152.5" cy="80" r="1.35" fill="#8A6B3E" stroke="none"/><circle cx="80" cy="152.5" r="1.35" fill="#8A6B3E" stroke="none"/><circle cx="7.5" cy="80" r="1.35" fill="#8A6B3E" stroke="none"/>
+  <g stroke="#8A6B3E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M73.5 104C65 101 48 96 35.68 89.89A13.96 13.96 0 0 1 42.2 66.28A12.55 12.55 0 0 1 54.65 48.12A10.92 10.92 0 0 1 71.08 38.27A10.16 10.16 0 0 1 88.92 38.27A10.92 10.92 0 0 1 105.35 48.12A12.55 12.55 0 0 1 117.8 66.28A13.96 13.96 0 0 1 124.32 89.89C112 96 95 101 86.5 104L90 110Q80 112 70 110Z"/>
+    <path d="M73.5 104Q80 105.5 86.5 104" stroke="#B5945B"/>
+    <path d="M75.8 98.29Q59.21 81.9 44.47 68.36" stroke="#B5945B"/>
+    <path d="M77.18 96.87Q66.06 71.92 56.17 51.29" stroke="#B5945B"/>
+    <path d="M79.01 96.1Q75.1 66.5 71.62 42.03" stroke="#B5945B"/>
+    <path d="M80.99 96.1Q84.9 66.5 88.38 42.03" stroke="#B5945B"/>
+    <path d="M82.82 96.87Q93.94 71.92 103.83 51.29" stroke="#B5945B"/>
+    <path d="M84.2 98.29Q100.79 81.9 115.53 68.36" stroke="#B5945B"/>
+    <path d="M66 117C64.81 119.21 63.45 120.83 63.45 122.36A2.55 2.55 0 0 0 68.55 122.36C68.55 120.83 67.19 119.21 66 117Z"/>
+    <path d="M80 121C78.6 123.6 77 125.5 77 127.3A3 3 0 0 0 83 127.3C83 125.5 81.4 123.6 80 121Z"/>
+    <path d="M94 117C92.81 119.21 91.45 120.83 91.45 122.36A2.55 2.55 0 0 0 96.55 122.36C96.55 120.83 95.19 119.21 94 117Z"/>
   </g>
 </svg>

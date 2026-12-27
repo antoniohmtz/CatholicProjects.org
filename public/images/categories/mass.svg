@@ -1,24 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-hidden="true">
-  <defs>
-    <radialGradient id="g" cx="50%" cy="42%" r="58%">
-      <stop offset="0%" stop-color="#7a2430"/>
-      <stop offset="100%" stop-color="#4a1218"/>
-    </radialGradient>
-  </defs>
-  <circle cx="256" cy="256" r="236" fill="url(#g)" stroke="#c9a24b" stroke-width="10"/>
-  <circle cx="256" cy="256" r="208" fill="none" stroke="rgba(201,162,75,0.35)" stroke-width="2"/>
-  <!-- Host with subtle cut-out cross -->
-  <circle cx="256" cy="146" r="44" fill="#f7f1e6"/>
-  <g fill="#5e1721">
-    <rect x="249" y="126" width="14" height="40" rx="3"/>
-    <rect x="236" y="139" width="40" height="14" rx="3"/>
-  </g>
-  <!-- Chalice -->
-  <g fill="#f7f1e6">
-    <path d="M178 194c0 60 36 98 78 98s78-38 78-98H178z"/>
-    <rect x="238" y="288" width="36" height="48" rx="8"/>
-    <circle cx="256" cy="298" r="22"/>
-    <path d="M188 386c12-20 36-32 68-32s56 12 68 32H188z"/>
-    <rect x="178" y="386" width="156" height="22" rx="10"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+  <circle cx="80" cy="80" r="77" fill="#FBF8F2" stroke="#B5945B" stroke-width="1.25"/>
+  <circle cx="80" cy="80" r="68" stroke="#B5945B" stroke-width="1.25"/>
+  <circle cx="80" cy="7.5" r="1.35" fill="#8A6B3E" stroke="none"/><circle cx="152.5" cy="80" r="1.35" fill="#8A6B3E" stroke="none"/><circle cx="80" cy="152.5" r="1.35" fill="#8A6B3E" stroke="none"/><circle cx="7.5" cy="80" r="1.35" fill="#8A6B3E" stroke="none"/>
+  <g stroke="#8A6B3E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="80" cy="40" r="12.5"/>
+    <circle cx="80" cy="40" r="9.5" stroke="#B5945B"/>
+    <path d="M80 34.5v11M76 38.5h8"/>
+    <ellipse cx="80" cy="64" rx="21" ry="3.5"/>
+    <path d="M59 64C59.5 77.5 66.5 86.5 75.5 90.5V96H84.5V90.5C93.5 86.5 100.5 77.5 101 64"/>
+    <path d="M60.2 71C70 74 90 74 99.8 71" stroke="#B5945B"/>
+    <path d="M75.5 96C73 96 72 97 72 98.5S73 101 75.5 101H84.5C87 101 88 100 88 98.5S87 96 84.5 96"/>
+    <path d="M77.5 101V104M82.5 101V104"/>
+    <path d="M77.5 104C72.5 104.5 70.5 106.5 70.5 108.5S72.5 112.5 77.5 113H82.5C87.5 112.5 89.5 110.5 89.5 108.5S87.5 104.5 82.5 104Z"/>
+    <path d="M77.5 113V118C77.5 121 70 122.5 64 124.5H96C90 122.5 82.5 121 82.5 118V113"/>
+    <path d="M64 124.5V127H96V124.5"/>
+    <path d="M64 127H58.5V131H101.5V127H96"/>
+    <path d="M80 78v7M77 80.5h6" stroke="#B5945B"/>
+    <path d="M66.14 32L63.55 30.5" stroke="#B5945B"/>
+    <path d="M72 26.14L70.5 23.55" stroke="#B5945B"/>
+    <path d="M80 24L80 21" stroke="#B5945B"/>
+    <path d="M88 26.14L89.5 23.55" stroke="#B5945B"/>
+    <path d="M93.86 32L96.45 30.5" stroke="#B5945B"/>
   </g>
 </svg>
