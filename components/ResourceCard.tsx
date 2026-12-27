@@ -88,12 +88,13 @@ export default function ResourceCard({
   const pills = useMemo(
     () => (
       <div className={styles.pills}>
-        {hasEn && hasEs ? (
+        {hasEn || hasEs ? (
           <div className={styles.toggle} role="group" aria-label={lang === "es" ? "Idioma" : "Language"}>
             <button
               type="button"
               className={cardLang === "en" ? styles.pillOn : styles.pill}
               aria-pressed={cardLang === "en"}
+              disabled={!hasEn}
               onClick={() => chooseLang("en")}
             >
               {t.english}
@@ -102,6 +103,7 @@ export default function ResourceCard({
               type="button"
               className={cardLang === "es" ? styles.pillOn : styles.pill}
               aria-pressed={cardLang === "es"}
+              disabled={!hasEs}
               onClick={() => chooseLang("es")}
             >
               {t.spanish}
@@ -110,26 +112,24 @@ export default function ResourceCard({
         ) : null}
         {hasColor || hasBw ? (
           <div className={styles.toggle} role="group" aria-label={t.flip}>
-            {hasColor ? (
-              <button
-                type="button"
-                className={activeVariant === "color" ? styles.pillOn : styles.pill}
-                aria-pressed={activeVariant === "color"}
-                onClick={() => setVariant("color")}
-              >
-                {t.color}
-              </button>
-            ) : null}
-            {hasBw ? (
-              <button
-                type="button"
-                className={activeVariant === "bw" ? styles.pillOn : styles.pill}
-                aria-pressed={activeVariant === "bw"}
-                onClick={() => setVariant("bw")}
-              >
-                {t.bw}
-              </button>
-            ) : null}
+            <button
+              type="button"
+              className={activeVariant === "color" ? styles.pillOn : styles.pill}
+              aria-pressed={activeVariant === "color"}
+              disabled={!hasColor}
+              onClick={() => setVariant("color")}
+            >
+              {t.color}
+            </button>
+            <button
+              type="button"
+              className={activeVariant === "bw" ? styles.pillOn : styles.pill}
+              aria-pressed={activeVariant === "bw"}
+              disabled={!hasBw}
+              onClick={() => setVariant("bw")}
+            >
+              {t.bw}
+            </button>
           </div>
         ) : null}
       </div>

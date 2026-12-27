@@ -27,7 +27,7 @@ const LANG_KEY = "cp-lang";
 const COPY = {
   en: {
     portal: "Member Account",
-    welcome: "Welcome",
+    welcome: "Library",
     profile: "Edit Profile",
     feedback: "Contact / Feedback",
     saints: "Saint Stories",
@@ -42,7 +42,7 @@ const COPY = {
   },
   es: {
     portal: "Cuenta",
-    welcome: "Bienvenida",
+    welcome: "Biblioteca",
     profile: "Editar perfil",
     feedback: "Contacto",
     saints: "Historias de los santos",
