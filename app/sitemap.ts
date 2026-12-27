@@ -1,9 +1,19 @@
 import type { MetadataRoute } from "next";
 import { PORTAL_LIBRARY_LAUNCHED } from "../lib/portal";
+import {
+  absoluteUrl,
+  categoriesWithPrintables,
+  getPublishedPrintables,
+  printableCategoryPath,
+  printableDetailPath,
+  printableHubAlternates,
+  printableHubPath,
+  printableLanguageAlternates,
+} from "../lib/publicPrintables";
 import { SITE, PATHS } from "./catholic-saint-stories/_lib/seo";
 import { SAINTS, SAINT_PATHS, saintPath } from "./catholic-saint-stories/_lib/saints";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
   const supportLanguages = { en: `${SITE}${PATHS.en}`, es: `${SITE}${PATHS.es}` };
   const indexLanguages = { en: `${SITE}${SAINT_PATHS.en}`, es: `${SITE}${SAINT_PATHS.es}` };
@@ -56,6 +66,101 @@ export default function sitemap(): MetadataRoute.Sitemap {
           },
         },
       })),
+    );
+  }
+
+  const printables = await getPublishedPrintables();
+  const hubAlts = printableHubAlternates();
+  entries.push(
+    {
+      url: absoluteUrl(printableHubPath("en")),
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.95,
+      alternates: {
+        languages: {
+          en: absoluteUrl(hubAlts.en),
+          es: absoluteUrl(hubAlts.es),
+          "x-default": absoluteUrl(hubAlts["x-default"]),
+        },
+      },
+    },
+    {
+      url: absoluteUrl(printableHubPath("es")),
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.95,
+      alternates: {
+        languages: {
+          en: absoluteUrl(hubAlts.en),
+          es: absoluteUrl(hubAlts.es),
+          "x-default": absoluteUrl(hubAlts["x-default"]),
+        },
+      },
+    },
+  );
+
+  for (const category of categoriesWithPrintables(printables)) {
+    const alts = printableLanguageAlternates(category);
+    entries.push(
+      {
+        url: absoluteUrl(printableCategoryPath("en", category)),
+        lastModified,
+        changeFrequency: "weekly",
+        priority: 0.9,
+        alternates: {
+          languages: {
+            en: absoluteUrl(alts.en),
+            es: absoluteUrl(alts.es),
+            "x-default": absoluteUrl(alts["x-default"]),
+          },
+        },
+      },
+      {
+        url: absoluteUrl(printableCategoryPath("es", category)),
+        lastModified,
+        changeFrequency: "weekly",
+        priority: 0.9,
+        alternates: {
+          languages: {
+            en: absoluteUrl(alts.en),
+            es: absoluteUrl(alts.es),
+            "x-default": absoluteUrl(alts["x-default"]),
+          },
+        },
+      },
+    );
+  }
+
+  for (const item of printables) {
+    const alts = printableLanguageAlternates(item.category, item.slug);
+    entries.push(
+      {
+        url: absoluteUrl(printableDetailPath("en", item.category, item.slug)),
+        lastModified,
+        changeFrequency: "weekly",
+        priority: 0.85,
+        alternates: {
+          languages: {
+            en: absoluteUrl(alts.en),
+            es: absoluteUrl(alts.es),
+            "x-default": absoluteUrl(alts["x-default"]),
+          },
+        },
+      },
+      {
+        url: absoluteUrl(printableDetailPath("es", item.category, item.slug)),
+        lastModified,
+        changeFrequency: "weekly",
+        priority: 0.85,
+        alternates: {
+          languages: {
+            en: absoluteUrl(alts.en),
+            es: absoluteUrl(alts.es),
+            "x-default": absoluteUrl(alts["x-default"]),
+          },
+        },
+      },
     );
   }
 

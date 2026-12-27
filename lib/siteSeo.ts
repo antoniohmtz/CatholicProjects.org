@@ -17,11 +17,11 @@ export const HOME_DESCRIPTION =
 
 export const RESOURCES_TITLE = "Free Catholic CCD Worksheets for Catechists and Families | CatholicProjects.org";
 export const RESOURCES_DESCRIPTION =
-  "Most Catholic resource sites have outdated worksheets, charge money, and cover only a few subjects. CatholicProjects.org offers fresh, free pages across subjects for catechists and parish leaders. English and Spanish. No login.";
+  "Most Catholic resource sites have outdated worksheets, charge money, and cover only a few subjects. CatholicProjects.org offers fresh, free pages across subjects for catechists and parish leaders. English and Spanish. Free for catechists, parishes, and families.";
 
 export const AUGUSTINE_TITLE = "St. Augustine Mini Stand-Up Saint Printable | CatholicProjects.org";
 export const AUGUSTINE_DESCRIPTION =
-  "Free printable St. Augustine stand-up saint for volunteer catechists and the home. Color, cut, fold, and stand, with a 30-second Catechist’s Companion. English and Spanish. No login required.";
+  "Free printable St. Augustine stand-up saint for volunteer catechists and the home. Color, cut, fold, and stand, with a 30-second Catechist’s Companion. English and Spanish. Free account for catechists, parishes, and families.";
 
 const HOME_LANGUAGES = { en: "/", es: "/", "x-default": "/" } as const;
 const RESOURCES_LANGUAGES = { en: "/resources", es: "/resources", "x-default": "/resources" } as const;

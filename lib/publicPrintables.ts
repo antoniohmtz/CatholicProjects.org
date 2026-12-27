@@ -1,0 +1,542 @@
+import { BUNDLED_PRINTABLES, mergePublishedWithBundled } from "./bundledPrintables";
+import {
+  RESOURCE_CATEGORIES,
+  RESOURCE_CATEGORY_LABELS,
+  asResourceRecord,
+  previewPublicUrl,
+  resourceDescription,
+  resourceTitle,
+  type ResourceCategory,
+  type ResourceLang,
+  type ResourceRecord,
+} from "./resources";
+import { SITE } from "./siteSeo";
+import { getSupabaseServer, getSupabaseService } from "./supabaseServer";
+
+export const PRINTABLES_HUB_EN = "/printables";
+export const PRINTABLES_HUB_ES = "/es/imprimibles";
+
+/** Spanish URL segment for each library category. */
+export const CATEGORY_ES_SLUG: Record<ResourceCategory, string> = {
+  prayers: "oraciones",
+  mass: "la-misa",
+  sacraments: "sacramentos",
+  saints: "santos",
+  "advent-christmas": "adviento-navidad",
+  "lent-easter": "cuaresma-pascua",
+  "liturgical-year": "ano-liturgico",
+};
+
+const ES_SLUG_TO_CATEGORY = Object.fromEntries(
+  (Object.entries(CATEGORY_ES_SLUG) as Array<[ResourceCategory, string]>).map(([category, slug]) => [
+    slug,
+    category,
+  ]),
+) as Record<string, ResourceCategory>;
+
+export type PrintableSeoContent = {
+  h1: string;
+  summary: string;
+  seoTitle: string;
+  seoDescription: string;
+  prayerText: string | null;
+  classroom: string;
+  tags: string[];
+  included: string[];
+  relatedHeading: string;
+  classroomHeading: string;
+  prayerHeading: string;
+  includedHeading: string;
+};
+
+type BundledPrayerCopy = {
+  prayerTextEn: string;
+  prayerTextEs: string;
+  classroomEn: string;
+  classroomEs: string;
+  tagsEn: string[];
+  tagsEs: string[];
+  seoTitleEn: string;
+  seoTitleEs: string;
+  seoDescriptionEn: string;
+  seoDescriptionEs: string;
+  h1En: string;
+  h1Es: string;
+  summaryEn: string;
+  summaryEs: string;
+};
+
+const DEFAULT_TAGS_EN = ["Grades K–8", "CCD & Faith Formation", "Color Cover + B&W Activity", "English & Español"];
+const DEFAULT_TAGS_ES = ["Grados K–8", "Catequesis y Formación en la Fe", "Portada a color + Actividad B&N", "Inglés y Español"];
+
+const BUNDLED_PRAYER_COPY: Record<string, BundledPrayerCopy> = {
+  "the-hail-mary": {
+    h1En: "The Hail Mary Printable Worksheet",
+    h1Es: "Hoja de Trabajo: El Ave María",
+    summaryEn:
+      "Color Cover PDF plus a printer-friendly B&W Activity page, in English and Spanish. Free for parish CCD, Faith Formation, and home use.",
+    summaryEs:
+      "Portada a color en PDF y una página de actividad en blanco y negro, en inglés y español. Gratis para catequesis parroquial, Formación en la Fe y el hogar.",
+    seoTitleEn: "Free Hail Mary Printable Worksheet (Color & B&W PDF)",
+    seoTitleEs: "Hoja de Trabajo del Ave María Gratis para Imprimir (PDF)",
+    seoDescriptionEn:
+      "Free Hail Mary worksheet for CCD and Faith Formation. Color Cover and B&W Activity PDFs in English and Spanish. Free for catechists, parishes, and families.",
+    seoDescriptionEs:
+      "Hoja del Ave María gratis para catequesis y Formación en la Fe. Portada a color y actividad en blanco y negro, en inglés y español. Gratis para catequistas, parroquias y familias.",
+    prayerTextEn:
+      "Hail Mary, full of grace, the Lord is with thee;\nblessed art thou among women,\nand blessed is the fruit of thy womb, Jesus.\nHoly Mary, Mother of God,\npray for us sinners,\nnow and at the hour of our death. Amen.",
+    prayerTextEs:
+      "Dios te salve, María, llena eres de gracia;\nel Señor es contigo.\nBendita tú eres entre todas las mujeres,\ny bendito es el fruto de tu vientre, Jesús.\nSanta María, Madre de Dios,\nruega por nosotros, pecadores,\nahora y en la hora de nuestra muerte. Amén.",
+    classroomEn:
+      "Use the B&W page while children color and say each line aloud. Many catechists keep a stack ready for First Communion prep and for families who want to pray the Hail Mary at home.",
+    classroomEs:
+      "Usa la página en blanco y negro mientras los niños colorean y dicen cada línea en voz alta. Muchos catequistas la tienen lista para la preparación a la Primera Comunión y para familias que quieren rezar el Ave María en casa.",
+    tagsEn: ["Grades K–6", "CCD & Faith Formation", "First Communion", "Color Cover + B&W Activity"],
+    tagsEs: ["Grados K–6", "Catequesis y Formación en la Fe", "Primera Comunión", "Portada a color + Actividad B&N"],
+  },
+  "the-lords-prayer": {
+    h1En: "The Lord's Prayer / Our Father Printable Worksheet",
+    h1Es: "Hoja de Trabajo: El Padre Nuestro",
+    summaryEn:
+      "A clear Our Father sheet with a Color Cover and calm B&W Activity page. English and Spanish PDFs, free for CCD and Faith Formation.",
+    summaryEs:
+      "Una hoja clara del Padre Nuestro con portada a color y actividad en blanco y negro. PDFs en inglés y español, gratis para catequesis y Formación en la Fe.",
+    seoTitleEn: "Free Our Father / Lord's Prayer Worksheet for CCD & Faith Formation",
+    seoTitleEs: "El Padre Nuestro para Niños — Actividad de Catequesis Gratis",
+    seoDescriptionEn:
+      "Free Our Father (Lord's Prayer) printable for CCD and Faith Formation. Color Cover and B&W Activity in English and Spanish. Free for parish and home.",
+    seoDescriptionEs:
+      "El Padre Nuestro gratis para catequesis. Portada a color y actividad en blanco y negro, en inglés y español. Gratis para la parroquia y el hogar.",
+    prayerTextEn:
+      "Our Father, who art in heaven,\nhallowed be thy name;\nthy kingdom come;\nthy will be done on earth as it is in heaven.\nGive us this day our daily bread;\nand forgive us our trespasses\nas we forgive those who trespass against us;\nand lead us not into temptation,\nbut deliver us from evil. Amen.",
+    prayerTextEs:
+      "Padre nuestro, que estás en el cielo,\nsantificado sea tu Nombre;\nvenga a nosotros tu reino;\nhágase tu voluntad en la tierra como en el cielo.\nDanos hoy nuestro pan de cada día;\nperdona nuestras ofensas,\ncomo también nosotros perdonamos a los que nos ofenden;\nno nos dejes caer en la tentación,\ny líbranos del mal. Amén.",
+    classroomEn:
+      "Have the class recite one petition at a time while coloring. It works well early in the year when children are still learning the Our Father for Mass and for class prayer.",
+    classroomEs:
+      "Haz que la clase recite una petición a la vez mientras colorean. Sirve muy bien al inicio del año, cuando los niños todavía están aprendiendo el Padre Nuestro para la Misa y la oración en clase.",
+    tagsEn: ["Grades K–6", "CCD & Faith Formation", "Mass Prep", "Color Cover + B&W Activity"],
+    tagsEs: ["Grados K–6", "Catequesis y Formación en la Fe", "Preparación para la Misa", "Portada a color + Actividad B&N"],
+  },
+  "the-glory-be": {
+    h1En: "The Glory Be Printable Worksheet",
+    h1Es: "Hoja de Trabajo: El Gloria al Padre",
+    summaryEn:
+      "A short doxology sheet for teaching the Glory Be. Color Cover and B&W Activity PDFs in English and Spanish, free for catechists and families.",
+    summaryEs:
+      "Una hoja breve de la doxología para enseñar el Gloria al Padre. Portada a color y actividad en blanco y negro, en inglés y español, gratis para catequistas y familias.",
+    seoTitleEn: "Free Glory Be Printable Worksheet for CCD (Color & B&W PDF)",
+    seoTitleEs: "Gloria al Padre para Niños — Hoja de Catequesis Gratis (PDF)",
+    seoDescriptionEn:
+      "Free Glory Be printable for CCD and Faith Formation. Color Cover and ink-friendly B&W Activity in English and Spanish.",
+    seoDescriptionEs:
+      "Gloria al Padre gratis para catequesis. Portada a color y actividad en blanco y negro, en inglés y español.",
+    prayerTextEn:
+      "Glory be to the Father, and to the Son, and to the Holy Spirit.\nAs it was in the beginning, is now, and ever shall be,\nworld without end. Amen.",
+    prayerTextEs:
+      "Gloria al Padre, y al Hijo, y al Espíritu Santo.\nComo era en el principio, ahora y siempre,\npor los siglos de los siglos. Amén.",
+    classroomEn:
+      "Pair this sheet with a simple talk on the Holy Trinity. Children can color while repeating the prayer until it becomes familiar for the Rosary and class closing prayer.",
+    classroomEs:
+      "Combina esta hoja con una explicación sencilla de la Santísima Trinidad. Los niños pueden colorear mientras repiten la oración hasta que les quede natural para el Rosario y el cierre de la clase.",
+    tagsEn: ["Grades K–5", "CCD & Faith Formation", "Rosary Prep", "Color Cover + B&W Activity"],
+    tagsEs: ["Grados K–5", "Catequesis y Formación en la Fe", "Preparación al Rosario", "Portada a color + Actividad B&N"],
+  },
+  "guardian-angel-prayer": {
+    h1En: "Guardian Angel Prayer Printable Worksheet",
+    h1Es: "Hoja de Trabajo: Oración al Ángel de la Guarda",
+    summaryEn:
+      "A gentle Guardian Angel prayer pack with Color Cover and B&W Activity pages. English and Spanish, free for parish and home.",
+    summaryEs:
+      "Un paquete sencillo de la oración al Ángel de la Guarda con portada a color y actividad en blanco y negro. Inglés y español, gratis para la parroquia y el hogar.",
+    seoTitleEn: "Free Guardian Angel Prayer Worksheet for Kids (CCD Printable)",
+    seoTitleEs: "Oración al Ángel de la Guarda para Niños — Hoja Gratis (PDF)",
+    seoDescriptionEn:
+      "Free Guardian Angel prayer printable for CCD and families. Color Cover and B&W Activity PDFs in English and Spanish.",
+    seoDescriptionEs:
+      "Oración al Ángel de la Guarda gratis para catequesis y familias. Portada a color y actividad en blanco y negro, en inglés y español.",
+    prayerTextEn:
+      "Angel of God, my guardian dear,\nto whom God's love commits me here,\never this day be at my side,\nto light and guard, to rule and guide. Amen.",
+    prayerTextEs:
+      "Ángel de mi guarda,\nmi dulce compañía,\nno me desampares ni de noche ni de día.\nNo me dejes solo, que me perdería. Amén.",
+    classroomEn:
+      "A calm morning or dismissal prayer. Send the B&W page home so families can tape it near a child's bed or backpack hook.",
+    classroomEs:
+      "Una oración sencilla para la mañana o la despedida. Envía la página en blanco y negro a casa para que la familia la pegue cerca de la cama o de la mochila.",
+    tagsEn: ["Grades K–4", "CCD & Faith Formation", "Home Prayer", "Color Cover + B&W Activity"],
+    tagsEs: ["Grados K–4", "Catequesis y Formación en la Fe", "Oración en casa", "Portada a color + Actividad B&N"],
+  },
+  "act-of-contrition": {
+    h1En: "Act of Contrition Printable Worksheet",
+    h1Es: "Hoja de Trabajo: Acto de Contrición",
+    summaryEn:
+      "A bilingual Act of Contrition sheet for First Reconciliation and examination of conscience. Color Cover and B&W Activity PDFs, free to print.",
+    summaryEs:
+      "Una hoja bilingüe del Acto de Contrición para la Primera Reconciliación y el examen de conciencia. Portada a color y actividad en blanco y negro, gratis para imprimir.",
+    seoTitleEn: "Free Act of Contrition Worksheet for First Reconciliation (PDF)",
+    seoTitleEs: "Acto de Contrición para Niños — Hoja de Primera Reconciliación Gratis",
+    seoDescriptionEn:
+      "Free Act of Contrition printable for First Reconciliation and CCD. Color Cover and B&W Activity in English and Spanish.",
+    seoDescriptionEs:
+      "Acto de Contrición gratis para la Primera Reconciliación y la catequesis. Portada a color y actividad en blanco y negro, en inglés y español.",
+    prayerTextEn:
+      "O my God, I am heartily sorry for having offended Thee,\nand I detest all my sins because of Thy just punishments,\nbut most of all because they offend Thee, my God,\nwho art all good and deserving of all my love.\nI firmly resolve, with the help of Thy grace,\nto sin no more and to avoid the near occasions of sin. Amen.",
+    prayerTextEs:
+      "Dios mío, me arrepiento de todo corazón de haberte ofendido,\ny detesto todos mis pecados porque merecen tu justo castigo,\npero sobre todo porque te ofenden a Ti, Dios mío,\nque eres todo bondad y digno de ser amado sobre todas las cosas.\nPropongo firmemente, con la ayuda de tu gracia,\nno pecar más y evitar las ocasiones próximas de pecado. Amén.",
+    classroomEn:
+      "Use this sheet during First Reconciliation prep. Children can color while practicing the prayer slowly, then take the page home to review with their parents.",
+    classroomEs:
+      "Usa esta hoja en la preparación a la Primera Reconciliación. Los niños pueden colorear mientras practican la oración despacio, y luego llevarla a casa para repasarla con sus padres.",
+    tagsEn: ["Grades 2–6", "First Reconciliation", "CCD & Faith Formation", "Color Cover + B&W Activity"],
+    tagsEs: ["Grados 2–6", "Primera Reconciliación", "Catequesis y Formación en la Fe", "Portada a color + Actividad B&N"],
+  },
+  "grace-before-meals": {
+    h1En: "Grace Before Meals Printable Worksheet",
+    h1Es: "Hoja de Trabajo: Bendición de los Alimentos",
+    summaryEn:
+      "A thankful table blessing ready to print in Color or B&W. English and Spanish PDFs for parish, Catholic school, and home.",
+    summaryEs:
+      "Una bendición de la mesa lista para imprimir a color o en blanco y negro. PDFs en inglés y español para la parroquia, la escuela católica y el hogar.",
+    seoTitleEn: "Free Grace Before Meals Prayer Worksheet (Catholic Printable PDF)",
+    seoTitleEs: "Bendición de los Alimentos para Niños — Hoja Católica Gratis (PDF)",
+    seoDescriptionEn:
+      "Free Grace Before Meals printable for CCD, Catholic school, and families. Color Cover and B&W Activity in English and Spanish.",
+    seoDescriptionEs:
+      "Bendición de los alimentos gratis para catequesis, escuela católica y familias. Portada a color y actividad en blanco y negro, en inglés y español.",
+    prayerTextEn:
+      "Bless us, O Lord, and these Thy gifts,\nwhich we are about to receive from Thy bounty,\nthrough Christ our Lord. Amen.",
+    prayerTextEs:
+      "Bendícenos, Señor, y bendice estos alimentos\nque vamos a recibir de tu generosidad,\npor Cristo nuestro Señor. Amén.",
+    classroomEn:
+      "Practice the blessing before snack time in class, then send the B&W page home so families can keep it at the table.",
+    classroomEs:
+      "Practica la bendición antes del refrigerio en clase, y luego envía la página en blanco y negro a casa para que la familia la tenga en la mesa.",
+    tagsEn: ["Grades K–5", "CCD & Faith Formation", "Family Prayer", "Color Cover + B&W Activity"],
+    tagsEs: ["Grados K–5", "Catequesis y Formación en la Fe", "Oración familiar", "Portada a color + Actividad B&N"],
+  },
+  "prayer-to-st-michael": {
+    h1En: "Prayer to St. Michael Printable Worksheet",
+    h1Es: "Hoja de Trabajo: Oración a San Miguel Arcángel",
+    summaryEn:
+      "Pray with St. Michael the Archangel using a Color Cover and B&W Activity sheet. Free English and Spanish PDFs for CCD and older Faith Formation classes.",
+    summaryEs:
+      "Reza con san Miguel Arcángel usando una portada a color y una actividad en blanco y negro. PDFs gratis en inglés y español para catequesis y clases de Formación en la Fe.",
+    seoTitleEn: "Free St. Michael Prayer Worksheet for CCD (Color & B&W PDF)",
+    seoTitleEs: "Oración a San Miguel Arcángel — Hoja de Catequesis Gratis (PDF)",
+    seoDescriptionEn:
+      "Free Prayer to St. Michael printable for CCD and Faith Formation. Color Cover and B&W Activity in English and Spanish.",
+    seoDescriptionEs:
+      "Oración a san Miguel Arcángel gratis para catequesis. Portada a color y actividad en blanco y negro, en inglés y español.",
+    prayerTextEn:
+      "Saint Michael the Archangel, defend us in battle.\nBe our protection against the wickedness and snares of the devil.\nMay God rebuke him, we humbly pray;\nand do Thou, O Prince of the Heavenly Host,\nby the power of God, cast into hell Satan and all the evil spirits\nwho prowl about the world seeking the ruin of souls. Amen.",
+    prayerTextEs:
+      "San Miguel Arcángel, defiéndenos en la batalla.\nSé nuestro amparo contra la perversidad y las asechanzas del demonio.\nQue Dios manifieste sobre él su poder, es nuestra humilde súplica.\nY tú, Príncipe de la milicia celestial,\ncon el poder que Dios te ha conferido, arroja al infierno a Satanás\ny a los demás espíritus malignos que andan por el mundo\npara la perdición de las almas. Amén.",
+    classroomEn:
+      "Good for older CCD classes and Confirmation prep. Read the prayer together, talk briefly about asking St. Michael's help, then let students color while reviewing the words.",
+    classroomEs:
+      "Sirve bien para catequesis de niños mayores y preparación a la Confirmación. Lean juntos la oración, hablen un momento de pedir la ayuda de san Miguel, y luego dejen que coloreen mientras repasan las palabras.",
+    tagsEn: ["Grades 3–8", "CCD & Confirmation Prep", "Color Cover + B&W Activity", "English & Español"],
+    tagsEs: ["Grados 3–8", "Catequesis y Confirmación", "Portada a color + Actividad B&N", "Inglés y Español"],
+  },
+  "the-apostles-creed": {
+    h1En: "The Apostles' Creed Printable Worksheet",
+    h1Es: "Hoja de Trabajo: El Credo de los Apóstoles",
+    summaryEn:
+      "A clear bilingual Creed sheet for teaching the essentials of the Catholic faith. Color Cover and B&W Activity PDFs, free for parish and home.",
+    summaryEs:
+      "Una hoja bilingüe clara del Credo para enseñar lo esencial de la fe católica. Portada a color y actividad en blanco y negro, gratis para la parroquia y el hogar.",
+    seoTitleEn: "Free Apostles' Creed Printable Worksheet for CCD (PDF)",
+    seoTitleEs: "Credo de los Apóstoles para Niños — Hoja de Catequesis Gratis (PDF)",
+    seoDescriptionEn:
+      "Free Apostles' Creed printable for CCD and Faith Formation. Color Cover and B&W Activity in English and Spanish.",
+    seoDescriptionEs:
+      "Credo de los Apóstoles gratis para catequesis. Portada a color y actividad en blanco y negro, en inglés y español.",
+    prayerTextEn:
+      "I believe in God, the Father almighty,\nCreator of heaven and earth,\nand in Jesus Christ, his only Son, our Lord,\nwho was conceived by the Holy Spirit,\nborn of the Virgin Mary,\nsuffered under Pontius Pilate,\nwas crucified, died and was buried;\nhe descended into hell;\non the third day he rose again from the dead;\nhe ascended into heaven,\nand is seated at the right hand of God the Father almighty;\nfrom there he will come to judge the living and the dead.\nI believe in the Holy Spirit,\nthe holy catholic Church,\nthe communion of saints,\nthe forgiveness of sins,\nthe resurrection of the body,\nand life everlasting. Amen.",
+    prayerTextEs:
+      "Creo en Dios, Padre todopoderoso,\nCreador del cielo y de la tierra.\nCreo en Jesucristo, su único Hijo, nuestro Señor,\nque fue concebido por obra y gracia del Espíritu Santo,\nnació de santa María Virgen,\npadeció bajo el poder de Poncio Pilato,\nfue crucificado, muerto y sepultado,\ndescendió a los infiernos,\nal tercer día resucitó de entre los muertos,\nsubió a los cielos\ny está sentado a la derecha de Dios, Padre todopoderoso.\nDesde allí ha de venir a juzgar a vivos y muertos.\nCreo en el Espíritu Santo,\nla santa Iglesia católica,\nla comunión de los santos,\nel perdón de los pecados,\nla resurrección de la carne\ny la vida eterna. Amén.",
+    classroomEn:
+      "Break the Creed into short sections across a few weeks. Students can color while listening, then practice saying one section from memory before class ends.",
+    classroomEs:
+      "Divide el Credo en secciones cortas a lo largo de varias semanas. Los alumnos pueden colorear mientras escuchan, y luego practicar de memoria una sección antes de terminar la clase.",
+    tagsEn: ["Grades 2–8", "CCD & Faith Formation", "First Communion", "Color Cover + B&W Activity"],
+    tagsEs: ["Grados 2–8", "Catequesis y Formación en la Fe", "Primera Comunión", "Portada a color + Actividad B&N"],
+  },
+};
+
+const PUBLIC_PRINTABLE_SELECT = [
+  "id",
+  "slug",
+  "category",
+  "title_en",
+  "title_es",
+  "description_en",
+  "description_es",
+  "grade_range",
+  "resource_type",
+  "en_color_pdf_path",
+  "en_bw_pdf_path",
+  "es_color_pdf_path",
+  "es_bw_pdf_path",
+  "en_color_preview_path",
+  "en_bw_preview_path",
+  "es_color_preview_path",
+  "es_bw_preview_path",
+  "status",
+  "sort_order",
+  "created_by",
+  "created_at",
+  "updated_at",
+].join(", ");
+
+export function isResourceCategorySlug(value: string): value is ResourceCategory {
+  return (RESOURCE_CATEGORIES as readonly string[]).includes(value);
+}
+
+export function categoryFromEsSlug(slug: string): ResourceCategory | null {
+  return ES_SLUG_TO_CATEGORY[slug] ?? null;
+}
+
+export function esCategorySlug(category: ResourceCategory) {
+  return CATEGORY_ES_SLUG[category];
+}
+
+export function printableHubPath(lang: ResourceLang) {
+  return lang === "es" ? PRINTABLES_HUB_ES : PRINTABLES_HUB_EN;
+}
+
+export function printableCategoryPath(lang: ResourceLang, category: ResourceCategory) {
+  return lang === "es"
+    ? `${PRINTABLES_HUB_ES}/${CATEGORY_ES_SLUG[category]}`
+    : `${PRINTABLES_HUB_EN}/${category}`;
+}
+
+export function printableDetailPath(lang: ResourceLang, category: ResourceCategory, slug: string) {
+  return `${printableCategoryPath(lang, category)}/${encodeURIComponent(slug)}`;
+}
+
+export function printableLanguageAlternates(category: ResourceCategory, slug?: string) {
+  const en = slug ? printableDetailPath("en", category, slug) : printableCategoryPath("en", category);
+  const es = slug ? printableDetailPath("es", category, slug) : printableCategoryPath("es", category);
+  return { en, es, "x-default": en };
+}
+
+export function printableHubAlternates() {
+  return {
+    en: PRINTABLES_HUB_EN,
+    es: PRINTABLES_HUB_ES,
+    "x-default": PRINTABLES_HUB_EN,
+  };
+}
+
+export function absoluteUrl(path: string) {
+  return `${SITE}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+export function categoryLabel(category: ResourceCategory, lang: ResourceLang) {
+  return RESOURCE_CATEGORY_LABELS[category][lang];
+}
+
+function firstPreview(...paths: Array<string | null | undefined>) {
+  for (const path of paths) {
+    const url = previewPublicUrl(path);
+    if (url) return url;
+  }
+  return "";
+}
+
+export function printablePreviewUrls(resource: ResourceRecord, lang: ResourceLang) {
+  if (lang === "es") {
+    return {
+      color: firstPreview(
+        resource.es_color_preview_path,
+        resource.en_color_preview_path,
+        resource.es_bw_preview_path,
+        resource.en_bw_preview_path,
+      ),
+      bw: firstPreview(resource.es_bw_preview_path, resource.en_bw_preview_path),
+    };
+  }
+  return {
+    color: firstPreview(
+      resource.en_color_preview_path,
+      resource.es_color_preview_path,
+      resource.en_bw_preview_path,
+      resource.es_bw_preview_path,
+    ),
+    bw: firstPreview(resource.en_bw_preview_path, resource.es_bw_preview_path),
+  };
+}
+
+function genericClassroom(lang: ResourceLang) {
+  return lang === "es"
+    ? "Imprime la portada a color para mostrar en clase y reparte la actividad en blanco y negro para colorear o completar. Sirve bien en catequesis, Formación en la Fe y en casa."
+    : "Print the Color Cover to show in class, then hand out the B&W Activity for coloring or filling in. It works well in CCD, Faith Formation, and at home.";
+}
+
+function genericSummary(resource: ResourceRecord, lang: ResourceLang) {
+  const title = resourceTitle(resource, lang);
+  if (lang === "es") {
+    return `Hoja imprimible de ${title}: portada a color y actividad en blanco y negro. Incluye inglés y español. Gratis para catequesis, parroquias y familias.`;
+  }
+  return `${title} printable worksheet with a Color Cover and printer-friendly B&W Activity. English and Spanish included. Free for CCD, parishes, and families.`;
+}
+
+function genericSeoTitle(resource: ResourceRecord, lang: ResourceLang) {
+  const title = resourceTitle(resource, lang);
+  if (lang === "es") return `${title} — Hoja de Catequesis Gratis para Imprimir (PDF)`;
+  return `Free ${title} Printable Worksheet (Color & B&W PDF)`;
+}
+
+function genericSeoDescription(resource: ResourceRecord, lang: ResourceLang) {
+  const title = resourceTitle(resource, lang);
+  const base = resourceDescription(resource, lang);
+  if (lang === "es") {
+    return (
+      base ||
+      `${title} gratis para catequesis y Formación en la Fe. Portada a color y actividad en blanco y negro. Gratis para catequistas, parroquias y familias.`
+    );
+  }
+  return (
+    base ||
+    `Free ${title} printable for CCD and Faith Formation. Color Cover and B&W Activity PDFs. Free for catechists, parishes, and families.`
+  );
+}
+
+export function getPrintableSeoContent(resource: ResourceRecord, lang: ResourceLang): PrintableSeoContent {
+  const known = BUNDLED_PRAYER_COPY[resource.slug];
+  const title = resourceTitle(resource, lang);
+  const grade = resource.grade_range?.trim();
+
+  if (known) {
+    return {
+      h1: lang === "es" ? known.h1Es : known.h1En,
+      summary: lang === "es" ? known.summaryEs : known.summaryEn,
+      seoTitle: `${lang === "es" ? known.seoTitleEs : known.seoTitleEn} | CatholicProjects.org`,
+      seoDescription: lang === "es" ? known.seoDescriptionEs : known.seoDescriptionEn,
+      prayerText: lang === "es" ? known.prayerTextEs : known.prayerTextEn,
+      classroom: lang === "es" ? known.classroomEs : known.classroomEn,
+      tags: lang === "es" ? known.tagsEs : known.tagsEn,
+      included:
+        lang === "es"
+          ? [
+              "PDF de portada a color",
+              "PDF de actividad en blanco y negro (ahorra tinta)",
+              "Versiones en inglés y español",
+              "Gratis para imprimir en la parroquia y en casa",
+            ]
+          : [
+              "Color Cover PDF",
+              "Ink-friendly B&W Activity PDF",
+              "English and Spanish versions",
+              "Free for parish and family printing",
+            ],
+      relatedHeading:
+        lang === "es" ? "Más hojas gratis de oraciones católicas" : "More Free Catholic Prayer Printables",
+      classroomHeading: lang === "es" ? "En la catequesis" : "In the Classroom",
+      prayerHeading: lang === "es" ? "Texto tradicional de la oración" : "Traditional Prayer Text",
+      includedHeading: lang === "es" ? "Qué incluye" : "What's Included",
+    };
+  }
+
+  const tags =
+    lang === "es"
+      ? [
+          grade ? `Grados ${grade}` : "Grados K–8",
+          "Catequesis y Formación en la Fe",
+          "Portada a color + Actividad B&N",
+          "Inglés y Español",
+        ]
+      : [
+          grade ? `Grades ${grade}` : "Grades K–8",
+          "CCD & Faith Formation",
+          "Color Cover + B&W Activity",
+          "English & Español",
+        ];
+
+  return {
+    h1: lang === "es" ? `Hoja de Trabajo: ${title}` : `${title} Printable Worksheet`,
+    summary: genericSummary(resource, lang),
+    seoTitle: `${genericSeoTitle(resource, lang)} | CatholicProjects.org`,
+    seoDescription: genericSeoDescription(resource, lang),
+    prayerText: null,
+    classroom: genericClassroom(lang),
+    tags,
+    included:
+      lang === "es"
+        ? [
+            "PDF de portada a color",
+            "PDF de actividad en blanco y negro (ahorra tinta)",
+            "Versiones en inglés y español",
+            "Gratis para imprimir en la parroquia y en casa",
+          ]
+        : [
+            "Color Cover PDF",
+            "Ink-friendly B&W Activity PDF",
+            "English and Spanish versions",
+            "Free for parish and family printing",
+          ],
+    relatedHeading:
+      lang === "es"
+        ? `Más hojas gratis: ${categoryLabel(resource.category, "es")}`
+        : `More Free ${categoryLabel(resource.category, "en")} Printables`,
+    classroomHeading: lang === "es" ? "En la catequesis" : "In the Classroom",
+    prayerHeading: lang === "es" ? "Texto de la oración" : "Prayer Text",
+    includedHeading: lang === "es" ? "Qué incluye" : "What's Included",
+  };
+}
+
+async function loadPublishedResources(): Promise<ResourceRecord[]> {
+  const supabase = getSupabaseService() ?? getSupabaseServer();
+  if (!supabase) return [];
+
+  const { data, error } = await supabase
+    .from("resources")
+    .select(PUBLIC_PRINTABLE_SELECT)
+    .eq("status", "published")
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: false });
+
+  if (error || !data) return [];
+
+  return data
+    .map((row) => asResourceRecord(row as unknown as Record<string, unknown>))
+    .filter((row): row is ResourceRecord => Boolean(row) && row.status === "published");
+}
+
+/** All published printables: Supabase rows merged with bundled, deduped by slug (Supabase wins). */
+export async function getPublishedPrintables(): Promise<ResourceRecord[]> {
+  const published = await loadPublishedResources();
+  return mergePublishedWithBundled(published).filter((item) => item.status === "published");
+}
+
+export async function getPublishedPrintablesByCategory(category: ResourceCategory): Promise<ResourceRecord[]> {
+  const all = await getPublishedPrintables();
+  return all.filter((item) => item.category === category);
+}
+
+export async function getPublishedPrintable(slug: string): Promise<ResourceRecord | null> {
+  const clean = slug.trim();
+  if (!clean || clean.includes("/") || clean.includes("\\") || clean.includes("..")) return null;
+  const all = await getPublishedPrintables();
+  return all.find((item) => item.slug === clean) ?? null;
+}
+
+export async function getRelatedPrintables(resource: ResourceRecord, limit = 4): Promise<ResourceRecord[]> {
+  const all = await getPublishedPrintablesByCategory(resource.category);
+  return all.filter((item) => item.slug !== resource.slug).slice(0, limit);
+}
+
+export function categoriesWithPrintables(printables: ResourceRecord[]): ResourceCategory[] {
+  const present = new Set(printables.map((item) => item.category));
+  return RESOURCE_CATEGORIES.filter((category) => present.has(category));
+}
+
+/** Safe fallback list for static params when Supabase is unavailable at build time. */
+export function bundledPrintableParams() {
+  return BUNDLED_PRINTABLES.map((item) => ({
+    category: item.category,
+    esCategory: CATEGORY_ES_SLUG[item.category],
+    slug: item.slug,
+  }));
+}
