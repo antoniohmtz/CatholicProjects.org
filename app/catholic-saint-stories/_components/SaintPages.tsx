@@ -2,9 +2,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { SAINT_PATHS, saintPath, saintSlug, type Saint } from "../_lib/saints";
 import { PATHS, SITE, type Lang } from "../_lib/seo";
-import { SAINT_EDITORIAL, exploreSaints, featuredSaint } from "../_lib/saintEditorial";
+import { SAINT_EDITORIAL, exploreSaints } from "../_lib/saintEditorial";
 import { ShareBar } from "./ShareBar";
-import { SaintCard, SaintDirectory } from "./SaintDirectory";
+import { SaintCard } from "./SaintDirectory";
 import SiteNav from "../../../components/SiteNav";
 
 const GIVE_ONCE_LINK = "https://buy.stripe.com/28EbJ0ekEa5jdKE3Ks0Ba06";
@@ -18,14 +18,6 @@ const COPY = {
   en: {
     stories: "Stories",
     support: "Support",
-    kicker: "Catholic Saint Stories",
-    indexH1: "The saints, told from Catholic sources.",
-    indexLede: "Twenty lives of the saints. Feast day, patronage, and a short life drawn from Catholic sources, shared so an ordinary life given to Christ can inspire someone to return to the parish.",
-    featured: "Featured saint",
-    readLife: "Read this life",
-    search: "Search saints",
-    searchPlaceholder: "Search by name or patronage",
-    empty: "No saint in this library matches that search.",
     feast: "Feast day",
     lived: "Lived",
     patronage: "Patron of",
@@ -39,15 +31,12 @@ const COPY = {
     x: "X",
     whyToday: "Why this saint matters today",
     life: "The life",
-    supportCta: "This story is free because of supporters. Help keep the next saint film reaching young people, and help keep fresh, free resources available for catechists and parish leaders.",
-    supportBtn: "Support this work",
     afterPrayerEyebrow: "After the prayer",
     afterPrayerH2: "Keep these stories free",
     afterPrayerText: "If this saint has drawn you closer to Christ, you can help carry the next life to someone who has not heard it. A gift keeps the bilingual saint films free on the feeds where young people live, and it helps keep fresh, free resources available across subjects for catechists and parish leaders.",
     giveOnce: "Give once",
     patron: "$15/mo Patron",
     allOptions: "See all monthly options",
-    noFilm: "A film for this saint is not on this page yet. The life below is drawn from Catholic sources.",
     watch: "Watch the film",
     instagram: "Instagram",
     facebook: "Facebook",
@@ -55,23 +44,13 @@ const COPY = {
     sourcesNote: "This life follows the sources named below. Feast days follow the Church's liturgical calendar. Where a later legend goes beyond what those sources can prove, the page says so.",
     more: "Explore more saints",
     back: "All saints",
-    supportLine: "These films stay free. If you can help keep them going:",
     footLine: "All you holy men and women of God, pray for us.",
     footProject: "A project of",
     otherLang: "Español",
-    invocationFallback: "pray for us.",
   },
   es: {
     stories: "Historias",
     support: "Apoyar",
-    kicker: "Catholic Saint Stories",
-    indexH1: "Los santos, contados desde fuentes católicas.",
-    indexLede: "Veinte vidas de los santos. Fiesta, patrocinio y una vida breve tomada de fuentes católicas, compartida para que una vida común entregada a Cristo inspire a alguien a volver a la parroquia.",
-    featured: "Santo destacado",
-    readLife: "Leer esta vida",
-    search: "Buscar santos",
-    searchPlaceholder: "Busca por nombre o patrocinio",
-    empty: "Ningún santo de esta biblioteca coincide con esa búsqueda.",
     feast: "Fiesta",
     lived: "Vivió",
     patronage: "Patrocinio",
@@ -85,15 +64,12 @@ const COPY = {
     x: "X",
     whyToday: "Por qué este santo importa hoy",
     life: "La vida",
-    supportCta: "Esta historia es gratis gracias a quienes apoyan. Ayuda a que la próxima película de un santo llegue a los jóvenes, y a que los recursos frescos y gratuitos sigan disponibles para catequistas y líderes parroquiales.",
-    supportBtn: "Apoya este trabajo",
     afterPrayerEyebrow: "Después de la oración",
     afterPrayerH2: "Que estas historias sigan gratis",
     afterPrayerText: "Si este santo te ha acercado a Cristo, puedes ayudar a llevar la próxima vida a alguien que aún no la ha oído. Un aporte mantiene gratis las películas bilingües de los santos en las redes donde viven los jóvenes, y ayuda a conservar recursos frescos y gratuitos de muchos temas para catequistas y líderes parroquiales.",
     giveOnce: "Donar una vez",
     patron: "$15/mes Patrono",
     allOptions: "Ver todas las opciones mensuales",
-    noFilm: "Todavía no hay una película de este santo en esta página. La vida de abajo está tomada de fuentes católicas.",
     watch: "Ver la película",
     instagram: "Instagram",
     facebook: "Facebook",
@@ -101,11 +77,9 @@ const COPY = {
     sourcesNote: "Esta vida sigue las fuentes nombradas abajo. Las fiestas siguen el calendario litúrgico de la Iglesia. Cuando una leyenda posterior va más allá de lo que esas fuentes pueden probar, la página lo dice.",
     more: "Seguir con otros santos",
     back: "Todos los santos",
-    supportLine: "Estas películas siguen siendo gratis. Si puedes ayudar a que continúen:",
     footLine: "Santos y santas de Dios, rueguen por nosotros.",
     footProject: "Un proyecto de",
     otherLang: "English",
-    invocationFallback: "ruega por nosotros.",
   },
 } as const;
 
@@ -123,45 +97,6 @@ function Shell({ lang, children }: { lang: Lang; otherHref?: string; children: R
         <p className="cst-footMeta">{t.footProject} <a href="https://catholicprojects.org">CatholicProjects.org</a> · <a href={`mailto:${CONTACT}`}>{CONTACT}</a></p>
       </footer>
     </div>
-  );
-}
-
-export function SaintIndexPage({ lang }: { lang: Lang }) {
-  const t = COPY[lang];
-  const other: Lang = lang === "en" ? "es" : "en";
-  const featured = featuredSaint();
-  const fc = featured[lang];
-  const fed = SAINT_EDITORIAL[featured.slug];
-  return (
-    <Shell lang={lang} otherHref={SAINT_PATHS[other]}>
-      <section className="cst-hero">
-        <div className="cst-heroInner cst-heroSplit">
-          <div>
-            <p className="cst-kicker">{t.featured}</p>
-            <p className="cst-heroFeast">{fc.feast}</p>
-            <h2 className="cst-heroName">{fc.name}</h2>
-            <p className="cst-heroTitle">{fc.title}</p>
-            <p className="cst-heroHook">{fed[lang].hook}</p>
-            <Link className="cst-heroCta" href={saintPath(lang, saintSlug(featured, lang))}>{t.readLife}</Link>
-          </div>
-          <aside className="cst-heroPanel">
-            <p>{t.feast}</p>
-            <strong>{fc.feast}</strong>
-            <p>{lang === "es" ? "Patrocinio" : "Patronage"}</p>
-            <strong>{fc.patronage}</strong>
-          </aside>
-        </div>
-      </section>
-      <main className="cst-main cst-mainWide">
-        <p className="cst-kicker">{t.kicker}</p>
-        <h1 className="cst-h1">{t.indexH1}</h1>
-        <p className="cst-lede">{t.indexLede}</p>
-        <SaintDirectory
-          lang={lang}
-          labels={{ search: t.search, searchPlaceholder: t.searchPlaceholder, empty: t.empty, feast: t.feast }}
-        />
-      </main>
-    </Shell>
   );
 }
 

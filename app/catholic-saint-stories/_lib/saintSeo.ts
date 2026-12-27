@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import { BRAND, PARENT, PARENT_URL, SITE, type Lang } from "./seo";
-import { SAINTS, SAINT_PATHS, saintPath, saintSlug, type Saint } from "./saints";
+import { SAINT_PATHS, saintPath, saintSlug, type Saint } from "./saints";
 
 export function buildSaintIndexMetadata(lang: Lang): Metadata {
   const title = lang === "en"
-    ? "Saint Stories | Catholic Saint Stories"
-    : "Historias de santos | Catholic Saint Stories";
+    ? "Catholic Saint Stories | Short Saint Videos"
+    : "Historias de los Santos | Videos cortos de los santos";
   const description = lang === "en"
-    ? "Twenty short lives of the saints, drawn from Catholic sources, with the films from Catholic Saint Stories. Shared so an ordinary life given to Christ can inspire a return to the parish."
-    : "Veinte vidas breves de los santos, tomadas de fuentes católicas, con las películas de Catholic Saint Stories. Compartidas para que una vida común entregada a Cristo inspire el regreso a la parroquia.";
-  const other: Lang = lang === "en" ? "es" : "en";
+    ? "Short Catholic saint videos for Instagram, Facebook, TikTok, and YouTube — so more people come across the lives of the saints in their daily feed."
+    : "Videos cortos de los santos para Instagram, Facebook, TikTok y YouTube — para que más gente encuentre las vidas de los santos en su día a día.";
   return {
     metadataBase: new URL(SITE),
     title: { absolute: title },
@@ -64,18 +63,30 @@ export function buildSaintIndexJsonLd(lang: Lang) {
         "@type": "CollectionPage",
         "@id": url,
         url,
-        name: lang === "en" ? "Saint Stories" : "Historias de santos",
+        name: lang === "en" ? "Catholic Saint Stories" : "Historias de los Santos",
+        description: lang === "en"
+          ? "Short Catholic saint videos for social media."
+          : "Videos cortos de los santos para redes sociales.",
         inLanguage: lang,
         isPartOf: { "@id": `${SITE}/#website` },
         publisher: { "@type": "Organization", name: PARENT, url: PARENT_URL },
       },
       {
         "@type": "ItemList",
-        itemListElement: SAINTS.map((saint, i) => ({
+        itemListElement: [
+          { id: "f3Asd9aBMhE", en: "St. John Berchmans", es: "San Juan Berchmans" },
+          { id: "pohNCoMmal0", en: "St. Stanislaus Kostka", es: "San Estanislao de Kostka" },
+          { id: "5IcgeeDwpSs", en: "Saints Perpetua & Felicity", es: "Santas Perpetua y Felicidad" },
+          { id: "8HtfK_rAPTc", en: "St. Gabriel of Our Lady of Sorrows", es: "San Gabriel de la Dolorosa" },
+          { id: "ct-cVfDcT3Q", en: "St. Nunzio Sulprizio", es: "San Nunzio Sulprizio" },
+          { id: "8hsPKzz4ptk", en: "St. Rose of Viterbo", es: "Santa Rosa de Viterbo" },
+          { id: "f4M2yXgXuC8", en: "St. Roque González", es: "San Roque González" },
+          { id: "T_5SurPYGFo", en: "St. Fidelis of Sigmaringen", es: "San Fiel de Sigmaringa" },
+        ].map((video, i) => ({
           "@type": "ListItem",
           position: i + 1,
-          url: `${SITE}${saintPath(lang, saintSlug(saint, lang))}`,
-          name: saint[lang].name,
+          url: `https://www.youtube.com/watch?v=${video.id}`,
+          name: lang === "es" ? video.es : video.en,
         })),
       },
     ],
