@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   RESOURCE_CATEGORIES,
-  RESOURCE_CATEGORY_ACCENTS,
   RESOURCE_CATEGORY_LABELS,
   asResourceRecord,
   resourceDescription,
@@ -12,36 +11,42 @@ import {
   type ResourceRecord,
 } from "../lib/resources";
 import { getSupabaseBrowser } from "../lib/supabaseBrowser";
-import { useSiteLang } from "../lib/useSiteLang";
+import { useSiteLang, type Lang } from "../lib/useSiteLang";
 import ResourceCard from "./ResourceCard";
 import styles from "./memberLibrary.module.css";
 
+const LANG_KEY = "cp-lang";
+
 const COPY = {
   en: {
-    kicker: "Printable library",
-    title: "Free pages for class and home",
-    lead: "Catholic Prayers is open now. Choose a category, search by title, and download the Color or Black & White sheet in English or Español.",
+    title: "Printable Library",
     search: "Search printables",
     all: "All",
-    soon: "Soon",
     empty: "No printables match this search yet.",
     upcoming: "New printables for this section are on the way.",
     loading: "Opening the library…",
     unavailable: "The library is being connected. Please try again shortly.",
+    language: "Language",
+    categories: "Categories",
   },
   es: {
-    kicker: "Biblioteca para imprimir",
-    title: "Páginas gratuitas para la clase y el hogar",
-    lead: "Oraciones Católicas ya está abierta. Elige una categoría, busca por título y descarga la hoja a color o en blanco y negro, en inglés o en español.",
+    title: "Biblioteca",
     search: "Buscar hojas",
     all: "Todas",
-    soon: "Pronto",
     empty: "Todavía no hay hojas que coincidan con esta búsqueda.",
     upcoming: "Pronto habrá nuevas hojas para esta sección.",
     loading: "Abriendo la biblioteca…",
     unavailable: "La biblioteca se está conectando. Inténtalo de nuevo en un momento.",
+    language: "Idioma",
+    categories: "Categorías",
   },
 } as const;
+
+function chooseLang(next: Lang) {
+  window.localStorage.setItem(LANG_KEY, next);
+  window.dispatchEvent(new CustomEvent("cp-lang", { detail: next }));
+  document.documentElement.lang = next;
+}
 
 export default function MemberLibrary({
   includeDrafts = false,
@@ -130,13 +135,6 @@ export default function MemberLibrary({
     });
   }, [category, query, resources]);
 
-  const grouped = useMemo(() => {
-    return RESOURCE_CATEGORIES.map((id) => ({
-      id,
-      items: visible.filter((resource) => resource.category === id),
-    })).filter((group) => group.items.length > 0);
-  }, [visible]);
-
   const chooseCategory = (next: ResourceCategory | "all") => {
     choseCategory.current = true;
     setCategory(next);
@@ -148,50 +146,72 @@ export default function MemberLibrary({
 
   return (
     <section className={preview ? styles.preview : styles.library} aria-labelledby="library-title">
-      <div className={styles.head}>
-        <p className={styles.kicker}>{t.kicker}</p>
-        <h2 id="library-title">{t.title}</h2>
-        <p>{t.lead}</p>
+      <div className={styles.bar}>
+        {preview ? (
+          <h2 id="library-title" className={styles.title}>
+            {t.title}
+          </h2>
+        ) : (
+          <h1 id="library-title" className={styles.title}>
+            {t.title}
+          </h1>
+        )}
+        <div className={styles.barTools}>
+          <label className={styles.search}>
+            <span className={styles.srOnly}>{t.search}</span>
+            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t.search} />
+          </label>
+          <div className={styles.lang} role="group" aria-label={t.language}>
+            <button
+              type="button"
+              className={lang === "en" ? styles.langOn : styles.langBtn}
+              aria-pressed={lang === "en"}
+              onClick={() => chooseLang("en")}
+            >
+              EN
+            </button>
+            <span aria-hidden="true">|</span>
+            <button
+              type="button"
+              className={lang === "es" ? styles.langOn : styles.langBtn}
+              aria-pressed={lang === "es"}
+              onClick={() => chooseLang("es")}
+            >
+              ES
+            </button>
+          </div>
+        </div>
       </div>
 
-      <div className={styles.toolbar}>
-        <div className={styles.filters} role="group" aria-label={t.all}>
-          <button
-            type="button"
-            className={category === "all" ? styles.filterOn : styles.filter}
-            aria-pressed={category === "all"}
-            onClick={() => chooseCategory("all")}
-          >
-            {t.all}
-            <span className={styles.count}>{resources.length}</span>
-          </button>
-          {RESOURCE_CATEGORIES.map((id) => {
-            const count = counts[id];
-            const empty = count === 0;
-            const selected = category === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                className={`${selected ? styles.filterOn : styles.filter} ${empty ? styles.filterSoon : ""}`}
-                aria-pressed={selected}
-                onClick={() => chooseCategory(id)}
-                style={
-                  selected
-                    ? { borderColor: RESOURCE_CATEGORY_ACCENTS[id], background: RESOURCE_CATEGORY_ACCENTS[id] }
-                    : { borderColor: RESOURCE_CATEGORY_ACCENTS[id], color: RESOURCE_CATEGORY_ACCENTS[id] }
-                }
-              >
-                {RESOURCE_CATEGORY_LABELS[id][lang]}
-                {empty ? <span className={styles.soon}>{t.soon}</span> : <span className={styles.count}>{count}</span>}
-              </button>
-            );
-          })}
-        </div>
-        <label className={styles.search}>
-          <span>{t.search}</span>
-          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t.search} />
-        </label>
+      <div className={styles.tabs} role="tablist" aria-label={t.categories}>
+        <button
+          type="button"
+          role="tab"
+          className={category === "all" ? styles.tabOn : styles.tab}
+          aria-selected={category === "all"}
+          onClick={() => chooseCategory("all")}
+        >
+          {t.all}
+          {resources.length > 0 ? <span className={styles.count}>{resources.length}</span> : null}
+        </button>
+        {RESOURCE_CATEGORIES.map((id) => {
+          const count = counts[id];
+          const empty = count === 0;
+          const selected = category === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              className={`${selected ? styles.tabOn : styles.tab} ${empty ? styles.tabQuiet : ""}`}
+              aria-selected={selected}
+              onClick={() => chooseCategory(id)}
+            >
+              {RESOURCE_CATEGORY_LABELS[id][lang]}
+              {count > 0 ? <span className={styles.count}>{count}</span> : null}
+            </button>
+          );
+        })}
       </div>
 
       {loading ? <p className={styles.note}>{t.loading}</p> : null}
@@ -199,34 +219,15 @@ export default function MemberLibrary({
       {showUpcoming ? <p className={styles.note}>{t.upcoming}</p> : null}
       {showSearchEmpty ? <p className={styles.note}>{t.empty}</p> : null}
 
-      {!loading && !unavailable && grouped.length > 0 ? (
-        <div className={styles.shelves}>
-          {grouped.map((group) => (
-            <section
-              key={group.id}
-              className={styles.shelf}
-              aria-labelledby={`library-${group.id}`}
-            >
-              <div
-                className={styles.shelfHead}
-                style={{ borderBottomColor: RESOURCE_CATEGORY_ACCENTS[group.id] }}
-              >
-                <h3 id={`library-${group.id}`} style={{ color: RESOURCE_CATEGORY_ACCENTS[group.id] }}>
-                  {RESOURCE_CATEGORY_LABELS[group.id][lang]}
-                </h3>
-                <span>{group.items.length}</span>
-              </div>
-              <div className={styles.grid}>
-                {group.items.map((resource) => (
-                  <ResourceCard
-                    key={resource.id || resource.slug}
-                    resource={resource}
-                    lang={lang}
-                    showDraftBadge={includeDrafts}
-                  />
-                ))}
-              </div>
-            </section>
+      {!loading && !unavailable && visible.length > 0 ? (
+        <div className={styles.grid}>
+          {visible.map((resource) => (
+            <ResourceCard
+              key={resource.id || resource.slug}
+              resource={resource}
+              lang={lang}
+              showDraftBadge={includeDrafts}
+            />
           ))}
         </div>
       ) : null}
