@@ -17,6 +17,10 @@ export type LandingPrintable = {
   titleEs: string;
   descriptionEn: string;
   descriptionEs: string;
+  preview_en_color_path: string;
+  preview_en_bw_path: string;
+  preview_es_color_path: string;
+  preview_es_bw_path: string;
   coverEn: string;
   coverEs: string;
 };
@@ -37,6 +41,14 @@ const LANDING_PRINTABLE_SELECT = [
   "created_at",
 ].join(", ");
 
+function firstPreviewUrl(paths: Array<string | null | undefined>) {
+  for (const path of paths) {
+    const url = previewPublicUrl(path);
+    if (url) return url;
+  }
+  return "";
+}
+
 export function landingCoverUrl(resource: ResourceRecord, lang: ResourceLang) {
   const paths =
     lang === "es"
@@ -53,11 +65,7 @@ export function landingCoverUrl(resource: ResourceRecord, lang: ResourceLang) {
           resource.es_bw_preview_path,
         ];
 
-  for (const path of paths) {
-    const url = previewPublicUrl(path);
-    if (url) return url;
-  }
-  return "";
+  return firstPreviewUrl(paths);
 }
 
 export function toLandingPrintable(resource: ResourceRecord): LandingPrintable {
@@ -70,8 +78,22 @@ export function toLandingPrintable(resource: ResourceRecord): LandingPrintable {
     titleEs: resource.title_es?.trim() || resource.title_en,
     descriptionEn: resource.description_en?.trim() || "",
     descriptionEs: resource.description_es?.trim() || resource.description_en?.trim() || "",
+    preview_en_color_path: previewPublicUrl(resource.en_color_preview_path),
+    preview_en_bw_path: previewPublicUrl(resource.en_bw_preview_path),
+    preview_es_color_path: previewPublicUrl(resource.es_color_preview_path),
+    preview_es_bw_path: previewPublicUrl(resource.es_bw_preview_path),
     coverEn: landingCoverUrl(resource, "en"),
     coverEs: landingCoverUrl(resource, "es"),
+  };
+}
+
+export function withLandingPreviewUrls(item: LandingPrintable): LandingPrintable {
+  return {
+    ...item,
+    preview_en_color_path: previewPublicUrl(item.preview_en_color_path) || item.preview_en_color_path,
+    preview_en_bw_path: previewPublicUrl(item.preview_en_bw_path) || item.preview_en_bw_path,
+    preview_es_color_path: previewPublicUrl(item.preview_es_color_path) || item.preview_es_color_path,
+    preview_es_bw_path: previewPublicUrl(item.preview_es_bw_path) || item.preview_es_bw_path,
   };
 }
 

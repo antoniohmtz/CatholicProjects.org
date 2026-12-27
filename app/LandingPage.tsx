@@ -19,7 +19,8 @@ import { SAINTS, saintPath } from "./catholic-saint-stories/_lib/saints";
 import { PORTAL_LIBRARY_LAUNCHED } from "../lib/portal";
 import type { LandingPrintable } from "../lib/landingPrintables";
 
-const PRINTABLES_HREF = PORTAL_LIBRARY_LAUNCHED ? "/resources" : "/portal/login?tab=create";
+const PRINTABLES_HREF = PORTAL_LIBRARY_LAUNCHED ? "/portal" : "/portal/login?tab=create";
+const CREATE_ACCOUNT_HREF = "/portal/login?tab=create";
 
 const CRUCIFIX = "/brand/catholicprojects-crucifix.png";
 const LANG_KEY = "cp-lang";
@@ -88,34 +89,119 @@ function printableCategory(item: LandingPrintable, lang: Lang) {
   return lang === "es" ? item.categoryLabelEs : item.categoryLabelEn;
 }
 
-function printableCover(item: LandingPrintable, lang: Lang) {
-  return lang === "es" ? item.coverEs || item.coverEn : item.coverEn || item.coverEs;
+function firstUrl(...urls: Array<string | undefined>) {
+  return urls.find((url) => Boolean(url)) || "";
 }
 
-function PrintableCover({
-  src,
-  alt,
-  className,
-  priority = false,
-}: {
-  src: string;
-  alt: string;
-  className: string;
-  priority?: boolean;
-}) {
-  if (!src) {
-    return <span className={styles.previewFallback}>{alt}</span>;
+function printablePreviews(item: LandingPrintable, lang: Lang) {
+  if (lang === "es") {
+    return {
+      color: firstUrl(item.preview_es_color_path, item.preview_en_color_path, item.coverEs, item.coverEn),
+      bw: firstUrl(item.preview_es_bw_path, item.preview_en_bw_path),
+    };
   }
+  return {
+    color: firstUrl(item.preview_en_color_path, item.preview_es_color_path, item.coverEn, item.coverEs),
+    bw: firstUrl(item.preview_en_bw_path, item.preview_es_bw_path),
+  };
+}
+
+function PrintableSheet({
+  lang,
+  title,
+  colorSrc,
+  bwSrc,
+  priority = false,
+  size = "card",
+}: {
+  lang: Lang;
+  title: string;
+  colorSrc: string;
+  bwSrc: string;
+  priority?: boolean;
+  size?: "hero" | "card" | "feature";
+}) {
+  const t = LANDING_COPY[lang];
+  const canFlip = Boolean(colorSrc && bwSrc && colorSrc !== bwSrc);
+  const restSrc = colorSrc || bwSrc;
+  const [pinned, setPinned] = useState<"color" | "bw" | null>(null);
+  const [hovering, setHovering] = useState(false);
+  const [canHover, setCanHover] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const sync = () => setCanHover(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    setPinned(null);
+    setHovering(false);
+  }, [lang, colorSrc, bwSrc]);
+
+  const showBw = canFlip && (pinned === "bw" || (pinned === null && hovering && canHover));
+  const active = showBw ? "bw" : "color";
+  const colorAlt = title;
+  const bwAlt = `${title} · ${t.previewBw}`;
 
   return (
-    <Image
-      src={src}
-      alt={alt}
-      width={900}
-      height={1165}
-      className={className}
-      priority={priority}
-    />
+    <div className={`${styles.sheetBlock} ${styles[`sheetBlock_${size}`] ?? ""}`}>
+      <div
+        className={`${styles.sheetFrame} ${showBw ? styles.sheetFrameBw : ""}`}
+        onMouseEnter={() => setHovering(true)}
+        onMouseLeave={() => setHovering(false)}
+      >
+        {restSrc ? (
+          <>
+            {colorSrc ? (
+              <Image
+                src={colorSrc}
+                alt={showBw ? "" : colorAlt}
+                fill
+                sizes={size === "hero" ? "(max-width: 980px) 80vw, 340px" : "(max-width: 767px) 90vw, 420px"}
+                className={`${styles.sheetLayer} ${showBw ? styles.sheetLayerHidden : styles.sheetLayerVisible}`}
+                priority={priority}
+              />
+            ) : null}
+            {bwSrc ? (
+              <Image
+                src={bwSrc}
+                alt={showBw ? bwAlt : ""}
+                fill
+                sizes={size === "hero" ? "(max-width: 980px) 80vw, 340px" : "(max-width: 767px) 90vw, 420px"}
+                className={`${styles.sheetLayer} ${showBw ? styles.sheetLayerVisible : styles.sheetLayerHidden}`}
+                priority={priority}
+              />
+            ) : null}
+          </>
+        ) : (
+          <span className={styles.previewFallback}>{title}</span>
+        )}
+      </div>
+      {canFlip ? (
+        <div className={styles.previewToggle} role="group" aria-label={t.previewToggle}>
+          <button
+            type="button"
+            className={active === "color" ? styles.previewPillOn : styles.previewPill}
+            aria-pressed={active === "color"}
+            onClick={() => setPinned("color")}
+          >
+            {t.previewColor}
+          </button>
+          <button
+            type="button"
+            className={active === "bw" ? styles.previewPillOn : styles.previewPill}
+            aria-pressed={active === "bw"}
+            onClick={() => setPinned("bw")}
+          >
+            {t.previewBw}
+          </button>
+        </div>
+      ) : null}
+      {canFlip ? <p className={styles.previewTrust}>{t.libraryIncludes}</p> : null}
+    </div>
   );
 }
 
@@ -128,17 +214,17 @@ function PrintablePreview({
 }) {
   const t = LANDING_COPY[lang];
   const title = printable ? printableTitle(printable, lang) : t.libraryPreviewSoon;
-  const cover = printable ? printableCover(printable, lang) : "";
+  const previews = printable ? printablePreviews(printable, lang) : { color: "", bw: "" };
 
   return (
-    <div className={styles.letterSheet}>
-      <PrintableCover
-        src={cover}
-        alt={title}
-        className={styles.previewImage}
-        priority
-      />
-    </div>
+    <PrintableSheet
+      lang={lang}
+      title={title}
+      colorSrc={previews.color}
+      bwSrc={previews.bw}
+      priority
+      size="hero"
+    />
   );
 }
 
@@ -213,7 +299,7 @@ export default function LandingPage({
               <p className={styles.lede}>{t.heroLede}</p>
               <div className={styles.heroActions}>
                 <Link href={PRINTABLES_HREF} className={styles.heroPrimary}>{t.browsePrintables}</Link>
-                <Link href={t.storiesHref} className={styles.heroSecondary}>{t.watchSaints}</Link>
+                <Link href={CREATE_ACCOUNT_HREF} className={styles.heroSecondary}>{t.createAccount}</Link>
               </div>
               <p className={styles.heroTrust}>{t.heroTrust}</p>
             </div>
@@ -222,13 +308,12 @@ export default function LandingPage({
               <p className={styles.showcaseKicker}>{t.showcaseKicker}</p>
               <div className={styles.paperMat}>
                 <div className={styles.paperStack}>
-                  <span className={styles.paperBack} aria-hidden="true" />
-                  <span className={styles.paperMid} aria-hidden="true" />
-                  <PrintablePreview lang={lang} printable={featuredPrintable} />
+                  <div className={styles.letterSheet}>
+                    <PrintablePreview lang={lang} printable={featuredPrintable} />
+                  </div>
                 </div>
               </div>
               <p className={styles.showcaseTitle}>{featuredTitle}</p>
-              <p className={styles.showcaseMeta}>{t.showcasePrintMeta}</p>
               <Link href={PRINTABLES_HREF} className={styles.showcaseCta}>
                 {t.openPrint}
               </Link>
@@ -364,10 +449,12 @@ export default function LandingPage({
             ) : printables.length === 1 ? (
               <article className={styles.libraryFeature}>
                 <div className={styles.libraryFeatureArt}>
-                  <PrintableCover
-                    src={printableCover(printables[0], lang)}
-                    alt={printableTitle(printables[0], lang)}
-                    className={styles.libraryImage}
+                  <PrintableSheet
+                    lang={lang}
+                    title={printableTitle(printables[0], lang)}
+                    colorSrc={printablePreviews(printables[0], lang).color}
+                    bwSrc={printablePreviews(printables[0], lang).bw}
+                    size="feature"
                   />
                 </div>
                 <div className={styles.libraryFeatureCopy}>
@@ -383,24 +470,34 @@ export default function LandingPage({
                 </div>
               </article>
             ) : (
-              <ul className={styles.libraryGrid} data-count={printables.length}>
-                {printables.map((item) => (
-                  <li key={item.slug}>
-                    <Link href={PRINTABLES_HREF} className={styles.libraryCard}>
-                      <span className={styles.libraryArt}>
-                        <PrintableCover
-                          src={printableCover(item, lang)}
-                          alt={printableTitle(item, lang)}
-                          className={styles.libraryImage}
-                        />
-                      </span>
-                      <p className={styles.libraryBadge}>{printableCategory(item, lang)}</p>
-                      <h3>{printableTitle(item, lang)}</h3>
-                      {printableDescription(item, lang) ? <span>{printableDescription(item, lang)}</span> : null}
-                      <em>{t.libraryFree} →</em>
-                    </Link>
-                  </li>
-                ))}
+              <ul
+                className={`${styles.libraryGrid} ${printables.length === 2 ? styles.libraryGridTwo : ""}`}
+                data-count={printables.length}
+              >
+                {printables.map((item) => {
+                  const previews = printablePreviews(item, lang);
+                  return (
+                    <li key={item.slug}>
+                      <article className={styles.libraryCard}>
+                        <div className={styles.libraryArt}>
+                          <PrintableSheet
+                            lang={lang}
+                            title={printableTitle(item, lang)}
+                            colorSrc={previews.color}
+                            bwSrc={previews.bw}
+                            size="card"
+                          />
+                        </div>
+                        <p className={styles.libraryBadge}>{printableCategory(item, lang)}</p>
+                        <h3>{printableTitle(item, lang)}</h3>
+                        {printableDescription(item, lang) ? <span>{printableDescription(item, lang)}</span> : null}
+                        <Link href={PRINTABLES_HREF} className={styles.libraryCardCta}>
+                          {t.libraryFree} →
+                        </Link>
+                      </article>
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </div>
