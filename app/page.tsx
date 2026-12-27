@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import LandingPage from "./LandingPage";
-import { getLandingPrintables } from "../lib/landingPrintables";
+import { getLandingPrintables, withLandingPreviewUrls } from "../lib/landingPrintables";
 import { getWeekInTheChurch } from "../lib/liturgicalCalendar";
 import { buildHomeJsonLd, homeMetadata, jsonLdScript } from "../lib/siteSeo";
 
@@ -20,7 +20,17 @@ export default async function HomePage({
   }
 
   const week = getWeekInTheChurch(new Date());
-  const printables = await getLandingPrintables(3);
+  const published = await getLandingPrintables(3);
+  const printables = published.slice(0, 3).map((item) => {
+    const mapped = withLandingPreviewUrls(item);
+    return {
+      ...mapped,
+      preview_en_color_path: mapped.preview_en_color_path,
+      preview_en_bw_path: mapped.preview_en_bw_path,
+      preview_es_color_path: mapped.preview_es_color_path,
+      preview_es_bw_path: mapped.preview_es_bw_path,
+    };
+  });
 
   return (
     <>
