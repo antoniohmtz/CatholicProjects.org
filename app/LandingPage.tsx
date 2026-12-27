@@ -17,6 +17,7 @@ import {
 import { formatLongDate, type WeekInTheChurch } from "../lib/liturgicalCalendar";
 import { SAINTS, saintPath } from "./catholic-saint-stories/_lib/saints";
 import { PORTAL_LIBRARY_LAUNCHED } from "../lib/portal";
+import type { LandingPrintable } from "../lib/landingPrintables";
 
 const PRINTABLES_HREF = PORTAL_LIBRARY_LAUNCHED ? "/resources" : "/portal/login?tab=create";
 
@@ -35,21 +36,6 @@ const FEATURED_SAINTS = [
   "joseph",
   "therese-of-lisieux",
 ] as const;
-
-const FEATURED_PRINTABLE = {
-  title: { en: "St. Augustine Mini Stand-Up Saint", es: "San Agustín, santo miniatura para armar" },
-  href: {
-    en: PRINTABLES_HREF,
-    es: PRINTABLES_HREF,
-  },
-  image: "/resources/st-augustine-mini-stand-up-saint.png",
-  width: 420,
-  height: 540,
-  alt: {
-    en: "St. Augustine Mini Stand-Up Saint printable",
-    es: "Hoja para imprimir: San Agustín, santo miniatura para armar",
-  },
-} as const;
 
 const CATEGORIES = [
   {
@@ -90,41 +76,65 @@ const CATEGORIES = [
   },
 ] as const;
 
-const LIBRARY = [
-  {
-    title: "libJosephTitle",
-    text: "libJosephText",
-    tag: "libJosephTag",
-    image: "/resources/st-joseph-worksheet.png",
-    alt: { en: "Saint Joseph classroom worksheet", es: "Hoja de San José para el aula" },
-    href: { en: PRINTABLES_HREF, es: PRINTABLES_HREF },
-  },
-  {
-    title: "libMaryTitle",
-    text: "libMaryText",
-    tag: "libMaryTag",
-    image: "/resources/mary-mother-of-god-worksheet.png",
-    alt: { en: "Mary, Mother of God classroom worksheet", es: "Hoja de Santa María, Madre de Dios" },
-    href: { en: PRINTABLES_HREF, es: PRINTABLES_HREF },
-  },
-  {
-    title: "libGuadalupeTitle",
-    text: "libGuadalupeText",
-    tag: "libGuadalupeTag",
-    image: "/resources/our-lady-of-guadalupe-worksheet.png",
-    alt: { en: "Our Lady of Guadalupe classroom worksheet", es: "Hoja de Nuestra Señora de Guadalupe" },
-    href: { en: PRINTABLES_HREF, es: PRINTABLES_HREF },
-  },
-] as const;
+function printableTitle(item: LandingPrintable, lang: Lang) {
+  return lang === "es" ? item.titleEs : item.titleEn;
+}
 
-function PrintablePreview({ lang }: { lang: Lang }) {
+function printableDescription(item: LandingPrintable, lang: Lang) {
+  return lang === "es" ? item.descriptionEs : item.descriptionEn;
+}
+
+function printableCategory(item: LandingPrintable, lang: Lang) {
+  return lang === "es" ? item.categoryLabelEs : item.categoryLabelEn;
+}
+
+function printableCover(item: LandingPrintable, lang: Lang) {
+  return lang === "es" ? item.coverEs || item.coverEn : item.coverEn || item.coverEs;
+}
+
+function PrintableCover({
+  src,
+  alt,
+  className,
+  priority = false,
+}: {
+  src: string;
+  alt: string;
+  className: string;
+  priority?: boolean;
+}) {
+  if (!src) {
+    return <span className={styles.previewFallback}>{alt}</span>;
+  }
+
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      width={900}
+      height={1165}
+      className={className}
+      priority={priority}
+    />
+  );
+}
+
+function PrintablePreview({
+  lang,
+  printable,
+}: {
+  lang: Lang;
+  printable: LandingPrintable | null;
+}) {
+  const t = LANDING_COPY[lang];
+  const title = printable ? printableTitle(printable, lang) : t.libraryPreviewSoon;
+  const cover = printable ? printableCover(printable, lang) : "";
+
   return (
     <div className={styles.letterSheet}>
-      <Image
-        src={FEATURED_PRINTABLE.image}
-        alt={FEATURED_PRINTABLE.alt[lang]}
-        width={FEATURED_PRINTABLE.width}
-        height={FEATURED_PRINTABLE.height}
+      <PrintableCover
+        src={cover}
+        alt={title}
         className={styles.previewImage}
         priority
       />
@@ -148,10 +158,18 @@ function colorName(lang: Lang, color: WeekInTheChurch["seasonColor"] | WeekInThe
   return t.colorWhite;
 }
 
-export default function LandingPage({ week }: { week: WeekInTheChurch }) {
+export default function LandingPage({
+  week,
+  printables,
+}: {
+  week: WeekInTheChurch;
+  printables: LandingPrintable[];
+}) {
   const [lang, setLang] = useState<Lang>("en");
   const t = LANDING_COPY[lang];
-  const featured = FEATURED_SAINTS.map((slug) => SAINTS.find((saint) => saint.slug === slug)).filter(Boolean);
+  const featuredSaints = FEATURED_SAINTS.map((slug) => SAINTS.find((saint) => saint.slug === slug)).filter(Boolean);
+  const featuredPrintable = printables[0] ?? null;
+  const featuredTitle = featuredPrintable ? printableTitle(featuredPrintable, lang) : t.showcaseKicker;
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.search).get("lang");
@@ -200,18 +218,18 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
               <p className={styles.heroTrust}>{t.heroTrust}</p>
             </div>
 
-            <aside className={styles.showcase} aria-label={FEATURED_PRINTABLE.title[lang]}>
+            <aside className={styles.showcase} aria-label={featuredTitle}>
               <p className={styles.showcaseKicker}>{t.showcaseKicker}</p>
               <div className={styles.paperMat}>
                 <div className={styles.paperStack}>
                   <span className={styles.paperBack} aria-hidden="true" />
                   <span className={styles.paperMid} aria-hidden="true" />
-                  <PrintablePreview lang={lang} />
+                  <PrintablePreview lang={lang} printable={featuredPrintable} />
                 </div>
               </div>
-              <p className={styles.showcaseTitle}>{FEATURED_PRINTABLE.title[lang]}</p>
+              <p className={styles.showcaseTitle}>{featuredTitle}</p>
               <p className={styles.showcaseMeta}>{t.showcasePrintMeta}</p>
-              <Link href={FEATURED_PRINTABLE.href[lang]} className={styles.showcaseCta}>
+              <Link href={PRINTABLES_HREF} className={styles.showcaseCta}>
                 {t.openPrint}
               </Link>
             </aside>
@@ -341,26 +359,50 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
               </div>
               <Link href={PRINTABLES_HREF} className={styles.textLink}>{t.libraryAll}</Link>
             </div>
-            <ul className={styles.libraryGrid}>
-              {LIBRARY.map((item) => (
-                <li key={item.image}>
-                  <Link href={item.href[lang]} className={styles.libraryCard}>
-                    <span className={styles.libraryArt}>
-                      <Image
-                        src={item.image}
-                        alt={item.alt[lang]}
-                        width={432}
-                        height={576}
-                        className={styles.libraryImage}
-                      />
-                    </span>
-                    <h3>{t[item.title]}</h3>
-                    <span>{t[item.text]}</span>
-                    <em>{t[item.tag]} →</em>
+            {printables.length === 0 ? (
+              <p className={styles.libraryEmpty}>{t.libraryEmpty}</p>
+            ) : printables.length === 1 ? (
+              <article className={styles.libraryFeature}>
+                <div className={styles.libraryFeatureArt}>
+                  <PrintableCover
+                    src={printableCover(printables[0], lang)}
+                    alt={printableTitle(printables[0], lang)}
+                    className={styles.libraryImage}
+                  />
+                </div>
+                <div className={styles.libraryFeatureCopy}>
+                  <p className={styles.libraryBadge}>{printableCategory(printables[0], lang)}</p>
+                  <h3>{printableTitle(printables[0], lang)}</h3>
+                  {printableDescription(printables[0], lang) ? (
+                    <p>{printableDescription(printables[0], lang)}</p>
+                  ) : null}
+                  <Link href={PRINTABLES_HREF} className={styles.libraryFeatureCta}>
+                    {t.libraryFree}
                   </Link>
-                </li>
-              ))}
-            </ul>
+                  <p className={styles.libraryMore}>{t.libraryMoreSoon}</p>
+                </div>
+              </article>
+            ) : (
+              <ul className={styles.libraryGrid} data-count={printables.length}>
+                {printables.map((item) => (
+                  <li key={item.slug}>
+                    <Link href={PRINTABLES_HREF} className={styles.libraryCard}>
+                      <span className={styles.libraryArt}>
+                        <PrintableCover
+                          src={printableCover(item, lang)}
+                          alt={printableTitle(item, lang)}
+                          className={styles.libraryImage}
+                        />
+                      </span>
+                      <p className={styles.libraryBadge}>{printableCategory(item, lang)}</p>
+                      <h3>{printableTitle(item, lang)}</h3>
+                      {printableDescription(item, lang) ? <span>{printableDescription(item, lang)}</span> : null}
+                      <em>{t.libraryFree} →</em>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </section>
 
@@ -400,7 +442,7 @@ export default function LandingPage({ week }: { week: WeekInTheChurch }) {
               <Link href={t.storiesHref} className={styles.textLink}>{t.saintsAll}</Link>
             </div>
             <ul className={styles.saintGrid}>
-              {featured.map((saint) => {
+              {featuredSaints.map((saint) => {
                 if (!saint) return null;
                 const copy = saint[lang];
                 return (

@@ -4,3 +4,6 @@ tsconfig.tsbuildinfo/
 *.tsbuildinfo
 .DS_Store
 public/pdf.worker.min.mjs
+.env
+.env.local
+.env*.local
