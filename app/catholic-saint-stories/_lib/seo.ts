@@ -81,28 +81,28 @@ export const FAQ = {
 
 export const SEO = {
   en: {
-    title: "Support Catholic Saint Stories | Keep the Saint Films Free",
+    title: "Support the Mission | CatholicProjects.org",
     description:
-      "Faithful films of the saints, free on the feeds where young people already live. Support an independent Catholic creator so the stories stay free and can move someone back toward the parish. Give once or monthly.",
-    ogTitle: "Stories of the Saints. Made for the feeds where young people live.",
-    ogSub: "Free cinematic films · English & Español",
+      "Help keep every Religious Education printable free, and support Catholic Saint Stories on social media. Give once or monthly through secure Stripe checkout.",
+    ogTitle: "Support the Mission",
+    ogSub: "Free printables · Saint stories on social media",
     locale: "en_US",
     breadcrumb: "Support",
-    donateName: "Support Catholic Saint Stories",
+    donateName: "Support the Mission",
     donateDescription:
-      "A voluntary gift that keeps free saint films reaching young people on social media and helps keep fresh, free resources available across subjects for catechists and parish leaders.",
+      "A voluntary gift that keeps Religious Education printables free and covers production and hosting for Catholic Saint Stories on social media.",
   },
   es: {
-    title: "Apoya Catholic Saint Stories | Mantén gratis las películas de los santos",
+    title: "Apoya la Misión | CatholicProjects.org",
     description:
-      "Películas fieles de los santos, gratis en las redes donde ya viven los jóvenes. Apoya a un creador católico independiente para que las historias sigan gratis y puedan mover a alguien de vuelta a la parroquia. Dona una vez o cada mes.",
-    ogTitle: "Historias de los Santos. Hechas para las redes donde viven los jóvenes.",
-    ogSub: "Películas gratuitas · Español e inglés",
+      "Ayuda a mantener gratuitas todas las hojas de educación religiosa, y apoya Catholic Saint Stories en redes sociales. Aporta una vez o cada mes con pago seguro en Stripe.",
+    ogTitle: "Apoya la Misión",
+    ogSub: "Hojas gratuitas · Historias de santos en redes",
     locale: "es_LA",
     breadcrumb: "Apoyar",
-    donateName: "Apoyar Catholic Saint Stories",
+    donateName: "Apoyar la Misión",
     donateDescription:
-      "Un aporte voluntario que mantiene las películas gratuitas de los santos llegando a los jóvenes en redes sociales y ayuda a conservar recursos frescos y gratuitos de muchos temas para catequistas y líderes parroquiales.",
+      "Un aporte voluntario que mantiene gratuitas las hojas de educación religiosa y cubre la producción y el hosting de Catholic Saint Stories en redes sociales.",
   },
 } as const;
 
