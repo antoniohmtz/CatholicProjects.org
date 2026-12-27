@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { getWeekInTheChurch } from "../lib/liturgicalCalendar";
 import { SEASON_LABEL, observanceLabel } from "../app/landingCopy";
 import { isSpanishPath, languageSwitchHref } from "../lib/languageRoutes";
+import { printableCategoryPath, printableHubPath } from "../lib/publicPrintables";
+import type { ResourceCategory } from "../lib/resources";
 import PortalAccount from "./PortalAccount";
 
 /* -----------------------------------------------------------
@@ -21,35 +23,68 @@ const HOME_URL = "/";
 const LANG_KEY = "cp-lang";
 
 type Lang = "en" | "es";
+type MenuKey = "printables" | "saints" | null;
+
+const PRINTABLE_CATEGORIES: ResourceCategory[] = [
+  "prayers",
+  "mass",
+  "sacraments",
+  "saints",
+  "advent-christmas",
+  "lent-easter",
+  "liturgical-year",
+];
 
 const COPY = {
   en: {
     printables: "Printables",
+    allPrintables: "All Printables",
     saints: "Saint Stories",
     year: "Liturgical Year",
     mission: "Mission",
     support: "Support the Mission",
     storiesLink: "Catholic Saint Stories",
+    watchSaints: "Watch Saint Videos",
+    supportMission: "Support the Mission",
     saintsHref: "/catholic-saint-stories/saints",
     supportHref: "/catholic-saint-stories/support",
-    printablesHref: "/printables",
     yearHref: "/#this-week",
     missionHref: "/#mission",
     weekday: "Weekday in the Church year",
+    categories: {
+      prayers: "Catholic Prayers",
+      mass: "The Mass",
+      sacraments: "The Sacraments",
+      saints: "Lives of the Saints",
+      "advent-christmas": "Advent & Christmas",
+      "lent-easter": "Lent & Easter",
+      "liturgical-year": "Liturgical Year",
+    } satisfies Record<ResourceCategory, string>,
   },
   es: {
     printables: "Hojas para imprimir",
+    allPrintables: "Todos los imprimibles",
     saints: "Historias de los santos",
     year: "Año Litúrgico",
     mission: "Misión",
     support: "Apoyar la misión",
     storiesLink: "Catholic Saint Stories",
+    watchSaints: "Ver videos de santos",
+    supportMission: "Apoyar la misión",
     saintsHref: "/catholic-saint-stories/santos",
     supportHref: "/catholic-saint-stories/apoyo",
-    printablesHref: "/es/imprimibles",
     yearHref: "/#this-week",
     missionHref: "/#mission",
     weekday: "Día de semana del año de la Iglesia",
+    categories: {
+      prayers: "Oraciones católicas",
+      mass: "La Misa",
+      sacraments: "Los Sacramentos",
+      saints: "Vidas de los santos",
+      "advent-christmas": "Adviento y Navidad",
+      "lent-easter": "Cuaresma y Pascua",
+      "liturgical-year": "Año Litúrgico",
+    } satisfies Record<ResourceCategory, string>,
   },
 } as const;
 
@@ -66,11 +101,24 @@ const Icon = ({ children, className }: { children: ReactNode; className?: string
   </svg>
 );
 
+const Chevron = () => (
+  <svg className="cpn-chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+    <path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
 export default function SiteNav({ onHome }: SiteNavProps) {
   const [open, setOpen] = useState(false);
   const [lang, setLang] = useState<Lang>("en");
   const [liturgy, setLiturgy] = useState("†");
+  const [desktopMenu, setDesktopMenu] = useState<MenuKey>(null);
+  const [mobilePrintables, setMobilePrintables] = useState(false);
+  const [mobileSaints, setMobileSaints] = useState(false);
+  const navRef = useRef<HTMLDivElement>(null);
+  const printablesMenuId = useId();
+  const saintsMenuId = useId();
   const t = COPY[lang];
+  const printablesHref = printableHubPath(lang);
 
   useEffect(() => {
     const path = window.location.pathname;
@@ -98,7 +146,37 @@ export default function SiteNav({ onHome }: SiteNavProps) {
     document.documentElement.lang = lang;
   }, [lang]);
 
-  const close = () => setOpen(false);
+  useEffect(() => {
+    if (!desktopMenu) return;
+
+    const onPointerDown = (event: MouseEvent) => {
+      if (!navRef.current?.contains(event.target as Node)) setDesktopMenu(null);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setDesktopMenu(null);
+    };
+
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [desktopMenu]);
+
+  useEffect(() => {
+    if (!open) {
+      setMobilePrintables(false);
+      setMobileSaints(false);
+    }
+  }, [open]);
+
+  const close = () => {
+    setOpen(false);
+    setDesktopMenu(null);
+    setMobilePrintables(false);
+    setMobileSaints(false);
+  };
 
   const chooseLang = (next: Lang) => {
     setLang(next);
@@ -110,6 +188,10 @@ export default function SiteNav({ onHome }: SiteNavProps) {
     if (destination && destination !== window.location.pathname) {
       window.location.assign(destination);
     }
+  };
+
+  const toggleDesktopMenu = (key: Exclude<MenuKey, null>) => {
+    setDesktopMenu((current) => (current === key ? null : key));
   };
 
   const brand = (
@@ -138,7 +220,7 @@ export default function SiteNav({ onHome }: SiteNavProps) {
       </div>
 
       <div className="cpn-barWrap">
-      <div className="cpn-bar">
+      <div className="cpn-bar" ref={navRef}>
         {onHome ? (
           <button className="cpn-brand" type="button" onClick={() => { close(); onHome(); }} aria-label="CatholicProjects.org home">{brand}</button>
         ) : (
@@ -146,8 +228,67 @@ export default function SiteNav({ onHome }: SiteNavProps) {
         )}
 
         <nav className="cpn-nav" aria-label="Primary">
-          <Link className="cpn-link" href={t.printablesHref}>{t.printables}</Link>
-          <Link className="cpn-link" href={t.saintsHref}>{t.saints}</Link>
+          <div
+            className={`cpn-drop${desktopMenu === "printables" ? " is-open" : ""}`}
+            onMouseEnter={() => setDesktopMenu("printables")}
+            onMouseLeave={() => setDesktopMenu((current) => (current === "printables" ? null : current))}
+          >
+            <button
+              type="button"
+              className="cpn-link cpn-dropTrigger"
+              aria-expanded={desktopMenu === "printables"}
+              aria-haspopup="true"
+              aria-controls={printablesMenuId}
+              onClick={() => toggleDesktopMenu("printables")}
+            >
+              <span>{t.printables}</span>
+              <Chevron />
+            </button>
+            <div className="cpn-menu" id={printablesMenuId} role="menu" hidden={desktopMenu !== "printables"}>
+              <Link className="cpn-menuItem cpn-menuItemStrong" role="menuitem" href={printablesHref} onClick={close}>
+                {t.allPrintables}
+              </Link>
+              <div className="cpn-menuRule" aria-hidden="true" />
+              {PRINTABLE_CATEGORIES.map((category) => (
+                <Link
+                  key={category}
+                  className="cpn-menuItem"
+                  role="menuitem"
+                  href={printableCategoryPath(lang, category)}
+                  onClick={close}
+                >
+                  {t.categories[category]}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div
+            className={`cpn-drop${desktopMenu === "saints" ? " is-open" : ""}`}
+            onMouseEnter={() => setDesktopMenu("saints")}
+            onMouseLeave={() => setDesktopMenu((current) => (current === "saints" ? null : current))}
+          >
+            <button
+              type="button"
+              className="cpn-link cpn-dropTrigger"
+              aria-expanded={desktopMenu === "saints"}
+              aria-haspopup="true"
+              aria-controls={saintsMenuId}
+              onClick={() => toggleDesktopMenu("saints")}
+            >
+              <span>{t.saints}</span>
+              <Chevron />
+            </button>
+            <div className="cpn-menu" id={saintsMenuId} role="menu" hidden={desktopMenu !== "saints"}>
+              <Link className="cpn-menuItem" role="menuitem" href={t.saintsHref} onClick={close}>
+                {t.watchSaints}
+              </Link>
+              <Link className="cpn-menuItem" role="menuitem" href={t.supportHref} onClick={close}>
+                {t.supportMission}
+              </Link>
+            </div>
+          </div>
+
           <Link className="cpn-link" href={t.yearHref}>{t.year}</Link>
           <Link className="cpn-link" href={t.missionHref}>{t.mission}</Link>
         </nav>
@@ -167,8 +308,58 @@ export default function SiteNav({ onHome }: SiteNavProps) {
 
         {open && (
           <div className="cpn-sheet">
-            <Link className="cpn-sheetRow" href={t.printablesHref} onClick={close}>{t.printables}</Link>
-            <Link className="cpn-sheetRow" href={t.saintsHref} onClick={close}>{t.saints}</Link>
+            <div className="cpn-sheetGroup">
+              <button
+                type="button"
+                className="cpn-sheetToggle"
+                aria-expanded={mobilePrintables}
+                onClick={() => setMobilePrintables((value) => !value)}
+              >
+                <span>{t.printables}</span>
+                <Chevron />
+              </button>
+              {mobilePrintables && (
+                <div className="cpn-sheetSub">
+                  <Link className="cpn-sheetSubLink cpn-sheetSubStrong" href={printablesHref} onClick={close}>
+                    {t.allPrintables}
+                  </Link>
+                  <div className="cpn-sheetRule" aria-hidden="true" />
+                  {PRINTABLE_CATEGORIES.map((category) => (
+                    <Link
+                      key={category}
+                      className="cpn-sheetSubLink"
+                      href={printableCategoryPath(lang, category)}
+                      onClick={close}
+                    >
+                      {t.categories[category]}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="cpn-sheetGroup">
+              <button
+                type="button"
+                className="cpn-sheetToggle"
+                aria-expanded={mobileSaints}
+                onClick={() => setMobileSaints((value) => !value)}
+              >
+                <span>{t.saints}</span>
+                <Chevron />
+              </button>
+              {mobileSaints && (
+                <div className="cpn-sheetSub">
+                  <Link className="cpn-sheetSubLink" href={t.saintsHref} onClick={close}>
+                    {t.watchSaints}
+                  </Link>
+                  <Link className="cpn-sheetSubLink" href={t.supportHref} onClick={close}>
+                    {t.supportMission}
+                  </Link>
+                </div>
+              )}
+            </div>
+
             <Link className="cpn-sheetRow" href={t.yearHref} onClick={close}>{t.year}</Link>
             <Link className="cpn-sheetRow" href={t.missionHref} onClick={close}>{t.mission}</Link>
             <PortalAccount lang={lang} variant="sheet" onNavigate={close} />
@@ -191,9 +382,9 @@ const CSS = `
 }
 .cpn,.cpn *,.cpn *::before,.cpn *::after{box-sizing:border-box;}
 .cpn :where(button){font-family:inherit;color:inherit;}
-.cpn button.cpn-burger,.cpn button.cpn-langBtn,.cpn button.cpn-langOn{color:inherit;}
+.cpn button.cpn-burger,.cpn button.cpn-langBtn,.cpn button.cpn-langOn,.cpn button.cpn-dropTrigger,.cpn button.cpn-sheetToggle{color:inherit;}
 .cpn a{color:inherit;text-decoration:none;}
-.cpn a.cpn-link,.cpn a.cpn-sheetRow{color:#1A1410;}
+.cpn a.cpn-link,.cpn a.cpn-sheetRow,.cpn a.cpn-menuItem,.cpn a.cpn-sheetSubLink{color:#1A1410;}
 .cpn a.cpn-cta,.cpn a.cpn-sheetCta{color:#FFFFFF;}
 .cpn a.cpn-stories{color:#FAF9F6;}
 .cpn a.cpn-brand{color:#1A1410;}
@@ -234,7 +425,36 @@ const CSS = `
   position:relative;display:inline-flex;align-items:center;height:40px;padding:0 12px;
   color:#1A1410;font-family:"DM Sans",system-ui,sans-serif;font-size:14.5px;font-weight:650;letter-spacing:.02em;white-space:nowrap;
 }
-.cpn a.cpn-link:hover{color:#6E1926;box-shadow:inset 0 -1px 0 #9E7328;}
+.cpn a.cpn-link:hover,.cpn button.cpn-dropTrigger:hover,.cpn-drop.is-open > .cpn-dropTrigger{color:#6E1926;box-shadow:inset 0 -1px 0 #9E7328;}
+
+.cpn-drop{position:relative;display:inline-flex;align-items:center;}
+.cpn-dropTrigger{
+  gap:6px;border:0;background:none;cursor:pointer;
+}
+.cpn-chevron{
+  width:12px;height:12px;flex:0 0 auto;opacity:.72;transition:transform .18s ease;
+}
+.cpn-drop.is-open .cpn-chevron,.cpn-sheetToggle[aria-expanded="true"] .cpn-chevron{transform:rotate(180deg);}
+.cpn-menu{
+  position:absolute;top:100%;left:50%;transform:translateX(-50%);
+  min-width:248px;padding:10px 0;margin-top:0;
+  background:#FFFFFF;border:1px solid #E6DFD5;
+  box-shadow:0 14px 32px rgba(26,20,16,.08),0 2px 6px rgba(26,20,16,.04);
+  z-index:60;
+}
+.cpn-menu::before{
+  content:"";position:absolute;left:0;right:0;top:-12px;height:12px;
+}
+.cpn-menuItem{
+  display:flex;align-items:center;min-height:40px;padding:0 18px;
+  font-family:"DM Sans",system-ui,sans-serif;font-size:14px;font-weight:550;letter-spacing:.01em;
+  color:#1A1410;white-space:nowrap;
+}
+.cpn-menuItemStrong{font-weight:700;}
+.cpn a.cpn-menuItem:hover{background:#FAF8F4;color:#6E1926;}
+.cpn-menuRule,.cpn-sheetRule{
+  height:1px;margin:8px 18px;background:#E6DFD5;
+}
 
 .cpn-actions{display:flex;align-items:center;justify-content:flex-end;gap:16px;flex:0 0 auto;white-space:nowrap;}
 .cpn-lang{display:inline-flex;align-items:center;gap:7px;font-family:"DM Sans",system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;}
@@ -270,6 +490,7 @@ const CSS = `
 .cpn-burger{display:none;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid #E8E3DC;background:#FFFFFF;cursor:pointer;color:#1A1410;}
 .cpn-burger svg{width:22px;height:22px;}
 .cpn-sheet{display:none;}
+.cpn-sheetGroup{display:none;}
 
 @media (max-width:1180px){
   .cpn-bar{gap:16px;padding:10px 20px;}
@@ -277,6 +498,7 @@ const CSS = `
   .cpn-link{padding:0 8px;font-size:13.5px;}
   .cpn-cta{padding:0 12px;font-size:13px;}
   .cpn-actions{gap:12px;}
+  .cpn-menu{min-width:236px;left:0;transform:none;}
 }
 @media (max-width:980px){
   .cpn-utility{padding:0 16px;}
@@ -291,6 +513,22 @@ const CSS = `
     position:absolute;top:100%;left:0;right:0;display:flex;flex-direction:column;
     padding:8px 16px 16px;background:#FFFFFF;border-bottom:1px solid #E8E3DC;
   }
+  .cpn-sheetGroup{display:block;}
+  .cpn-sheetToggle{
+    width:100%;min-height:46px;padding:0 4px;border:0;background:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    color:#1A1410;font-family:"DM Sans",system-ui,sans-serif;font-size:16px;font-weight:650;
+  }
+  .cpn-sheetSub{
+    display:flex;flex-direction:column;padding:2px 0 10px 12px;
+    border-left:1px solid #E6DFD5;margin:0 0 4px 4px;
+  }
+  .cpn-sheetSubLink{
+    display:flex;align-items:center;min-height:42px;padding:0 8px;
+    color:#1A1410;font-family:"DM Sans",system-ui,sans-serif;font-size:15px;font-weight:550;
+  }
+  .cpn-sheetSubStrong{font-weight:700;}
+  .cpn a.cpn-sheetSubLink:hover{color:#6E1926;background:#FAF8F4;}
   .cpn-sheetRow{
     display:flex;align-items:center;min-height:46px;padding:0 4px;
     color:#1A1410;font-family:"DM Sans",system-ui,sans-serif;font-size:16px;font-weight:650;
