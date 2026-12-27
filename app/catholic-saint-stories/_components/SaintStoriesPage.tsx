@@ -26,6 +26,7 @@ const VIDEOS = [
     titleEs: "San Juan Berchmans",
     capEn: "Jesuit novice who lived ordinary holiness",
     capEs: "Novicio jesuita de santidad cotidiana",
+    cover: "/images/saint-stories/john-berchmans.webp",
   },
   {
     id: "pohNCoMmal0",
@@ -33,6 +34,7 @@ const VIDEOS = [
     titleEs: "San Estanislao de Kostka",
     capEn: "Young Jesuit who fled for his vocation",
     capEs: "Joven jesuita que huyó por su vocación",
+    cover: "/images/saint-stories/stanislaus-kostka.webp",
   },
   {
     id: "5IcgeeDwpSs",
@@ -40,6 +42,7 @@ const VIDEOS = [
     titleEs: "Santas Perpetua y Felicidad",
     capEn: "Martyrs of Carthage who died together",
     capEs: "Mártires de Cartago que murieron juntas",
+    cover: "/images/saint-stories/perpetua-felicity.webp",
   },
   {
     id: "8HtfK_rAPTc",
@@ -47,6 +50,7 @@ const VIDEOS = [
     titleEs: "San Gabriel de la Dolorosa",
     capEn: "Passionist youth devoted to Mary",
     capEs: "Joven pasionista dedicado a María",
+    cover: "/images/saint-stories/gabriel-sorrows.webp",
   },
   {
     id: "ct-cVfDcT3Q",
@@ -54,6 +58,7 @@ const VIDEOS = [
     titleEs: "San Nunzio Sulprizio",
     capEn: "Blacksmith apprentice who offered suffering",
     capEs: "Aprendiz de herrero que ofreció su dolor",
+    cover: "/images/saint-stories/nunzio-sulprizio.webp",
   },
   {
     id: "8hsPKzz4ptk",
@@ -61,6 +66,7 @@ const VIDEOS = [
     titleEs: "Santa Rosa de Viterbo",
     capEn: "Young preacher who defended the faith",
     capEs: "Joven predicadora que defendió la fe",
+    cover: "/images/saint-stories/rose-of-viterbo.webp",
   },
   {
     id: "f4M2yXgXuC8",
@@ -68,6 +74,7 @@ const VIDEOS = [
     titleEs: "San Roque González",
     capEn: "Jesuit missionary martyr of Paraguay",
     capEs: "Misionero jesuita mártir del Paraguay",
+    cover: "/images/saint-stories/roque-gonzalez.webp",
   },
   {
     id: "T_5SurPYGFo",
@@ -75,6 +82,7 @@ const VIDEOS = [
     titleEs: "San Fiel de Sigmaringa",
     capEn: "Capuchin preacher slain for the faith",
     capEs: "Predicador capuchino muerto por la fe",
+    cover: "/images/saint-stories/fidelis-sigmaringen.webp",
   },
 ] as const;
 
@@ -185,8 +193,10 @@ export default function SaintStoriesPage({ lang = "en" }: { lang?: Lang }) {
                           aria-label={`${t.play}: ${title}`}
                         >
                           <img
-                            src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                            src={video.cover}
                             alt=""
+                            width={1080}
+                            height={1920}
                             loading="lazy"
                             decoding="async"
                           />
