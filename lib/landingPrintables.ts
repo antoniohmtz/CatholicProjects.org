@@ -6,7 +6,7 @@ import {
   type ResourceLang,
   type ResourceRecord,
 } from "./resources";
-import { getSupabaseServer } from "./supabaseServer";
+import { getSupabaseServer, getSupabaseService } from "./supabaseServer";
 
 export type LandingPrintable = {
   slug: string;
@@ -98,7 +98,7 @@ export function withLandingPreviewUrls(item: LandingPrintable): LandingPrintable
 }
 
 export async function getLandingPrintables(limit = 3): Promise<LandingPrintable[]> {
-  const supabase = getSupabaseServer();
+  const supabase = getSupabaseService() ?? getSupabaseServer();
   if (!supabase) return [];
 
   const { data, error } = await supabase
