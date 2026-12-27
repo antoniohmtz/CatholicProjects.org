@@ -4,12 +4,12 @@ export type CategoryKind = "prayers" | "mass" | "sacraments" | "saints" | "adven
 
 const MEDALLIONS: Record<CategoryKind, string> = {
   prayers: "/images/categories/prayers.svg",
-  mass: "/images/categories/mass.webp",
-  sacraments: "/images/categories/sacraments.webp",
-  saints: "/images/categories/saints.webp",
-  advent: "/images/categories/advent-christmas.webp",
-  lent: "/images/categories/lent-easter.webp",
-  year: "/images/categories/liturgical-year.webp",
+  mass: "/images/categories/mass.svg",
+  sacraments: "/images/categories/sacraments.svg",
+  saints: "/images/categories/saints.svg",
+  advent: "/images/categories/advent-christmas.svg",
+  lent: "/images/categories/lent-easter.svg",
+  year: "/images/categories/liturgical-year.svg",
 };
 
 export default function CategoryBanner({

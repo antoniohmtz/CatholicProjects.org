@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-hidden="true">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#7a2430"/>
+      <stop offset="100%" stop-color="#4a1218"/>
+    </radialGradient>
+  </defs>
+  <circle cx="256" cy="256" r="236" fill="url(#g)" stroke="#c9a24b" stroke-width="10"/>
+  <circle cx="256" cy="256" r="208" fill="none" stroke="rgba(201,162,75,0.35)" stroke-width="2"/>
+  <!-- Host with subtle cut-out cross -->
+  <circle cx="256" cy="146" r="44" fill="#f7f1e6"/>
+  <g fill="#5e1721">
+    <rect x="249" y="126" width="14" height="40" rx="3"/>
+    <rect x="236" y="139" width="40" height="14" rx="3"/>
+  </g>
+  <!-- Chalice -->
+  <g fill="#f7f1e6">
+    <path d="M178 194c0 60 36 98 78 98s78-38 78-98H178z"/>
+    <rect x="238" y="288" width="36" height="48" rx="8"/>
+    <circle cx="256" cy="298" r="22"/>
+    <path d="M188 386c12-20 36-32 68-32s56 12 68 32H188z"/>
+    <rect x="178" y="386" width="156" height="22" rx="10"/>
+  </g>
+</svg>
