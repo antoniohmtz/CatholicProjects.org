@@ -1,6 +1,7 @@
 import { getSupabasePublicConfig } from "./supabaseConfig";
 
 export const RESOURCE_CATEGORIES = [
+  "prayers",
   "mass",
   "sacraments",
   "saints",
@@ -39,12 +40,23 @@ export const MAX_PREVIEW_BYTES = 5 * 1024 * 1024;
 export const PREVIEW_WIDTH = 900;
 
 export const RESOURCE_CATEGORY_LABELS: Record<ResourceCategory, { en: string; es: string }> = {
+  prayers: { en: "Catholic Prayers", es: "Oraciones Católicas" },
   mass: { en: "The Mass", es: "La Santa Misa" },
   sacraments: { en: "The Sacraments", es: "Los Sacramentos" },
   saints: { en: "The Saints", es: "Los Santos" },
   "advent-christmas": { en: "Advent & Christmas", es: "Adviento y Navidad" },
   "lent-easter": { en: "Lent & Easter", es: "Cuaresma y Pascua" },
   "liturgical-year": { en: "Liturgical Year", es: "Año Litúrgico" },
+};
+
+export const RESOURCE_CATEGORY_ACCENTS: Record<ResourceCategory, string> = {
+  prayers: "#5B2333",
+  mass: "#5E1721",
+  sacraments: "#6F511A",
+  saints: "#4D192B",
+  "advent-christmas": "#1C3A2B",
+  "lent-easter": "#3D2054",
+  "liturgical-year": "#1B2B3C",
 };
 
 export type ResourceRecord = {

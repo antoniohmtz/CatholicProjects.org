@@ -10,6 +10,7 @@ import {
   PDF_BUCKET,
   PREVIEW_BUCKET,
   RESOURCE_CATEGORIES,
+  RESOURCE_CATEGORY_ACCENTS,
   RESOURCE_CATEGORY_LABELS,
   RESOURCE_SLOTS,
   asResourceRecord,
@@ -70,7 +71,7 @@ const EMPTY_SLOTS: Record<ResourceSlot, SlotState> = {
 
 const EMPTY_FORM: FormState = {
   slug: "",
-  category: "mass",
+  category: "prayers",
   title_en: "",
   title_es: "",
   description_en: "",
@@ -592,7 +593,7 @@ export default function AdminLibrary() {
                     onChange={(event) =>
                       setForm((current) => ({
                         ...current,
-                        category: isResourceCategory(event.target.value) ? event.target.value : "mass",
+                        category: isResourceCategory(event.target.value) ? event.target.value : "prayers",
                       }))
                     }
                   >
@@ -744,7 +745,9 @@ export default function AdminLibrary() {
                     </div>
                     <div className={styles.rowBody}>
                       <p className={styles.meta}>
-                        <span>{RESOURCE_CATEGORY_LABELS[resource.category][lang]}</span>
+                        <span style={{ color: RESOURCE_CATEGORY_ACCENTS[resource.category] }}>
+                          {RESOURCE_CATEGORY_LABELS[resource.category][lang]}
+                        </span>
                         <span>{resource.status}</span>
                       </p>
                       <h3>{resource.title_en}</h3>

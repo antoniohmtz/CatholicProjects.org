@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
+  RESOURCE_CATEGORY_ACCENTS,
   RESOURCE_CATEGORY_LABELS,
   downloadHref,
   makeSlot,
@@ -155,7 +156,9 @@ export default function ResourceCard({
         </span>
       </button>
       <div className={styles.body}>
-        <p className={styles.category}>{RESOURCE_CATEGORY_LABELS[resource.category][lang]}</p>
+        <p className={styles.category} style={{ color: RESOURCE_CATEGORY_ACCENTS[resource.category] }}>
+          {RESOURCE_CATEGORY_LABELS[resource.category][lang]}
+        </p>
         <h3>{title}</h3>
         {resource.grade_range ? <p className={styles.grade}>{resource.grade_range}</p> : null}
         {description ? <p className={styles.description}>{description}</p> : null}
