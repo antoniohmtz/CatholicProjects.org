@@ -7,13 +7,13 @@
   overflow: hidden;
 }
 
-.prayers { background: #5b2333; }
+.prayers { background: #1F4E79; }
 .mass { background: #5e1721; }
 .sacraments { background: #6f511a; }
-.saints { background: #4d192b; }
+.saints { background: #3d2410; }
 .advent { background: #1c3a2b; }
 .lent { background: #3d2054; }
-.year { background: #1b2b3c; }
+.year { background: #2B2B2B; }
 
 .medallion {
   display: block;

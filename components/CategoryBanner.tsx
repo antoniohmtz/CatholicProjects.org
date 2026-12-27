@@ -3,13 +3,13 @@ import styles from "./categoryBanner.module.css";
 export type CategoryKind = "prayers" | "mass" | "sacraments" | "saints" | "advent" | "lent" | "year";
 
 const MEDALLIONS: Record<CategoryKind, string> = {
-  prayers: "/images/categories/prayers.svg",
+  prayers: "/images/categories/prayers.webp",
   mass: "/images/categories/mass.webp",
   sacraments: "/images/categories/sacraments.webp",
   saints: "/images/categories/saints.webp",
   advent: "/images/categories/advent-christmas.webp",
   lent: "/images/categories/lent-easter.webp",
-  year: "/images/categories/liturgical-year.webp",
+  year: "/images/categories/liturgical-year.svg",
 };
 
 export default function CategoryBanner({
