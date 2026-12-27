@@ -436,29 +436,25 @@ const LEDE: Record<ResourceCategory, { en: string; es: string }> = {
   },
 };
 
-const WHY_TITLE = {
-  en: (topic: string) => `Why ${topic} matters in Religious Education`,
-  es: () => "Por qué importa en la catequesis",
+const WHY_TITLE_EN: Record<ResourceCategory, string> = {
+  prayers: "Why Catholic prayers matter in Religious Education",
+  mass: "Why the Mass matters in Religious Education",
+  sacraments: "Why the Sacraments matter in Religious Education",
+  saints: "Why Lives of the Saints matter in Religious Education",
+  "advent-christmas": "Why Advent and Christmas matter in Religious Education",
+  "lent-easter": "Why Lent and Easter matter in Religious Education",
+  "liturgical-year": "Why the Liturgical Year matters in Religious Education",
 };
 
-const TOPIC_FOR_WHY: Record<ResourceCategory, { en: string; es: string }> = {
-  prayers: { en: "Catholic prayers", es: "las oraciones católicas" },
-  mass: { en: "the Mass", es: "la Misa" },
-  sacraments: { en: "the Sacraments", es: "los Sacramentos" },
-  saints: { en: "the lives of the saints", es: "las vidas de los santos" },
-  "advent-christmas": { en: "Advent and Christmas", es: "el Adviento y la Navidad" },
-  "lent-easter": { en: "Lent and Easter", es: "la Cuaresma y la Pascua" },
-  "liturgical-year": { en: "the liturgical year", es: "el año litúrgico" },
-};
+const WHY_TITLE_ES = "Por qué importa en la catequesis";
 
 export function getCategoryEditorial(category: ResourceCategory, lang: ResourceLang): CategoryEditorial {
-  const whyTopic = TOPIC_FOR_WHY[category][lang];
   return {
     seoTitle: `${CATEGORY_SEO_TITLES[category][lang]} | CatholicProjects.org`,
     seoDescription: CATEGORY_SEO_DESCRIPTIONS[category][lang],
     h1: H1[category][lang],
     lede: LEDE[category][lang],
-    whyTitle: lang === "es" ? WHY_TITLE.es() : WHY_TITLE.en(whyTopic),
+    whyTitle: lang === "es" ? WHY_TITLE_ES : WHY_TITLE_EN[category],
     why: WHY[category][lang],
     howTitle: lang === "es" ? "Cómo usarlas en catequesis" : "How catechists use these sheets",
     how: HOW[category][lang],

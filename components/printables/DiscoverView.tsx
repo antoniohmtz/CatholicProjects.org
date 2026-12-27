@@ -12,13 +12,11 @@ import {
   type PrintableSeoContent,
 } from "../../lib/publicPrintables";
 import { resourceTitle, type ResourceLang, type ResourceRecord } from "../../lib/resources";
+import DiscoverDownloadCta from "./DiscoverDownloadCta";
 import PrintablePreviewToggle from "./PrintablePreviewToggle";
 import ProtectedWorksheetPreview from "./ProtectedWorksheetPreview";
 import { PrintableBreadcrumbs, PrintableLangSwitch } from "./PrintableChrome";
 import styles from "./printables.module.css";
-
-const CREATE_HREF = "/portal/login?tab=create&next=/portal";
-const SIGNIN_HREF = "/portal/login?next=/portal";
 
 const UI = {
   en: {
@@ -27,9 +25,6 @@ const UI = {
     color: "Color Cover",
     bw: "B&W Activity",
     toggle: "Worksheet preview",
-    download: "Download Free PDF (Create Free Account)",
-    signIn: "Already have an account? Sign in to download",
-    reassure: "Free forever for catechists, parishes, and families. No credit card.",
     open: "View printable",
     previewNote: "Clean, print-ready PDF available free with an account.",
   },
@@ -39,9 +34,6 @@ const UI = {
     color: "Portada a color",
     bw: "Actividad B&N",
     toggle: "Vista previa de la hoja",
-    download: "Descargar PDF Gratis (Crear Cuenta Gratis)",
-    signIn: "¿Ya tienes cuenta? Inicia sesión para descargar",
-    reassure: "Gratis para siempre para catequistas, parroquias y familias. Sin tarjeta de crédito.",
     open: "Ver hoja",
     previewNote: "PDF limpio y listo para imprimir, gratis con tu cuenta.",
   },
@@ -61,6 +53,7 @@ export default function DiscoverView({ lang, resource, related, content }: Props
   const enHref = printableDetailPath("en", resource.category, resource.slug);
   const esHref = printableDetailPath("es", resource.category, resource.slug);
   const categoryHref = printableCategoryPath(lang, resource.category);
+  const returnPath = printableDetailPath(lang, resource.category, resource.slug);
 
   return (
     <div className={styles.page}>
@@ -105,13 +98,7 @@ export default function DiscoverView({ lang, resource, related, content }: Props
             ) : null}
             <h1>{content.h1}</h1>
             <p className={styles.summary}>{content.summary}</p>
-            <Link href={CREATE_HREF} className={styles.ctaPrimary}>
-              {t.download}
-            </Link>
-            <Link href={SIGNIN_HREF} className={styles.ctaSecondary}>
-              {t.signIn}
-            </Link>
-            <p className={styles.reassure}>{t.reassure}</p>
+            <DiscoverDownloadCta lang={lang} resource={resource} returnPath={returnPath} />
           </div>
         </section>
 

@@ -193,17 +193,7 @@ function linksFor(observance: Observance): SpotlightLink[] {
     });
   }
 
-  if (observance.hrefEn.includes("st-augustine-mini-stand-up-saint")) {
-    push({
-      href: {
-        en: "/resources/st-augustine-mini-stand-up-saint",
-        es: "/resources/st-augustine-mini-stand-up-saint",
-      },
-      label: { en: "St. Augustine printable", es: "Hoja de San Agustín" },
-    });
-  }
-
-  if (observance.hrefEn.startsWith("/resources")) {
+  if (observance.hrefEn.startsWith("/printables") || observance.hrefEn.startsWith("/es/imprimibles")) {
     push({
       href: { en: observance.hrefEn, es: observance.hrefEs },
       label: { en: "Matching classroom pages", es: "Páginas para el aula" },

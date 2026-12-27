@@ -199,16 +199,35 @@ export function seasonColor(season: SeasonId): ColorId {
 }
 
 const RESOURCES = {
-  seasons: { id: "seasons", hrefEn: "/resources?category=liturgical-seasons", hrefEs: "/resources?category=liturgical-seasons" },
-  saints: { id: "saints", hrefEn: "/resources?category=saints", hrefEs: "/resources?category=saints" },
-  sacraments: { id: "sacraments", hrefEn: "/resources?category=sacraments", hrefEs: "/resources?category=sacraments" },
-  mass: { id: "mass", hrefEn: "/resources?category=the-mass", hrefEs: "/resources?category=the-mass" },
-  bible: { id: "bible", hrefEn: "/resources?category=bible-stories", hrefEs: "/resources?category=bible-stories" },
+  adventChristmas: {
+    id: "seasons",
+    hrefEn: "/printables/advent-christmas",
+    hrefEs: "/es/imprimibles/adviento-navidad",
+  },
+  lentEaster: {
+    id: "seasons",
+    hrefEn: "/printables/lent-easter",
+    hrefEs: "/es/imprimibles/cuaresma-pascua",
+  },
+  liturgicalYear: {
+    id: "seasons",
+    hrefEn: "/printables/liturgical-year",
+    hrefEs: "/es/imprimibles/ano-liturgico",
+  },
+  saints: { id: "saints", hrefEn: "/printables/saints", hrefEs: "/es/imprimibles/santos" },
+  sacraments: { id: "sacraments", hrefEn: "/printables/sacraments", hrefEs: "/es/imprimibles/sacramentos" },
+  mass: { id: "mass", hrefEn: "/printables/mass", hrefEs: "/es/imprimibles/la-misa" },
+  bible: {
+    id: "bible",
+    hrefEn: "/printables/liturgical-year",
+    hrefEs: "/es/imprimibles/ano-liturgico",
+  },
   augustine: {
     id: "augustine",
-    hrefEn: "/resources/st-augustine-mini-stand-up-saint",
-    hrefEs: "/resources/st-augustine-mini-stand-up-saint",
+    hrefEn: "/printables/saints",
+    hrefEs: "/es/imprimibles/santos",
   },
+  hub: { id: "weekday", hrefEn: "/printables", hrefEs: "/es/imprimibles" },
 };
 
 function saintLink(slugEn: string, slugEs = slugEn): CalendarLink {
@@ -232,27 +251,27 @@ function feastOn(date: Date): Observance | null {
 
   const checks: Array<[Date, string, CalendarLink, ColorId?]> = [
     [keys.maryMotherOfGod, "mary-mother-of-god", saintLink("mary-mother-of-god")],
-    [keys.epiphany, "epiphany", RESOURCES.seasons],
+    [keys.epiphany, "epiphany", RESOURCES.adventChristmas],
     [keys.baptism, "baptism", RESOURCES.bible],
     [keys.joseph, "joseph", saintLink("joseph")],
     [keys.annunciation, "annunciation", saintLink("mary-mother-of-god")],
-    [keys.ashWednesday, "ash-wednesday", RESOURCES.seasons],
+    [keys.ashWednesday, "ash-wednesday", RESOURCES.lentEaster],
     [keys.palmSunday, "palm-sunday", RESOURCES.bible],
     [keys.holyThursday, "holy-thursday", RESOURCES.mass],
     [keys.goodFriday, "good-friday", RESOURCES.bible],
-    [addDays(keys.easter, -1), "holy-saturday", RESOURCES.seasons],
-    [keys.easter, "easter", RESOURCES.seasons],
+    [addDays(keys.easter, -1), "holy-saturday", RESOURCES.lentEaster],
+    [keys.easter, "easter", RESOURCES.lentEaster],
     [keys.ascension, "ascension", RESOURCES.bible],
-    [keys.pentecost, "pentecost", RESOURCES.seasons],
+    [keys.pentecost, "pentecost", RESOURCES.lentEaster],
     [keys.assumption, "assumption", saintLink("mary-mother-of-god")],
     [keys.allSaints, "all-saints", { id: "saints", hrefEn: "/catholic-saint-stories/saints", hrefEs: "/catholic-saint-stories/santos" }],
     [keys.immaculateConception, "immaculate-conception", saintLink("mary-mother-of-god")],
     [keys.guadalupe, "guadalupe", saintLink("our-lady-of-guadalupe", "nuestra-senora-de-guadalupe")],
-    [keys.christmas, "christmas", RESOURCES.seasons],
+    [keys.christmas, "christmas", RESOURCES.adventChristmas],
     [new Date(year, 11, 26), "stephen", RESOURCES.saints],
     [keys.holyFamily, "holy-family", saintLink("joseph")],
     [new Date(year, 11, 28), "holy-innocents", RESOURCES.bible],
-    [prev.christmas, "christmas", RESOURCES.seasons],
+    [prev.christmas, "christmas", RESOURCES.adventChristmas],
     [next.maryMotherOfGod, "mary-mother-of-god", saintLink("mary-mother-of-god")],
   ];
 
@@ -322,19 +341,19 @@ function sundayObservance(sunday: Date): Observance {
   if (season === "advent") {
     const advent = adventSunday(year);
     const week = Math.round((sunday.getTime() - advent.getTime()) / (7 * DAY_MS)) + 1;
-    return observance(`advent-${week}`, sunday, RESOURCES.seasons);
+    return observance(`advent-${week}`, sunday, RESOURCES.adventChristmas);
   }
   if (season === "lent") {
     const lent1 = addDays(easterSunday(year), -42);
     const week = Math.round((sunday.getTime() - lent1.getTime()) / (7 * DAY_MS)) + 1;
-    return observance(`lent-${week}`, sunday, RESOURCES.seasons);
+    return observance(`lent-${week}`, sunday, RESOURCES.lentEaster);
   }
   if (season === "easter") {
     const week = Math.round((sunday.getTime() - easterSunday(year).getTime()) / (7 * DAY_MS)) + 1;
-    return observance(`easter-${week}`, sunday, RESOURCES.seasons);
+    return observance(`easter-${week}`, sunday, RESOURCES.lentEaster);
   }
   if (season === "christmas") {
-    return observance("christmas-sunday", sunday, RESOURCES.seasons);
+    return observance("christmas-sunday", sunday, RESOURCES.adventChristmas);
   }
 
   const baptism = baptismOfTheLord(year);
@@ -381,17 +400,17 @@ function linksFor(date: Date, season: SeasonId): CalendarLink[] {
   if (season === "christmas") {
     push(saintLink("mary-mother-of-god"));
     push(saintLink("joseph"));
-    push({ id: "seasons", ...RESOURCES.seasons });
+    push({ id: "seasons", ...RESOURCES.adventChristmas });
   } else if (season === "advent") {
     push(saintLink("our-lady-of-guadalupe", "nuestra-senora-de-guadalupe"));
-    push({ id: "seasons", ...RESOURCES.seasons });
+    push({ id: "seasons", ...RESOURCES.adventChristmas });
     push(saintLink("mary-mother-of-god"));
   } else if (season === "lent" || season === "triduum") {
-    push({ id: "seasons", ...RESOURCES.seasons });
+    push({ id: "seasons", ...RESOURCES.lentEaster });
     push({ id: "sacraments", ...RESOURCES.sacraments });
     push({ id: "bible", ...RESOURCES.bible });
   } else if (season === "easter") {
-    push({ id: "seasons", ...RESOURCES.seasons });
+    push({ id: "seasons", ...RESOURCES.lentEaster });
     push({ id: "bible", ...RESOURCES.bible });
     push(saintLink("mary-mother-of-god"));
   } else {
@@ -408,7 +427,7 @@ export function getWeekInTheChurch(input: Date = new Date()): WeekInTheChurch {
   const season = seasonOn(date);
   const todayFeast = feastOn(date);
   const sundayDate = nextSunday(date);
-  const today = todayFeast ?? observance("weekday", date, { id: "weekday", hrefEn: "/resources", hrefEs: "/resources" });
+  const today = todayFeast ?? observance("weekday", date, RESOURCES.hub);
 
   return {
     isoDate: isoDate(date),

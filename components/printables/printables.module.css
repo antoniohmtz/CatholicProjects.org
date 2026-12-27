@@ -255,7 +255,8 @@
   line-height: 1.65;
 }
 
-.page a.ctaPrimary {
+.page a.ctaPrimary,
+.page a.ctaSecondaryBtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -271,9 +272,28 @@
   transition: background 160ms ease;
 }
 
-.page a.ctaPrimary:hover {
+.page a.ctaPrimary:hover,
+.page a.ctaSecondaryBtn:hover {
   background: var(--crimson-deep);
   color: #fff;
+}
+
+.page a.ctaSecondaryBtn {
+  margin-top: 12px;
+  border-color: var(--gold);
+  background: transparent;
+  color: var(--crimson);
+}
+
+.page a.ctaSecondaryBtn:hover {
+  background: rgba(110, 25, 38, 0.06);
+  color: var(--crimson);
+}
+
+.downloadStack {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
 
 .page a.ctaSecondary {
@@ -723,6 +743,10 @@
     max-width: 280px;
     margin: 0 auto;
   }
+}
+
+.requestBlock {
+  margin-top: 48px;
 }
 
 @media (max-width: 640px) {
