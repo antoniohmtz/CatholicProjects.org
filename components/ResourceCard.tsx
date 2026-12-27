@@ -12,6 +12,7 @@ import {
   resourceHasLang,
   resourceHasVariant,
   resourceTitle,
+  resourceTypeLabel,
   type ResourceLang,
   type ResourceRecord,
 } from "../lib/resources";
@@ -159,6 +160,7 @@ export default function ResourceCard({
         <p className={styles.category} style={{ color: RESOURCE_CATEGORY_ACCENTS[resource.category] }}>
           {RESOURCE_CATEGORY_LABELS[resource.category][cardLang]}
         </p>
+        <p className={styles.resourceType}>{resourceTypeLabel(resource.resource_type, cardLang)}</p>
         <h3>{title}</h3>
         {hasEn && hasEs ? (
           <div className={styles.toggle} role="group" aria-label={lang === "es" ? "Idioma" : "Language"}>

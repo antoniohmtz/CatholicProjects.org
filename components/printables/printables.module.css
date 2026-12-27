@@ -517,6 +517,17 @@
   text-transform: uppercase;
 }
 
+.cardType,
+.card .cardType {
+  margin: 0;
+  color: var(--sub);
+  font-size: 0.74rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
 .card h2,
 .card h3 {
   margin: 0;
@@ -600,6 +611,10 @@
   gap: 10px;
   align-content: start;
   padding-top: 4px;
+}
+
+.worksheetCopy .cardType {
+  margin: 0;
 }
 
 .worksheetCopy h3 {

@@ -21,6 +21,7 @@ import {
   RESOURCE_CATEGORIES,
   resourceDescription,
   resourceTitle,
+  resourceTypeLabel,
   type ResourceCategory,
   type ResourceLang,
   type ResourceRecord,
@@ -121,6 +122,7 @@ export function PrintablesHubView({ lang, printables, populatedCategories }: Hub
                       )}
                     </div>
                     <p className={styles.cardBadge}>{categoryLabel(item.category, lang)}</p>
+                    <p className={styles.cardType}>{resourceTypeLabel(item.resource_type, lang)}</p>
                     <h2>{title}</h2>
                     {description ? <p>{description}</p> : null}
                     <span className={styles.cardCta}>{t.open} →</span>
@@ -221,6 +223,7 @@ export function PrintablesCategoryView({ lang, category, printables, populatedCa
                       size="card"
                     />
                     <div className={styles.worksheetCopy}>
+                      <p className={styles.cardType}>{resourceTypeLabel(item.resource_type, lang)}</p>
                       <h3>
                         <Link href={printableDetailPath(lang, item.category, item.slug)}>{title}</Link>
                       </h3>
