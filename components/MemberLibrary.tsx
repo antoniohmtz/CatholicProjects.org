@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   RESOURCE_CATEGORIES,
+  RESOURCE_CATEGORY_ACCENTS,
   RESOURCE_CATEGORY_LABELS,
   asResourceRecord,
   resourceDescription,
@@ -136,6 +137,11 @@ export default function MemberLibrary({
               className={category === id ? styles.filterOn : styles.filter}
               aria-pressed={category === id}
               onClick={() => setCategory(id)}
+              style={
+                category === id
+                  ? { borderColor: RESOURCE_CATEGORY_ACCENTS[id], background: RESOURCE_CATEGORY_ACCENTS[id] }
+                  : { borderColor: RESOURCE_CATEGORY_ACCENTS[id], color: RESOURCE_CATEGORY_ACCENTS[id] }
+              }
             >
               {RESOURCE_CATEGORY_LABELS[id][lang]}
             </button>
