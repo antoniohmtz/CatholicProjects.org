@@ -33,7 +33,7 @@ type Lang = "en" | "es";
 const COPY = {
   en: {
     h1: "Support the Mission",
-    p1: "Everything on CatholicProjects.org—every Religious Education printable in English and Spanish—is kept free so catechists, DREs, and families never have to pay for basic materials.",
+    p1: "Every Religious Education printable on CatholicProjects.org, in English and Spanish, is kept free so catechists, DREs, and families never have to pay for basic materials.",
     p2: "Catholic Saint Stories shares short saint videos on social media to inspire young people to return to their local parish. Monthly and one-time gifts simply cover hosting, design, and production so we can keep building.",
     monthly: "Monthly",
     perMo: "/mo",
@@ -55,7 +55,7 @@ const COPY = {
   },
   es: {
     h1: "Apoya la Misión",
-    p1: "Todo en CatholicProjects.org—cada hoja imprimible de educación religiosa en inglés y español—se mantiene gratis para que catequistas, coordinadores y familias nunca tengan que pagar por materiales básicos.",
+    p1: "Cada hoja imprimible de educación religiosa en CatholicProjects.org, en inglés y español, se mantiene gratis para que catequistas, coordinadores y familias nunca tengan que pagar por materiales básicos.",
     p2: "Catholic Saint Stories comparte videos cortos de los santos en redes sociales para inspirar a los jóvenes a volver a su parroquia. Los aportes mensuales y únicos simplemente cubren el hosting, el diseño y la producción para que podamos seguir construyendo.",
     monthly: "Mensual",
     perMo: "/mes",
@@ -268,13 +268,23 @@ const CSS = `
   min-height:56px;
   padding:12px 8px;
   background:var(--crimson);
-  color:#fff;
   text-decoration:none;
   font-family:var(--serif);
   font-weight:600;
   font-size:clamp(1.35rem,2.4vw,1.7rem);
   line-height:1;
   transition:background 140ms ease;
+}
+/* Beat .sp a color:inherit so crimson buttons stay pure white */
+.sp a.sp-amount,
+.sp a.sp-amount:link,
+.sp a.sp-amount:visited,
+.sp a.sp-amount:hover,
+.sp a.sp-amount:active,
+.sp a.sp-amount:focus,
+.sp a.sp-amount .sp-dollar,
+.sp a.sp-amount .sp-per{
+  color:#FFFFFF;
 }
 .sp-amount:hover{background:var(--crimson-deep);}
 .sp-dollar{
