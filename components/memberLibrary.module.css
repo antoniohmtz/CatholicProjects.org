@@ -46,6 +46,9 @@
 
 .filter,
 .filterOn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   min-height: 36px;
   padding: 0 12px;
   border: 1px solid #e8e3dc;
@@ -60,6 +63,40 @@
 .filterOn {
   border-color: #6e1926;
   background: #6e1926;
+  color: #ffffff;
+}
+
+.filterSoon {
+  opacity: 0.78;
+}
+
+.count,
+.soon {
+  display: inline-flex;
+  align-items: center;
+  min-height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.count {
+  background: rgba(26, 20, 16, 0.08);
+}
+
+.soon {
+  border: 1px solid currentColor;
+  background: transparent;
+  opacity: 0.8;
+}
+
+.filterOn .count,
+.filterOn .soon {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.55);
   color: #ffffff;
 }
 
@@ -84,6 +121,36 @@
 .search input:focus {
   outline: 2px solid #6e1926;
   outline-offset: 1px;
+}
+
+.shelves {
+  display: grid;
+  gap: 28px;
+}
+
+.shelfHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #5b2333;
+}
+
+.shelfHead h3 {
+  margin: 0;
+  color: #5b2333;
+  font-family: var(--pp-serif), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  font-weight: 600;
+}
+
+.shelfHead span {
+  color: #8a7d70;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
 .grid {

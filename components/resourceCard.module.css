@@ -127,6 +127,12 @@
   color: #ffffff;
 }
 
+.pill:disabled,
+.pillOn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
 .download {
   display: inline-flex;
   align-items: center;

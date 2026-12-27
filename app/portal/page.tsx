@@ -2,9 +2,9 @@ import PortalGate from "../../components/PortalGate";
 import PortalWelcome from "./PortalWelcome";
 
 export const metadata = {
-  title: "Welcome | CatholicProjects.org",
+  title: "Library | CatholicProjects.org",
   description:
-    "Welcome to CatholicProjects.org. A free bilingual Religious Education library for catechists, parish leaders, and Catholic families is getting ready to launch.",
+    "The free bilingual Catholic printable library for catechists, parish leaders, and families. Download Catholic Prayers and other sheets in English or Español.",
   robots: { index: false, follow: false },
 };
 

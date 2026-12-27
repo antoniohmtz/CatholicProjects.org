@@ -12,7 +12,7 @@ export const PORTAL_ONBOARDING_SKIP_KEY = "cp-portal-onboarding-skip";
 export const PORTAL_ONBOARDING_SKIP_QUERY = "skip_onboarding";
 
 /** Flip to true to reopen the signed-in printables library. */
-export const PORTAL_LIBRARY_LAUNCHED = false;
+export const PORTAL_LIBRARY_LAUNCHED = true;
 
 const PORTAL_NEXT_KEY = "cp-portal-next";
 

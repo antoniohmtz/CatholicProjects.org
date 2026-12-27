@@ -23,12 +23,12 @@ const LANG_KEY = "cp-lang";
 
 const COPY = {
   en: {
-    kicker: "Launching Soon",
-    title: "Wave 1 of the free library is launching soon.",
-    lead: "Create a free account now to become a Founding Member. You will be notified first when Wave 1 of the free Catholic printable library opens, and you can request the exact printables you need for your class or family.",
+    kicker: "Member Library",
+    title: "The free Catholic printable library is open.",
+    lead: "Sign in to download Catholic Prayers and other bilingual sheets for Religious Education. Create a free account if you are new, and ask for the printables your class, parish, or family needs.",
     points: [
-      "Wave 1 of the free Catholic printable library is launching soon",
-      "Founding Members are notified first when the library opens",
+      "Catholic Prayers and other published sheets are ready to download",
+      "English and Español, Color and Black & White, for class and home",
       "Ask for the printables your class, parish, or family needs",
     ],
     google: "Continue with Google",
@@ -60,12 +60,12 @@ const COPY = {
     language: "Language",
   },
   es: {
-    kicker: "Próximamente",
-    title: "La Oleada 1 de la biblioteca gratuita se abrirá pronto.",
-    lead: "Crea ahora una cuenta gratuita para ser miembro fundador. Te avisaremos primero cuando se abra la Oleada 1 de la biblioteca católica gratuita, y podrás pedir las hojas exactas que necesitas para tu clase o tu familia.",
+    kicker: "Biblioteca",
+    title: "La biblioteca católica gratuita para imprimir ya está abierta.",
+    lead: "Inicia sesión para descargar Oraciones Católicas y otras hojas bilingües de educación religiosa. Crea una cuenta gratuita si eres nuevo, y pide las hojas que necesita tu clase, parroquia o familia.",
     points: [
-      "La Oleada 1 de la biblioteca católica gratuita se abrirá pronto",
-      "Los miembros fundadores reciben el aviso primero",
+      "Oraciones Católicas y otras hojas publicadas ya se pueden descargar",
+      "Inglés y Español, a color y en blanco y negro, para la clase y el hogar",
       "Pide las hojas que necesita tu clase, parroquia o familia",
     ],
     google: "Continuar con Google",

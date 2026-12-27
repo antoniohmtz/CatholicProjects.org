@@ -17,7 +17,7 @@ import styles from "./portal.module.css";
 
 const COPY = {
   en: {
-    kicker: "Welcome",
+    kicker: "Library",
     greetingNamed: "Welcome, {name}.",
     greetingPlain: "Welcome.",
     thanks:
@@ -58,7 +58,7 @@ const COPY = {
     ],
   },
   es: {
-    kicker: "Bienvenida",
+    kicker: "Biblioteca",
     greetingNamed: "Bienvenido, {name}.",
     greetingPlain: "Bienvenido.",
     thanks:
