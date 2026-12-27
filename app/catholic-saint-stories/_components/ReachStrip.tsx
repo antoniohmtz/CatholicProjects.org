@@ -36,10 +36,10 @@ export default function ReachStrip({
         <p className="cst-reachPlatforms">
           {REACH_PLATFORMS.map((platform, index) => (
             <span key={platform.name} className="cst-reachPlatform">
-              {index > 0 ? <span className="cst-reachDot" aria-hidden="true">·</span> : null}
               <a href={platform.href} target="_blank" rel="noopener noreferrer">
                 {platform.name} <span className="cst-reachCount">{platform.count}</span>
               </a>
+              {index < REACH_PLATFORMS.length - 1 ? <span className="cst-reachDot" aria-hidden="true">·</span> : null}
             </span>
           ))}
         </p>
@@ -122,6 +122,7 @@ const CSS = `
 .cst-reachPlatform{
   display:inline-flex;
   align-items:center;
+  white-space:nowrap;
 }
 .cst-reachDot{
   display:inline-block;
