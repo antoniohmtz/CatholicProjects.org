@@ -7,10 +7,11 @@ import SiteNav from "../../../components/SiteNav";
 import SiteFooter from "../../../components/SiteFooter";
 
 /* =============================================================
-   CatholicProjects — Support / Apoyo
+   Catholic Saint Stories — Support / Apoyo
 
-   Calm editorial giving page (EN + ES). Stripe links must stay
-   exactly as written — never rename or replace them.
+   Dark editorial giving page (EN + ES). Quiet obsidian-and-gold
+   look for an independent Catholic film effort. Stripe links must
+   stay exactly as written — never rename or replace them.
      /catholic-saint-stories/support  → initialLang="en"
      /catholic-saint-stories/apoyo    → initialLang="es"
    ============================================================= */
@@ -32,19 +33,19 @@ type Lang = "en" | "es";
 
 const COPY = {
   en: {
-    h1: "Support the Mission",
-    p1: "Every Religious Education printable on CatholicProjects.org, in English and Spanish, is kept free so catechists, DREs, and families never have to pay for basic materials.",
-    p2: "Catholic Saint Stories shares short saint videos on social media to inspire young people to return to their local parish. Monthly and one-time gifts simply cover hosting, design, and production so we can keep building.",
+    h1: "Support Catholic Saint Stories",
+    p1: "We share short saint stories on social media so one true life can appear in a young person's feed, stir the thought that we can all be saints, and gently move them to walk back into their local parish.",
+    p2: "Gifts help cover production, tools, and hosting so these stories stay free to watch, and so the printables on CatholicProjects.org can stay free too.",
     monthly: "Monthly",
     perMo: "/mo",
     fiftyPlus: "+",
     once: "Make a one-time gift",
-    stripeNote: "Secure checkout via Stripe. Cancel or adjust anytime.",
-    helpsH2: "What your gift helps cover",
+    stripeNote: "Secure checkout with Stripe. Cancel monthly support anytime.",
+    helpsH2: "What your support covers",
     helps: [
-      "Keeping all CCD and Faith Formation printables free for parishes and families",
-      "Creating new English and Spanish worksheets across every category",
-      "Covering production and hosting for Catholic Saint Stories on social media",
+      "Producing short saint stories for Instagram, Facebook, TikTok, and YouTube",
+      "Tools and hosting that keep every story free to watch",
+      "Keeping the printables on CatholicProjects.org free as well",
     ],
     fineH: "A note about your gift",
     fine:
@@ -54,19 +55,19 @@ const COPY = {
     amdg: "A.M.D.G.",
   },
   es: {
-    h1: "Apoya la Misión",
-    p1: "Cada hoja imprimible de educación religiosa en CatholicProjects.org, en inglés y español, se mantiene gratis para que catequistas, coordinadores y familias nunca tengan que pagar por materiales básicos.",
-    p2: "Catholic Saint Stories comparte videos cortos de los santos en redes sociales para inspirar a los jóvenes a volver a su parroquia. Los aportes mensuales y únicos simplemente cubren el hosting, el diseño y la producción para que podamos seguir construyendo.",
+    h1: "Apoya a Catholic Saint Stories",
+    p1: "Compartimos historias breves de los santos en redes sociales para que una vida verdadera aparezca en el feed de un joven, despierte la idea de que todos podemos ser santos y lo mueva con suavidad a volver a su parroquia.",
+    p2: "Los aportes ayudan a cubrir la producción, las herramientas y el hosting para que estas historias sigan gratis, y para que las hojas imprimibles de CatholicProjects.org también puedan seguir gratis.",
     monthly: "Mensual",
     perMo: "/mes",
     fiftyPlus: "+",
     once: "Hacer un aporte único",
-    stripeNote: "Pago seguro con Stripe. Cancela o ajusta cuando quieras.",
-    helpsH2: "En qué ayuda tu aporte",
+    stripeNote: "Pago seguro con Stripe. Cancela el apoyo mensual cuando quieras.",
+    helpsH2: "Qué cubre tu apoyo",
     helps: [
-      "Mantener gratuitas todas las hojas de catequesis y formación en la fe para parroquias y familias",
-      "Crear nuevas hojas de trabajo en inglés y español en cada categoría",
-      "Cubrir la producción y el hosting de Catholic Saint Stories en redes sociales",
+      "Producir historias breves de los santos para Instagram, Facebook, TikTok y YouTube",
+      "Herramientas y hosting que mantienen cada historia gratis",
+      "Mantener también gratuitas las hojas imprimibles de CatholicProjects.org",
     ],
     fineH: "Una nota sobre tu aporte",
     fine:
@@ -183,77 +184,73 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
 
 const CSS = `
 .sp{
-  --bg:#FAF8F4;
-  --bg-soft:#F8F5F0;
-  --paper:#FFFFFF;
-  --ink:#1A1410;
-  --muted:#5F5348;
-  --faint:#8A7D70;
-  --line:#E8E1D6;
-  --crimson:#6E1926;
-  --crimson-deep:#5A1420;
+  --bg:#0C0C0E;
+  --bg-soft:#131317;
+  --ink:#F5F1E8;
+  --muted:#B8B0A2;
+  --faint:#8F877A;
+  --line:rgba(212,175,106,.28);
+  --gold:#D4AF6A;
+  --gold-deep:#B8924A;
+  --btn:#F5F1E8;
+  --btn-ink:#0C0C0E;
   --serif:var(--cst-serif),"Cormorant Garamond",Georgia,serif;
   --sans:var(--lp-sans),"DM Sans",system-ui,sans-serif;
   min-height:100svh;
   display:flex;
   flex-direction:column;
   background:
-    linear-gradient(180deg,var(--bg) 0%,var(--bg-soft) 55%,#F3EEE6 100%);
+    linear-gradient(180deg,var(--bg) 0%,var(--bg-soft) 48%,#101014 100%);
   color:var(--ink);
   font-family:var(--sans);
   -webkit-font-smoothing:antialiased;
 }
 .sp,.sp *,.sp *::before,.sp *::after{box-sizing:border-box;}
 .sp a{color:inherit;}
-.sp a:focus-visible{outline:2px solid var(--crimson);outline-offset:3px;}
+.sp a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
 
 .sp-main{
   flex:1;
   width:100%;
-  padding:clamp(28px,5vw,56px) 20px clamp(48px,8vw,80px);
+  padding:clamp(32px,5.5vw,64px) 20px clamp(52px,8vw,88px);
 }
 
 .sp-sheet{
-  width:min(780px,100%);
+  width:min(760px,100%);
   margin:0 auto;
-  padding:clamp(28px,4.5vw,48px) clamp(22px,4vw,52px) clamp(32px,4vw,44px);
-  background:var(--paper);
-  border:1px solid var(--line);
-  border-top:2px solid var(--crimson);
-  box-shadow:0 18px 40px -32px rgba(26,20,16,.35);
+  padding:0;
 }
 
 .sp-h1{
-  margin:0 0 18px;
+  margin:0 0 22px;
   font-family:var(--serif);
   font-weight:600;
-  font-size:clamp(2.15rem,4.6vw,3.15rem);
+  font-size:clamp(2.2rem,4.8vw,3.25rem);
   line-height:1.08;
   letter-spacing:-.02em;
   color:var(--ink);
 }
 
 .sp-lead{
-  margin:0 0 14px;
+  margin:0 0 16px;
   max-width:58ch;
   color:var(--muted);
   font-size:clamp(1.02rem,1.5vw,1.12rem);
-  line-height:1.7;
+  line-height:1.72;
 }
 .sp-lead:last-of-type{margin-bottom:0;}
 
 .sp-give{
-  margin:28px 0 0;
-  padding:22px 0 0;
+  margin:34px 0 0;
+  padding:28px 0 0;
   border-top:1px solid var(--line);
 }
 .sp-giveLabel{
   margin:0 0 14px;
-  color:var(--crimson);
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:.16em;
-  text-transform:uppercase;
+  color:var(--gold);
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.04em;
 }
 .sp-amounts{
   display:grid;
@@ -267,15 +264,16 @@ const CSS = `
   gap:1px;
   min-height:56px;
   padding:12px 8px;
-  background:var(--crimson);
+  border:1px solid transparent;
+  background:var(--btn);
   text-decoration:none;
   font-family:var(--serif);
   font-weight:600;
   font-size:clamp(1.35rem,2.4vw,1.7rem);
   line-height:1;
-  transition:background 140ms ease;
+  transition:background 140ms ease,border-color 140ms ease;
 }
-/* Beat .sp a color:inherit so crimson buttons stay pure white */
+/* Beat .sp a color:inherit so amount buttons stay high-contrast */
 .sp a.sp-amount,
 .sp a.sp-amount:link,
 .sp a.sp-amount:visited,
@@ -284,14 +282,17 @@ const CSS = `
 .sp a.sp-amount:focus,
 .sp a.sp-amount .sp-dollar,
 .sp a.sp-amount .sp-per{
-  color:#FFFFFF;
+  color:var(--btn-ink);
 }
-.sp-amount:hover{background:var(--crimson-deep);}
+.sp-amount:hover{
+  background:#E8E0D2;
+  border-color:rgba(212,175,106,.45);
+}
 .sp-dollar{
   font-size:.62em;
   font-weight:600;
   margin-right:1px;
-  opacity:.92;
+  opacity:.9;
 }
 .sp-per{
   margin-left:3px;
@@ -299,7 +300,7 @@ const CSS = `
   font-size:11px;
   font-weight:700;
   letter-spacing:.04em;
-  opacity:.88;
+  opacity:.78;
 }
 .sp-once{
   display:flex;
@@ -309,18 +310,19 @@ const CSS = `
   min-height:52px;
   margin-top:12px;
   padding:12px 16px;
-  border:1.5px solid var(--crimson);
+  border:1px solid var(--line);
   background:transparent;
-  color:var(--crimson);
+  color:var(--ink);
   text-decoration:none;
   font-size:15px;
-  font-weight:700;
+  font-weight:600;
   letter-spacing:.01em;
-  transition:background 140ms ease,color 140ms ease;
+  transition:background 140ms ease,border-color 140ms ease,color 140ms ease;
 }
 .sp-once:hover{
-  background:var(--crimson);
-  color:#fff;
+  border-color:rgba(212,175,106,.55);
+  background:rgba(212,175,106,.08);
+  color:var(--ink);
 }
 .sp-stripeNote{
   margin:14px 0 0;
@@ -331,8 +333,8 @@ const CSS = `
 }
 
 .sp-helps{
-  margin:32px 0 0;
-  padding:26px 0 0;
+  margin:36px 0 0;
+  padding:28px 0 0;
   border-top:1px solid var(--line);
 }
 .sp-h2{
@@ -342,6 +344,7 @@ const CSS = `
   font-size:clamp(1.45rem,2.6vw,1.85rem);
   line-height:1.15;
   letter-spacing:-.01em;
+  color:var(--ink);
 }
 .sp-list{
   margin:0;
@@ -352,20 +355,20 @@ const CSS = `
 }
 .sp-list li{margin:0 0 10px;padding-left:.15em;}
 .sp-list li:last-child{margin-bottom:0;}
-.sp-list li::marker{color:var(--crimson);}
+.sp-list li::marker{color:var(--gold);}
 
 .sp-fine{
-  margin:30px 0 0;
-  padding:22px 0 0;
+  margin:34px 0 0;
+  padding:24px 0 0;
   border-top:1px solid var(--line);
 }
 .sp-fineH{
   margin:0 0 8px;
   color:var(--ink);
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:.12em;
-  text-transform:uppercase;
+  font-family:var(--serif);
+  font-size:1.05rem;
+  font-weight:600;
+  letter-spacing:.01em;
 }
 .sp-fine p{
   margin:0;
@@ -376,15 +379,15 @@ const CSS = `
 .sp-fine strong{color:var(--muted);font-weight:700;}
 .sp-ask{margin-top:12px!important;}
 .sp-ask a{
-  color:var(--crimson);
-  font-weight:700;
+  color:var(--gold);
+  font-weight:600;
   text-decoration:none;
-  border-bottom:1px solid rgba(110,25,38,.28);
+  border-bottom:1px solid rgba(212,175,106,.35);
 }
-.sp-ask a:hover{border-bottom-color:var(--crimson);}
+.sp-ask a:hover{border-bottom-color:var(--gold);}
 
 .sp-amdg{
-  margin:28px 0 0;
+  margin:32px 0 0;
   text-align:center;
   color:var(--faint);
   font-family:var(--serif);
@@ -396,8 +399,7 @@ const CSS = `
 @media (max-width:520px){
   .sp-amounts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
   .sp-amount{min-height:52px;font-size:1.45rem;}
-  .sp-sheet{padding:24px 18px 28px;}
-  .sp-main{padding:20px 14px 40px;}
+  .sp-main{padding:24px 16px 44px;}
 }
 
 @media (prefers-reduced-motion:reduce){
