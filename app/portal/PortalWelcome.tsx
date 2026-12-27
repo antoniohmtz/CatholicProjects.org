@@ -114,12 +114,7 @@ export default function PortalWelcome() {
     return (
       <div className={styles.page}>
         <PortalNav />
-        <main className={styles.main}>
-          <section className={styles.hero}>
-            <p className={styles.kicker}>{t.kicker}</p>
-            <h1>{greeting}</h1>
-            <p className={styles.thanks}>{t.thanks}</p>
-          </section>
+        <main className={styles.libraryMain}>
           <MemberLibrary />
         </main>
         <footer className={styles.footer}>{t.footer}</footer>

@@ -1,47 +1,62 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   RESOURCE_CATEGORY_ACCENTS,
   RESOURCE_CATEGORY_LABELS,
   downloadHref,
   makeSlot,
   preferredLang,
-  preferredVariant,
   previewColumn,
   previewPublicUrl,
-  resourceDescription,
   resourceHasLang,
   resourceHasVariant,
   resourceTitle,
   type ResourceLang,
   type ResourceRecord,
-  type ResourceVariant,
 } from "../lib/resources";
 import styles from "./resourceCard.module.css";
 
 const COPY = {
   en: {
-    color: "Color",
-    bw: "B&W",
-    english: "English",
-    spanish: "Español",
-    download: "Download PDF",
+    english: "EN",
+    spanish: "ES",
+    englishFull: "English",
+    spanishFull: "Español",
+    downloadBw: "Download B&W Activity",
+    downloadPdf: "Download PDF",
+    colorCover: "Color Cover PDF",
     draft: "Draft",
-    flip: "Switch Color and Black & White",
+    hoverHint: "Hover for B&W activity",
+    tapHint: "Tap for B&W activity",
+    colorCoverState: "Color Cover",
+    bwActivity: "B&W Activity",
+    reveal: "Show the B&W activity sheet",
+    hide: "Show the color cover",
     missing: "Preview coming soon",
   },
   es: {
-    color: "Color",
-    bw: "B/N",
-    english: "English",
-    spanish: "Español",
-    download: "Descargar PDF",
+    english: "EN",
+    spanish: "ES",
+    englishFull: "English",
+    spanishFull: "Español",
+    downloadBw: "Descargar actividad B&N",
+    downloadPdf: "Descargar PDF",
+    colorCover: "Portada a color PDF",
     draft: "Borrador",
-    flip: "Cambiar entre color y blanco y negro",
+    hoverHint: "Pasa el cursor para la actividad B/N",
+    tapHint: "Toca para la actividad B/N",
+    colorCoverState: "Portada a color",
+    bwActivity: "Actividad B/N",
+    reveal: "Mostrar la hoja de actividad en blanco y negro",
+    hide: "Mostrar la portada a color",
     missing: "Vista previa próximamente",
   },
 } as const;
+
+function previewUrl(resource: ResourceRecord, lang: ResourceLang, variant: "color" | "bw") {
+  return previewPublicUrl(resource[previewColumn(makeSlot(lang, variant))]);
+}
 
 export default function ResourceCard({
   resource,
@@ -54,47 +69,103 @@ export default function ResourceCard({
 }) {
   const t = COPY[lang];
   const [cardLang, setCardLang] = useState<ResourceLang>(() => preferredLang(resource, lang));
-  const [variant, setVariant] = useState<ResourceVariant>(() =>
-    preferredVariant(resource, preferredLang(resource, lang), "color"),
-  );
+  const [revealed, setRevealed] = useState(false);
+  const [hoverCapable, setHoverCapable] = useState(true);
 
   useEffect(() => {
-    const nextLang = preferredLang(resource, lang);
-    setCardLang(nextLang);
-    setVariant((current) => preferredVariant(resource, nextLang, current));
+    setCardLang(preferredLang(resource, lang));
+    setRevealed(false);
   }, [lang, resource]);
+
+  useEffect(() => {
+    const media = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const sync = () => setHoverCapable(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
 
   const hasEn = resourceHasLang(resource, "en");
   const hasEs = resourceHasLang(resource, "es");
   const hasColor = resourceHasVariant(resource, cardLang, "color");
   const hasBw = resourceHasVariant(resource, cardLang, "bw");
-  const activeVariant = preferredVariant(resource, cardLang, variant);
-  const previewPath = resource[previewColumn(makeSlot(cardLang, activeVariant))];
-  const previewUrl = previewPublicUrl(previewPath);
+  const colorPreview = previewUrl(resource, cardLang, "color");
+  const bwPreview = previewUrl(resource, cardLang, "bw");
+  const restUrl = colorPreview || bwPreview;
+  const canReveal = Boolean(colorPreview && bwPreview);
+  const showBw = canReveal && revealed;
   const title = resourceTitle(resource, cardLang);
-  const description = resourceDescription(resource, cardLang);
-  const canFlip = hasColor && hasBw;
-
-  const flip = () => {
-    if (!canFlip) return;
-    setVariant((current) => (current === "color" ? "bw" : "color"));
-  };
+  const primaryVariant = hasBw ? "bw" : "color";
+  const canDownload = hasBw || hasColor;
 
   const chooseLang = (next: ResourceLang) => {
     setCardLang(next);
-    setVariant((current) => preferredVariant(resource, next, current));
+    setRevealed(false);
   };
 
-  const pills = useMemo(
-    () => (
-      <div className={styles.pills}>
-        {hasEn || hasEs ? (
+  const reveal = () => {
+    if (canReveal) setRevealed(true);
+  };
+
+  const conceal = () => {
+    if (hoverCapable) setRevealed(false);
+  };
+
+  const toggleReveal = () => {
+    if (!canReveal || hoverCapable) return;
+    setRevealed((current) => !current);
+  };
+
+  return (
+    <article className={styles.card}>
+      <div
+        className={styles.coverBtn}
+        onMouseEnter={reveal}
+        onMouseLeave={conceal}
+      >
+        {showDraftBadge && resource.status !== "published" ? <span className={styles.draft}>{t.draft}</span> : null}
+        <button
+          type="button"
+          className={styles.coverHit}
+          onClick={toggleReveal}
+          onFocus={reveal}
+          onBlur={conceal}
+          aria-label={canReveal ? (showBw ? t.hide : t.reveal) : title}
+          aria-pressed={canReveal ? showBw : undefined}
+          disabled={!canReveal}
+        >
+          <span className={`${styles.cover} ${showBw ? styles.coverBw : ""}`}>
+            {restUrl ? (
+              <>
+                <img src={restUrl} alt="" className={styles.image} />
+                {canReveal ? <img src={bwPreview} alt="" className={styles.imageBw} /> : null}
+              </>
+            ) : (
+              <span className={styles.placeholder}>{t.missing}</span>
+            )}
+            {canReveal ? (
+              <span className={styles.statePill}>
+                {showBw ? t.bwActivity : hoverCapable ? t.hoverHint : t.tapHint}
+              </span>
+            ) : restUrl && colorPreview && !bwPreview ? (
+              <span className={styles.statePill}>{t.colorCoverState}</span>
+            ) : restUrl && bwPreview && !colorPreview ? (
+              <span className={styles.statePill}>{t.bwActivity}</span>
+            ) : null}
+          </span>
+        </button>
+      </div>
+      <div className={styles.body}>
+        <p className={styles.category} style={{ color: RESOURCE_CATEGORY_ACCENTS[resource.category] }}>
+          {RESOURCE_CATEGORY_LABELS[resource.category][cardLang]}
+        </p>
+        <h3>{title}</h3>
+        {hasEn && hasEs ? (
           <div className={styles.toggle} role="group" aria-label={lang === "es" ? "Idioma" : "Language"}>
             <button
               type="button"
               className={cardLang === "en" ? styles.pillOn : styles.pill}
               aria-pressed={cardLang === "en"}
-              disabled={!hasEn}
               onClick={() => chooseLang("en")}
             >
               {t.english}
@@ -103,69 +174,26 @@ export default function ResourceCard({
               type="button"
               className={cardLang === "es" ? styles.pillOn : styles.pill}
               aria-pressed={cardLang === "es"}
-              disabled={!hasEs}
               onClick={() => chooseLang("es")}
             >
               {t.spanish}
             </button>
           </div>
+        ) : hasEn || hasEs ? (
+          <p className={styles.langOnly}>{hasEs && !hasEn ? t.spanishFull : t.englishFull}</p>
         ) : null}
-        {hasColor || hasBw ? (
-          <div className={styles.toggle} role="group" aria-label={t.flip}>
-            <button
-              type="button"
-              className={activeVariant === "color" ? styles.pillOn : styles.pill}
-              aria-pressed={activeVariant === "color"}
-              disabled={!hasColor}
-              onClick={() => setVariant("color")}
-            >
-              {t.color}
-            </button>
-            <button
-              type="button"
-              className={activeVariant === "bw" ? styles.pillOn : styles.pill}
-              aria-pressed={activeVariant === "bw"}
-              disabled={!hasBw}
-              onClick={() => setVariant("bw")}
-            >
-              {t.bw}
-            </button>
+        {canDownload ? (
+          <div className={styles.actions}>
+            <a className={styles.download} href={downloadHref(resource.slug, cardLang, primaryVariant)}>
+              {hasBw ? t.downloadBw : t.downloadPdf}
+            </a>
+            {hasColor && hasBw ? (
+              <a className={styles.secondary} href={downloadHref(resource.slug, cardLang, "color")}>
+                {t.colorCover}
+              </a>
+            ) : null}
           </div>
         ) : null}
-      </div>
-    ),
-    [activeVariant, cardLang, hasBw, hasColor, hasEn, hasEs, lang, t.bw, t.color, t.english, t.flip, t.spanish],
-  );
-
-  return (
-    <article className={styles.card}>
-      <button
-        type="button"
-        className={styles.coverBtn}
-        onClick={flip}
-        aria-label={canFlip ? t.flip : title}
-        disabled={!canFlip}
-      >
-        {showDraftBadge && resource.status !== "published" ? <span className={styles.draft}>{t.draft}</span> : null}
-        <span className={styles.cover}>
-          {previewUrl ? (
-            <img src={previewUrl} alt="" className={styles.image} />
-          ) : (
-            <span className={styles.placeholder}>{t.missing}</span>
-          )}
-        </span>
-      </button>
-      <div className={styles.body}>
-        <p className={styles.category} style={{ color: RESOURCE_CATEGORY_ACCENTS[resource.category] }}>
-          {RESOURCE_CATEGORY_LABELS[resource.category][lang]}
-        </p>
-        <h3>{title}</h3>
-        {resource.grade_range ? <p className={styles.grade}>{resource.grade_range}</p> : null}
-        {description ? <p className={styles.description}>{description}</p> : null}
-        {pills}
-        <a className={styles.download} href={downloadHref(resource.slug, cardLang, activeVariant)}>
-          {t.download}
-        </a>
       </div>
     </article>
   );
