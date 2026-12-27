@@ -3,6 +3,13 @@ import Link from "next/link";
 import SiteFooter from "../SiteFooter";
 import SiteNav from "../SiteNav";
 import {
+  categoryAccountHref,
+  categoryExploreLinks,
+  categoryHubHref,
+  categoryPrayersHref,
+  getCategoryEditorial,
+} from "../../lib/categoryEditorial";
+import {
   categoryLabel,
   printableCategoryPath,
   printableDetailPath,
@@ -17,6 +24,7 @@ import {
   type ResourceLang,
   type ResourceRecord,
 } from "../../lib/resources";
+import PrintablePreviewToggle from "./PrintablePreviewToggle";
 import { PrintableBreadcrumbs, PrintableLangSwitch } from "./PrintableChrome";
 import styles from "./printables.module.css";
 
@@ -90,13 +98,18 @@ export function PrintablesHubView({ lang, printables, populatedCategories }: Hub
             {featured.map((item) => {
               const title = resourceTitle(item, lang);
               const description = resourceDescription(item, lang);
-              const preview = printablePreviewUrls(item, lang).color;
+              const preview = printablePreviewUrls(item, lang);
               return (
                 <li key={item.slug}>
                   <Link href={printableDetailPath(lang, item.category, item.slug)} className={styles.card}>
                     <div className={styles.cardArt}>
-                      {preview ? (
-                        <Image src={preview} alt={`${title} printable worksheet`} fill sizes="(max-width: 900px) 45vw, 280px" />
+                      {preview.color ? (
+                        <Image
+                          src={preview.color}
+                          alt={`${title} printable worksheet`}
+                          fill
+                          sizes="(max-width: 900px) 45vw, 280px"
+                        />
                       ) : (
                         <span className={styles.previewFallback}>{title}</span>
                       )}
@@ -131,7 +144,10 @@ type CategoryProps = {
 
 export function PrintablesCategoryView({ lang, category, printables, populatedCategories }: CategoryProps) {
   const t = UI[lang];
+  const editorial = getCategoryEditorial(category, lang);
   const label = categoryLabel(category, lang);
+  const explore = categoryExploreLinks(lang, category);
+  const hasWorksheets = printables.length > 0;
 
   return (
     <div className={styles.page}>
@@ -153,14 +169,8 @@ export function PrintablesCategoryView({ lang, category, printables, populatedCa
         </div>
 
         <header className={styles.hubHead}>
-          <h1>
-            {lang === "es" ? `Hojas de ${label}` : `${label} Printables`}
-          </h1>
-          <p>
-            {lang === "es"
-              ? `Hojas gratis de ${label.toLowerCase()} para catequesis, Formación en la Fe y el hogar. Portada a color y actividad en blanco y negro.`
-              : `Free ${label.toLowerCase()} worksheets for CCD, Faith Formation, and home. Color Cover and B&W Activity sheets ready to print.`}
-          </p>
+          <h1>{editorial.h1}</h1>
+          <p>{editorial.lede}</p>
         </header>
 
         <ul className={styles.categoryNav}>
@@ -178,36 +188,109 @@ export function PrintablesCategoryView({ lang, category, printables, populatedCa
           ))}
         </ul>
 
-        {printables.length ? (
-          <ul className={styles.grid}>
-            {printables.map((item) => {
-              const title = resourceTitle(item, lang);
-              const description = resourceDescription(item, lang);
-              const preview = printablePreviewUrls(item, lang).color;
-              return (
-                <li key={item.slug}>
-                  <Link href={printableDetailPath(lang, item.category, item.slug)} className={styles.card}>
-                    <div className={styles.cardArt}>
-                      {preview ? (
-                        <Image src={preview} alt={`${title} printable worksheet`} fill sizes="(max-width: 900px) 45vw, 280px" />
-                      ) : (
-                        <span className={styles.previewFallback}>{title}</span>
-                      )}
+        {hasWorksheets ? (
+          <section className={styles.worksheetsSection} aria-labelledby="worksheets-heading">
+            <h2 id="worksheets-heading" className={styles.sectionTitle}>
+              {editorial.worksheetsHeading}
+            </h2>
+            <ul className={styles.worksheetGrid}>
+              {printables.map((item) => {
+                const title = resourceTitle(item, lang);
+                const description = resourceDescription(item, lang);
+                const preview = printablePreviewUrls(item, lang);
+                return (
+                  <li key={item.slug} className={styles.worksheetItem}>
+                    <PrintablePreviewToggle
+                      title={title}
+                      colorSrc={preview.color}
+                      bwSrc={preview.bw}
+                      colorLabel={editorial.colorLabel}
+                      bwLabel={editorial.bwLabel}
+                      toggleLabel={editorial.toggleLabel}
+                      size="card"
+                    />
+                    <div className={styles.worksheetCopy}>
+                      <h3>
+                        <Link href={printableDetailPath(lang, item.category, item.slug)}>{title}</Link>
+                      </h3>
+                      {description ? <p>{description}</p> : null}
+                      <Link
+                        href={printableDetailPath(lang, item.category, item.slug)}
+                        className={styles.cardCta}
+                      >
+                        {editorial.openPrintable} →
+                      </Link>
                     </div>
-                    <h2>{title}</h2>
-                    {description ? <p>{description}</p> : null}
-                    <span className={styles.cardCta}>{t.open} →</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
         ) : (
-          <div className={styles.comingSoon}>
-            <strong>{t.comingTitle}</strong>
-            {t.empty} {t.comingBody}
-          </div>
+          <>
+            <section className={styles.section} aria-labelledby="building-heading">
+              <h2 id="building-heading">{editorial.buildingTitle}</h2>
+              <ul className={styles.buildingList}>
+                {editorial.building.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </section>
+
+            <aside className={styles.convertCard} aria-label={editorial.accountTitle}>
+              <h2 className={styles.convertTitle}>{editorial.accountTitle}</h2>
+              <Link href={categoryAccountHref()} className={styles.ctaPrimary}>
+                {editorial.accountCta}
+              </Link>
+              {category !== "prayers" ? (
+                <Link href={categoryPrayersHref(lang)} className={styles.ctaSecondary}>
+                  {editorial.prayersCta}
+                </Link>
+              ) : null}
+            </aside>
+          </>
         )}
+
+        <section className={styles.section} aria-labelledby="why-heading">
+          <h2 id="why-heading">{editorial.whyTitle}</h2>
+          <p>{editorial.why[0]}</p>
+          <p className={styles.sectionFollow}>{editorial.why[1]}</p>
+        </section>
+
+        <section className={styles.section} aria-labelledby="how-heading">
+          <h2 id="how-heading">{editorial.howTitle}</h2>
+          <ol className={styles.howList}>
+            {editorial.how.map((tip) => (
+              <li key={tip}>{tip}</li>
+            ))}
+          </ol>
+        </section>
+
+        {hasWorksheets ? (
+          <aside className={styles.convertCard} aria-label={editorial.accountTitle}>
+            <h2 className={styles.convertTitle}>{editorial.accountTitle}</h2>
+            <Link href={categoryAccountHref()} className={styles.ctaPrimary}>
+              {editorial.accountCta}
+            </Link>
+          </aside>
+        ) : null}
+
+        <section className={styles.section} aria-labelledby="explore-heading">
+          <h2 id="explore-heading">{editorial.exploreTitle}</h2>
+          <ul className={styles.exploreList}>
+            {explore.map((item) => (
+              <li key={item.category}>
+                <Link href={item.href}>{categoryLabel(item.category, lang)}</Link>
+              </li>
+            ))}
+            <li>
+              <Link href={categoryHubHref(lang)}>{editorial.hubLink}</Link>
+            </li>
+            <li>
+              <Link href="/">{editorial.homeLink}</Link>
+            </li>
+          </ul>
+        </section>
       </main>
       <SiteFooter />
     </div>

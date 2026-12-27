@@ -7,6 +7,7 @@
   overflow: hidden;
 }
 
+.prayers { background: #5b2333; }
 .mass { background: #5e1721; }
 .sacraments { background: #6f511a; }
 .saints { background: #4d192b; }

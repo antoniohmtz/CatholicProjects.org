@@ -18,7 +18,8 @@ import { formatLongDate, type WeekInTheChurch } from "../lib/liturgicalCalendar"
 import { SAINTS, saintPath } from "./catholic-saint-stories/_lib/saints";
 import { PORTAL_LIBRARY_LAUNCHED } from "../lib/portal";
 import type { LandingPrintable } from "../lib/landingPrintables";
-import { printableDetailPath, printableHubPath } from "../lib/publicPrintables";
+import { printableCategoryPath, printableDetailPath, printableHubPath } from "../lib/publicPrintables";
+import type { ResourceCategory } from "../lib/resources";
 
 const PRINTABLES_HREF = PORTAL_LIBRARY_LAUNCHED ? "/portal" : "/portal/login?tab=create";
 const CREATE_ACCOUNT_HREF = "/portal/login?tab=create";
@@ -29,6 +30,10 @@ function discoverHref(item: LandingPrintable, lang: Lang) {
 
 function printablesDirectoryHref(lang: Lang) {
   return printableHubPath(lang);
+}
+
+function categoryHref(category: ResourceCategory, lang: Lang) {
+  return printableCategoryPath(lang, category);
 }
 
 const CRUCIFIX = "/brand/catholicprojects-crucifix.png";
@@ -49,40 +54,46 @@ const FEATURED_SAINTS = [
 
 const CATEGORIES = [
   {
+    kind: "prayers" as const,
+    category: "prayers" as const,
+    title: "catPrayersTitle",
+    text: "catPrayersText",
+  },
+  {
     kind: "mass" as const,
+    category: "mass" as const,
     title: "catMassTitle",
     text: "catMassText",
-    href: { en: PRINTABLES_HREF, es: PRINTABLES_HREF },
   },
   {
     kind: "sacraments" as const,
+    category: "sacraments" as const,
     title: "catSacramentTitle",
     text: "catSacramentText",
-    href: { en: PRINTABLES_HREF, es: PRINTABLES_HREF },
   },
   {
     kind: "saints" as const,
+    category: "saints" as const,
     title: "catSaintsTitle",
     text: "catSaintsText",
-    href: { en: PRINTABLES_HREF, es: PRINTABLES_HREF },
   },
   {
     kind: "advent" as const,
+    category: "advent-christmas" as const,
     title: "catAdventTitle",
     text: "catAdventText",
-    href: { en: PRINTABLES_HREF, es: PRINTABLES_HREF },
   },
   {
     kind: "lent" as const,
+    category: "lent-easter" as const,
     title: "catLentTitle",
     text: "catLentText",
-    href: { en: PRINTABLES_HREF, es: PRINTABLES_HREF },
   },
   {
     kind: "year" as const,
+    category: "liturgical-year" as const,
     title: "catYearTitle",
     text: "catYearText",
-    href: { en: PRINTABLES_HREF, es: PRINTABLES_HREF },
   },
 ] as const;
 
@@ -427,7 +438,7 @@ export default function LandingPage({
             <ul className={styles.categoryGrid}>
               {CATEGORIES.map((item) => (
                 <li key={item.kind}>
-                  <Link href={item.href[lang]} className={styles.categoryCard}>
+                  <Link href={categoryHref(item.category, lang)} className={styles.categoryCard}>
                     <CategoryBanner kind={item.kind} lang={lang} />
                     <span className={styles.categoryBody}>
                       <h3>{t[item.title]}</h3>
