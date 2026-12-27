@@ -1,0 +1,96 @@
+import {
+  RESOURCE_CATEGORY_LABELS,
+  asResourceRecord,
+  previewPublicUrl,
+  type ResourceCategory,
+  type ResourceLang,
+  type ResourceRecord,
+} from "./resources";
+import { getSupabaseServer } from "./supabaseServer";
+
+export type LandingPrintable = {
+  slug: string;
+  category: ResourceCategory;
+  categoryLabelEn: string;
+  categoryLabelEs: string;
+  titleEn: string;
+  titleEs: string;
+  descriptionEn: string;
+  descriptionEs: string;
+  coverEn: string;
+  coverEs: string;
+};
+
+const LANDING_PRINTABLE_SELECT = [
+  "slug",
+  "category",
+  "title_en",
+  "title_es",
+  "description_en",
+  "description_es",
+  "en_color_preview_path",
+  "en_bw_preview_path",
+  "es_color_preview_path",
+  "es_bw_preview_path",
+  "status",
+  "sort_order",
+  "created_at",
+].join(", ");
+
+export function landingCoverUrl(resource: ResourceRecord, lang: ResourceLang) {
+  const paths =
+    lang === "es"
+      ? [
+          resource.es_color_preview_path,
+          resource.es_bw_preview_path,
+          resource.en_color_preview_path,
+          resource.en_bw_preview_path,
+        ]
+      : [
+          resource.en_color_preview_path,
+          resource.en_bw_preview_path,
+          resource.es_color_preview_path,
+          resource.es_bw_preview_path,
+        ];
+
+  for (const path of paths) {
+    const url = previewPublicUrl(path);
+    if (url) return url;
+  }
+  return "";
+}
+
+export function toLandingPrintable(resource: ResourceRecord): LandingPrintable {
+  return {
+    slug: resource.slug,
+    category: resource.category,
+    categoryLabelEn: RESOURCE_CATEGORY_LABELS[resource.category].en,
+    categoryLabelEs: RESOURCE_CATEGORY_LABELS[resource.category].es,
+    titleEn: resource.title_en,
+    titleEs: resource.title_es?.trim() || resource.title_en,
+    descriptionEn: resource.description_en?.trim() || "",
+    descriptionEs: resource.description_es?.trim() || resource.description_en?.trim() || "",
+    coverEn: landingCoverUrl(resource, "en"),
+    coverEs: landingCoverUrl(resource, "es"),
+  };
+}
+
+export async function getLandingPrintables(limit = 3): Promise<LandingPrintable[]> {
+  const supabase = getSupabaseServer();
+  if (!supabase) return [];
+
+  const { data, error } = await supabase
+    .from("resources")
+    .select(LANDING_PRINTABLE_SELECT)
+    .eq("status", "published")
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: false })
+    .limit(limit);
+
+  if (error || !data) return [];
+
+  return data
+    .map((row) => asResourceRecord(row as unknown as Record<string, unknown>))
+    .filter((row): row is ResourceRecord => Boolean(row))
+    .map(toLandingPrintable);
+}

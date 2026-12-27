@@ -1,12 +1,13 @@
 import { redirect } from "next/navigation";
 import LandingPage from "./LandingPage";
+import { getLandingPrintables } from "../lib/landingPrintables";
 import { getWeekInTheChurch } from "../lib/liturgicalCalendar";
 import { buildHomeJsonLd, homeMetadata, jsonLdScript } from "../lib/siteSeo";
 
-export const revalidate = 1800;
+export const revalidate = 60;
 export const metadata = homeMetadata;
 
-export default function HomePage({
+export default async function HomePage({
   searchParams,
 }: {
   searchParams?: { category?: string; grade?: string };
@@ -19,11 +20,12 @@ export default function HomePage({
   }
 
   const week = getWeekInTheChurch(new Date());
+  const printables = await getLandingPrintables(3);
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(buildHomeJsonLd()) }} />
-      <LandingPage week={week} />
+      <LandingPage week={week} printables={printables} />
     </>
   );
 }
