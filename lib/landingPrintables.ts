@@ -1,3 +1,4 @@
+import { mergePublishedWithBundled } from "./bundledPrintables";
 import {
   RESOURCE_CATEGORY_LABELS,
   asResourceRecord,
@@ -97,7 +98,7 @@ export function withLandingPreviewUrls(item: LandingPrintable): LandingPrintable
   };
 }
 
-export async function getLandingPrintables(limit = 3): Promise<LandingPrintable[]> {
+async function loadPublishedResources(): Promise<ResourceRecord[]> {
   const supabase = getSupabaseService() ?? getSupabaseServer();
   if (!supabase) return [];
 
@@ -106,13 +107,16 @@ export async function getLandingPrintables(limit = 3): Promise<LandingPrintable[
     .select(LANDING_PRINTABLE_SELECT)
     .eq("status", "published")
     .order("sort_order", { ascending: true })
-    .order("created_at", { ascending: false })
-    .limit(limit);
+    .order("created_at", { ascending: false });
 
   if (error || !data) return [];
 
   return data
     .map((row) => asResourceRecord(row as unknown as Record<string, unknown>))
-    .filter((row): row is ResourceRecord => Boolean(row))
-    .map(toLandingPrintable);
+    .filter((row): row is ResourceRecord => Boolean(row));
+}
+
+export async function getLandingPrintables(limit = 3): Promise<LandingPrintable[]> {
+  const published = await loadPublishedResources();
+  return mergePublishedWithBundled(published).slice(0, limit).map(toLandingPrintable);
 }
