@@ -51,7 +51,7 @@ export function LibraryHubGrid({ lang, printables, openLabel }: HubProps) {
             const preview = printablePreviewUrls(item, lang);
             return (
               <li key={item.slug}>
-                <Link href={printableDetailPath(lang, item.category, item.slug)} className={styles.card}>
+                <Link href={printableDetailPath(lang, item.category, item.slug)} className={styles.card} data-track={`sheet:${item.slug}`}>
                   {preview.color ? (
                     <PrintableCardArt src={preview.color} alt={`${title} printable worksheet`} lang={lang} />
                   ) : (
@@ -124,10 +124,10 @@ export function LibraryCategoryGrid({
               <div className={styles.worksheetCopy}>
                 <p className={styles.cardType}>{libraryTypeLabel(item, lang)}</p>
                 <h3>
-                  <Link href={printableDetailPath(lang, item.category, item.slug)}>{title}</Link>
+                  <Link href={printableDetailPath(lang, item.category, item.slug)} data-track={`sheet:${item.slug}`}>{title}</Link>
                 </h3>
                 {description ? <p className={styles.cardSummary}>{description}</p> : null}
-                <Link href={printableDetailPath(lang, item.category, item.slug)} className={styles.cardCta}>
+                <Link href={printableDetailPath(lang, item.category, item.slug)} className={styles.cardCta} data-track={`sheet:${item.slug}`}>
                   {openPrintable} →
                 </Link>
               </div>

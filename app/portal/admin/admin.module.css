@@ -19,6 +19,10 @@
   padding: 42px 28px 28px;
 }
 
+.embedded {
+  min-width: 0;
+}
+
 .hero { max-width: 46rem; margin-bottom: 24px; }
 
 .kicker {

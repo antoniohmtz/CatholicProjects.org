@@ -59,7 +59,7 @@ export default function SheetShareButton({
   const label = canNativeShare ? t.share : copied ? t.copied : t.copy;
 
   return (
-    <button type="button" className={styles.shareBtn} onClick={() => void onClick()}>
+    <button type="button" className={styles.shareBtn} data-track-skip="share" onClick={() => void onClick()}>
       {label}
     </button>
   );

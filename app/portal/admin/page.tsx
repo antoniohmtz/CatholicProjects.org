@@ -5,11 +5,11 @@ import PortalGate from "../../../components/PortalGate";
 import { PORTAL_ADMIN, PORTAL_HOME, portalLoginHref } from "../../../lib/portal";
 import { PORTAL_ACCESS_COOKIE } from "../../../lib/portalAuth";
 import { getSignedInAuthFromToken } from "../../../lib/portalServerAuth";
-import AdminLibrary from "./AdminLibrary";
+import AdminDashboard from "./AdminDashboard";
 
 export const metadata = {
-  title: "Admin Upload & Preview | CatholicProjects.org",
-  description: "Private CatholicProjects.org admin upload and library preview.",
+  title: "Admin Dashboard | CatholicProjects.org",
+  description: "Private CatholicProjects.org admin dashboard and worksheet library.",
   robots: { index: false, follow: false },
 };
 
@@ -25,7 +25,7 @@ export default async function PortalAdminPage() {
   return (
     <PortalGate>
       <AdminGate>
-        <AdminLibrary />
+        <AdminDashboard />
       </AdminGate>
     </PortalGate>
   );
