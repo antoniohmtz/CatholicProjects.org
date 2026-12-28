@@ -608,3 +608,7 @@ export function previewSourceForSlot(
   if (hasPdf) return { kind: "pdf" };
   return { kind: "none" };
 }
+
+export function shouldRenderPreviewFromPdfOnSave(coverOverride: boolean, hasPdfFile: boolean) {
+  return hasPdfFile && !coverOverride;
+}

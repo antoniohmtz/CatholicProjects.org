@@ -51,6 +51,7 @@ import {
   prefixFromFilename,
   previewSourceForSlot,
   resourceTypeFromFilename,
+  shouldRenderPreviewFromPdfOnSave,
   slotFromFilename,
   type ParsedPackage,
 } from "../../../lib/zipPackage";
@@ -391,28 +392,6 @@ export default function AdminLibrary() {
   }, [editing, form, slotFilled, slots]);
 
   async function previewForSlot(pdf: File | null, cover: File | null) {
-    if (pdf) {
-      try {
-        const preview = await renderPdfCover(pdf);
-        return {
-          previewBlob: preview.blob,
-          previewUrl: preview.previewUrl,
-          previewExt: preview.ext,
-          status: "preview" as const,
-          coverOverride: false,
-        };
-      } catch {
-        if (!cover) {
-          return {
-            previewBlob: null,
-            previewUrl: "",
-            previewExt: "webp" as const,
-            status: "ready" as const,
-            coverOverride: false,
-          };
-        }
-      }
-    }
     if (cover) {
       if (cover.size > MAX_PREVIEW_BYTES) throw new Error("too_big");
       const typed = cover.type ? cover : new File([cover], cover.name, { type: mimeFromFilename(cover.name) });
@@ -424,6 +403,26 @@ export default function AdminLibrary() {
         status: "preview" as const,
         coverOverride: true,
       };
+    }
+    if (pdf) {
+      try {
+        const preview = await renderPdfCover(pdf);
+        return {
+          previewBlob: preview.blob,
+          previewUrl: preview.previewUrl,
+          previewExt: preview.ext,
+          status: "preview" as const,
+          coverOverride: false,
+        };
+      } catch {
+        return {
+          previewBlob: null,
+          previewUrl: "",
+          previewExt: "webp" as const,
+          status: "ready" as const,
+          coverOverride: false,
+        };
+      }
     }
     return {
       previewBlob: null,
@@ -730,8 +729,7 @@ export default function AdminLibrary() {
       const prepared = { ...slots };
       for (const slot of filledSlots) {
         const pdfFile = prepared[slot].pdf;
-        const shouldRenderFromPdf = Boolean(pdfFile) && !prepared[slot].coverOverride;
-        if (shouldRenderFromPdf || (!prepared[slot].previewBlob && pdfFile)) {
+        if (shouldRenderPreviewFromPdfOnSave(prepared[slot].coverOverride, Boolean(pdfFile))) {
           const preview = await renderPdfCover(pdfFile as File);
           if (prepared[slot].previewUrl.startsWith("blob:")) URL.revokeObjectURL(prepared[slot].previewUrl);
           prepared[slot] = {
