@@ -124,7 +124,7 @@ const COPY = {
     explorePrintables: "Browse free Catholic printables",
     behindH: "Who is behind CatholicProjects.org",
     behindP:
-      "Both projects were started by Antonio Hipolito, who has taught catechism for the past four years at a Catholic parish in California. Catholic Saint Stories was built to reach the younger audience on social media—now reaching over 40,000 followers—while CatholicProjects.org is focused on free catechism resources and tools for parishes and families at no cost.",
+      "Both projects were started by Antonio Hipolito, a Catholic catechist who has taught for the past four years at a parish in California. He started Catholic Saint Stories to bring the saints to young people on social media, where more than 40,000 people now follow along. CatholicProjects.org gives parishes and families free resources, in English and Spanish, to help teach the Faith.",
     fineH: "A note about your gift",
     fine:
       "CatholicProjects is an independent Catholic project, not a 501(c)(3). Contributions are not tax-deductible. Your support is voluntary, received as ordinary income, reported properly, and spent on the work described above.",
@@ -212,7 +212,7 @@ const COPY = {
     explorePrintables: "Explorar hojas católicas gratis",
     behindH: "Quién está detrás de CatholicProjects.org",
     behindP:
-      "Ambos proyectos fueron iniciados por Antonio Hipolito, quien lleva cuatro años dando catecismo en una parroquia católica en California. Catholic Saint Stories nació para llegar a la audiencia más joven en redes sociales—con más de 40,000 seguidores—mientras que CatholicProjects.org se enfoca en recursos y herramientas gratuitas de catecismo para parroquias y familias sin costo alguno.",
+      "Ambos proyectos fueron iniciados por Antonio Hipolito, un catequista católico que ha enseñado durante los últimos cuatro años en una parroquia de California. Comenzó Catholic Saint Stories para acercar a los santos a los jóvenes en redes sociales, donde ya lo siguen más de 40,000 personas. CatholicProjects.org ofrece a parroquias y familias recursos gratuitos, en inglés y en español, para ayudar a enseñar la Fe.",
     fineH: "Una nota sobre tu aporte",
     fine:
       "CatholicProjects es un proyecto católico independiente, no una 501(c)(3). Los aportes no son deducibles de impuestos. Tu apoyo es voluntario, se recibe como ingreso ordinario, se declara correctamente y se destina al trabajo descrito arriba.",
