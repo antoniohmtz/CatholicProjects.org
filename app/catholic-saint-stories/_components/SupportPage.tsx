@@ -96,6 +96,26 @@ const COPY = {
     instagram: "Instagram",
     facebook: "Facebook",
     tiktok: "TikTok",
+    roadmapH: "Where your support takes us next",
+    roadmapP:
+      "Every monthly and one-time gift helps grow what is already live—and build the next three steps of this mission.",
+    roadmap: [
+      {
+        n: "01",
+        title: "5-minute cinematic saint stories",
+        body: "Expanding Catholic Saint Stories from 1-minute shorts into deeper, 5-minute cinematic films that bring the lives of the saints to life across every social platform.",
+      },
+      {
+        n: "02",
+        title: "More free worksheets & activities",
+        body: "Scaling our bilingual library of Religious Education worksheets, reference sheets, and classroom activities across every core Catholic subject—always free for catechists and families.",
+      },
+      {
+        n: "03",
+        title: "Free parish software across the U.S.",
+        body: "Building free Religious Education software for Catholic parishes across the United States—starting with online registration and a complete platform to manage students, classes, and forms.",
+      },
+    ],
     giveCloseH: "Help make an impact",
     giveCloseP:
       "Our goal is to offer these videos and resources free for Catholic parishes and for Catholics around the world. Let’s bring the younger audience back to Christ, one saint video at a time.",
@@ -161,6 +181,26 @@ const COPY = {
     instagram: "Instagram",
     facebook: "Facebook",
     tiktok: "TikTok",
+    roadmapH: "Hacia dónde nos lleva tu apoyo",
+    roadmapP:
+      "Cada donativo mensual o único ayuda a sostener lo que ya existe y a construir los próximos tres pasos de esta misión.",
+    roadmap: [
+      {
+        n: "01",
+        title: "Historias cinematográficas de 5 minutos",
+        body: "Ampliar Catholic Saint Stories de videos cortos de 1 minuto a relatos cinematográficos de 5 minutos que den a conocer la vida de los santos en cada red social.",
+      },
+      {
+        n: "02",
+        title: "Más hojas de trabajo y actividades gratis",
+        body: "Ampliar nuestra biblioteca bilingüe de hojas de trabajo, hojas de referencia y actividades de Educación Religiosa en cada tema católico, siempre gratis para catequistas y familias.",
+      },
+      {
+        n: "03",
+        title: "Software parroquial gratuito en todo EE. UU.",
+        body: "Crear software gratuito de Educación Religiosa para parroquias católicas en Estados Unidos, empezando por registro en línea y una plataforma completa para gestionar alumnos, clases y formularios.",
+      },
+    ],
     giveCloseH: "Ayuda a lograr un impacto",
     giveCloseP:
       "Nuestro objetivo es ofrecer estos videos y recursos gratis para las parroquias católicas y para los católicos en todo el mundo. Traigamos de nuevo a la audiencia más joven a Cristo, un video de un santo a la vez.",
@@ -410,6 +450,24 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
               </a>
               .
             </p>
+          </section>
+
+          <section className="sp-roadmap" aria-labelledby="sp-roadmap-h">
+            <h2 id="sp-roadmap-h" className="sp-h2">
+              {t.roadmapH}
+            </h2>
+            <p className="sp-roadmapLead">{t.roadmapP}</p>
+            <ol className="sp-roadmapGrid">
+              {t.roadmap.map((step) => (
+                <li key={step.n} className="sp-roadmapCard">
+                  <p className="sp-roadmapNum" aria-hidden="true">
+                    {step.n}
+                  </p>
+                  <h3 className="sp-h3">{step.title}</h3>
+                  <p>{step.body}</p>
+                </li>
+              ))}
+            </ol>
           </section>
 
           <section className="sp-closeBand" aria-labelledby="sp-close-h">
@@ -831,6 +889,53 @@ const CSS = `
 }
 .sp-follow a:hover{border-bottom-color:var(--crimson);}
 
+.sp-roadmap{
+  margin:30px 0 0;
+  padding:26px 0 0;
+  border-top:1px solid var(--line);
+}
+.sp-roadmapLead{
+  margin:0 0 18px;
+  max-width:62ch;
+  color:var(--body);
+  font-size:15.5px;
+  line-height:1.62;
+}
+.sp-roadmapGrid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.sp-roadmapCard{
+  min-width:0;
+  padding:22px 20px 22px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,#FFFDF9 0%, var(--parchment) 100%);
+  box-shadow:inset 0 2px 0 var(--gold-bright);
+}
+.sp-roadmapNum{
+  margin:0 0 10px;
+  color:var(--gold);
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:1.35rem;
+  letter-spacing:.08em;
+  line-height:1;
+  font-variant-numeric:lining-nums tabular-nums;
+}
+.sp-roadmapCard .sp-h3{
+  margin:0 0 10px;
+}
+.sp-roadmapCard p:last-child{
+  margin:0;
+  color:var(--body);
+  font-size:15px;
+  line-height:1.62;
+}
+
 .sp-closeBand{
   display:grid;
   grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);
@@ -940,7 +1045,8 @@ const CSS = `
 @media (max-width:920px){
   .sp-hero,
   .sp-closeBand,
-  .sp-pillarGrid{grid-template-columns:1fr;}
+  .sp-pillarGrid,
+  .sp-roadmapGrid{grid-template-columns:1fr;}
   .sp-videos{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 @media (max-width:520px){
@@ -948,6 +1054,7 @@ const CSS = `
   .sp-sheet{padding:18px 14px 22px;}
   .sp-h1{font-size:2.05rem;}
   .sp-giveCard{padding:22px 16px 18px;}
+  .sp-roadmapCard{padding:18px 16px 18px;}
   .sp-closeBand{padding:20px 14px;}
   .sp-chips{grid-template-columns:repeat(2,minmax(0,1fr));}
   .sp-exploreLinks{flex-direction:column;}
