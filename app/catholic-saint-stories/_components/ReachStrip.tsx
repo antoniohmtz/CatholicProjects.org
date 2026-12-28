@@ -23,7 +23,7 @@ export default function ReachStrip({
 
   return (
     <aside className={`cst-reach${compact ? " cst-reachCompact" : ""}`} aria-label={lang === "es" ? "Alcance verificado" : "Verified reach"}>
-      <style>{CSS}</style>
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <ul className="cst-reachStats">
         {REACH_STATS.map((stat) => (
           <li key={stat.key} className="cst-reachStat">

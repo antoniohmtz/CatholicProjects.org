@@ -205,7 +205,7 @@ export default function SiteNav({ onHome }: SiteNavProps) {
 
   return (
     <header className="cpn">
-      <style>{CSS}</style>
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
 
       <div className="cpn-utility">
         <p className="cpn-liturgy">{liturgy}</p>
