@@ -122,6 +122,9 @@ const COPY = {
     exploreH: "Not ready to give today? Explore and share the mission:",
     exploreStories: "Watch all 16 Saint Stories",
     explorePrintables: "Browse free Catholic printables",
+    behindH: "Who is behind CatholicProjects.org",
+    behindP:
+      "CatholicProjects.org was created by a Catholic catechist of 4 years who sees the lasting value in teaching children the Faith from an early age. Our goal is to offer these resources to parishes completely free, at no cost, and to keep scaling to serve many more parishes.",
     fineH: "A note about your gift",
     fine:
       "CatholicProjects is an independent Catholic project, not a 501(c)(3). Contributions are not tax-deductible. Your support is voluntary, received as ordinary income, reported properly, and spent on the work described above.",
@@ -207,6 +210,9 @@ const COPY = {
     exploreH: "¿Aún no estás listo para dar hoy? Explora y comparte la misión:",
     exploreStories: "Ver las 16 historias de los santos",
     explorePrintables: "Explorar hojas católicas gratis",
+    behindH: "Quién está detrás de CatholicProjects.org",
+    behindP:
+      "CatholicProjects.org fue creado por un catequista católico con 4 años de servicio, convencido del valor de enseñar la Fe a los niños desde pequeños. Nuestro objetivo es ofrecer estos recursos a las parroquias completamente gratis, sin costo alguno, y seguir creciendo para servir a muchas más parroquias.",
     fineH: "Una nota sobre tu aporte",
     fine:
       "CatholicProjects es un proyecto católico independiente, no una 501(c)(3). Los aportes no son deducibles de impuestos. Tu apoyo es voluntario, se recibe como ingreso ordinario, se declara correctamente y se destina al trabajo descrito arriba.",
@@ -493,6 +499,13 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
               </Link>
             </div>
           </nav>
+
+          <section className="sp-behind" aria-labelledby="sp-behind-h">
+            <h2 id="sp-behind-h" className="sp-behindH">
+              {t.behindH}
+            </h2>
+            <p>{t.behindP}</p>
+          </section>
 
           <section className="sp-fine" aria-labelledby="sp-fine-h">
             <h2 id="sp-fine-h" className="sp-fineH">
@@ -1003,6 +1016,27 @@ const CSS = `
   background:var(--crimson);
   border-color:var(--crimson);
   color:#FFFFFF;
+}
+
+.sp-behind{
+  margin:28px 0 0;
+  padding:20px 0 0;
+  border-top:1px solid var(--line);
+}
+.sp-behindH{
+  margin:0 0 8px;
+  color:var(--ink);
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:1.15rem;
+  line-height:1.3;
+}
+.sp-behind p{
+  margin:0;
+  max-width:68ch;
+  color:var(--muted);
+  font-size:14.5px;
+  line-height:1.65;
 }
 
 .sp-fine{
