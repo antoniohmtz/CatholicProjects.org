@@ -51,11 +51,13 @@
 }
 
 .ring {
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
+  box-sizing: border-box;
   border-radius: 50%;
-  border: 1.5px solid #e4d8c6;
+  border: 2px solid #d4c6b0;
   border-top-color: #b8860b;
+  border-right-color: #c4a15a;
   opacity: 0;
   animation:
     cpRingIn 180ms ease 120ms forwards,
@@ -121,5 +123,6 @@
   .ring {
     animation: cpRingIn 180ms ease 120ms forwards;
     border-top-color: #b8860b;
+    border-right-color: #c4a15a;
   }
 }
