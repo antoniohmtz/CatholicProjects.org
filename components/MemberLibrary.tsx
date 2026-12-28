@@ -14,7 +14,7 @@ import {
 import { getSupabaseBrowser } from "../lib/supabaseBrowser";
 import { useSiteLang, type Lang } from "../lib/useSiteLang";
 import ResourceCard from "./ResourceCard";
-import busy from "./loading/busy.module.css";
+import LoadingMark from "./loading/LoadingMark";
 import styles from "./memberLibrary.module.css";
 
 const LANG_KEY = "cp-lang";
@@ -221,22 +221,7 @@ export default function MemberLibrary({
         })}
       </div>
 
-      {loading ? (
-        <>
-          <p className={styles.note} role="status">
-            {t.loading}
-          </p>
-          <div className={styles.grid} aria-hidden="true">
-            {Array.from({ length: 6 }, (_, index) => (
-              <div key={index} className={styles.skelCard}>
-                <span className={`${busy.skel} ${styles.skelCover}`} />
-                <span className={`${busy.skel} ${styles.skelLine}`} />
-                <span className={`${busy.skel} ${styles.skelLineWide}`} />
-              </div>
-            ))}
-          </div>
-        </>
-      ) : null}
+      {loading ? <LoadingMark label={t.loading} compact /> : null}
       {!loading && unavailable ? <p className={styles.note}>{t.unavailable}</p> : null}
       {showUpcoming ? <p className={styles.note}>{t.upcoming}</p> : null}
       {showSearchEmpty ? <p className={styles.note}>{t.empty}</p> : null}

@@ -1227,14 +1227,6 @@
 
 .missionCopy p { color: var(--sub); font-size: 1.05rem; }
 
-.missionAmdg {
-  margin: 18px 0 0;
-  color: #9e7328;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-}
-
 .missionSide { display: grid; }
 .patronBox {
   padding: 28px 26px 26px;
@@ -1296,14 +1288,6 @@
   margin: 0 auto;
   padding: 8px 28px;
   text-align: center;
-}
-
-.amdg {
-  margin: 0 0 8px;
-  color: var(--gold-bright);
-  letter-spacing: 0.2em;
-  font-weight: 700;
-  font-size: 13px;
 }
 
 .footerPrayer p:last-child {

@@ -45,7 +45,7 @@ const COPY = {
     missing: "Your account is being connected. Please try again shortly.",
     invalid: "Please choose a category and write a subject and a message.",
     generic: "Something went quiet on our side. Please try again.",
-    footer: "Free for parish, school & home use · CatholicProjects.org · Not for resale · A.M.D.G.",
+    footer: "Free for parish, school & home use · CatholicProjects.org · Not for resale",
   },
   es: {
     kicker: "Miembros fundadores",
@@ -65,7 +65,7 @@ const COPY = {
     missing: "Tu cuenta se está conectando. Inténtalo de nuevo en un momento.",
     invalid: "Elige una categoría y escribe un asunto y un mensaje.",
     generic: "Algo se detuvo de nuestro lado. Inténtalo de nuevo.",
-    footer: "Gratis para uso parroquial, escolar y familiar · CatholicProjects.org · Prohibida su reventa · A.M.D.G.",
+    footer: "Gratis para uso parroquial, escolar y familiar · CatholicProjects.org · Prohibida su reventa",
   },
 } as const;
 

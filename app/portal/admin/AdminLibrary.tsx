@@ -162,7 +162,7 @@ const COPY = {
     failed: "Something went quiet on our side. Please try again.",
     loading: "Loading resources…",
     none: "No resources uploaded yet.",
-    footer: "Free for parish, school & home use · CatholicProjects.org · Not for resale · A.M.D.G.",
+    footer: "Free for parish, school & home use · CatholicProjects.org · Not for resale",
     unmatched: "Those files didn’t match a language and Color or B&W slot. Try names like prayers_the-hail-mary_en_color.pdf, or add -ref / -wks such as hail-mary-en-color-ref.pdf.",
   },
   es: {
@@ -218,7 +218,7 @@ const COPY = {
     failed: "Algo se detuvo de nuestro lado. Inténtalo de nuevo.",
     loading: "Cargando recursos…",
     none: "Todavía no hay recursos cargados.",
-    footer: "Gratis para uso parroquial, escolar y familiar · CatholicProjects.org · Prohibida su reventa · A.M.D.G.",
+    footer: "Gratis para uso parroquial, escolar y familiar · CatholicProjects.org · Prohibida su reventa",
     unmatched: "Esos archivos no coinciden con un idioma y Color o B/N. Prueba nombres como prayers_the-hail-mary_en_color.pdf, o agrega -ref / -wks como hail-mary-en-color-ref.pdf.",
   },
 } as const;

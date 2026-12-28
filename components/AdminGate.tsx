@@ -1,14 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState, type ReactNode } from "react";
 import { PORTAL_HOME, PORTAL_LOGIN, portalLoginHref } from "../lib/portal";
 import { writePortalAccessCookie } from "../lib/portalAuth";
 import { getSupabaseBrowser } from "../lib/supabaseBrowser";
 import { useSiteLang } from "../lib/useSiteLang";
+import LoadingMark from "./loading/LoadingMark";
 import styles from "./loading/busy.module.css";
-
-const CROSS = "/brand/catholicprojects-crucifix.png";
 
 const COPY = {
   en: {
@@ -84,12 +82,11 @@ export default function AdminGate({ children }: { children: ReactNode }) {
 
   if (allowed) return <>{children}</>;
 
+  const waiting = message === t.loading;
+
   return (
-    <div className={styles.gate} aria-busy="true" aria-live="polite">
-      <div>
-        <Image src={CROSS} alt="" width={72} height={72} priority style={{ width: 64, height: 64, objectFit: "contain" }} />
-        <p role="status">{message}</p>
-      </div>
+    <div className={styles.gate} aria-busy={waiting} aria-live="polite">
+      {waiting ? <LoadingMark label={t.loading} /> : <p role="status">{message}</p>}
     </div>
   );
 }
