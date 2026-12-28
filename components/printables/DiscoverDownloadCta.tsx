@@ -110,6 +110,7 @@ export default function DiscoverDownloadCta({ lang, resource, returnPath }: Prop
           <a
             className={`${styles.ctaPrimary} ${downloading === "color" ? styles.ctaBusy : ""}`}
             href={downloadHref(resource.slug, lang, "color")}
+            data-track="cta:Download Color Version PDF"
             onClick={startDownload("color")}
             aria-busy={downloading === "color"}
             aria-disabled={Boolean(downloading)}
@@ -121,6 +122,7 @@ export default function DiscoverDownloadCta({ lang, resource, returnPath }: Prop
           <a
             className={`${hasColor ? styles.ctaSecondaryBtn : styles.ctaPrimary} ${downloading === "bw" ? styles.ctaBusy : ""}`}
             href={downloadHref(resource.slug, lang, "bw")}
+            data-track="cta:Download Coloring Page PDF"
             onClick={startDownload("bw")}
             aria-busy={downloading === "bw"}
             aria-disabled={Boolean(downloading)}
@@ -140,10 +142,10 @@ export default function DiscoverDownloadCta({ lang, resource, returnPath }: Prop
 
   return (
     <>
-      <Link href={createAccountHref} className={styles.ctaPrimary}>
+      <Link href={createAccountHref} className={styles.ctaPrimary} data-track="cta:Sign up free to print">
         {t.download}
       </Link>
-      <Link href={signInHref} className={styles.ctaSecondary}>
+      <Link href={signInHref} className={styles.ctaSecondary} data-track="cta:Sign in to download">
         {t.signIn}
       </Link>
       <p className={styles.reassure}>{t.reassure}</p>

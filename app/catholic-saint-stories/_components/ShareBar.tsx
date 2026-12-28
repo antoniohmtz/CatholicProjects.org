@@ -28,7 +28,7 @@ export function ShareBar({
   const message = `${text} ${url}`;
 
   return (
-    <div className="cst-share">
+    <div className="cst-share" data-track-skip="share">
       {canShare && <button type="button" className="cst-shareBtn" onClick={native}>{labels.share}</button>}
       <a className="cst-shareBtn" href={`https://wa.me/?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">{labels.whatsapp}</a>
       <a className="cst-shareBtn" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer">{labels.facebook}</a>

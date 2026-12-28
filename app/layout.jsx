@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { headers } from 'next/headers';
 import { Suspense } from 'react';
 import RouteProgress from '../components/RouteProgress';
+import SiteTracker from '../components/SiteTracker';
 import './globals.css';
 
 export const metadata = {
@@ -32,6 +33,7 @@ export default function RootLayout({ children }) {
           <RouteProgress />
         </Suspense>
         {children}
+        <SiteTracker />
         <Analytics />
       </body>
     </html>

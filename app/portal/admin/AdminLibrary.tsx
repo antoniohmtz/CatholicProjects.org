@@ -333,7 +333,7 @@ function formFromResource(resource: ResourceRecord): FormState {
   };
 }
 
-export default function AdminLibrary() {
+export default function AdminLibrary({ embedded = false }: { embedded?: boolean }) {
   const lang = useSiteLang();
   const t = COPY[lang];
   const { user } = usePortalUser();
@@ -1032,15 +1032,15 @@ export default function AdminLibrary() {
     </label>
   );
 
-  return (
-    <div className={styles.page}>
-      <PortalNav />
-      <main className={styles.main}>
+  const body = (
+      <div className={embedded ? styles.embedded : styles.main}>
+        {embedded ? null : (
         <section className={styles.hero}>
           <p className={styles.kicker}>{t.kicker}</p>
           <h1>{t.title}</h1>
           <p>{t.lead}</p>
         </section>
+        )}
 
         <div className={styles.tabs} role="tablist">
           <button
@@ -1331,7 +1331,15 @@ export default function AdminLibrary() {
             </section>
           </>
         )}
-      </main>
+      </div>
+  );
+
+  if (embedded) return body;
+
+  return (
+    <div className={styles.page}>
+      <PortalNav />
+      {body}
       <footer className={styles.footer}>{t.footer}</footer>
     </div>
   );

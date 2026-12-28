@@ -462,8 +462,8 @@ export default function LandingPage({
               </h1>
               <p className={styles.lede}>{t.heroLede}</p>
               <div className={styles.heroActions}>
-                <Link href={printablesDirectoryHref(lang)} className={styles.heroPrimary}>{t.browsePrintables}</Link>
-                <Link href={createAccountHref(lang)} className={styles.heroSecondary}>{t.createAccount}</Link>
+                <Link href={printablesDirectoryHref(lang)} className={styles.heroPrimary} data-track="cta:Browse Free Library">{t.browsePrintables}</Link>
+                <Link href={createAccountHref(lang)} className={styles.heroSecondary} data-track="cta:Create Free Account">{t.createAccount}</Link>
               </div>
               <p className={styles.heroTrust}>{t.heroTrust}</p>
             </div>
@@ -482,7 +482,11 @@ export default function LandingPage({
               <p className={styles.showcaseTitle}>
                 {featuredPrintable ? <Link href={featuredHref}>{featuredTitle}</Link> : featuredTitle}
               </p>
-              <Link href={featuredPrintable ? featuredHref : printablesDirectoryHref(lang)} className={styles.showcaseCta}>
+              <Link
+                href={featuredPrintable ? featuredHref : printablesDirectoryHref(lang)}
+                className={styles.showcaseCta}
+                data-track={featuredPrintable ? `sheet:${featuredPrintable.slug}` : "cta:Browse Free Library"}
+              >
                 {featuredPrintable ? t.openPage : t.openPrint}
               </Link>
             </aside>
@@ -503,7 +507,7 @@ export default function LandingPage({
               <ul className={styles.needTodayList}>
                 {LIBRARY_NEEDS.filter((need) => availableNeeds.includes(need.id)).map((need) => (
                   <li key={need.id}>
-                    <Link href={`${printableHubPath(lang)}?need=${need.id}`}>{lang === "es" ? need.es : need.en}</Link>
+                    <Link href={`${printableHubPath(lang)}?need=${need.id}`} data-track={`need:${need.en}`}>{lang === "es" ? need.es : need.en}</Link>
                   </li>
                 ))}
               </ul>
