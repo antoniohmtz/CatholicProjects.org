@@ -30,6 +30,7 @@ const TIER_LINKS = [
 ] as const;
 const GIVE_ONCE_LINK = "https://buy.stripe.com/28EbJ0ekEa5jdKE3Ks0Ba06"; // one-time gift
 const TIER_AMOUNTS = [5, 15, 25, 50] as const;
+const DEFAULT_TIER = 1;
 
 const EXPLORE = {
   en: {
@@ -43,38 +44,42 @@ const EXPLORE = {
 } as const;
 
 type Lang = "en" | "es";
+type GiveMode = "monthly" | "once";
 
 const COPY = {
   en: {
     kicker: "Support the Mission",
     h1: "Be part of the impact.",
-    hook: "Millions of Catholics—especially young adults and teens—spend hours every day scrolling social media. Your support puts a cinematic story of a saint into that daily feed, showing how the saints lived and served Our Lord, even to their death, to spark a return to their local parish and back to Christ.",
-    early:
-      "This is one of the early efforts bringing cinematic stories of the saints to every social platform. You can take a real part in growing it.",
+    hook: "Millions of Catholics—especially young adults and teens—spend hours every day in the social media feed. Catholic Saint Stories already reaches 40K+ followers and 1.8M+ YouTube Shorts views. This is one of the early efforts building cinematic saint stories across every platform. Be part of growing it.",
     giveH: "Support the Mission",
-    giveP:
-      "Your gift keeps cinematic saint stories in the daily feed and keeps every printable on CatholicProjects.org free.",
-    funds: [
-      "Saint stories reaching younger Catholics on social media",
-      "Free bilingual printables for catechists and families",
-    ],
-    monthly: "Monthly support",
-    perMo: "/mo",
+    giveP: "Choose a monthly gift or a one-time gift. Each one keeps this work free and growing.",
+    monthly: "Monthly",
+    onceMode: "One-time",
+    mostCommon: "Most common",
     fiftyPlus: "+",
-    once: "Make a one-time gift",
-    stripeNote: "Secure checkout with Stripe. Cancel monthly support anytime.",
-    exploreH: "New here? Start with the work itself.",
-    exploreStories: "Watch the Saint Stories",
-    explorePrintables: "Browse free Catholic printables",
+    impact: {
+      monthly: [
+        "Helps keep bilingual Catholic printables free for catechists and families.",
+        "Most common — helps fund new cinematic saint stories reaching young Catholics every week.",
+        "Helps produce bilingual saint stories and expand reach across Instagram, YouTube, Facebook, and TikTok.",
+        "Sustains both Catholic Saint Stories and free CatholicProjects.org resources for parishes worldwide.",
+      ],
+      once: "Every one-time gift goes directly toward new cinematic saint stories and free Catholic resources.",
+    },
+    giveMonthly: "Give",
+    perMonth: "/ month",
+    giveOnceCta: "Make a one-time gift →",
+    trust: "100% goes toward saint videos & free Catholic printables · Secure Stripe checkout · Cancel anytime",
+    trustOnce: "100% goes toward saint videos & free Catholic printables · Secure Stripe checkout",
     pillarsH: "What your support makes possible",
     pillar1Kicker: "Catholic Saint Stories",
-    pillar1H: "Reaching the daily feed",
+    pillar1H: "The moment in the feed",
     pillar1P:
-      "Your gift creates a precise moment: a cinematic story of a saint appearing in someone’s Instagram, Facebook, YouTube, or TikTok scroll. They see what the saint did, how they served Our Lord, even to their death. That spark can lead younger Catholics back to their local parish and back to Christ—one saint video at a time.",
+      "In the middle of an ordinary scroll, a saint appears: how they lived, how they served Our Lord, even to their death. That one moment can plant a spark that leads a younger Catholic back to their local parish.",
     pillar2Kicker: "CatholicProjects.org",
     pillar2H: "Free bilingual printables for Religious Education",
     pillar2P:
-      "Most Catholic resource sites have outdated worksheets, charge fees, or cover only a handful of topics. Your support builds a growing, completely free bilingual library of clean worksheets and reference sheets, so catechists, Religious Education teachers, and Catholic families can focus on teaching the Faith.",
+      "Most Catholic worksheet sites are outdated, paid, or cover only a few topics. CatholicProjects.org replaces that with free, modern bilingual printables, so catechists, Religious Education teachers, and Catholic families can focus on teaching the Faith.",
     subjects: [
       "Prayers",
       "The Mass",
@@ -85,20 +90,18 @@ const COPY = {
       "The Liturgical Year",
     ],
     watchH2: "See the quality your support funds",
-    swipe: "Swipe to see more saint stories",
     play: "Play",
     follow: "Follow along on",
     youtube: "YouTube",
     instagram: "Instagram",
     facebook: "Facebook",
     tiktok: "TikTok",
-    goalH: "Our goal",
-    goal: "Our goal is to offer these videos and resources free for Catholic parishes and for Catholics around the world. Help make an impact and reach our goal.",
-    goalNote:
-      "The saint videos meet people in their daily social media feed and point them back to Christ and their parish. CatholicProjects.org offers free bilingual printables and resources for parishes, catechists, and Catholics everywhere. Supporters’ generosity keeps all of it free.",
-    giveCloseH: "Your contribution",
+    giveCloseH: "Help make an impact",
     giveCloseP:
-      "Your contribution helps keep these saint stories reaching younger audiences across social media and keeps every printable on CatholicProjects.org free for catechists and families. Let’s bring the younger audience back to Christ, one saint video at a time.",
+      "Our goal is to offer these videos and resources free for Catholic parishes and for Catholics around the world. Let’s bring the younger audience back to Christ, one saint video at a time.",
+    exploreH: "Not ready to give today? Explore and share the mission:",
+    exploreStories: "Watch all 16 Saint Stories",
+    explorePrintables: "Browse free Catholic printables",
     fineH: "A note about your gift",
     fine:
       "CatholicProjects is an independent Catholic project, not a 501(c)(3). Contributions are not tax-deductible. Your support is voluntary, received as ordinary income, reported properly, and spent on the work described above.",
@@ -106,37 +109,42 @@ const COPY = {
     ask: "Questions?",
     saintsPray: "All Saints, pray for us.",
     amdg: "A.M.D.G.",
+    modeLabel: "Gift type",
+    amountLabel: "Monthly amount",
   },
   es: {
     kicker: "Apoyar la misión",
     h1: "Sé parte del impacto.",
-    hook: "Millones de católicos—sobre todo jóvenes y adolescentes—pasan horas cada día recorriendo las redes sociales. Tu apoyo pone una historia cinematográfica de un santo en ese día a día, mostrando cómo vivieron y sirvieron a Nuestro Señor, hasta dar la vida, para encender un regreso a su parroquia y de vuelta a Cristo.",
-    early:
-      "Este es uno de los primeros esfuerzos que llevan historias cinematográficas de los santos a cada red social. Tú puedes tomar parte real en hacerlo crecer.",
+    hook: "Millones de católicos—sobre todo jóvenes y adolescentes—pasan horas cada día en las redes sociales. Catholic Saint Stories ya llega a más de 40 mil seguidores y 1.8 millones de vistas en YouTube Shorts. Este es uno de los primeros esfuerzos que llevan historias cinematográficas de los santos a cada plataforma. Sé parte de hacerlo crecer.",
     giveH: "Apoyar la misión",
-    giveP:
-      "Tu aporte mantiene las historias cinematográficas de los santos en el día a día y conserva gratis cada hoja de CatholicProjects.org.",
-    funds: [
-      "Historias de los santos que llegan a los católicos más jóvenes en las redes",
-      "Hojas bilingües gratuitas para catequistas y familias",
-    ],
-    monthly: "Apoyo mensual",
-    perMo: "/mes",
+    giveP: "Elige un aporte mensual o un donativo único. Cada uno mantiene este trabajo gratuito y en crecimiento.",
+    monthly: "Mensual",
+    onceMode: "Único",
+    mostCommon: "Más elegido",
     fiftyPlus: "+",
-    once: "Hacer un aporte único",
-    stripeNote: "Pago seguro con Stripe. Cancela el apoyo mensual cuando quieras.",
-    exploreH: "¿Llegas por primera vez? Empieza por el trabajo mismo.",
-    exploreStories: "Ver las historias de los santos",
-    explorePrintables: "Explorar hojas católicas gratis",
+    impact: {
+      monthly: [
+        "Ayuda a mantener gratis los imprimibles católicos para catequistas y familias.",
+        "Más elegido — ayuda a producir nuevas historias de santos que llegan a jóvenes cada semana.",
+        "Ayuda a producir historias bilingües y ampliar el alcance en Instagram, YouTube, Facebook y TikTok.",
+        "Sostiene tanto Catholic Saint Stories como los recursos gratuitos de CatholicProjects.org en todo el mundo.",
+      ],
+      once: "Cada donativo único se destina directamente a nuevas historias de santos y recursos católicos gratuitos.",
+    },
+    giveMonthly: "Donar",
+    perMonth: "/ mes",
+    giveOnceCta: "Hacer un donativo único →",
+    trust: "100% destinado a videos de santos e imprimibles católicos gratis · Pago seguro con Stripe · Cancela cuando quieras",
+    trustOnce: "100% destinado a videos de santos e imprimibles católicos gratis · Pago seguro con Stripe",
     pillarsH: "Lo que tu apoyo hace posible",
     pillar1Kicker: "Catholic Saint Stories",
-    pillar1H: "Llegar al día a día",
+    pillar1H: "El momento en las redes",
     pillar1P:
-      "Tu aporte crea un momento concreto: una historia cinematográfica de un santo que aparece en el recorrido de alguien por Instagram, Facebook, YouTube o TikTok. Ve lo que hizo el santo, cómo sirvió a Nuestro Señor, hasta dar la vida. Esa chispa puede llevar a los católicos más jóvenes de vuelta a su parroquia y a Cristo, un video de un santo a la vez.",
+      "En medio de un recorrido cualquiera, aparece un santo: cómo vivió, cómo sirvió a Nuestro Señor, hasta dar la vida. Ese solo momento puede encender una chispa que lleve a un católico más joven de vuelta a su parroquia.",
     pillar2Kicker: "CatholicProjects.org",
     pillar2H: "Hojas bilingües gratuitas para la Educación Religiosa",
     pillar2P:
-      "La mayoría de los sitios de recursos católicos tienen hojas anticuadas, cobran o cubren solo unos pocos temas. Tu apoyo construye una biblioteca creciente, completamente gratuita y bilingüe, de hojas de trabajo y de consulta, claras y limpias, para que catequistas, maestros de Educación Religiosa y familias católicas puedan concentrarse en enseñar la Fe.",
+      "La mayoría de los sitios de hojas católicas están anticuados, cobran o cubren solo unos pocos temas. CatholicProjects.org ofrece en su lugar imprimibles bilingües, gratuitos y actuales, para que catequistas, maestros de Educación Religiosa y familias católicas puedan concentrarse en enseñar la Fe.",
     subjects: [
       "Oraciones",
       "La Santa Misa",
@@ -147,20 +155,18 @@ const COPY = {
       "El Año Litúrgico",
     ],
     watchH2: "Mira la calidad que tu apoyo sostiene",
-    swipe: "Desliza para ver más historias de los santos",
     play: "Reproducir",
     follow: "Síguenos en",
     youtube: "YouTube",
     instagram: "Instagram",
     facebook: "Facebook",
     tiktok: "TikTok",
-    goalH: "Nuestro objetivo",
-    goal: "Nuestro objetivo es ofrecer estos videos y recursos gratis para las parroquias católicas y para los católicos en todo el mundo. Ayúdanos a lograr un impacto y alcanzar esta meta.",
-    goalNote:
-      "Los videos de los santos encuentran a las personas en su día a día en las redes y las invitan a volver a Cristo y a su parroquia. CatholicProjects.org ofrece hojas y recursos bilingües gratuitos para parroquias, catequistas y católicos en todas partes. La generosidad de quienes apoyan lo mantiene todo gratuito.",
-    giveCloseH: "Tu aporte",
+    giveCloseH: "Ayuda a lograr un impacto",
     giveCloseP:
-      "Tu aporte ayuda a que estas historias de los santos sigan llegando a las audiencias más jóvenes en las redes sociales y a que cada hoja de CatholicProjects.org siga siendo gratuita para catequistas y familias. Traigamos de nuevo a la audiencia más joven a Cristo, un video de un santo a la vez.",
+      "Nuestro objetivo es ofrecer estos videos y recursos gratis para las parroquias católicas y para los católicos en todo el mundo. Traigamos de nuevo a la audiencia más joven a Cristo, un video de un santo a la vez.",
+    exploreH: "¿Aún no estás listo para dar hoy? Explora y comparte la misión:",
+    exploreStories: "Ver las 16 historias de los santos",
+    explorePrintables: "Explorar hojas católicas gratis",
     fineH: "Una nota sobre tu aporte",
     fine:
       "CatholicProjects es un proyecto católico independiente, no una 501(c)(3). Los aportes no son deducibles de impuestos. Tu apoyo es voluntario, se recibe como ingreso ordinario, se declara correctamente y se destina al trabajo descrito arriba.",
@@ -168,6 +174,8 @@ const COPY = {
     ask: "¿Preguntas?",
     saintsPray: "Todos los santos, rueguen por nosotros.",
     amdg: "A.M.D.G.",
+    modeLabel: "Tipo de aporte",
+    amountLabel: "Cantidad mensual",
   },
 } as const;
 
@@ -204,6 +212,10 @@ function PlayIcon() {
   );
 }
 
+function monthlyCta(t: (typeof COPY)[Lang], amount: number, plus: boolean) {
+  return `${t.giveMonthly} $${amount}${plus ? t.fiftyPlus : ""} ${t.perMonth} →`;
+}
+
 function GiveCard({
   id,
   heading,
@@ -217,6 +229,13 @@ function GiveCard({
   t: (typeof COPY)[Lang];
   tone?: "hero" | "close";
 }) {
+  const [mode, setMode] = useState<GiveMode>("monthly");
+  const [tier, setTier] = useState(DEFAULT_TIER);
+  const amount = TIER_AMOUNTS[tier];
+  const href = mode === "once" ? GIVE_ONCE_LINK : TIER_LINKS[tier];
+  const impact = mode === "once" ? t.impact.once : t.impact.monthly[tier];
+  const cta = mode === "once" ? t.giveOnceCta : monthlyCta(t, amount, tier === 3);
+
   return (
     <section className={`sp-giveCard sp-giveCard-${tone}`} id={id} aria-labelledby={`${id}-h`}>
       <p className="sp-giveCross" aria-hidden="true">
@@ -226,33 +245,57 @@ function GiveCard({
         {heading}
       </h2>
       <p className="sp-giveP">{body}</p>
-      <ul className="sp-funds">
-        {t.funds.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-      <p className="sp-giveLabel">{t.monthly}</p>
-      <div className="sp-amounts" role="list">
-        {TIER_AMOUNTS.map((amount, i) => (
-          <a
-            key={`${id}-${amount}`}
-            className="sp-amount"
-            role="listitem"
-            href={TIER_LINKS[i]}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span className="sp-dollar">$</span>
-            {amount}
-            {i === 3 ? t.fiftyPlus : ""}
-            <span className="sp-per">{t.perMo}</span>
-          </a>
-        ))}
+
+      <div className="sp-mode" role="tablist" aria-label={t.modeLabel}>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === "monthly"}
+          className={mode === "monthly" ? "sp-modeOn" : "sp-modeBtn"}
+          onClick={() => setMode("monthly")}
+        >
+          {t.monthly}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === "once"}
+          className={mode === "once" ? "sp-modeOn" : "sp-modeBtn"}
+          onClick={() => setMode("once")}
+        >
+          {t.onceMode}
+        </button>
       </div>
-      <a className="sp-once" href={GIVE_ONCE_LINK} target="_blank" rel="noopener noreferrer">
-        {t.once}
+
+      {mode === "monthly" ? (
+        <div className="sp-chips" role="radiogroup" aria-label={t.amountLabel}>
+          {TIER_AMOUNTS.map((value, i) => {
+            const selected = tier === i;
+            return (
+              <button
+                key={`${id}-${value}`}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                className={selected ? "sp-chipOn" : "sp-chip"}
+                onClick={() => setTier(i)}
+              >
+                {i === DEFAULT_TIER ? <span className="sp-chipBadge">{t.mostCommon}</span> : null}
+                <span className="sp-chipAmt">
+                  ${value}
+                  {i === 3 ? t.fiftyPlus : ""}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+
+      <p className="sp-impact">{impact}</p>
+      <a className="sp-giveCta" href={href} target="_blank" rel="noopener noreferrer">
+        {cta}
       </a>
-      <p className="sp-stripeNote">{t.stripeNote}</p>
+      <p className="sp-trust">{mode === "once" ? t.trustOnce : t.trust}</p>
     </section>
   );
 }
@@ -277,20 +320,6 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
               <p className="sp-lead">{t.hook}</p>
             </div>
             <GiveCard id="sp-give-top" heading={t.giveH} body={t.giveP} t={t} />
-            <div className="sp-heroRest">
-              <p className="sp-lead">{t.early}</p>
-              <nav className="sp-explore" aria-label={t.exploreH}>
-                <p className="sp-exploreH">{t.exploreH}</p>
-                <div className="sp-exploreLinks">
-                  <Link className="sp-exploreLink" href={explore.stories}>
-                    {t.exploreStories}
-                  </Link>
-                  <Link className="sp-exploreLink" href={explore.printables}>
-                    {t.explorePrintables}
-                  </Link>
-                </div>
-              </nav>
-            </div>
           </section>
 
           <ReachStrip lang={initialLang} />
@@ -349,7 +378,7 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
                             alt=""
                             width={1080}
                             height={1920}
-                            loading="lazy"
+                            loading="eager"
                             decoding="async"
                           />
                           <LangBadge videoLang={video.lang} />
@@ -362,7 +391,6 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
                 );
               })}
             </div>
-            <p className="sp-swipe">{t.swipe}</p>
             <p className="sp-follow">
               {t.follow}{" "}
               <a href={SOCIAL.youtube} target="_blank" rel="noopener noreferrer">
@@ -384,14 +412,6 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
             </p>
           </section>
 
-          <section className="sp-goal" aria-labelledby="sp-goal-h">
-            <h2 id="sp-goal-h" className="sp-h2">
-              {t.goalH}
-            </h2>
-            <p className="sp-goalQuote">{t.goal}</p>
-            <p className="sp-goalNote">{t.goalNote}</p>
-          </section>
-
           <section className="sp-closeBand" aria-labelledby="sp-close-h">
             <div className="sp-closeCopy">
               <p className="sp-kicker">{t.kicker}</p>
@@ -403,6 +423,18 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
             </div>
             <GiveCard id="sp-give-close" heading={t.giveH} body={t.giveP} t={t} tone="close" />
           </section>
+
+          <nav className="sp-explore" aria-label={t.exploreH}>
+            <p className="sp-exploreH">{t.exploreH}</p>
+            <div className="sp-exploreLinks">
+              <Link className="sp-exploreLink" href={explore.stories}>
+                {t.exploreStories}
+              </Link>
+              <Link className="sp-exploreLink" href={explore.printables}>
+                {t.explorePrintables}
+              </Link>
+            </div>
+          </nav>
 
           <section className="sp-fine" aria-labelledby="sp-fine-h">
             <h2 id="sp-fine-h" className="sp-fineH">
@@ -477,16 +509,10 @@ const CSS = `
 
 .sp-hero{
   display:grid;
-  grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);
-  grid-template-areas:
-    "intro give"
-    "rest give";
-  gap:18px 32px;
+  grid-template-columns:minmax(0,1.15fr) minmax(320px,.9fr);
+  gap:28px 32px;
   align-items:start;
 }
-.sp-heroIntro{grid-area:intro;}
-.sp-heroRest{grid-area:rest;}
-.sp-hero .sp-giveCard{grid-area:give;}
 .sp-kicker{
   margin:0 0 10px;
   color:var(--crimson);
@@ -505,14 +531,12 @@ const CSS = `
   color:var(--ink);
 }
 .sp-lead{
-  margin:0 0 12px;
+  margin:0;
   max-width:58ch;
   color:var(--body);
   font-size:1.04rem;
   line-height:1.64;
 }
-.sp-heroIntro .sp-lead{margin-bottom:0;}
-.sp-heroRest .sp-lead{margin-top:0;}
 
 .sp-h2{
   margin:0 0 12px;
@@ -557,144 +581,123 @@ const CSS = `
   color:var(--ink);
 }
 .sp-giveP{
-  margin:0 0 12px;
+  margin:0 0 16px;
   color:var(--body);
   font-size:14.5px;
   line-height:1.55;
 }
-.sp-funds{
-  margin:0 0 16px;
-  padding:0 0 0 1.1em;
+
+.sp-mode{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+  margin:0 0 14px;
+  padding:3px;
+  background:#E9E2D6;
+  border:1px solid var(--line);
+}
+.sp-modeBtn,
+.sp-modeOn{
+  min-height:40px;
+  padding:8px 10px;
+  border:0;
+  background:transparent;
   color:var(--muted);
-  font-size:13.5px;
+  font:inherit;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+}
+.sp-modeOn{
+  background:var(--paper);
+  color:var(--crimson);
+  box-shadow:0 0 0 1px var(--gold-line);
+}
+
+.sp-chips{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  margin:0 0 14px;
+}
+.sp-chip,
+.sp-chipOn{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:58px;
+  padding:16px 6px 10px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink);
+  font:inherit;
+  cursor:pointer;
+}
+.sp-chipOn{
+  border-color:var(--crimson);
+  background:#F8F1F2;
+  box-shadow:inset 0 0 0 1px var(--crimson);
+}
+.sp-chipAmt{
+  font-family:var(--sans);
+  font-size:1.15rem;
+  font-weight:700;
+  font-variant-numeric:lining-nums tabular-nums;
+  line-height:1;
+}
+.sp-chipBadge{
+  position:absolute;
+  top:-8px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:2px 6px;
+  background:var(--gold);
+  color:#FFFFFF;
+  font-size:9.5px;
+  font-weight:700;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  line-height:1.2;
+}
+
+.sp-impact{
+  margin:0 0 14px;
+  min-height:2.8em;
+  color:var(--body);
+  font-size:14px;
   line-height:1.5;
 }
-.sp-funds li{margin:0 0 6px;}
-.sp-funds li:last-child{margin-bottom:0;}
-.sp-funds li::marker{color:var(--gold);}
-.sp-giveLabel{
-  margin:0 0 10px;
-  color:var(--ink);
-  font-size:13px;
-  font-weight:700;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-}
-.sp-amounts{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:8px;
-}
-.sp-amount{
-  display:flex;
-  align-items:baseline;
-  justify-content:center;
-  gap:1px;
-  min-height:52px;
-  padding:12px 8px;
-  background:var(--crimson);
-  text-decoration:none;
-  font-family:var(--sans);
-  font-weight:700;
-  font-size:clamp(1.2rem,2vw,1.4rem);
-  line-height:1;
-  font-variant-numeric:lining-nums tabular-nums;
-  font-feature-settings:"lnum" 1,"tnum" 1;
-  transition:background 140ms ease;
-}
-.sp a.sp-amount,
-.sp a.sp-amount:link,
-.sp a.sp-amount:visited,
-.sp a.sp-amount:hover,
-.sp a.sp-amount:active,
-.sp a.sp-amount:focus,
-.sp a.sp-amount .sp-dollar,
-.sp a.sp-amount .sp-per{
-  color:#FFFFFF;
-}
-.sp-amount:hover{background:var(--crimson-deep);}
-.sp-dollar{
-  font-size:.62em;
-  font-weight:600;
-  margin-right:1px;
-  opacity:.95;
-  font-variant-numeric:lining-nums tabular-nums;
-}
-.sp-per{
-  margin-left:3px;
-  font-family:var(--sans);
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:.02em;
-  opacity:.9;
-  font-variant-numeric:lining-nums tabular-nums;
-}
-.sp-once{
+.sp-giveCta{
   display:flex;
   align-items:center;
   justify-content:center;
   width:100%;
-  min-height:48px;
-  margin-top:8px;
+  min-height:52px;
   padding:12px 16px;
-  border:1.5px solid var(--crimson);
-  background:transparent;
-  color:var(--crimson);
-  text-decoration:none;
-  font-size:15px;
-  font-weight:700;
-  transition:background 140ms ease,color 140ms ease;
-}
-.sp-once:hover{
   background:var(--crimson);
+  text-decoration:none;
+  font-size:16px;
+  font-weight:700;
+  transition:background 140ms ease;
+}
+.sp a.sp-giveCta,
+.sp a.sp-giveCta:link,
+.sp a.sp-giveCta:visited,
+.sp a.sp-giveCta:hover,
+.sp a.sp-giveCta:active,
+.sp a.sp-giveCta:focus{
   color:#FFFFFF;
 }
-.sp-stripeNote{
+.sp-giveCta:hover{background:var(--crimson-deep);}
+.sp-trust{
   margin:12px 0 0;
   color:var(--faint);
   font-size:12.5px;
   line-height:1.5;
   text-align:center;
-}
-
-.sp-explore{
-  margin:22px 0 0;
-}
-.sp-exploreH{
-  margin:0 0 10px;
-  color:var(--muted);
-  font-size:14px;
-  font-weight:600;
-}
-.sp-exploreLinks{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-}
-.sp-exploreLink{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:42px;
-  padding:9px 14px;
-  border:1px solid var(--gold-line);
-  background:var(--paper);
-  color:var(--crimson);
-  text-decoration:none;
-  font-size:14px;
-  font-weight:700;
-  transition:background 140ms ease,color 140ms ease,border-color 140ms ease;
-}
-.sp a.sp-exploreLink,
-.sp a.sp-exploreLink:link,
-.sp a.sp-exploreLink:visited{
-  color:var(--crimson);
-}
-.sp a.sp-exploreLink:hover,
-.sp a.sp-exploreLink:focus{
-  background:var(--crimson);
-  border-color:var(--crimson);
-  color:#FFFFFF;
 }
 
 .sp .cst-reach{
@@ -814,13 +817,6 @@ const CSS = `
   line-height:1.4;
   font-weight:600;
 }
-.sp-swipe{
-  display:none;
-  margin:12px 0 0;
-  color:var(--faint);
-  font-size:13px;
-  line-height:1.4;
-}
 .sp-follow{
   margin:16px 0 0;
   color:var(--muted);
@@ -835,33 +831,9 @@ const CSS = `
 }
 .sp-follow a:hover{border-bottom-color:var(--crimson);}
 
-.sp-goal{
-  margin:30px 0 0;
-  padding:22px 22px 22px 24px;
-  border:1px solid var(--gold-line);
-  border-left:3px solid var(--crimson);
-  background:var(--parchment);
-}
-.sp-goalQuote{
-  margin:0 0 12px;
-  max-width:none;
-  color:var(--ink);
-  font-family:var(--serif);
-  font-size:clamp(1.22rem,2vw,1.5rem);
-  font-weight:600;
-  line-height:1.38;
-}
-.sp-goalNote{
-  margin:0;
-  max-width:none;
-  color:var(--body);
-  font-size:15px;
-  line-height:1.62;
-}
-
 .sp-closeBand{
   display:grid;
-  grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);
+  grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);
   gap:24px 28px;
   align-items:start;
   margin:30px 0 0;
@@ -883,6 +855,49 @@ const CSS = `
   font-style:italic;
   font-size:1.2rem;
   line-height:1.4;
+}
+
+.sp-explore{
+  margin:22px 0 0;
+  padding:18px 18px 20px;
+  border:1px solid var(--line);
+  background:var(--bg);
+}
+.sp-exploreH{
+  margin:0 0 12px;
+  color:var(--ink);
+  font-size:15px;
+  font-weight:600;
+}
+.sp-exploreLinks{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.sp-exploreLink{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:42px;
+  padding:9px 14px;
+  border:1px solid var(--gold-line);
+  background:var(--paper);
+  color:var(--crimson);
+  text-decoration:none;
+  font-size:14px;
+  font-weight:700;
+  transition:background 140ms ease,color 140ms ease,border-color 140ms ease;
+}
+.sp a.sp-exploreLink,
+.sp a.sp-exploreLink:link,
+.sp a.sp-exploreLink:visited{
+  color:var(--crimson);
+}
+.sp a.sp-exploreLink:hover,
+.sp a.sp-exploreLink:focus{
+  background:var(--crimson);
+  border-color:var(--crimson);
+  color:#FFFFFF;
 }
 
 .sp-fine{
@@ -923,45 +938,24 @@ const CSS = `
 }
 
 @media (max-width:920px){
-  .sp-hero{
-    grid-template-columns:1fr;
-    grid-template-areas:
-      "intro"
-      "give"
-      "rest";
-    gap:20px;
-  }
+  .sp-hero,
   .sp-closeBand,
   .sp-pillarGrid{grid-template-columns:1fr;}
   .sp-videos{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
-@media (max-width:720px){
-  .sp-videos{
-    display:flex;
-    gap:12px;
-    overflow-x:auto;
-    scroll-snap-type:x mandatory;
-    padding-bottom:4px;
-    -webkit-overflow-scrolling:touch;
-  }
-  .sp-video{
-    flex:0 0 min(220px,72vw);
-    scroll-snap-align:start;
-  }
-  .sp-swipe{display:block;}
-}
-
 @media (max-width:520px){
   .sp-main{padding:16px 12px 32px;}
   .sp-sheet{padding:18px 14px 22px;}
   .sp-h1{font-size:2.05rem;}
   .sp-giveCard{padding:22px 16px 18px;}
   .sp-closeBand{padding:20px 14px;}
+  .sp-chips{grid-template-columns:repeat(2,minmax(0,1fr));}
   .sp-exploreLinks{flex-direction:column;}
   .sp-exploreLink{width:100%;}
+  .sp-playIcon{width:42px;height:42px;}
 }
 
 @media (prefers-reduced-motion:reduce){
-  .sp-amount,.sp-once,.sp-exploreLink,.sp-thumb:hover .sp-playIcon{transition:none;transform:none;}
+  .sp-giveCta,.sp-exploreLink,.sp-thumb:hover .sp-playIcon{transition:none;transform:none;}
 }
 `;
