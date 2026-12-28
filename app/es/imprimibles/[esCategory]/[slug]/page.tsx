@@ -14,6 +14,7 @@ import {
   getPublishedPrintables,
   getRelatedPrintables,
 } from "../../../../../lib/publicPrintables";
+import { galleryPageCount, loadPrintablePreviewGallery } from "../../../../../lib/printablePreviewGallery";
 
 export const revalidate = 60;
 
@@ -58,13 +59,17 @@ export default async function EsPrintableDiscoverPage({ params }: { params: Para
   if (!resource || resource.category !== category) notFound();
 
   const related = await getRelatedPrintables(resource, 4);
-  const content = getPrintableSeoContent(resource, "es");
+  const previewViews = await loadPrintablePreviewGallery(resource, "es");
+  const content = getPrintableSeoContent(resource, "es", {
+    pageCount: galleryPageCount(previewViews),
+    extraPageCount: previewViews.filter((view) => view.page > 1).length,
+  });
   const jsonLd = buildPrintableDetailJsonLd("es", resource);
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />
-      <DiscoverView lang="es" resource={resource} related={related} content={content} />
+      <DiscoverView lang="es" resource={resource} related={related} content={content} previewViews={previewViews} />
     </>
   );
 }

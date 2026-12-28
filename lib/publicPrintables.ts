@@ -3,16 +3,19 @@ import {
   RESOURCE_CATEGORIES,
   RESOURCE_CATEGORY_LABELS,
   asResourceRecord,
+  gradeRangeTag,
   isReferenceSheet,
   previewPublicUrl,
   resourceDescription,
   resourceTitle,
+  storedResourceDescription,
   type ResourceCategory,
   type ResourceLang,
   type ResourceRecord,
   type ResourceType,
   canonicalResourceType,
 } from "./resources";
+import { printableIncludedItems, printablePackageNote, type PackageContentsOptions } from "./packageContents";
 import { loadPublishedResourceRows } from "./publishedResourceRows";
 import { SITE } from "./siteSeo";
 
@@ -50,6 +53,7 @@ export type PrintableSeoContent = {
   classroomHeading: string;
   prayerHeading: string;
   includedHeading: string;
+  packageNote: string;
 };
 
 type BundledPrayerCopy = {
@@ -378,7 +382,7 @@ function genericClassroom(lang: ResourceLang) {
 }
 
 function genericSummary(resource: ResourceRecord, lang: ResourceLang) {
-  return resourceDescription(resource, lang);
+  return storedResourceDescription(resource, lang) || resourceDescription(resource, lang);
 }
 
 function genericSeoTitle(resource: ResourceRecord, lang: ResourceLang) {
@@ -396,7 +400,7 @@ function genericSeoTitle(resource: ResourceRecord, lang: ResourceLang) {
 
 function genericSeoDescription(resource: ResourceRecord, lang: ResourceLang) {
   const title = resourceTitle(resource, lang);
-  const base = resourceDescription(resource, lang);
+  const base = storedResourceDescription(resource, lang);
   if (base) return base;
   if (lang === "es") {
     return `${title} gratis para catequesis y Formación en la Fe. Portada a color y actividad en blanco y negro. Gratis para catequistas, parroquias y familias.`;
@@ -404,52 +408,46 @@ function genericSeoDescription(resource: ResourceRecord, lang: ResourceLang) {
   return `Free ${title} printable for CCD and Faith Formation. Color Cover and B&W Activity PDFs. Free for catechists, parishes, and families.`;
 }
 
-export function getPrintableSeoContent(resource: ResourceRecord, lang: ResourceLang): PrintableSeoContent {
+export function getPrintableSeoContent(
+  resource: ResourceRecord,
+  lang: ResourceLang,
+  options: PackageContentsOptions = {},
+): PrintableSeoContent {
   const known = BUNDLED_PRAYER_COPY[resource.slug];
   const title = resourceTitle(resource, lang);
-  const grade = resource.grade_range?.trim();
+  const stored = storedResourceDescription(resource, lang);
+  const included = printableIncludedItems(resource, lang, options);
+  const packageNote = printablePackageNote(resource, lang, options);
 
   if (known) {
     return {
       h1: lang === "es" ? known.h1Es : known.h1En,
-      summary: lang === "es" ? known.summaryEs : known.summaryEn,
+      summary: stored || (lang === "es" ? known.summaryEs : known.summaryEn),
       seoTitle: `${lang === "es" ? known.seoTitleEs : known.seoTitleEn} | CatholicProjects.org`,
-      seoDescription: lang === "es" ? known.seoDescriptionEs : known.seoDescriptionEn,
+      seoDescription: stored || (lang === "es" ? known.seoDescriptionEs : known.seoDescriptionEn),
       prayerText: lang === "es" ? known.prayerTextEs : known.prayerTextEn,
       classroom: lang === "es" ? known.classroomEs : known.classroomEn,
       tags: lang === "es" ? known.tagsEs : known.tagsEn,
-      included:
-        lang === "es"
-          ? [
-              "PDF de portada a color",
-              "PDF de actividad en blanco y negro (ahorra tinta)",
-              "Versiones en inglés y español",
-              "Gratis para imprimir en la parroquia y en casa",
-            ]
-          : [
-              "Color Cover PDF",
-              "Ink-friendly B&W Activity PDF",
-              "English and Spanish versions",
-              "Free for parish and family printing",
-            ],
+      included,
       relatedHeading:
         lang === "es" ? "Más hojas gratis de oraciones católicas" : "More Free Catholic Prayer Printables",
       classroomHeading: lang === "es" ? "En la catequesis" : "In the Classroom",
       prayerHeading: lang === "es" ? "Texto tradicional de la oración" : "Traditional Prayer Text",
-      includedHeading: lang === "es" ? "Qué incluye" : "What's Included",
+      includedHeading: lang === "es" ? "Incluido en este imprimible" : "Included in this printable",
+      packageNote,
     };
   }
 
   const tags =
     lang === "es"
       ? [
-          grade ? (/^grados?\s+/i.test(grade) ? grade : `Grados ${grade.replace(/^grades?\s+/i, "")}`) : "Grados K–8",
+          gradeRangeTag(resource.grade_range, "es"),
           "Catequesis y Formación en la Fe",
           "Portada a color + Actividad B&N",
           "Inglés y Español",
         ]
       : [
-          grade ? (/^grades?\s+/i.test(grade) ? grade : `Grades ${grade}`) : "Grades K–8",
+          gradeRangeTag(resource.grade_range, "en"),
           "CCD & Faith Formation",
           "Color Cover + B&W Activity",
           "English & Español",
@@ -466,27 +464,15 @@ export function getPrintableSeoContent(resource: ResourceRecord, lang: ResourceL
     prayerText: null,
     classroom: genericClassroom(lang),
     tags,
-    included:
-      lang === "es"
-        ? [
-            "PDF de portada a color",
-            "PDF de actividad en blanco y negro (ahorra tinta)",
-            "Versiones en inglés y español",
-            "Gratis para imprimir en la parroquia y en casa",
-          ]
-        : [
-            "Color Cover PDF",
-            "Ink-friendly B&W Activity PDF",
-            "English and Spanish versions",
-            "Free for parish and family printing",
-          ],
+    included,
     relatedHeading:
       lang === "es"
         ? `Más hojas gratis: ${categoryLabel(resource.category, "es")}`
         : `More Free ${categoryLabel(resource.category, "en")} Printables`,
     classroomHeading: lang === "es" ? "En la catequesis" : "In the Classroom",
     prayerHeading: lang === "es" ? "Texto de la oración" : "Prayer Text",
-    includedHeading: lang === "es" ? "Qué incluye" : "What's Included",
+    includedHeading: lang === "es" ? "Incluido en este imprimible" : "Included in this printable",
+    packageNote,
   };
 }
 

@@ -12,6 +12,7 @@ import {
   printablePreviewUrls,
 } from "./publicPrintables";
 import {
+  isReferenceSheet,
   resourceDescription,
   resourceTitle,
   type ResourceCategory,
@@ -226,7 +227,11 @@ export function buildPrintableDetailJsonLd(lang: ResourceLang, resource: Resourc
         description: resourceDescription(resource, lang) || content.seoDescription,
         isAccessibleForFree: true,
         inLanguage: lang,
-        learningResourceType: "Worksheet",
+        learningResourceType: isReferenceSheet(resource)
+          ? lang === "es"
+            ? "Hoja de referencia"
+            : "Reference Sheet"
+          : "Worksheet",
         educationalUse: "instruction",
         educationalLevel: content.tags[0] || (lang === "es" ? "Grados K–8" : "Grades K–8"),
         audience: educationalAudience,

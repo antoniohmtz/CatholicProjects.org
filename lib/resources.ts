@@ -47,6 +47,7 @@ export const PREVIEW_BUCKET = "printable-previews";
 export const MAX_PDF_BYTES = 25 * 1024 * 1024;
 export const MAX_PREVIEW_BYTES = 5 * 1024 * 1024;
 export const PREVIEW_WIDTH = 900;
+export const MAX_PREVIEW_PAGES = 8;
 
 export const RESOURCE_CATEGORY_LABELS: Record<ResourceCategory, { en: string; es: string }> = {
   prayers: { en: "Catholic Prayers", es: "Oraciones Católicas" },
@@ -195,6 +196,42 @@ export function previewStoragePath(slug: string, slot: ResourceSlot, ext: "webp"
   return `${slug}/${slug}-${slot}.${ext}`;
 }
 
+export function extraPreviewStoragePath(
+  slug: string,
+  slot: ResourceSlot,
+  page: number,
+  ext: "webp" | "png" | "jpg" = "webp",
+) {
+  return `${slug}/${slug}-${slot}-p${page}.${ext}`;
+}
+
+export function extraPreviewFileName(slot: ResourceSlot, page: number, ext: "webp" | "png" | "jpg" = "webp") {
+  return `${slot}-p${page}.${ext}`;
+}
+
+const EXTRA_PREVIEW_NAME = /^(.*)-(en|es)-(color|bw)-p(\d+)\.(webp|png|jpe?g)$/i;
+const PRIMARY_PREVIEW_NAME = /^(.*)-(en|es)-(color|bw)\.(webp|png|jpe?g)$/i;
+
+export function parsePreviewFileName(filename: string): {
+  slot: ResourceSlot;
+  page: number;
+  extra: boolean;
+} | null {
+  const name = filename.replace(/^.*\//, "");
+  const extra = name.match(EXTRA_PREVIEW_NAME);
+  if (extra) {
+    const slot = makeSlot(extra[2].toLowerCase() as ResourceLang, extra[3].toLowerCase() as ResourceVariant);
+    const page = Number.parseInt(extra[4], 10);
+    if (!isResourceSlot(slot) || !Number.isFinite(page) || page < 1) return null;
+    return { slot, page, extra: true };
+  }
+  const primary = name.match(PRIMARY_PREVIEW_NAME);
+  if (!primary) return null;
+  const slot = makeSlot(primary[2].toLowerCase() as ResourceLang, primary[3].toLowerCase() as ResourceVariant);
+  if (!isResourceSlot(slot)) return null;
+  return { slot, page: 1, extra: false };
+}
+
 export function slugifyResource(value: string) {
   return value
     .trim()
@@ -229,10 +266,19 @@ export function resourceTitle(resource: ResourceRecord, lang: ResourceLang) {
   return resource.title_en;
 }
 
+export function cleanGradeRange(gradeRange: string | null | undefined) {
+  return gradeRange?.trim().replace(/^(grades?|grados?)\s+/i, "").trim() || "";
+}
+
+export function gradeRangeTag(gradeRange: string | null | undefined, lang: ResourceLang) {
+  const cleaned = cleanGradeRange(gradeRange);
+  if (!cleaned) return lang === "es" ? "Grados K–8" : "Grades K–8";
+  return lang === "es" ? `Grados ${cleaned}` : `Grades ${cleaned}`;
+}
+
 function gradePhrase(gradeRange: string | null | undefined, lang: ResourceLang) {
-  const raw = gradeRange?.trim();
-  if (!raw) return "";
-  const cleaned = raw.replace(/^(grades?|grados?)\s+/i, "");
+  const cleaned = cleanGradeRange(gradeRange);
+  if (!cleaned) return "";
   return lang === "es" ? ` para grados ${cleaned}` : ` for Grades ${cleaned}`;
 }
 
@@ -261,11 +307,17 @@ export function fallbackResourceDescription(resource: ResourceRecord, lang: Reso
   return `${title}: a ${category} worksheet${grade}. Color and Black & White US Letter PDFs in English and Spanish for CCD, Faith Formation, and home.`;
 }
 
-export function resourceDescription(resource: ResourceRecord, lang: ResourceLang) {
+/** Stored details.json copy only. Empty when neither language has a description. */
+export function storedResourceDescription(resource: ResourceRecord, lang: ResourceLang) {
   if (lang === "es" && resource.description_es?.trim()) return resource.description_es.trim();
+  if (lang === "en" && resource.description_en?.trim()) return resource.description_en.trim();
   if (resource.description_en?.trim()) return resource.description_en.trim();
-  if (lang === "en" && resource.description_es?.trim()) return resource.description_es.trim();
-  return fallbackResourceDescription(resource, lang);
+  if (resource.description_es?.trim()) return resource.description_es.trim();
+  return "";
+}
+
+export function resourceDescription(resource: ResourceRecord, lang: ResourceLang) {
+  return storedResourceDescription(resource, lang) || fallbackResourceDescription(resource, lang);
 }
 
 export function resourceHasLang(resource: ResourceRecord, lang: ResourceLang) {

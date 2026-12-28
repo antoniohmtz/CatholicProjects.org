@@ -4,7 +4,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import MemberLibrary from "../../../components/MemberLibrary";
 import PortalNav from "../../../components/PortalNav";
 import ResourceCard from "../../../components/ResourceCard";
-import { renderPdfCover, readImageFile } from "../../../lib/pdfPreview";
+import { renderPdfPages, readImageFile } from "../../../lib/pdfPreview";
 import {
   MAX_PDF_BYTES,
   MAX_PREVIEW_BYTES,
@@ -21,6 +21,8 @@ import {
   isResourceType,
   pdfColumn,
   pdfStoragePath,
+  extraPreviewStoragePath,
+  parsePreviewFileName,
   previewColumn,
   previewPublicUrl,
   previewStoragePath,
@@ -51,7 +53,6 @@ import {
   prefixFromFilename,
   previewSourceForSlot,
   resourceTypeFromFilename,
-  shouldRenderPreviewFromPdfOnSave,
   slotFromFilename,
   type ParsedPackage,
 } from "../../../lib/zipPackage";
@@ -59,11 +60,20 @@ import styles from "./admin.module.css";
 
 type TabId = "manage" | "preview";
 
+type ExtraPreviewState = {
+  page: number;
+  blob: Blob | null;
+  url: string;
+  ext: "webp" | "png" | "jpg";
+};
+
 type SlotState = {
   pdf: File | null;
   previewBlob: Blob | null;
   previewUrl: string;
   previewExt: "webp" | "png" | "jpg";
+  extraPages: ExtraPreviewState[];
+  pageCount: number;
   status: "empty" | "ready" | "preview" | "error";
   message: string;
   coverOverride: boolean;
@@ -245,6 +255,8 @@ function emptySlot(): SlotState {
     previewBlob: null,
     previewUrl: "",
     previewExt: "webp",
+    extraPages: [],
+    pageCount: 1,
     status: "empty",
     message: "",
     coverOverride: false,
@@ -260,10 +272,29 @@ function blankSlots(): Record<ResourceSlot, SlotState> {
   };
 }
 
+function revokeExtraPages(pages: ExtraPreviewState[]) {
+  for (const page of pages) {
+    if (page.url.startsWith("blob:")) URL.revokeObjectURL(page.url);
+  }
+}
+
 function revokeSlots(slots: Record<ResourceSlot, SlotState>) {
   for (const slot of RESOURCE_SLOTS) {
     if (slots[slot].previewUrl.startsWith("blob:")) URL.revokeObjectURL(slots[slot].previewUrl);
+    revokeExtraPages(slots[slot].extraPages);
   }
+}
+
+function extraPagesFromRendered(
+  pages: Array<{ blob: Blob; ext: "webp" | "png"; previewUrl: string }>,
+  startPage: number,
+): ExtraPreviewState[] {
+  return pages.slice(startPage - 1).map((page, index) => ({
+    page: startPage + index,
+    blob: page.blob,
+    url: page.previewUrl,
+    ext: page.ext,
+  }));
 }
 
 function slotsFromResource(resource: ResourceRecord): Record<ResourceSlot, SlotState> {
@@ -277,6 +308,8 @@ function slotsFromResource(resource: ResourceRecord): Record<ResourceSlot, SlotS
       previewBlob: null,
       previewUrl,
       previewExt: "webp",
+      extraPages: [],
+      pageCount: 1,
       status: previewUrl ? "preview" : "ready",
       message: "",
       coverOverride: false,
@@ -392,6 +425,39 @@ export default function AdminLibrary() {
   }, [editing, form, slotFilled, slots]);
 
   async function previewForSlot(pdf: File | null, cover: File | null) {
+    let extraPages: ExtraPreviewState[] = [];
+    let pageCount = 1;
+    if (pdf) {
+      try {
+        const rendered = await renderPdfPages(pdf);
+        pageCount = rendered.pageCount;
+        extraPages = extraPagesFromRendered(rendered.pages, cover ? 1 : 2);
+        if (!cover) {
+          const first = rendered.pages[0];
+          return {
+            previewBlob: first.blob,
+            previewUrl: first.previewUrl,
+            previewExt: first.ext,
+            extraPages,
+            pageCount,
+            status: "preview" as const,
+            coverOverride: false,
+          };
+        }
+      } catch {
+        if (!cover) {
+          return {
+            previewBlob: null,
+            previewUrl: "",
+            previewExt: "webp" as const,
+            extraPages: [],
+            pageCount: 1,
+            status: "ready" as const,
+            coverOverride: false,
+          };
+        }
+      }
+    }
     if (cover) {
       if (cover.size > MAX_PREVIEW_BYTES) throw new Error("too_big");
       const typed = cover.type ? cover : new File([cover], cover.name, { type: mimeFromFilename(cover.name) });
@@ -400,34 +466,18 @@ export default function AdminLibrary() {
         previewBlob: preview.blob,
         previewUrl: preview.previewUrl,
         previewExt: preview.ext,
+        extraPages,
+        pageCount,
         status: "preview" as const,
         coverOverride: true,
       };
-    }
-    if (pdf) {
-      try {
-        const preview = await renderPdfCover(pdf);
-        return {
-          previewBlob: preview.blob,
-          previewUrl: preview.previewUrl,
-          previewExt: preview.ext,
-          status: "preview" as const,
-          coverOverride: false,
-        };
-      } catch {
-        return {
-          previewBlob: null,
-          previewUrl: "",
-          previewExt: "webp" as const,
-          status: "ready" as const,
-          coverOverride: false,
-        };
-      }
     }
     return {
       previewBlob: null,
       previewUrl: "",
       previewExt: "webp" as const,
+      extraPages: [],
+      pageCount: 1,
       status: "empty" as const,
       coverOverride: false,
     };
@@ -462,13 +512,29 @@ export default function AdminLibrary() {
       const cover = source.kind === "cover" ? source.cover : null;
       if (!pdf && !cover && !editing?.[pdfColumn(slot)]) continue;
       if (next[slot].previewUrl.startsWith("blob:")) URL.revokeObjectURL(next[slot].previewUrl);
+      revokeExtraPages(next[slot].extraPages);
       try {
         const preview = await previewForSlot(pdf, cover?.file || null);
+        const packagedExtras = parsed.extraPreviews.filter((item) => item.slot === slot);
+        let extraPages = preview.extraPages;
+        if (packagedExtras.length) {
+          revokeExtraPages(extraPages);
+          extraPages = [];
+          for (const extra of packagedExtras) {
+            const typed = extra.file.type
+              ? extra.file
+              : new File([extra.file], extra.file.name, { type: mimeFromFilename(extra.file.name) });
+            const image = await readImageFile(typed);
+            extraPages.push({ page: extra.page, blob: image.blob, url: image.previewUrl, ext: image.ext });
+          }
+        }
         next[slot] = {
           pdf: pdf || next[slot].pdf,
           previewBlob: preview.previewBlob,
           previewUrl: preview.previewUrl || next[slot].previewUrl,
           previewExt: preview.previewExt,
+          extraPages,
+          pageCount: Math.max(preview.pageCount, ...extraPages.map((item) => item.page), 1),
           status: preview.status === "empty" ? next[slot].status : preview.status,
           message: "",
           coverOverride: preview.coverOverride,
@@ -565,6 +631,7 @@ export default function AdminLibrary() {
           resourceType: parsed.resourceType || resourceTypeFromFilename(firstPdf.name),
           files: [{ slot, file: firstPdf, sourceName: firstPdf.name }],
           covers: [],
+          extraPreviews: [],
         },
         replaceForm,
       );
@@ -586,6 +653,7 @@ export default function AdminLibrary() {
         resourceType: resourceTypeFromFilename(file.name),
         files: [{ slot, file, sourceName: file.name }],
         covers: [],
+        extraPreviews: [],
       },
       false,
     );
@@ -665,14 +733,18 @@ export default function AdminLibrary() {
           setProgress("");
           return;
         }
-        const preview = await renderPdfCover(pdf);
+        const rendered = await renderPdfPages(pdf);
         if (next[slot].previewUrl.startsWith("blob:")) URL.revokeObjectURL(next[slot].previewUrl);
+        revokeExtraPages(next[slot].extraPages);
+        const first = rendered.pages[0];
         next[slot] = {
           ...next[slot],
           pdf: next[slot].pdf || pdf,
-          previewBlob: preview.blob,
-          previewUrl: preview.previewUrl,
-          previewExt: preview.ext,
+          previewBlob: first.blob,
+          previewUrl: first.previewUrl,
+          previewExt: first.ext,
+          extraPages: extraPagesFromRendered(rendered.pages, 2),
+          pageCount: rendered.pageCount,
           status: "preview",
           message: "",
           coverOverride: false,
@@ -692,16 +764,50 @@ export default function AdminLibrary() {
     }
   }
 
+  async function loadStoredExtraPages(resource: ResourceRecord, next: Record<ResourceSlot, SlotState>) {
+    const supabase = getSupabaseBrowser();
+    if (!supabase) return next;
+    const listed = await supabase.storage.from(PREVIEW_BUCKET).list(resource.slug, { limit: 100 });
+    if (listed.error || !listed.data) return next;
+    for (const file of listed.data) {
+      const parsed = parsePreviewFileName(file.name);
+      if (!parsed?.extra) continue;
+      const ext = file.name.toLowerCase().endsWith(".png")
+        ? "png"
+        : file.name.toLowerCase().endsWith(".jpg") || file.name.toLowerCase().endsWith(".jpeg")
+          ? "jpg"
+          : "webp";
+      const url = previewPublicUrl(`${resource.slug}/${file.name}`);
+      if (!url) continue;
+      next[parsed.slot] = {
+        ...next[parsed.slot],
+        extraPages: [...next[parsed.slot].extraPages.filter((page) => page.page !== parsed.page), { page: parsed.page, blob: null, url, ext }],
+        pageCount: Math.max(next[parsed.slot].pageCount, parsed.page),
+      };
+    }
+    for (const slot of RESOURCE_SLOTS) {
+      next[slot] = {
+        ...next[slot],
+        extraPages: [...next[slot].extraPages].sort((a, b) => a.page - b.page),
+      };
+    }
+    return next;
+  }
+
   function startEdit(resource: ResourceRecord) {
     revokeSlots(slots);
     setEditing(resource);
     setForm(formFromResource(resource));
-    setSlots(slotsFromResource(resource));
+    const next = slotsFromResource(resource);
+    setSlots(next);
     setReviewing(true);
     setError("");
     setNotice("");
     setTab("manage");
     window.scrollTo({ top: 0, behavior: "smooth" });
+    void loadStoredExtraPages(resource, { ...next }).then((loaded) => {
+      setSlots(loaded);
+    });
   }
 
   async function saveResource(status: ResourceStatus) {
@@ -728,20 +834,39 @@ export default function AdminLibrary() {
       setProgress(t.generating);
       const prepared = { ...slots };
       for (const slot of filledSlots) {
-        const pdfFile = prepared[slot].pdf;
-        if (shouldRenderPreviewFromPdfOnSave(prepared[slot].coverOverride, Boolean(pdfFile))) {
-          const preview = await renderPdfCover(pdfFile as File);
-          if (prepared[slot].previewUrl.startsWith("blob:")) URL.revokeObjectURL(prepared[slot].previewUrl);
-          prepared[slot] = {
-            ...prepared[slot],
-            previewBlob: preview.blob,
-            previewUrl: preview.previewUrl,
-            previewExt: preview.ext,
-            status: "preview",
-            coverOverride: false,
-          };
+        const pdfFile = prepared[slot].pdf || (await pdfFileForSlot(slot));
+        if (pdfFile) {
+          const rendered = await renderPdfPages(pdfFile);
+          const keepCover = prepared[slot].coverOverride && Boolean(prepared[slot].previewBlob || prepared[slot].previewUrl);
+          if (!keepCover) {
+            if (prepared[slot].previewUrl.startsWith("blob:")) URL.revokeObjectURL(prepared[slot].previewUrl);
+            const first = rendered.pages[0];
+            revokeExtraPages(prepared[slot].extraPages);
+            prepared[slot] = {
+              ...prepared[slot],
+              pdf: prepared[slot].pdf || pdfFile,
+              previewBlob: first.blob,
+              previewUrl: first.previewUrl,
+              previewExt: first.ext,
+              extraPages: extraPagesFromRendered(rendered.pages, 2),
+              pageCount: rendered.pageCount,
+              status: "preview",
+              coverOverride: false,
+            };
+          } else {
+            revokeExtraPages(prepared[slot].extraPages.filter((page) => page.blob));
+            prepared[slot] = {
+              ...prepared[slot],
+              pdf: prepared[slot].pdf || pdfFile,
+              extraPages: extraPagesFromRendered(rendered.pages, 1),
+              pageCount: rendered.pageCount,
+            };
+          }
         }
         if (prepared[slot].previewBlob && prepared[slot].previewBlob!.size > MAX_PREVIEW_BYTES) {
+          throw new Error("too_big");
+        }
+        if (prepared[slot].extraPages.some((page) => page.blob && page.blob.size > MAX_PREVIEW_BYTES)) {
           throw new Error("too_big");
         }
       }
@@ -780,6 +905,25 @@ export default function AdminLibrary() {
           if (uploaded.error) throw uploaded.error;
           paths[previewColumn(slot)] = previewPath;
         }
+        const keepPages = new Set(prepared[slot].extraPages.map((page) => page.page));
+        for (const extra of prepared[slot].extraPages) {
+          if (!extra.blob) continue;
+          const extraPath = extraPreviewStoragePath(slug, slot, extra.page, extra.ext);
+          const uploaded = await supabase.storage.from(PREVIEW_BUCKET).upload(extraPath, extra.blob, {
+            upsert: true,
+            contentType: extra.ext === "png" ? "image/png" : extra.ext === "jpg" ? "image/jpeg" : "image/webp",
+          });
+          if (uploaded.error) throw uploaded.error;
+        }
+        const listed = await supabase.storage.from(PREVIEW_BUCKET).list(slug, { limit: 100 });
+        const stale = (listed.data || [])
+          .map((file) => file.name)
+          .filter((name) => {
+            const parsed = parsePreviewFileName(name);
+            return Boolean(parsed?.extra && parsed.slot === slot && !keepPages.has(parsed.page));
+          })
+          .map((name) => `${slug}/${name}`);
+        if (stale.length) await supabase.storage.from(PREVIEW_BUCKET).remove(stale);
       }
 
       setProgress(t.savingRow);
@@ -837,8 +981,11 @@ export default function AdminLibrary() {
     setError("");
     const pdfs = resourcePdfPaths(resource);
     const previews = resourcePreviewPaths(resource);
+    const listed = await supabase.storage.from(PREVIEW_BUCKET).list(resource.slug, { limit: 100 });
+    const extraPreviews = (listed.data || []).map((file) => `${resource.slug}/${file.name}`);
     if (pdfs.length) await supabase.storage.from(PDF_BUCKET).remove(pdfs);
-    if (previews.length) await supabase.storage.from(PREVIEW_BUCKET).remove(previews);
+    const previewPaths = Array.from(new Set([...previews, ...extraPreviews]));
+    if (previewPaths.length) await supabase.storage.from(PREVIEW_BUCKET).remove(previewPaths);
     const { error: deleteError } = await supabase.from("resources").delete().eq("id", resource.id);
     if (deleteError) {
       setError(t.failed);
