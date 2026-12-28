@@ -13,6 +13,7 @@ import { isValidEmail, normalizeEmail } from "../../../lib/parishForms";
 import { writePortalAccessCookie } from "../../../lib/portalAuth";
 import { getSupabaseBrowser } from "../../../lib/supabaseBrowser";
 import { useSiteLang, type Lang } from "../../../lib/useSiteLang";
+import BusyLabel from "../../../components/BusyLabel";
 import styles from "./portalLogin.module.css";
 
 const CROSS = "/brand/catholicprojects-crucifix.png";
@@ -324,7 +325,7 @@ export default function PortalLogin() {
           </h1>
           <p className={styles.subtitle}>{t.subtitle}</p>
 
-          <form className={styles.form} onSubmit={onSubmit}>
+          <form className={styles.form} onSubmit={onSubmit} aria-busy={busy}>
             <label className={styles.field}>
               <span>{t.email}</span>
               <input
@@ -378,8 +379,8 @@ export default function PortalLogin() {
               </button>
             ) : null}
 
-            <button type="submit" className={styles.submit} disabled={busy}>
-              {busy ? t.working : resetMode ? t.sendReset : tab === "create" ? t.create : t.signIn}
+            <button type="submit" className={styles.submit} disabled={busy} aria-busy={busy}>
+              {busy ? <BusyLabel label={t.working} /> : resetMode ? t.sendReset : tab === "create" ? t.create : t.signIn}
             </button>
 
             {resetMode ? (
@@ -402,9 +403,9 @@ export default function PortalLogin() {
               <p className={styles.or}>
                 <span>{t.or}</span>
               </p>
-              <button type="button" className={styles.google} onClick={continueWithGoogle} disabled={busy}>
+              <button type="button" className={styles.google} onClick={continueWithGoogle} disabled={busy} aria-busy={busy}>
                 <GoogleMark />
-                {t.google}
+                {busy ? t.working : t.google}
               </button>
             </>
           ) : null}

@@ -1,0 +1,46 @@
+.track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  height: 3px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.trackOn {
+  opacity: 1;
+}
+
+.bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #c9a24b 0%, #e4c98a 55%, #9e7328 100%);
+  box-shadow: 0 0 0 1px rgba(110, 25, 38, 0.35);
+  transition: width 180ms ease;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .bar {
+    transition: none;
+  }
+
+  .bar {
+    box-shadow: none;
+  }
+}

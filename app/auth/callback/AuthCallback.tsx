@@ -27,6 +27,7 @@ const COPY = {
     recoverLead: "Enter a new password for your free CatholicProjects.org account.",
     password: "New password",
     save: "Save password",
+    saving: "Saving…",
     saved: "Your password is saved. Opening your account…",
   },
   es: {
@@ -38,6 +39,7 @@ const COPY = {
     recoverLead: "Escribe una contraseña nueva para tu cuenta gratuita de CatholicProjects.org.",
     password: "Nueva contraseña",
     save: "Guardar contraseña",
+    saving: "Guardando…",
     saved: "Tu contraseña quedó guardada. Abriendo tu cuenta…",
   },
 } as const;
@@ -67,6 +69,7 @@ export default function AuthCallback() {
   const [failed, setFailed] = useState(false);
   const [recovery, setRecovery] = useState(false);
   const [password, setPassword] = useState("");
+  const [saving, setSaving] = useState(false);
   const [nextPath, setNextPath] = useState(PORTAL_HOME);
 
   useEffect(() => {
@@ -165,14 +168,17 @@ export default function AuthCallback() {
 
   async function onSavePassword(event: FormEvent) {
     event.preventDefault();
+    if (saving) return;
     const supabase = getSupabaseBrowser();
     if (!supabase) {
       setFailed(true);
       setMessage(t.missing);
       return;
     }
+    setSaving(true);
     const { error } = await supabase.auth.updateUser({ password });
     if (error) {
+      setSaving(false);
       setFailed(true);
       setMessage(error.message);
       return;
@@ -214,6 +220,8 @@ export default function AuthCallback() {
             </label>
             <button
               type="submit"
+              disabled={saving}
+              aria-busy={saving}
               style={{
                 marginTop: 14,
                 minHeight: 46,
@@ -222,9 +230,11 @@ export default function AuthCallback() {
                 background: "#6E1926",
                 color: "#FFFFFF",
                 fontWeight: 700,
+                cursor: saving ? "wait" : "pointer",
+                opacity: saving ? 0.78 : 1,
               }}
             >
-              {t.save}
+              {saving ? t.saving : t.save}
             </button>
           </form>
         ) : (

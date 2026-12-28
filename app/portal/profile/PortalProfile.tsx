@@ -11,6 +11,7 @@ import { PORTAL_LOGIN } from "../../../lib/portal";
 import { getSupabaseBrowser } from "../../../lib/supabaseBrowser";
 import { notifyPortalProfileUpdated, usePortalUser } from "../../../lib/usePortalUser";
 import { useSiteLang } from "../../../lib/useSiteLang";
+import BusyLabel from "../../../components/BusyLabel";
 import styles from "../portal.module.css";
 
 const LANG_KEY = "cp-lang";
@@ -22,6 +23,8 @@ const COPY = {
     lead: "A few quiet details help us prepare free pages for catechists, families, and anyone exploring the Catholic faith.",
     save: "Save profile",
     saving: "Saving…",
+    loading: "Loading…",
+    signingOut: "Signing out…",
     saved: "Your profile is saved. Thank you.",
     missing: "Your account is being connected. Please try again shortly.",
     generic: "Something went quiet on our side. Please try again.",
@@ -34,6 +37,8 @@ const COPY = {
     lead: "Unos datos sencillos nos ayudan a preparar páginas gratuitas para catequistas, familias y cualquiera que esté explorando la fe católica.",
     save: "Guardar perfil",
     saving: "Guardando…",
+    loading: "Cargando…",
+    signingOut: "Saliendo…",
     saved: "Tu perfil quedó guardado. Gracias.",
     missing: "Tu cuenta se está conectando. Inténtalo de nuevo en un momento.",
     generic: "Algo se detuvo de nuestro lado. Inténtalo de nuevo.",
@@ -48,6 +53,7 @@ export default function PortalProfile() {
   const { user, ready } = usePortalUser();
   const [values, setValues] = useState<MemberProfileFormState>(emptyMemberProfileForm(lang));
   const [busy, setBusy] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
   const [loaded, setLoaded] = useState(false);
@@ -129,6 +135,8 @@ export default function PortalProfile() {
   }
 
   async function signOut() {
+    if (signingOut) return;
+    setSigningOut(true);
     const supabase = getSupabaseBrowser();
     if (supabase) await supabase.auth.signOut();
     window.location.assign(PORTAL_LOGIN);
@@ -144,7 +152,12 @@ export default function PortalProfile() {
           <p className={styles.profileLead}>{t.lead}</p>
         </section>
 
-        <section className={styles.formCard}>
+        <section className={styles.formCard} aria-busy={!loaded || busy || signingOut}>
+          {!loaded ? (
+            <p className={styles.notice} role="status">
+              {t.loading}
+            </p>
+          ) : null}
           <form className={styles.form} onSubmit={onSubmit}>
             <MemberProfileFields
               lang={lang}
@@ -154,8 +167,8 @@ export default function PortalProfile() {
                 setSaved(false);
               }}
             />
-            <button type="submit" className={styles.submit} disabled={busy || !ready || !loaded}>
-              {busy ? t.saving : t.save}
+            <button type="submit" className={styles.submit} disabled={busy || signingOut || !ready || !loaded} aria-busy={busy}>
+              {busy ? <BusyLabel label={t.saving} /> : t.save}
             </button>
           </form>
 
@@ -170,8 +183,8 @@ export default function PortalProfile() {
             </p>
           ) : null}
 
-          <button type="button" className={styles.signOut} onClick={signOut}>
-            {t.signOut}
+          <button type="button" className={styles.signOut} onClick={signOut} disabled={signingOut || busy} aria-busy={signingOut}>
+            {signingOut ? t.signingOut : t.signOut}
           </button>
         </section>
       </main>

@@ -14,6 +14,7 @@ import {
 import { getSupabaseBrowser } from "../lib/supabaseBrowser";
 import { useSiteLang, type Lang } from "../lib/useSiteLang";
 import ResourceCard from "./ResourceCard";
+import busy from "./loading/busy.module.css";
 import styles from "./memberLibrary.module.css";
 
 const LANG_KEY = "cp-lang";
@@ -25,7 +26,7 @@ const COPY = {
     all: "All",
     empty: "No printables match this search yet.",
     upcoming: "New printables for this section are on the way.",
-    loading: "Opening the library…",
+    loading: "Loading…",
     unavailable: "The library is being connected. Please try again shortly.",
     language: "Language",
     categories: "Categories",
@@ -36,7 +37,7 @@ const COPY = {
     all: "Todas",
     empty: "Todavía no hay hojas que coincidan con esta búsqueda.",
     upcoming: "Pronto habrá nuevas hojas para esta sección.",
-    loading: "Abriendo la biblioteca…",
+    loading: "Cargando…",
     unavailable: "La biblioteca se está conectando. Inténtalo de nuevo en un momento.",
     language: "Idioma",
     categories: "Categorías",
@@ -151,7 +152,7 @@ export default function MemberLibrary({
   const showSearchEmpty = !loading && !unavailable && !showUpcoming && visible.length === 0;
 
   return (
-    <section className={preview ? styles.preview : styles.library} aria-labelledby="library-title">
+    <section className={preview ? styles.preview : styles.library} aria-labelledby="library-title" aria-busy={loading}>
       <div className={styles.bar}>
         {preview ? (
           <h2 id="library-title" className={styles.title}>
@@ -220,7 +221,22 @@ export default function MemberLibrary({
         })}
       </div>
 
-      {loading ? <p className={styles.note}>{t.loading}</p> : null}
+      {loading ? (
+        <>
+          <p className={styles.note} role="status">
+            {t.loading}
+          </p>
+          <div className={styles.grid} aria-hidden="true">
+            {Array.from({ length: 6 }, (_, index) => (
+              <div key={index} className={styles.skelCard}>
+                <span className={`${busy.skel} ${styles.skelCover}`} />
+                <span className={`${busy.skel} ${styles.skelLine}`} />
+                <span className={`${busy.skel} ${styles.skelLineWide}`} />
+              </div>
+            ))}
+          </div>
+        </>
+      ) : null}
       {!loading && unavailable ? <p className={styles.note}>{t.unavailable}</p> : null}
       {showUpcoming ? <p className={styles.note}>{t.upcoming}</p> : null}
       {showSearchEmpty ? <p className={styles.note}>{t.empty}</p> : null}

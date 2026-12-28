@@ -39,6 +39,7 @@ import {
 import { getSupabaseBrowser } from "../../../lib/supabaseBrowser";
 import { usePortalUser } from "../../../lib/usePortalUser";
 import { useSiteLang } from "../../../lib/useSiteLang";
+import BusyLabel from "../../../components/BusyLabel";
 import {
   coverForSlot,
   isCoverFilename,
@@ -136,8 +137,12 @@ const COPY = {
     ready: "PDF ready",
     previewReady: "Preview ready",
     generating: "Generating previews…",
+    reading: "Reading files…",
     uploading: "Uploading PDFs…",
     savingRow: "Saving resource…",
+    publishing: "Publishing…",
+    drafting: "Saving…",
+    deleting: "Deleting…",
     override: "Override cover",
     choosePdf: "Choose PDF",
     more: "More details (optional)",
@@ -188,8 +193,12 @@ const COPY = {
     ready: "PDF listo",
     previewReady: "Vista lista",
     generating: "Generando vistas previas…",
+    reading: "Leyendo archivos…",
     uploading: "Subiendo PDFs…",
     savingRow: "Guardando el recurso…",
+    publishing: "Publicando…",
+    drafting: "Guardando…",
+    deleting: "Eliminando…",
     override: "Cambiar portada",
     choosePdf: "Elegir PDF",
     more: "Más detalles (opcional)",
@@ -276,6 +285,7 @@ export default function AdminLibrary() {
   const [resources, setResources] = useState<ResourceRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
+  const [rowBusy, setRowBusy] = useState<{ id: string; action: "publish" | "draft" | "delete" } | null>(null);
   const [progress, setProgress] = useState("");
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
@@ -441,13 +451,22 @@ export default function AdminLibrary() {
     const files = Array.from(fileList);
     const zip = files.find((file) => isZipFilename(file.name) || file.type === "application/zip");
     const replaceForm = !reviewing;
+    setError("");
+    setNotice("");
+    setProgress(t.reading);
     if (zip) {
-      const parsed = await parseZipPackage(zip);
-      if (!parsed.files.length && !parsed.covers.length) {
-        setError(t.unmatched);
-        return;
+      try {
+        const parsed = await parseZipPackage(zip);
+        if (!parsed.files.length && !parsed.covers.length) {
+          setError(t.unmatched);
+          setProgress("");
+          return;
+        }
+        await applyPackage(parsed, replaceForm);
+      } catch {
+        setError(t.failed);
+        setProgress("");
       }
-      await applyPackage(parsed, replaceForm);
       return;
     }
 
@@ -479,6 +498,7 @@ export default function AdminLibrary() {
     }
 
     if (usable.length) setError(t.unmatched);
+    setProgress("");
   }
 
   async function chooseSlotPdf(slot: ResourceSlot, file: File | undefined) {
@@ -657,20 +677,28 @@ export default function AdminLibrary() {
   }
 
   async function setStatus(resource: ResourceRecord, status: ResourceStatus) {
+    if (rowBusy) return;
     const supabase = getSupabaseBrowser();
     if (!supabase) return;
+    setRowBusy({ id: resource.id, action: status === "published" ? "publish" : "draft" });
+    setError("");
     const { error: updateError } = await supabase.from("resources").update({ status }).eq("id", resource.id);
     if (updateError) {
       setError(t.failed);
+      setRowBusy(null);
       return;
     }
     await loadResources();
+    setRowBusy(null);
   }
 
   async function deleteResource(resource: ResourceRecord) {
+    if (rowBusy) return;
     if (!window.confirm(t.confirmDelete)) return;
     const supabase = getSupabaseBrowser();
     if (!supabase) return;
+    setRowBusy({ id: resource.id, action: "delete" });
+    setError("");
     const pdfs = resourcePdfPaths(resource);
     const previews = resourcePreviewPaths(resource);
     if (pdfs.length) await supabase.storage.from(PDF_BUCKET).remove(pdfs);
@@ -678,11 +706,13 @@ export default function AdminLibrary() {
     const { error: deleteError } = await supabase.from("resources").delete().eq("id", resource.id);
     if (deleteError) {
       setError(t.failed);
+      setRowBusy(null);
       return;
     }
     if (editing?.id === resource.id) resetForm();
     setNotice(t.deleted);
     await loadResources();
+    setRowBusy(null);
   }
 
   function onSubmit(event: FormEvent) {
@@ -754,7 +784,7 @@ export default function AdminLibrary() {
           <MemberLibrary includeDrafts preview />
         ) : (
           <>
-            <form className={styles.panel} onSubmit={onSubmit}>
+            <form className={styles.panel} onSubmit={onSubmit} aria-busy={busy || Boolean(progress)}>
               {reviewing ? dropZone(true) : dropZone(false)}
 
               {!reviewing ? (
@@ -810,16 +840,17 @@ export default function AdminLibrary() {
                       />
                     </label>
                     <div className={styles.actions}>
-                      <button type="button" className={styles.primary} disabled={busy} onClick={() => void saveResource("draft")}>
-                        {busy ? t.saving : t.saveDraft}
+                      <button type="button" className={styles.primary} disabled={busy} aria-busy={busy} onClick={() => void saveResource("draft")}>
+                        {busy ? <BusyLabel label={t.saving} /> : t.saveDraft}
                       </button>
                       <button
                         type="button"
                         className={styles.secondary}
                         disabled={busy}
+                        aria-busy={busy}
                         onClick={() => void saveResource("published")}
                       >
-                        {t.savePublish}
+                        {busy ? <BusyLabel label={t.saving} /> : t.savePublish}
                       </button>
                       <button type="button" className={styles.ghost} onClick={resetForm} disabled={busy}>
                         {t.reset}
@@ -934,7 +965,11 @@ export default function AdminLibrary() {
 
             <section className={styles.list}>
               <h2>{t.listTitle}</h2>
-              {loading ? <p>{t.loading}</p> : null}
+              {loading ? (
+                <p role="status" aria-busy="true">
+                  {t.loading}
+                </p>
+              ) : null}
               {!loading && resources.length === 0 ? <p>{t.none}</p> : null}
               <div className={styles.rows}>
                 {resources.map((resource) => (
@@ -968,19 +1003,35 @@ export default function AdminLibrary() {
                     </div>
                     <div className={styles.rowActions}>
                       {resource.status === "published" ? (
-                        <button type="button" onClick={() => void setStatus(resource, "draft")}>
-                          {t.draft}
+                        <button
+                          type="button"
+                          disabled={Boolean(rowBusy)}
+                          aria-busy={rowBusy?.id === resource.id && rowBusy.action === "draft"}
+                          onClick={() => void setStatus(resource, "draft")}
+                        >
+                          {rowBusy?.id === resource.id && rowBusy.action === "draft" ? t.drafting : t.draft}
                         </button>
                       ) : (
-                        <button type="button" onClick={() => void setStatus(resource, "published")}>
-                          {t.publish}
+                        <button
+                          type="button"
+                          disabled={Boolean(rowBusy)}
+                          aria-busy={rowBusy?.id === resource.id && rowBusy.action === "publish"}
+                          onClick={() => void setStatus(resource, "published")}
+                        >
+                          {rowBusy?.id === resource.id && rowBusy.action === "publish" ? t.publishing : t.publish}
                         </button>
                       )}
-                      <button type="button" onClick={() => startEdit(resource)}>
+                      <button type="button" disabled={Boolean(rowBusy)} onClick={() => startEdit(resource)}>
                         {t.edit}
                       </button>
-                      <button type="button" className={styles.danger} onClick={() => void deleteResource(resource)}>
-                        {t.remove}
+                      <button
+                        type="button"
+                        className={styles.danger}
+                        disabled={Boolean(rowBusy)}
+                        aria-busy={rowBusy?.id === resource.id && rowBusy.action === "delete"}
+                        onClick={() => void deleteResource(resource)}
+                      >
+                        {rowBusy?.id === resource.id && rowBusy.action === "delete" ? t.deleting : t.remove}
                       </button>
                     </div>
                   </article>

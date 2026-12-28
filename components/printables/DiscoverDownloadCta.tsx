@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState, type MouseEvent } from "react";
+import BusyLabel from "../BusyLabel";
 import { portalLoginHref } from "../../lib/portal";
 import { writePortalAccessCookie } from "../../lib/portalAuth";
 import { downloadPortalPdf } from "../../lib/portalPdfDownload";
@@ -23,6 +24,8 @@ const COPY = {
     bw: "Download B&W Activity PDF",
     reassure: "Free forever for catechists, parishes, and families. No credit card.",
     checking: "Checking your account…",
+    downloading: "Downloading…",
+    downloadFailed: "Could not download right now. Please try again.",
   },
   es: {
     download: "Descargar PDF Gratis (Crear Cuenta Gratis)",
@@ -31,6 +34,8 @@ const COPY = {
     bw: "Descargar actividad B&N (PDF)",
     reassure: "Gratis para siempre para catequistas, parroquias y familias. Sin tarjeta de crédito.",
     checking: "Comprobando tu cuenta…",
+    downloading: "Descargando…",
+    downloadFailed: "No se pudo descargar ahora. Inténtalo de nuevo.",
   },
 } as const;
 
@@ -44,6 +49,8 @@ export default function DiscoverDownloadCta({ lang, resource, returnPath }: Prop
   const t = COPY[lang];
   const [ready, setReady] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
+  const [downloading, setDownloading] = useState<ResourceVariant | null>(null);
+  const [downloadError, setDownloadError] = useState("");
 
   useEffect(() => {
     const supabase = getSupabaseBrowser();
@@ -79,11 +86,16 @@ export default function DiscoverDownloadCta({ lang, resource, returnPath }: Prop
 
   const startDownload = (variant: ResourceVariant) => async (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
+    if (downloading) return;
+    setDownloadError("");
+    setDownloading(variant);
     const href = downloadHref(resource.slug, lang, variant);
     try {
       await downloadPortalPdf(href, `${resource.slug}-${lang}-${variant}.pdf`);
     } catch {
-      // Stay on the printable page if the file cannot be retrieved.
+      setDownloadError(t.downloadFailed);
+    } finally {
+      setDownloading(null);
     }
   };
 
@@ -96,21 +108,30 @@ export default function DiscoverDownloadCta({ lang, resource, returnPath }: Prop
       <div className={styles.downloadStack}>
         {hasColor ? (
           <a
-            className={styles.ctaPrimary}
+            className={`${styles.ctaPrimary} ${downloading === "color" ? styles.ctaBusy : ""}`}
             href={downloadHref(resource.slug, lang, "color")}
             onClick={startDownload("color")}
+            aria-busy={downloading === "color"}
+            aria-disabled={Boolean(downloading)}
           >
-            {t.color}
+            {downloading === "color" ? <BusyLabel label={t.downloading} /> : t.color}
           </a>
         ) : null}
         {hasBw ? (
           <a
-            className={hasColor ? styles.ctaSecondaryBtn : styles.ctaPrimary}
+            className={`${hasColor ? styles.ctaSecondaryBtn : styles.ctaPrimary} ${downloading === "bw" ? styles.ctaBusy : ""}`}
             href={downloadHref(resource.slug, lang, "bw")}
             onClick={startDownload("bw")}
+            aria-busy={downloading === "bw"}
+            aria-disabled={Boolean(downloading)}
           >
-            {t.bw}
+            {downloading === "bw" ? <BusyLabel label={t.downloading} /> : t.bw}
           </a>
+        ) : null}
+        {downloadError ? (
+          <p className={styles.downloadError} role="alert">
+            {downloadError}
+          </p>
         ) : null}
         <p className={styles.reassure}>{t.reassure}</p>
       </div>

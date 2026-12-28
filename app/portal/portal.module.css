@@ -334,6 +334,8 @@
   color: #6e1926;
 }
 
+.signOut:disabled { opacity: 0.7; cursor: wait; }
+
 .notice,
 .error {
   margin: 14px 0 0;

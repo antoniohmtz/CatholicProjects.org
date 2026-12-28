@@ -14,16 +14,17 @@ import {
 import { writePortalAccessCookie } from "../lib/portalAuth";
 import { getSupabaseBrowser } from "../lib/supabaseBrowser";
 import { useSiteLang } from "../lib/useSiteLang";
+import styles from "./loading/busy.module.css";
 
 const CROSS = "/brand/catholicprojects-crucifix.png";
 
 const COPY = {
   en: {
-    loading: "Opening your account…",
+    loading: "Loading…",
     redirect: "Please sign in to continue.",
   },
   es: {
-    loading: "Abriendo tu cuenta…",
+    loading: "Cargando…",
     redirect: "Inicia sesión para continuar.",
   },
 } as const;
@@ -90,21 +91,10 @@ export default function PortalGate({ children }: { children: ReactNode }) {
   if (allowed) return <>{children}</>;
 
   return (
-    <div
-      style={{
-        minHeight: "100svh",
-        display: "grid",
-        placeItems: "center",
-        background: "#FFFFFF",
-        color: "#1A1410",
-        fontFamily: '"DM Sans", system-ui, sans-serif',
-        padding: 24,
-        textAlign: "center",
-      }}
-    >
+    <div className={styles.gate} aria-busy="true" aria-live="polite">
       <div>
         <Image src={CROSS} alt="" width={72} height={72} priority style={{ width: 64, height: 64, objectFit: "contain" }} />
-        <p style={{ margin: "16px 0 0", fontFamily: '"Cormorant Garamond", Georgia, serif', fontSize: 22 }}>{message}</p>
+        <p role="status">{message}</p>
       </div>
     </div>
   );

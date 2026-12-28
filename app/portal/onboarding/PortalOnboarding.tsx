@@ -11,6 +11,7 @@ import { PORTAL_HOME, rememberPortalOnboardingSkip, type PortalProfileLanguage }
 import { getSupabaseBrowser } from "../../../lib/supabaseBrowser";
 import { notifyPortalProfileUpdated, usePortalUser } from "../../../lib/usePortalUser";
 import { useSiteLang } from "../../../lib/useSiteLang";
+import BusyLabel from "../../../components/BusyLabel";
 import styles from "../portal.module.css";
 
 const LANG_KEY = "cp-lang";
@@ -22,6 +23,7 @@ const COPY = {
     lead: "A few optional details help us prepare free pages for catechists, families, and anyone exploring the Catholic faith. You can finish this in a minute, or skip for now.",
     save: "Save and continue",
     saving: "Saving…",
+    loading: "Loading…",
     skip: "Skip for now",
     skipping: "Continuing…",
     missing: "Your account is being connected. Please try again shortly.",
@@ -34,6 +36,7 @@ const COPY = {
     lead: "Unos datos opcionales nos ayudan a preparar páginas gratuitas para catequistas, familias y cualquiera que esté explorando la fe católica. Puedes terminar en un minuto, u omitirlo por ahora.",
     save: "Guardar y continuar",
     saving: "Guardando…",
+    loading: "Cargando…",
     skip: "Omitir por ahora",
     skipping: "Continuando…",
     missing: "Tu cuenta se está conectando. Inténtalo de nuevo en un momento.",
@@ -161,15 +164,20 @@ export default function PortalOnboarding() {
           <p className={styles.profileLead}>{t.lead}</p>
         </section>
 
-        <section className={styles.formCard}>
+        <section className={styles.formCard} aria-busy={!loaded || busy || skipping}>
+          {!loaded ? (
+            <p className={styles.notice} role="status">
+              {t.loading}
+            </p>
+          ) : null}
           <form className={styles.form} onSubmit={onSubmit}>
             <MemberProfileFields
               lang={lang}
               values={values}
               onChange={(patch) => setValues((current) => ({ ...current, ...patch }))}
             />
-            <button type="submit" className={styles.submit} disabled={busy || skipping || !ready || !loaded}>
-              {busy ? t.saving : t.save}
+            <button type="submit" className={styles.submit} disabled={busy || skipping || !ready || !loaded} aria-busy={busy}>
+              {busy ? <BusyLabel label={t.saving} /> : t.save}
             </button>
           </form>
 
