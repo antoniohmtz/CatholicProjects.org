@@ -14,7 +14,7 @@ import {
   observanceLabel,
   type Lang,
 } from "./landingCopy";
-import { formatLongDate, type WeekInTheChurch } from "../lib/liturgicalCalendar";
+import { formatLongDate, getWeekInTheChurch, type WeekInTheChurch } from "../lib/liturgicalCalendar";
 import { SAINTS, saintPath } from "./catholic-saint-stories/_lib/saints";
 import ReachStrip from "./catholic-saint-stories/_components/ReachStrip";
 import type { LandingPrintable } from "../lib/landingPrintables";
@@ -269,13 +269,12 @@ function colorName(lang: Lang, color: WeekInTheChurch["seasonColor"] | WeekInThe
 }
 
 export default function LandingPage({
-  week,
   printables,
 }: {
-  week: WeekInTheChurch;
   printables: LandingPrintable[];
 }) {
   const [lang, setLang] = useState<Lang>("en");
+  const [week, setWeek] = useState<WeekInTheChurch | null>(null);
   const t = LANDING_COPY[lang];
   const featuredSaints = FEATURED_SAINTS.map((slug) => SAINTS.find((saint) => saint.slug === slug)).filter(Boolean);
   const featuredPrintable = printables[0] ?? null;
@@ -302,10 +301,14 @@ export default function LandingPage({
     document.documentElement.lang = lang;
   }, [lang]);
 
+  useEffect(() => {
+    setWeek(getWeekInTheChurch(new Date()));
+  }, []);
+
   const colorClass = useMemo(() => {
-    const color = week.seasonColor === "white" ? "gold" : week.seasonColor;
+    const color = !week || week.seasonColor === "white" ? "gold" : week.seasonColor;
     return styles[`color_${color}`] ?? styles.color_gold;
-  }, [week.seasonColor]);
+  }, [week]);
 
   return (
     <div className={styles.page}>
@@ -374,8 +377,9 @@ export default function LandingPage({
           <div className={styles.weekInner}>
             <div className={styles.weekHead}>
               <h2 className={styles.eyebrow} id="week-title">{t.weekKicker}</h2>
-              <p className={styles.weekDate}>{formatLongDate(week.isoDate, lang)}</p>
+              {week ? <p className={styles.weekDate}>{formatLongDate(week.isoDate, lang)}</p> : null}
             </div>
+            {week ? (
             <div className={styles.weekGrid}>
               <article className={styles.weekCard}>
                 <div className={styles.weekCardTop}>
@@ -428,6 +432,7 @@ export default function LandingPage({
                 </ul>
               </article>
             </div>
+            ) : null}
           </div>
         </section>
 

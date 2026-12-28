@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
 import LandingPage from "./LandingPage";
 import { getLandingPrintables, withLandingPreviewUrls } from "../lib/landingPrintables";
-import { getWeekInTheChurch } from "../lib/liturgicalCalendar";
 import { buildHomeJsonLd, homeMetadata, jsonLdScript } from "../lib/siteSeo";
 
 export const revalidate = 60;
@@ -19,7 +18,6 @@ export default async function HomePage({
     redirect(`/resources?${params.toString()}`);
   }
 
-  const week = getWeekInTheChurch(new Date());
   const published = await getLandingPrintables(3);
   const printables = published.slice(0, 3).map((item) => {
     const mapped = withLandingPreviewUrls(item);
@@ -35,7 +33,7 @@ export default async function HomePage({
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(buildHomeJsonLd()) }} />
-      <LandingPage week={week} printables={printables} />
+      <LandingPage printables={printables} />
     </>
   );
 }
