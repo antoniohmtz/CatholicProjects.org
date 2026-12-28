@@ -7,7 +7,7 @@ import {
   type ResourceLang,
   type ResourceRecord,
 } from "./resources";
-import { getSupabaseServer, getSupabaseService } from "./supabaseServer";
+import { loadPublishedResourceRows } from "./publishedResourceRows";
 
 export type LandingPrintable = {
   slug: string;
@@ -99,20 +99,9 @@ export function withLandingPreviewUrls(item: LandingPrintable): LandingPrintable
 }
 
 async function loadPublishedResources(): Promise<ResourceRecord[]> {
-  const supabase = getSupabaseService() ?? getSupabaseServer();
-  if (!supabase) return [];
-
-  const { data, error } = await supabase
-    .from("resources")
-    .select(LANDING_PRINTABLE_SELECT)
-    .eq("status", "published")
-    .order("sort_order", { ascending: true })
-    .order("created_at", { ascending: false });
-
-  if (error || !data) return [];
-
+  const data = await loadPublishedResourceRows(LANDING_PRINTABLE_SELECT);
   return data
-    .map((row) => asResourceRecord(row as unknown as Record<string, unknown>))
+    .map((row) => asResourceRecord(row))
     .filter((row): row is ResourceRecord => Boolean(row));
 }
 

@@ -10,8 +10,8 @@ import {
   type ResourceLang,
   type ResourceRecord,
 } from "./resources";
+import { loadPublishedResourceRows } from "./publishedResourceRows";
 import { SITE } from "./siteSeo";
-import { getSupabaseServer, getSupabaseService } from "./supabaseServer";
 
 export const PRINTABLES_HUB_EN = "/printables";
 export const PRINTABLES_HUB_ES = "/es/imprimibles";
@@ -487,20 +487,9 @@ export function getPrintableSeoContent(resource: ResourceRecord, lang: ResourceL
 }
 
 async function loadPublishedResources(): Promise<ResourceRecord[]> {
-  const supabase = getSupabaseService() ?? getSupabaseServer();
-  if (!supabase) return [];
-
-  const { data, error } = await supabase
-    .from("resources")
-    .select(PUBLIC_PRINTABLE_SELECT)
-    .eq("status", "published")
-    .order("sort_order", { ascending: true })
-    .order("created_at", { ascending: false });
-
-  if (error || !data) return [];
-
+  const data = await loadPublishedResourceRows(PUBLIC_PRINTABLE_SELECT);
   return data
-    .map((row) => asResourceRecord(row as unknown as Record<string, unknown>))
+    .map((row) => asResourceRecord(row))
     .filter((row): row is ResourceRecord => Boolean(row) && row.status === "published");
 }
 
