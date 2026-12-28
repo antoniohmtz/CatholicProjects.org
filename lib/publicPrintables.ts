@@ -10,6 +10,8 @@ import {
   type ResourceCategory,
   type ResourceLang,
   type ResourceRecord,
+  type ResourceType,
+  canonicalResourceType,
 } from "./resources";
 import { loadPublishedResourceRows } from "./publishedResourceRows";
 import { SITE } from "./siteSeo";
@@ -521,6 +523,187 @@ export async function getRelatedPrintables(resource: ResourceRecord, limit = 4):
 export function categoriesWithPrintables(printables: ResourceRecord[]): ResourceCategory[] {
   const present = new Set(printables.map((item) => item.category));
   return RESOURCE_CATEGORIES.filter((category) => present.has(category));
+}
+
+const LANDING_SHOWCASE_CATEGORIES: ResourceCategory[] = ["prayers", "sacraments", "saints"];
+
+type LandingSheetFormat = "storybook" | "coloring" | "reference" | "worksheet";
+
+function normalizedResourceType(resource: ResourceRecord): ResourceType {
+  return canonicalResourceType(resource.resource_type) ?? "worksheet";
+}
+
+export function printableHasPreviewImage(resource: ResourceRecord) {
+  return Boolean(
+    resource.en_color_preview_path ||
+      resource.en_bw_preview_path ||
+      resource.es_color_preview_path ||
+      resource.es_bw_preview_path,
+  );
+}
+
+function landingRecency(resource: ResourceRecord) {
+  return Date.parse(resource.updated_at || resource.created_at || "") || 0;
+}
+
+function landingSheetFormat(resource: ResourceRecord): LandingSheetFormat {
+  const slug = resource.slug.toLowerCase();
+  const title = `${resource.title_en} ${resource.title_es ?? ""}`.toLowerCase();
+  if (slug.includes("storybook") || title.includes("storybook") || title.includes("mini-story") || title.includes("minilibro")) {
+    return "storybook";
+  }
+  if (slug.includes("coloring") || title.includes("coloring") || title.includes("colorear")) return "coloring";
+  if (normalizedResourceType(resource) === "reference") return "reference";
+  return "worksheet";
+}
+
+function compareLandingCandidates(a: ResourceRecord, b: ResourceRecord, category?: ResourceCategory) {
+  const previewDelta = Number(printableHasPreviewImage(b)) - Number(printableHasPreviewImage(a));
+  if (previewDelta) return previewDelta;
+
+  if ((category ?? a.category) === "saints") {
+    const storyDelta = Number(landingSheetFormat(b) === "storybook") - Number(landingSheetFormat(a) === "storybook");
+    if (storyDelta) return storyDelta;
+  }
+
+  if ((category ?? a.category) === "prayers") {
+    const hailMaryDelta = Number(b.slug === "the-hail-mary") - Number(a.slug === "the-hail-mary");
+    const recencyDelta = landingRecency(b) - landingRecency(a);
+    if (recencyDelta > 36 * 60 * 60 * 1000) return recencyDelta;
+    if (hailMaryDelta) return hailMaryDelta;
+  }
+
+  return landingRecency(b) - landingRecency(a);
+}
+
+function pickLandingCandidate(
+  pool: ResourceRecord[],
+  used: Set<string>,
+  category?: ResourceCategory,
+) {
+  const candidates = pool.filter((item) => !used.has(item.slug) && (!category || item.category === category));
+  candidates.sort((a, b) => compareLandingCandidates(a, b, category));
+  return candidates[0] ?? null;
+}
+
+function landingDisplayOrder(resource: ResourceRecord) {
+  const index = LANDING_SHOWCASE_CATEGORIES.indexOf(resource.category);
+  return index === -1 ? LANDING_SHOWCASE_CATEGORIES.length : index;
+}
+
+function ensureLandingTypeMix(pool: ResourceRecord[], selected: ResourceRecord[], used: Set<string>) {
+  const poolHasWorksheet = pool.some((item) => normalizedResourceType(item) === "worksheet");
+  const poolHasReference = pool.some((item) => normalizedResourceType(item) === "reference");
+  if (!poolHasWorksheet || !poolHasReference || selected.length === 0) return;
+
+  const selectedHasWorksheet = selected.some((item) => normalizedResourceType(item) === "worksheet");
+  const selectedHasReference = selected.some((item) => normalizedResourceType(item) === "reference");
+  const missing: ResourceType | null = !selectedHasReference
+    ? "reference"
+    : !selectedHasWorksheet
+      ? "worksheet"
+      : null;
+  if (!missing) return;
+
+  const replacement =
+    pool.find((item) => !used.has(item.slug) && normalizedResourceType(item) === missing) ??
+    pool.find((item) => normalizedResourceType(item) === missing);
+  if (!replacement) return;
+
+  const duplicateIndexes = selected
+    .map((item, index) => ({ item, index }))
+    .filter(({ item, index }) =>
+      selected.some(
+        (other, otherIndex) =>
+          otherIndex !== index && normalizedResourceType(other) === normalizedResourceType(item),
+      ),
+    );
+  const replaceIndex =
+    [...duplicateIndexes].reverse().find(({ item }) => item.category !== "prayers")?.index ??
+    duplicateIndexes[duplicateIndexes.length - 1]?.index ??
+    selected.length - 1;
+  const outgoing = selected[replaceIndex];
+  if (outgoing && outgoing.slug !== replacement.slug) {
+    used.delete(outgoing.slug);
+    selected[replaceIndex] = replacement;
+    used.add(replacement.slug);
+  }
+}
+
+function pickLibraryExtras(pool: ResourceRecord[], used: Set<string>, limit: number) {
+  const extras: ResourceRecord[] = [];
+  const preferredFormats: LandingSheetFormat[] = ["storybook", "reference", "coloring", "worksheet"];
+
+  const take = (candidates: ResourceRecord[]) => {
+    candidates.sort((a, b) => compareLandingCandidates(a, b));
+    const pick = candidates[0];
+    if (!pick) return false;
+    extras.push(pick);
+    used.add(pick.slug);
+    return true;
+  };
+
+  while (extras.length < limit) {
+    const unused = pool.filter((item) => !used.has(item.slug));
+    if (unused.length === 0) break;
+
+    const unusedSacraments = unused.filter((item) => item.category === "sacraments");
+    if (unusedSacraments.length > 0 && take(unusedSacraments)) continue;
+
+    const hasSaintReference = pool.some(
+      (item) => used.has(item.slug) && item.category === "saints" && landingSheetFormat(item) === "reference",
+    );
+    const unusedSaintReferences = unused.filter(
+      (item) => item.category === "saints" && landingSheetFormat(item) === "reference",
+    );
+    if (!hasSaintReference && unusedSaintReferences.length > 0 && take(unusedSaintReferences)) continue;
+
+    const usedFormats = new Set(pool.filter((item) => used.has(item.slug)).map(landingSheetFormat));
+    const nextFormat = preferredFormats.find(
+      (format) => !usedFormats.has(format) && unused.some((item) => landingSheetFormat(item) === format),
+    );
+    const formatPool = nextFormat ? unused.filter((item) => landingSheetFormat(item) === nextFormat) : unused;
+    if (!take(formatPool)) break;
+  }
+
+  return extras;
+}
+
+/**
+ * Live homepage mix from published Supabase sheets.
+ * Hero uses the first three: one prayer, sacrament, and saint when those categories exist,
+ * preferring newer uploads so fresh storybooks and reference sheets appear automatically.
+ * Extra slots fill the library row with remaining live formats such as coloring pages.
+ * Falls back to bundled prayer sheets when uploaded categories are missing.
+ */
+export function selectLandingShowcasePrintables(printables: ResourceRecord[], limit = 6): ResourceRecord[] {
+  const published = printables.filter((item) => item.status === "published");
+  const withPreview = published.filter(printableHasPreviewImage);
+  const pool = withPreview.length > 0 ? withPreview : published;
+  const selected: ResourceRecord[] = [];
+  const used = new Set<string>();
+
+  for (const category of LANDING_SHOWCASE_CATEGORIES) {
+    if (selected.length >= Math.min(limit, 3)) break;
+    const pick = pickLandingCandidate(pool, used, category);
+    if (!pick) continue;
+    selected.push(pick);
+    used.add(pick.slug);
+  }
+
+  ensureLandingTypeMix(pool, selected, used);
+
+  for (const item of [...pool].sort((a, b) => compareLandingCandidates(a, b))) {
+    if (selected.length >= Math.min(limit, 3)) break;
+    if (used.has(item.slug)) continue;
+    selected.push(item);
+    used.add(item.slug);
+  }
+
+  const hero = selected.sort((a, b) => landingDisplayOrder(a) - landingDisplayOrder(b)).slice(0, Math.min(limit, 3));
+  if (limit <= 3) return hero;
+
+  return [...hero, ...pickLibraryExtras(pool, used, limit - hero.length)];
 }
 
 /** Safe fallback list for static params when Supabase is unavailable at build time. */

@@ -18,8 +18,8 @@ export default async function HomePage({
     redirect(`/resources?${params.toString()}`);
   }
 
-  const published = await getLandingPrintables(3);
-  const printables = published.slice(0, 3).map((item) => {
+  const published = await getLandingPrintables(6);
+  const printables = published.slice(0, 6).map((item) => {
     const mapped = withLandingPreviewUrls(item);
     return {
       ...mapped,
