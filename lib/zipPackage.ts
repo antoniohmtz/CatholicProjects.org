@@ -372,17 +372,33 @@ export function coverForSlot(
   covers: PackageCover[],
   options: { hasPdf: boolean } = { hasPdf: true },
 ): PackageCover | null {
-  const lang: ResourceLang = slot.startsWith("es-") ? "es" : "en";
-  const variant: ResourceVariant = slot.endsWith("-bw") ? "bw" : "color";
   const slotCover = covers.find((cover) => cover.kind === "slot" && cover.slot === slot);
   if (slotCover) return slotCover;
 
+  // A PDF for this slot is the source of truth. Never copy a generic or
+  // language-only cover onto B&W, Spanish, or any slot that can be rendered.
+  if (options.hasPdf) return null;
+
+  const lang: ResourceLang = slot.startsWith("es-") ? "es" : "en";
+  const variant: ResourceVariant = slot.endsWith("-bw") ? "bw" : "color";
   const langCover = covers.find((cover) => cover.kind === "lang" && cover.lang === lang);
   if (variant === "color" && langCover) return langCover;
-  if (variant === "bw" && langCover && !options.hasPdf) return langCover;
 
-  const generic = covers.find((cover) => cover.kind === "generic");
-  const hasLangCover = Boolean(langCover) || covers.some((cover) => cover.kind === "slot" && cover.lang === lang);
-  if (generic && !hasLangCover) return generic;
+  if (slot === "en-color") {
+    const generic = covers.find((cover) => cover.kind === "generic");
+    if (generic) return generic;
+  }
+
   return null;
+}
+
+export function previewSourceForSlot(
+  slot: ResourceSlot,
+  covers: PackageCover[],
+  hasPdf: boolean,
+): { kind: "cover"; cover: PackageCover } | { kind: "pdf" } | { kind: "none" } {
+  const cover = coverForSlot(slot, covers, { hasPdf });
+  if (cover) return { kind: "cover", cover };
+  if (hasPdf) return { kind: "pdf" };
+  return { kind: "none" };
 }
