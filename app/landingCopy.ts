@@ -72,7 +72,7 @@ export const LANDING_COPY = {
     needTitle: "What do you need today?",
     antonioTitle: "Hi, I'm Antonio.",
     antonioBody:
-      "I've taught catechism for four years at a Catholic parish in California, where most of my students' parents speak Spanish. I can only teach the kids in my classroom, so I started CatholicProjects.org to help catechists and families everywhere.",
+      "I've taught catechism for four years at a Catholic parish in California. One day I brought a craft to class, and my students loved it. A worksheet doesn't replace the teaching. But it gives kids something to work on in class and take home, and maybe it starts a conversation about the Faith with their family. Free sheets that are truly Catholic were hard to find, so I started making my own and sharing them with catechists and families everywhere.",
     categoryCta: "Open category →",
     libraryEyebrow: "Inside the library",
     libraryTitle: "A first look at the free printables",
@@ -245,7 +245,7 @@ export const LANDING_COPY = {
     needTitle: "¿Qué necesitas hoy?",
     antonioTitle: "Hola, soy Antonio.",
     antonioBody:
-      "Llevo cuatro años dando catecismo en una parroquia católica de California, donde la mayoría de los papás de mis alumnos hablan español. Yo solo puedo enseñar a los niños de mi salón, así que empecé CatholicProjects.org para ayudar a catequistas y familias en todas partes.",
+      "Llevo cuatro años dando catecismo en una parroquia católica de California. Un día llevé una manualidad a la clase y a mis alumnos les encantó. Una hoja no reemplaza la enseñanza. Pero les da a los niños algo que hacer en clase y llevar a casa, y quizás inicie una conversación sobre la fe con su familia. Era difícil encontrar hojas gratis que fueran verdaderamente católicas, así que empecé a hacer las mías y a compartirlas con catequistas y familias en todas partes.",
     categoryCta: "Abrir categoría →",
     libraryEyebrow: "Dentro de la biblioteca",
     libraryTitle: "Una primera mirada a las hojas gratuitas",
