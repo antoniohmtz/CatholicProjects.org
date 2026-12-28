@@ -35,7 +35,7 @@ type LangFilter = "all" | "en" | "es";
 const COPY = {
   en: {
     kicker: "Admin",
-    title: "Parish dashboard",
+    title: "Admin dashboard",
     lead: "Members, downloads, requests, and the worksheet library.",
     overview: "Overview",
     users: "Users",
@@ -110,7 +110,7 @@ const COPY = {
   },
   es: {
     kicker: "Administración",
-    title: "Panel parroquial",
+    title: "Panel de administración",
     lead: "Miembros, descargas, solicitudes y la biblioteca de hojas.",
     overview: "Resumen",
     users: "Usuarios",
