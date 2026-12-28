@@ -21,8 +21,6 @@ import ReachStrip, { LangBadge } from "./ReachStrip";
 const CONTACT = "team@catholicprojects.org";
 const FEATURED = SAINT_VIDEOS[0];
 const MORE_VIDEOS = SAINT_VIDEOS.slice(1, 4);
-const TAKES_AMOUNT: number | null = null;
-const TAKES_PEOPLE: number | null = null;
 
 /* Per-tier Stripe Payment Links — do not change these URLs.
    0 = $5/mo · 1 = $15/mo · 2 = $25/mo · 3 = $50/mo+ */
@@ -64,7 +62,6 @@ const COPY = {
     giveOnceCta: "Make a one-time gift →",
     trust: "Your support helps make saint videos and free Catholic printables · Secure Stripe checkout · Cancel anytime",
     trustOnce: "Your support helps make saint videos and free Catholic printables · Secure Stripe checkout",
-    takesH: "What it takes",
     watchH2: "See the quality your support funds",
     watchNote: "We use AI tools to create the visuals. Every story is researched from Catholic sources.",
     play: "Play",
@@ -115,7 +112,6 @@ const COPY = {
     giveOnceCta: "Hacer un donativo único →",
     trust: "Tu apoyo ayuda a crear videos de santos y materiales católicos gratuitos · Pago seguro con Stripe · Cancela cuando quieras",
     trustOnce: "Tu apoyo ayuda a crear videos de santos y materiales católicos gratuitos · Pago seguro con Stripe",
-    takesH: "Lo que cuesta",
     watchH2: "Mira la calidad que tu apoyo sostiene",
     watchNote: "Usamos herramientas de inteligencia artificial para crear las imágenes. Cada historia se investiga en fuentes católicas.",
     play: "Reproducir",
@@ -285,13 +281,6 @@ function GiveCard({
   );
 }
 
-function takesCopy(lang: Lang, amount: number, people: number) {
-  if (lang === "es") {
-    return `Hago estos videos fuera de mi trabajo, y cuestan cerca de $${amount} al mes. Con ${people} personas que apoyen con $15 al mes, se cubren. Si la historia de un santo te ha tocado el corazón, ¿serías una de ellas? — Antonio`;
-  }
-  return `I make these films outside my regular job, and they cost about $${amount} a month. ${people} people giving $15 a month would cover it. If a saint’s story has ever touched your heart, would you be one of them? — Antonio`;
-}
-
 export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang }) {
   useLang(initialLang);
   const t = COPY[initialLang];
@@ -366,15 +355,6 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
           </section>
 
           <ReachStrip lang={initialLang} />
-
-          {TAKES_AMOUNT !== null && TAKES_PEOPLE !== null ? (
-            <section className="sp-takes" aria-labelledby="sp-takes-h">
-              <h2 id="sp-takes-h" className="sp-h2">
-                {t.takesH}
-              </h2>
-              <p>{takesCopy(initialLang, TAKES_AMOUNT, TAKES_PEOPLE)}</p>
-            </section>
-          ) : null}
 
           <section className="sp-watch" aria-labelledby="sp-watch-h">
             <h2 id="sp-watch-h" className="sp-h2">
@@ -749,19 +729,6 @@ const CSS = `
   background:var(--parchment);
   border:1px solid var(--line);
   border-top:1px solid var(--gold-line);
-}
-
-.sp-takes{
-  margin:30px 0 0;
-  padding:26px 0 0;
-  border-top:1px solid var(--line);
-}
-.sp-takes p{
-  margin:0;
-  max-width:68ch;
-  color:var(--body);
-  font-size:15.5px;
-  line-height:1.62;
 }
 
 .sp-watch{

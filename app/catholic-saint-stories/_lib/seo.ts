@@ -81,11 +81,11 @@ export const FAQ = {
 
 export const SEO = {
   en: {
-    title: "Support the Mission | Be Part of the Impact",
+    title: "Support the Mission | CatholicProjects.org",
     description:
-      "Be part of the impact. Your gift puts cinematic saint stories into the daily social media feed and keeps CatholicProjects.org printables free for parishes, catechists, and families. Give once or monthly.",
+      "Your gift puts cinematic saint stories into the daily social media feed and keeps CatholicProjects.org printables free for parishes, catechists, and families. Give once or monthly.",
     ogTitle: "Support the Mission",
-    ogSub: "Be part of the impact · English & Español",
+    ogSub: "CatholicProjects.org · English & Español",
     locale: "en_US",
     breadcrumb: "Support",
     donateName: "Support the Mission",
@@ -93,11 +93,11 @@ export const SEO = {
       "A voluntary gift that keeps free saint stories reaching younger audiences on social media and keeps every CatholicProjects.org printable free.",
   },
   es: {
-    title: "Apoyar la misión | Sé parte del impacto",
+    title: "Apoyar la misión | CatholicProjects.org",
     description:
-      "Sé parte del impacto. Tu aporte pone historias cinematográficas de los santos en el día a día de las redes y conserva gratuitas las hojas de CatholicProjects.org para parroquias, catequistas y familias. Dona una vez o cada mes.",
+      "Tu aporte pone historias cinematográficas de los santos en el día a día de las redes y conserva gratuitas las hojas de CatholicProjects.org para parroquias, catequistas y familias. Dona una vez o cada mes.",
     ogTitle: "Apoyar la misión",
-    ogSub: "Sé parte del impacto · Español e inglés",
+    ogSub: "CatholicProjects.org · Español e inglés",
     locale: "es_LA",
     breadcrumb: "Apoyar",
     donateName: "Apoyar la misión",
