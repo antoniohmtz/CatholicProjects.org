@@ -11,7 +11,13 @@ import {
   printableLanguageAlternates,
   printablePreviewUrls,
 } from "./publicPrintables";
-import { resourceTitle, type ResourceCategory, type ResourceLang, type ResourceRecord } from "./resources";
+import {
+  resourceDescription,
+  resourceTitle,
+  type ResourceCategory,
+  type ResourceLang,
+  type ResourceRecord,
+} from "./resources";
 import { BRAND, SITE, jsonLdScript } from "./siteSeo";
 
 const educationalAudience = [
@@ -136,6 +142,7 @@ export function buildPrintablesHubJsonLd(lang: ResourceLang, printables: Resourc
           position: index + 1,
           url: absoluteUrl(printableDetailPath(lang, item.category, item.slug)),
           name: resourceTitle(item, lang),
+          description: resourceDescription(item, lang),
         })),
       },
       {
@@ -180,6 +187,7 @@ export function buildPrintablesCategoryJsonLd(
           position: index + 1,
           url: absoluteUrl(printableDetailPath(lang, item.category, item.slug)),
           name: resourceTitle(item, lang),
+          description: resourceDescription(item, lang),
         })),
       },
       {
@@ -215,7 +223,7 @@ export function buildPrintableDetailJsonLd(lang: ResourceLang, resource: Resourc
         "@id": url,
         name: content.h1,
         url,
-        description: content.seoDescription,
+        description: resourceDescription(resource, lang) || content.seoDescription,
         isAccessibleForFree: true,
         inLanguage: lang,
         learningResourceType: "Worksheet",

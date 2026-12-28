@@ -334,7 +334,7 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: #ffffff;
+  background: #f3efe8;
   border: 1px solid #e8e3dc;
   color: #8a7d70;
   font-size: 12px;
@@ -343,8 +343,8 @@
 .cover img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top center;
+  object-fit: contain;
+  object-position: center center;
 }
 
 .fileBtn,

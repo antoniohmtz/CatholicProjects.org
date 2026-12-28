@@ -3,6 +3,7 @@ import {
   RESOURCE_CATEGORIES,
   RESOURCE_CATEGORY_LABELS,
   asResourceRecord,
+  isReferenceSheet,
   previewPublicUrl,
   resourceDescription,
   resourceTitle,
@@ -375,32 +376,30 @@ function genericClassroom(lang: ResourceLang) {
 }
 
 function genericSummary(resource: ResourceRecord, lang: ResourceLang) {
-  const title = resourceTitle(resource, lang);
-  if (lang === "es") {
-    return `Hoja imprimible de ${title}: portada a color y actividad en blanco y negro. Incluye inglés y español. Gratis para catequesis, parroquias y familias.`;
-  }
-  return `${title} printable worksheet with a Color Cover and printer-friendly B&W Activity. English and Spanish included. Free for CCD, parishes, and families.`;
+  return resourceDescription(resource, lang);
 }
 
 function genericSeoTitle(resource: ResourceRecord, lang: ResourceLang) {
   const title = resourceTitle(resource, lang);
-  if (lang === "es") return `${title} — Hoja de Catequesis Gratis para Imprimir (PDF)`;
-  return `Free ${title} Printable Worksheet (Color & B&W PDF)`;
+  const reference = isReferenceSheet(resource);
+  if (lang === "es") {
+    return reference
+      ? `${title} — Hoja de Referencia Católica Gratis para Imprimir (PDF)`
+      : `${title} — Hoja de Catequesis Gratis para Imprimir (PDF)`;
+  }
+  return reference
+    ? `Free ${title} Catholic Reference Sheet (Color & B&W PDF)`
+    : `Free ${title} Printable Worksheet (Color & B&W PDF)`;
 }
 
 function genericSeoDescription(resource: ResourceRecord, lang: ResourceLang) {
   const title = resourceTitle(resource, lang);
   const base = resourceDescription(resource, lang);
+  if (base) return base;
   if (lang === "es") {
-    return (
-      base ||
-      `${title} gratis para catequesis y Formación en la Fe. Portada a color y actividad en blanco y negro. Gratis para catequistas, parroquias y familias.`
-    );
+    return `${title} gratis para catequesis y Formación en la Fe. Portada a color y actividad en blanco y negro. Gratis para catequistas, parroquias y familias.`;
   }
-  return (
-    base ||
-    `Free ${title} printable for CCD and Faith Formation. Color Cover and B&W Activity PDFs. Free for catechists, parishes, and families.`
-  );
+  return `Free ${title} printable for CCD and Faith Formation. Color Cover and B&W Activity PDFs. Free for catechists, parishes, and families.`;
 }
 
 export function getPrintableSeoContent(resource: ResourceRecord, lang: ResourceLang): PrintableSeoContent {
@@ -442,20 +441,23 @@ export function getPrintableSeoContent(resource: ResourceRecord, lang: ResourceL
   const tags =
     lang === "es"
       ? [
-          grade ? `Grados ${grade}` : "Grados K–8",
+          grade ? (/^grados?\s+/i.test(grade) ? grade : `Grados ${grade.replace(/^grades?\s+/i, "")}`) : "Grados K–8",
           "Catequesis y Formación en la Fe",
           "Portada a color + Actividad B&N",
           "Inglés y Español",
         ]
       : [
-          grade ? `Grades ${grade}` : "Grades K–8",
+          grade ? (/^grades?\s+/i.test(grade) ? grade : `Grades ${grade}`) : "Grades K–8",
           "CCD & Faith Formation",
           "Color Cover + B&W Activity",
           "English & Español",
         ];
 
   return {
-    h1: lang === "es" ? `Hoja de Trabajo: ${title}` : `${title} Printable Worksheet`,
+    h1:
+      lang === "es"
+        ? `${isReferenceSheet(resource) ? "Hoja de Referencia" : "Hoja de Trabajo"}: ${title}`
+        : `${title} ${isReferenceSheet(resource) ? "Reference Sheet" : "Printable Worksheet"}`,
     summary: genericSummary(resource, lang),
     seoTitle: `${genericSeoTitle(resource, lang)} | CatholicProjects.org`,
     seoDescription: genericSeoDescription(resource, lang),

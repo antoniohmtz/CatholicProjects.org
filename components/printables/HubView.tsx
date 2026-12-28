@@ -124,7 +124,7 @@ export function PrintablesHubView({ lang, printables, populatedCategories }: Hub
                     <p className={styles.cardBadge}>{categoryLabel(item.category, lang)}</p>
                     <p className={styles.cardType}>{resourceTypeLabel(item.resource_type, lang)}</p>
                     <h2>{title}</h2>
-                    {description ? <p>{description}</p> : null}
+                    {description ? <p className={styles.cardSummary}>{description}</p> : null}
                     <span className={styles.cardCta}>{t.open} →</span>
                   </Link>
                 </li>
@@ -227,7 +227,7 @@ export function PrintablesCategoryView({ lang, category, printables, populatedCa
                       <h3>
                         <Link href={printableDetailPath(lang, item.category, item.slug)}>{title}</Link>
                       </h3>
-                      {description ? <p>{description}</p> : null}
+                      {description ? <p className={styles.cardSummary}>{description}</p> : null}
                       <Link
                         href={printableDetailPath(lang, item.category, item.slug)}
                         className={styles.cardCta}
