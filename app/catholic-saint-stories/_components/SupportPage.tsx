@@ -3,8 +3,10 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { PATHS } from "../_lib/seo";
+import { SUPPORT_PREVIEW_VIDEOS as VIDEOS } from "../_lib/videos";
 import SiteNav from "../../../components/SiteNav";
 import SiteFooter from "../../../components/SiteFooter";
+import ReachStrip, { LangBadge } from "./ReachStrip";
 
 /* =============================================================
    Catholic Saint Stories — Support / Apoyo
@@ -31,27 +33,6 @@ const TIER_AMOUNTS = [5, 15, 25, 50] as const;
 const YOUTUBE = "https://www.youtube.com/@catholicsaintstories2";
 const INSTAGRAM = "https://www.instagram.com/catholicsaintstories/";
 const FACEBOOK = "https://www.facebook.com/profile.php?id=61592672761916";
-
-const VIDEOS = [
-  {
-    id: "f3Asd9aBMhE",
-    titleEn: "St. John Berchmans",
-    titleEs: "San Juan Berchmans",
-    cover: "/images/saint-stories/john-berchmans.webp",
-  },
-  {
-    id: "pohNCoMmal0",
-    titleEn: "St. Stanislaus Kostka",
-    titleEs: "San Estanislao Kostka",
-    cover: "/images/saint-stories/stanislaus-kostka.webp",
-  },
-  {
-    id: "5IcgeeDwpSs",
-    titleEn: "Saints Perpetua & Felicity",
-    titleEs: "Santas Perpetua y Felicidad",
-    cover: "/images/saint-stories/perpetua-felicity.webp",
-  },
-] as const;
 
 type Lang = "en" | "es";
 
@@ -162,6 +143,7 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
           <h1 className="sp-h1">{t.h1}</h1>
           <p className="sp-lead">{t.p1}</p>
           <p className="sp-lead">{t.p2}</p>
+          <ReachStrip lang={initialLang} />
 
           <section className="sp-give" aria-labelledby="sp-give-label">
             <p id="sp-give-label" className="sp-giveLabel">
@@ -224,6 +206,7 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
                             loading="lazy"
                             decoding="async"
                           />
+                          <LangBadge videoLang={video.lang} />
                           <PlayIcon />
                         </button>
                       )}
@@ -450,7 +433,7 @@ const CSS = `
 }
 .sp-videos{
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:14px;
 }
 .sp-video{margin:0;}
@@ -571,6 +554,9 @@ const CSS = `
   letter-spacing:.06em;
 }
 
+@media (max-width:860px){
+  .sp-videos{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
 @media (max-width:720px){
   .sp-videos{
     display:flex;

@@ -3,8 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { PATHS, SOCIAL, type Lang } from "../_lib/seo";
+import { SAINT_VIDEOS as VIDEOS } from "../_lib/videos";
 import SiteNav from "../../../components/SiteNav";
 import SiteFooter from "../../../components/SiteFooter";
+import ReachStrip, { LangBadge } from "./ReachStrip";
 
 /* =============================================================
    Catholic Saint Stories — Saints / Santos showcase
@@ -19,77 +21,10 @@ const PRINTABLES = {
   es: "/es/imprimibles",
 } as const;
 
-const VIDEOS = [
-  {
-    id: "f3Asd9aBMhE",
-    titleEn: "St. John Berchmans",
-    titleEs: "San Juan Berchmans",
-    capEn: "Jesuit novice who lived ordinary holiness",
-    capEs: "Novicio jesuita de santidad cotidiana",
-    cover: "/images/saint-stories/john-berchmans.webp",
-  },
-  {
-    id: "pohNCoMmal0",
-    titleEn: "St. Stanislaus Kostka",
-    titleEs: "San Estanislao de Kostka",
-    capEn: "Young Jesuit who fled for his vocation",
-    capEs: "Joven jesuita que huyó por su vocación",
-    cover: "/images/saint-stories/stanislaus-kostka.webp",
-  },
-  {
-    id: "5IcgeeDwpSs",
-    titleEn: "Saints Perpetua & Felicity",
-    titleEs: "Santas Perpetua y Felicidad",
-    capEn: "Martyrs of Carthage who died together",
-    capEs: "Mártires de Cartago que murieron juntas",
-    cover: "/images/saint-stories/perpetua-felicity.webp",
-  },
-  {
-    id: "8HtfK_rAPTc",
-    titleEn: "St. Gabriel of Our Lady of Sorrows",
-    titleEs: "San Gabriel de la Dolorosa",
-    capEn: "Passionist youth devoted to Mary",
-    capEs: "Joven pasionista dedicado a María",
-    cover: "/images/saint-stories/gabriel-sorrows.webp",
-  },
-  {
-    id: "ct-cVfDcT3Q",
-    titleEn: "St. Nunzio Sulprizio",
-    titleEs: "San Nunzio Sulprizio",
-    capEn: "Blacksmith apprentice who offered suffering",
-    capEs: "Aprendiz de herrero que ofreció su dolor",
-    cover: "/images/saint-stories/nunzio-sulprizio.webp",
-  },
-  {
-    id: "8hsPKzz4ptk",
-    titleEn: "St. Rose of Viterbo",
-    titleEs: "Santa Rosa de Viterbo",
-    capEn: "Young preacher who defended the faith",
-    capEs: "Joven predicadora que defendió la fe",
-    cover: "/images/saint-stories/rose-of-viterbo.webp",
-  },
-  {
-    id: "f4M2yXgXuC8",
-    titleEn: "St. Roque González",
-    titleEs: "San Roque González",
-    capEn: "Jesuit missionary martyr of Paraguay",
-    capEs: "Misionero jesuita mártir del Paraguay",
-    cover: "/images/saint-stories/roque-gonzalez.webp",
-  },
-  {
-    id: "T_5SurPYGFo",
-    titleEn: "St. Fidelis of Sigmaringen",
-    titleEs: "San Fiel de Sigmaringa",
-    capEn: "Capuchin preacher slain for the faith",
-    capEs: "Predicador capuchino muerto por la fe",
-    cover: "/images/saint-stories/fidelis-sigmaringen.webp",
-  },
-] as const;
-
 const COPY = {
   en: {
     h1: "Catholic Saint Stories",
-    p1: "Short saint videos made for social media, so more people come across the lives of the saints in their daily feed.",
+    p1: "Short saint videos made for social media, so these stories keep reaching people in their daily feed and bringing them back to Christ.",
     p2: "Tap a story to watch. Follow along on the channels below.",
     play: "Play",
     follow: "Follow on",
@@ -98,15 +33,19 @@ const COPY = {
     facebook: "Facebook",
     tiktok: "TikTok",
     supportH: "Support the Mission",
-    supportP: "A gift helps keep these saint videos free and running.",
+    supportP: "Be part of the impact we are making across social media. Your support helps keep these saint stories reaching people and bringing them back to Christ and back to the Catholic Faith.",
     supportCta: "Support the Mission",
     printablesH: "Browse free Catholic printables",
     printablesP: "English and Spanish worksheets for catechists and families.",
     printablesCta: "Browse printables",
+    filterAll: "All",
+    filterEn: "English",
+    filterEs: "Español",
+    filterLabel: "Filter videos by language",
   },
   es: {
     h1: "Historias de los Santos",
-    p1: "Videos cortos de los santos hechos para redes sociales, para que más gente encuentre las vidas de los santos en su día a día.",
+    p1: "Videos cortos de los santos hechos para redes sociales, para que estas historias sigan llegando a más personas y las acerquen a Cristo.",
     p2: "Toca una historia para verla. Síguenos en los canales de abajo.",
     play: "Reproducir",
     follow: "Síguenos en",
@@ -115,11 +54,15 @@ const COPY = {
     facebook: "Facebook",
     tiktok: "TikTok",
     supportH: "Apoyar la misión",
-    supportP: "Un aporte ayuda a mantener estos videos de los santos gratis y en marcha.",
+    supportP: "Sé parte del impacto que estamos logrando en las redes sociales. Tu apoyo ayuda a que estas historias de santos sigan llegando a más personas para acercarlas a Cristo y de vuelta a la Fe católica.",
     supportCta: "Apoyar la misión",
     printablesH: "Ver hojas católicas gratis",
     printablesP: "Hojas en inglés y español para catequistas y familias.",
     printablesCta: "Ver imprimibles",
+    filterAll: "Todos",
+    filterEn: "English",
+    filterEs: "Español",
+    filterLabel: "Filtrar videos por idioma",
   },
 } as const;
 
@@ -132,9 +75,35 @@ function PlayIcon() {
   );
 }
 
+type VideoFilter = "all" | Lang;
+
 export default function SaintStoriesPage({ lang = "en" }: { lang?: Lang }) {
   const t = COPY[lang];
   const [playing, setPlaying] = useState<string | null>(null);
+  const [filter, setFilter] = useState<VideoFilter>("all");
+  const enCount = VIDEOS.filter((video) => video.lang === "en").length;
+  const esCount = VIDEOS.filter((video) => video.lang === "es").length;
+  const visibleVideos = VIDEOS.filter((video) => filter === "all" || video.lang === filter);
+  const filters: { id: VideoFilter; label: string }[] =
+    lang === "es"
+      ? [
+          { id: "all", label: `${t.filterAll} (${VIDEOS.length})` },
+          { id: "es", label: `${t.filterEs} (${esCount})` },
+          { id: "en", label: `${t.filterEn} (${enCount})` },
+        ]
+      : [
+          { id: "all", label: `${t.filterAll} (${VIDEOS.length})` },
+          { id: "en", label: `${t.filterEn} (${enCount})` },
+          { id: "es", label: `${t.filterEs} (${esCount})` },
+        ];
+
+  function chooseFilter(next: VideoFilter) {
+    setFilter(next);
+    if (playing) {
+      const current = VIDEOS.find((video) => video.id === playing);
+      if (!current || (next !== "all" && current.lang !== next)) setPlaying(null);
+    }
+  }
 
   return (
     <div className="ss" lang={lang}>
@@ -166,11 +135,27 @@ export default function SaintStoriesPage({ lang = "en" }: { lang?: Lang }) {
               </a>
               .
             </p>
+            <ReachStrip lang={lang} />
           </header>
 
           <section className="ss-watch" aria-label={t.h1}>
+            <div className="ss-filters" role="group" aria-label={t.filterLabel}>
+              {filters.map((item, index) => (
+                <span key={item.id} className="ss-filterItem">
+                  {index > 0 ? <span className="ss-filterDot" aria-hidden="true">·</span> : null}
+                  <button
+                    type="button"
+                    className={filter === item.id ? "ss-filterOn" : "ss-filter"}
+                    aria-pressed={filter === item.id}
+                    onClick={() => chooseFilter(item.id)}
+                  >
+                    {item.label}
+                  </button>
+                </span>
+              ))}
+            </div>
             <div className="ss-videos">
-              {VIDEOS.map((video) => {
+              {visibleVideos.map((video) => {
                 const title = lang === "es" ? video.titleEs : video.titleEn;
                 const caption = lang === "es" ? video.capEs : video.capEn;
                 const isPlaying = playing === video.id;
@@ -200,6 +185,7 @@ export default function SaintStoriesPage({ lang = "en" }: { lang?: Lang }) {
                             loading="lazy"
                             decoding="async"
                           />
+                          <LangBadge videoLang={video.lang} />
                           <PlayIcon />
                         </button>
                       )}
@@ -310,6 +296,36 @@ const CSS = `
 .ss-follow a:hover{border-bottom-color:var(--crimson);}
 
 .ss-watch{margin:0;}
+.ss-filters{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  margin:0 0 16px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.5;
+}
+.ss-filterItem{display:inline-flex;align-items:center;}
+.ss-filterDot{
+  display:inline-block;
+  margin:0 .55em;
+  color:var(--faint);
+}
+.ss-filter,
+.ss-filterOn{
+  padding:0;
+  border:0;
+  background:none;
+  cursor:pointer;
+  font:inherit;
+  color:var(--muted);
+}
+.ss-filter:hover{color:var(--crimson);}
+.ss-filterOn{
+  color:var(--crimson);
+  font-weight:600;
+  border-bottom:1px solid rgba(110,25,38,.28);
+}
 .ss-videos{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
