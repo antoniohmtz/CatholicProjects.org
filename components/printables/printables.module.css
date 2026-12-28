@@ -129,6 +129,16 @@
   display: grid;
   gap: 14px;
   justify-items: center;
+  width: 100%;
+}
+
+.studioCardFrame {
+  width: 100%;
+}
+
+.studioFill {
+  position: absolute;
+  inset: 0;
 }
 
 .sheetFrame {
@@ -136,15 +146,10 @@
   display: grid;
   place-items: center;
   width: min(100%, 420px);
-  aspect-ratio: 8.5 / 11;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  border: 1px solid rgba(40, 24, 16, 0.1);
-  background: #f3efe8;
-  box-shadow: var(--shadow);
-}
-
-.sheetFrameLandscape {
-  background: #f3efe8;
+  border: 1px solid rgba(28, 25, 23, 0.08);
+  background: #f4efe6;
 }
 
 .sheetLayer {
@@ -153,8 +158,107 @@
   transition: opacity 280ms ease;
 }
 
-.sheetFrameLandscape .sheetLayer {
-  object-fit: contain;
+.gallery {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  width: 100%;
+}
+
+.galleryStage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 0 18px;
+  outline: none;
+  touch-action: pan-y;
+  overflow: visible;
+}
+
+.galleryStage:focus-visible {
+  box-shadow: 0 0 0 2px #6e1926;
+}
+
+.galleryNav {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(28, 25, 23, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #1a1410;
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+  box-shadow: 0 8px 18px rgba(28, 25, 23, 0.12);
+}
+
+.galleryNavPrev {
+  left: 0;
+}
+
+.galleryNavNext {
+  right: 0;
+}
+
+.galleryNav:hover,
+.galleryNav:focus-visible {
+  border-color: #6e1926;
+  color: #6e1926;
+}
+
+.galleryCaption {
+  margin: 0;
+  color: var(--sub);
+  font-size: 0.82rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.previewThumbRail {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  width: 100%;
+  max-width: 540px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px 8px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.previewThumbItem {
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+}
+
+.previewThumb,
+.previewThumbOn {
+  appearance: none;
+  display: block;
+  width: 88px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.previewThumbOn {
+  box-shadow: 0 0 0 2px #6e1926;
+}
+
+.previewTabImage {
+  object-fit: cover;
   object-position: center center;
 }
 
@@ -232,53 +336,6 @@
 
 .previewPill:hover {
   color: var(--crimson);
-}
-
-.previewTabs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  width: min(100%, 420px);
-}
-
-.previewTab,
-.previewTabOn {
-  appearance: none;
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  width: 78px;
-  padding: 6px 4px 8px;
-  border: 1px solid var(--line);
-  background: var(--paper);
-  color: var(--sub);
-  font: inherit;
-  font-size: 0.68rem;
-  font-weight: 650;
-  line-height: 1.25;
-  text-align: center;
-  cursor: pointer;
-}
-
-.previewTabOn {
-  border-color: var(--crimson);
-  color: var(--crimson);
-  box-shadow: inset 0 0 0 1px var(--crimson);
-}
-
-.previewTabThumb {
-  position: relative;
-  display: block;
-  width: 64px;
-  aspect-ratio: 8.5 / 11;
-  overflow: hidden;
-  background: #f3efe8;
-}
-
-.previewTabImage {
-  object-fit: contain;
-  object-position: center center;
 }
 
 .convertCard {
@@ -485,7 +542,7 @@
 
 .relatedCard {
   display: grid;
-  grid-template-columns: 72px 1fr;
+  grid-template-columns: 88px 1fr;
   gap: 12px;
   align-items: center;
   padding: 12px;
@@ -501,15 +558,7 @@
 
 .relatedThumb {
   position: relative;
-  width: 72px;
-  aspect-ratio: 8.5 / 11;
-  overflow: hidden;
-  background: #f3efe8;
-}
-
-.relatedThumb img {
-  object-fit: contain;
-  object-position: center center;
+  width: 88px;
 }
 
 .relatedCopy {
@@ -597,16 +646,12 @@
 
 .cardArt {
   position: relative;
-  aspect-ratio: 8.5 / 11;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  border: 1px solid rgba(40, 24, 16, 0.1);
-  background: #f3efe8;
-  box-shadow: var(--shadow);
-}
-
-.cardArt img {
-  object-fit: contain;
-  object-position: center center;
+  border: 1px solid rgba(28, 25, 23, 0.08);
+  background: #f4efe6;
 }
 
 .cardBadge {
@@ -711,9 +756,10 @@
   background: var(--paper);
 }
 
+.worksheetItem .studioCardFrame,
 .worksheetItem .sheetFrame {
   width: 100%;
-  max-width: 220px;
+  max-width: 280px;
 }
 
 .worksheetCopy {
@@ -854,8 +900,9 @@
     position: static;
   }
 
-  .sheetFrame {
-    width: min(100%, 360px);
+  .sheetFrame,
+  .gallery {
+    width: min(100%, 420px);
     margin: 0 auto;
   }
 
@@ -868,8 +915,9 @@
     grid-template-columns: 1fr;
   }
 
+  .worksheetItem .studioCardFrame,
   .worksheetItem .sheetFrame {
-    max-width: 280px;
+    max-width: 320px;
     margin: 0 auto;
   }
 }

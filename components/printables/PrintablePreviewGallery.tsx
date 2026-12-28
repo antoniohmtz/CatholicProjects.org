@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import type { PrintablePreviewView } from "../../lib/printablePreviewGallery";
 import type { ResourceLang } from "../../lib/resources";
 import ProtectedWorksheetPreview from "./ProtectedWorksheetPreview";
+import StudioPreviewFrame from "./StudioPreviewFrame";
+import { usePreviewOrientation } from "./usePreviewOrientation";
 import styles from "./printables.module.css";
 
 type Props = {
@@ -14,89 +16,231 @@ type Props = {
   priority?: boolean;
 };
 
+function GalleryThumb({
+  view,
+  lang,
+  selected,
+  label,
+  onSelect,
+  onError,
+}: {
+  view: PrintablePreviewView;
+  lang: ResourceLang;
+  selected: boolean;
+  label: string;
+  onSelect: () => void;
+  onError: () => void;
+}) {
+  const { orientation, setImageNode, onLoad } = usePreviewOrientation(view.src);
+
+  return (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={selected}
+      aria-label={label}
+      className={selected ? styles.previewThumbOn : styles.previewThumb}
+      onClick={onSelect}
+    >
+      <StudioPreviewFrame orientation={orientation} variant="thumb">
+        <ProtectedWorksheetPreview lang={lang}>
+          <Image
+            src={view.src}
+            alt=""
+            fill
+            sizes="88px"
+            draggable={false}
+            className={`${styles.sheetProtected} ${styles.previewTabImage}`}
+            ref={setImageNode}
+            onLoad={onLoad}
+            onError={onError}
+          />
+        </ProtectedWorksheetPreview>
+      </StudioPreviewFrame>
+    </button>
+  );
+}
+
 export default function PrintablePreviewGallery({ title, views, lang, priority = false }: Props) {
   const usable = useMemo(() => views.filter((view) => Boolean(view.src)), [views]);
   const [activeId, setActiveId] = useState(usable[0]?.id || "");
-  const [landscapeIds, setLandscapeIds] = useState<Record<string, boolean>>({});
   const [failedIds, setFailedIds] = useState<Record<string, boolean>>({});
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const thumbRailRef = useRef<HTMLDivElement | null>(null);
+  const { orientation, setImageNode, onLoad } = usePreviewOrientation(activeId);
+  const [stageOrientation, setStageOrientation] = useState(orientation);
 
   useEffect(() => {
     setActiveId(usable[0]?.id || "");
     setFailedIds({});
   }, [usable]);
 
+  useEffect(() => {
+    if (orientation !== "pending") setStageOrientation(orientation);
+  }, [orientation]);
+
   const visible = usable.filter((view) => !failedIds[view.id]);
-  const active = visible.find((view) => view.id === activeId) || visible[0] || null;
-  const landscape = Boolean(active && landscapeIds[active.id]);
-  const showTabs = visible.length > 1;
-  const toggleLabel = lang === "es" ? "Páginas y versiones de vista previa" : "Preview pages and versions";
+  const activeIndex = Math.max(
+    0,
+    visible.findIndex((view) => view.id === activeId),
+  );
+  const active = visible[activeIndex] || visible[0] || null;
+  const showNav = visible.length > 1;
+  const copy =
+    lang === "es"
+      ? {
+          toggle: "Páginas y versiones de vista previa",
+          prev: "Vista anterior",
+          next: "Vista siguiente",
+          of: "de",
+        }
+      : {
+          toggle: "Preview pages and versions",
+          prev: "Previous preview",
+          next: "Next preview",
+          of: "of",
+        };
+
+  const goTo = useCallback(
+    (index: number) => {
+      if (!visible.length) return;
+      const nextIndex = (index + visible.length) % visible.length;
+      setActiveId(visible[nextIndex].id);
+    },
+    [visible],
+  );
+
+  const goPrev = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo]);
+  const goNext = useCallback(() => goTo(activeIndex + 1), [activeIndex, goTo]);
+
+  useEffect(() => {
+    if (!showNav) return;
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) {
+        return;
+      }
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        goPrev();
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        goNext();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [goNext, goPrev, showNav]);
+
+  useEffect(() => {
+    const rail = thumbRailRef.current;
+    if (!rail || !active) return;
+    const selected = rail.querySelector<HTMLElement>(`[data-thumb-id="${active.id}"]`);
+    selected?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }, [active]);
+
+  const onTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    const touch = event.changedTouches[0];
+    touchStart.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const onTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start || !showNav) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    if (dx < 0) goNext();
+    else goPrev();
+  };
+
+  const onStageKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (!showNav) return;
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      goPrev();
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      goNext();
+    }
+  };
 
   if (!active) {
     return (
       <div className={styles.sheetBlock}>
-        <div className={styles.sheetFrame}>
+        <StudioPreviewFrame orientation="portrait" variant="detail">
           <span className={styles.previewFallback}>{title}</span>
-        </div>
+        </StudioPreviewFrame>
       </div>
     );
   }
 
+  const activeLabel = lang === "es" ? active.labelEs : active.labelEn;
+
   return (
-    <div className={styles.sheetBlock}>
-      <div className={`${styles.sheetFrame} ${landscape ? styles.sheetFrameLandscape : ""}`}>
-        <ProtectedWorksheetPreview lang={lang}>
-          <Image
-            key={active.id}
-            src={active.src}
-            alt={`${title} — ${lang === "es" ? active.labelEs : active.labelEn}`}
-            fill
-            sizes="(max-width: 900px) 90vw, 420px"
-            draggable={false}
-            className={`${styles.sheetLayer} ${styles.sheetProtected} ${styles.sheetLayerVisible}`}
-            priority={priority}
-            onLoadingComplete={(image) => {
-              const isLandscape = image.naturalWidth > image.naturalHeight;
-              setLandscapeIds((current) =>
-                current[active.id] === isLandscape ? current : { ...current, [active.id]: isLandscape },
-              );
-            }}
-            onError={() => {
-              setFailedIds((current) => ({ ...current, [active.id]: true }));
-            }}
-          />
-        </ProtectedWorksheetPreview>
+    <div className={styles.gallery}>
+      <div
+        className={styles.galleryStage}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+        onKeyDown={onStageKeyDown}
+        tabIndex={showNav ? 0 : undefined}
+        aria-roledescription={showNav ? "carousel" : undefined}
+        aria-label={copy.toggle}
+      >
+        {showNav ? (
+          <button type="button" className={`${styles.galleryNav} ${styles.galleryNavPrev}`} onClick={goPrev} aria-label={copy.prev}>
+            <span aria-hidden="true">‹</span>
+          </button>
+        ) : null}
+        <StudioPreviewFrame orientation={stageOrientation === "pending" ? orientation : stageOrientation} variant="detail">
+          <ProtectedWorksheetPreview lang={lang}>
+            <Image
+              key={active.id}
+              src={active.src}
+              alt={`${title} — ${activeLabel}`}
+              fill
+              sizes="(max-width: 900px) 92vw, 540px"
+              draggable={false}
+              className={`${styles.sheetLayer} ${styles.sheetProtected} ${styles.sheetLayerVisible}`}
+              priority={priority}
+              ref={setImageNode}
+              onLoad={onLoad}
+              onError={() => {
+                setFailedIds((current) => ({ ...current, [active.id]: true }));
+              }}
+            />
+          </ProtectedWorksheetPreview>
+        </StudioPreviewFrame>
+        {showNav ? (
+          <button type="button" className={`${styles.galleryNav} ${styles.galleryNavNext}`} onClick={goNext} aria-label={copy.next}>
+            <span aria-hidden="true">›</span>
+          </button>
+        ) : null}
       </div>
-      {showTabs ? (
-        <div className={styles.previewTabs} role="tablist" aria-label={toggleLabel}>
+      <p className={styles.galleryCaption}>
+        {activeLabel} · {activeIndex + 1} {copy.of} {visible.length}
+      </p>
+      {showNav ? (
+        <div className={styles.previewThumbRail} role="tablist" aria-label={copy.toggle} ref={thumbRailRef}>
           {visible.map((view) => {
             const selected = view.id === active.id;
             const label = lang === "es" ? view.labelEs : view.labelEn;
             return (
-              <button
-                key={view.id}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                className={selected ? styles.previewTabOn : styles.previewTab}
-                onClick={() => setActiveId(view.id)}
-              >
-                <span className={styles.previewTabThumb}>
-                  <ProtectedWorksheetPreview lang={lang}>
-                    <Image
-                      src={view.src}
-                      alt=""
-                      fill
-                      sizes="64px"
-                      draggable={false}
-                      className={`${styles.sheetProtected} ${styles.previewTabImage}`}
-                      onError={() => {
-                        setFailedIds((current) => ({ ...current, [view.id]: true }));
-                      }}
-                    />
-                  </ProtectedWorksheetPreview>
-                </span>
-                <span>{label}</span>
-              </button>
+              <div key={view.id} data-thumb-id={view.id} className={styles.previewThumbItem}>
+                <GalleryThumb
+                  view={view}
+                  lang={lang}
+                  selected={selected}
+                  label={label}
+                  onSelect={() => setActiveId(view.id)}
+                  onError={() => {
+                    setFailedIds((current) => ({ ...current, [view.id]: true }));
+                  }}
+                />
+              </div>
             );
           })}
         </div>
