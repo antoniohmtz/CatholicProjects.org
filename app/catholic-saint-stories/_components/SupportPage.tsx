@@ -96,12 +96,35 @@ const COPY = {
     instagram: "Instagram",
     facebook: "Facebook",
     tiktok: "TikTok",
+    roadmapH: "Where your support takes us next",
+    roadmapP:
+      "Every monthly and one-time gift helps grow what is already live—and build the next three steps of this mission.",
+    roadmap: [
+      {
+        n: "01",
+        title: "5-minute cinematic saint stories",
+        body: "Expanding Catholic Saint Stories from 1-minute shorts into deeper, 5-minute cinematic films that bring the lives of the saints to life across every social platform.",
+      },
+      {
+        n: "02",
+        title: "More free worksheets & activities",
+        body: "Scaling our bilingual library of Religious Education worksheets, reference sheets, and classroom activities across every core Catholic subject—always free for catechists and families.",
+      },
+      {
+        n: "03",
+        title: "Free parish software across the U.S.",
+        body: "Building free Religious Education software for Catholic parishes across the United States—starting with online registration and a complete platform to manage students, classes, and forms.",
+      },
+    ],
     giveCloseH: "Help make an impact",
     giveCloseP:
       "Our goal is to offer these videos and resources free for Catholic parishes and for Catholics around the world. Let’s bring the younger audience back to Christ, one saint video at a time.",
     exploreH: "Not ready to give today? Explore and share the mission:",
     exploreStories: "Watch all 16 Saint Stories",
     explorePrintables: "Browse free Catholic printables",
+    behindH: "Who is behind CatholicProjects.org",
+    behindP:
+      "Both projects were started by Antonio Hipolito, a Catholic catechist who has taught for the past four years at a parish in California. He started Catholic Saint Stories to bring the saints to young people on social media, where more than 40,000 people now follow along. CatholicProjects.org gives parishes and families free resources, in English and Spanish, to help teach the Faith.",
     fineH: "A note about your gift",
     fine:
       "CatholicProjects is an independent Catholic project, not a 501(c)(3). Contributions are not tax-deductible. Your support is voluntary, received as ordinary income, reported properly, and spent on the work described above.",
@@ -161,12 +184,35 @@ const COPY = {
     instagram: "Instagram",
     facebook: "Facebook",
     tiktok: "TikTok",
+    roadmapH: "Hacia dónde nos lleva tu apoyo",
+    roadmapP:
+      "Cada donativo mensual o único ayuda a sostener lo que ya existe y a construir los próximos tres pasos de esta misión.",
+    roadmap: [
+      {
+        n: "01",
+        title: "Historias cinematográficas de 5 minutos",
+        body: "Ampliar Catholic Saint Stories de videos cortos de 1 minuto a relatos cinematográficos de 5 minutos que den a conocer la vida de los santos en cada red social.",
+      },
+      {
+        n: "02",
+        title: "Más hojas de trabajo y actividades gratis",
+        body: "Ampliar nuestra biblioteca bilingüe de hojas de trabajo, hojas de referencia y actividades de Educación Religiosa en cada tema católico, siempre gratis para catequistas y familias.",
+      },
+      {
+        n: "03",
+        title: "Software parroquial gratuito en todo EE. UU.",
+        body: "Crear software gratuito de Educación Religiosa para parroquias católicas en Estados Unidos, empezando por registro en línea y una plataforma completa para gestionar alumnos, clases y formularios.",
+      },
+    ],
     giveCloseH: "Ayuda a lograr un impacto",
     giveCloseP:
       "Nuestro objetivo es ofrecer estos videos y recursos gratis para las parroquias católicas y para los católicos en todo el mundo. Traigamos de nuevo a la audiencia más joven a Cristo, un video de un santo a la vez.",
     exploreH: "¿Aún no estás listo para dar hoy? Explora y comparte la misión:",
     exploreStories: "Ver las 16 historias de los santos",
     explorePrintables: "Explorar hojas católicas gratis",
+    behindH: "Quién está detrás de CatholicProjects.org",
+    behindP:
+      "Ambos proyectos fueron iniciados por Antonio Hipolito, un catequista católico que ha enseñado durante los últimos cuatro años en una parroquia de California. Comenzó Catholic Saint Stories para acercar a los santos a los jóvenes en redes sociales, donde ya lo siguen más de 40,000 personas. CatholicProjects.org ofrece a parroquias y familias recursos gratuitos, en inglés y en español, para ayudar a enseñar la Fe.",
     fineH: "Una nota sobre tu aporte",
     fine:
       "CatholicProjects es un proyecto católico independiente, no una 501(c)(3). Los aportes no son deducibles de impuestos. Tu apoyo es voluntario, se recibe como ingreso ordinario, se declara correctamente y se destina al trabajo descrito arriba.",
@@ -412,6 +458,24 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
             </p>
           </section>
 
+          <section className="sp-roadmap" aria-labelledby="sp-roadmap-h">
+            <h2 id="sp-roadmap-h" className="sp-h2">
+              {t.roadmapH}
+            </h2>
+            <p className="sp-roadmapLead">{t.roadmapP}</p>
+            <ol className="sp-roadmapGrid">
+              {t.roadmap.map((step) => (
+                <li key={step.n} className="sp-roadmapCard">
+                  <p className="sp-roadmapNum" aria-hidden="true">
+                    {step.n}
+                  </p>
+                  <h3 className="sp-h3">{step.title}</h3>
+                  <p>{step.body}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
           <section className="sp-closeBand" aria-labelledby="sp-close-h">
             <div className="sp-closeCopy">
               <p className="sp-kicker">{t.kicker}</p>
@@ -435,6 +499,13 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
               </Link>
             </div>
           </nav>
+
+          <section className="sp-behind" aria-labelledby="sp-behind-h">
+            <h2 id="sp-behind-h" className="sp-behindH">
+              {t.behindH}
+            </h2>
+            <p>{t.behindP}</p>
+          </section>
 
           <section className="sp-fine" aria-labelledby="sp-fine-h">
             <h2 id="sp-fine-h" className="sp-fineH">
@@ -831,6 +902,53 @@ const CSS = `
 }
 .sp-follow a:hover{border-bottom-color:var(--crimson);}
 
+.sp-roadmap{
+  margin:30px 0 0;
+  padding:26px 0 0;
+  border-top:1px solid var(--line);
+}
+.sp-roadmapLead{
+  margin:0 0 18px;
+  max-width:62ch;
+  color:var(--body);
+  font-size:15.5px;
+  line-height:1.62;
+}
+.sp-roadmapGrid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.sp-roadmapCard{
+  min-width:0;
+  padding:22px 20px 22px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,#FFFDF9 0%, var(--parchment) 100%);
+  box-shadow:inset 0 2px 0 var(--gold-bright);
+}
+.sp-roadmapNum{
+  margin:0 0 10px;
+  color:var(--gold);
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:1.35rem;
+  letter-spacing:.08em;
+  line-height:1;
+  font-variant-numeric:lining-nums tabular-nums;
+}
+.sp-roadmapCard .sp-h3{
+  margin:0 0 10px;
+}
+.sp-roadmapCard p:last-child{
+  margin:0;
+  color:var(--body);
+  font-size:15px;
+  line-height:1.62;
+}
+
 .sp-closeBand{
   display:grid;
   grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);
@@ -900,6 +1018,27 @@ const CSS = `
   color:#FFFFFF;
 }
 
+.sp-behind{
+  margin:28px 0 0;
+  padding:20px 0 0;
+  border-top:1px solid var(--line);
+}
+.sp-behindH{
+  margin:0 0 8px;
+  color:var(--ink);
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:1.15rem;
+  line-height:1.3;
+}
+.sp-behind p{
+  margin:0;
+  max-width:68ch;
+  color:var(--muted);
+  font-size:14.5px;
+  line-height:1.65;
+}
+
 .sp-fine{
   margin:28px 0 0;
   padding:20px 0 0;
@@ -940,7 +1079,8 @@ const CSS = `
 @media (max-width:920px){
   .sp-hero,
   .sp-closeBand,
-  .sp-pillarGrid{grid-template-columns:1fr;}
+  .sp-pillarGrid,
+  .sp-roadmapGrid{grid-template-columns:1fr;}
   .sp-videos{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 @media (max-width:520px){
@@ -948,6 +1088,7 @@ const CSS = `
   .sp-sheet{padding:18px 14px 22px;}
   .sp-h1{font-size:2.05rem;}
   .sp-giveCard{padding:22px 16px 18px;}
+  .sp-roadmapCard{padding:18px 16px 18px;}
   .sp-closeBand{padding:20px 14px;}
   .sp-chips{grid-template-columns:repeat(2,minmax(0,1fr));}
   .sp-exploreLinks{flex-direction:column;}
