@@ -111,6 +111,26 @@ function printableCategory(item: LandingPrintable, lang: Lang) {
   return lang === "es" ? item.categoryLabelEs : item.categoryLabelEn;
 }
 
+function printableType(item: LandingPrintable, lang: Lang) {
+  return lang === "es" ? item.resourceTypeLabelEs : item.resourceTypeLabelEn;
+}
+
+function printableKindLabel(item: LandingPrintable, lang: Lang) {
+  return `${printableType(item, lang)} · ${printableCategory(item, lang)}`;
+}
+
+function showcaseSwitchLabel(item: LandingPrintable, lang: Lang) {
+  const t = LANDING_COPY[lang];
+  if (item.category === "prayers") return t.showcaseCatPrayers;
+  if (item.category === "sacraments") return t.showcaseCatSacraments;
+  if (item.category === "saints") return t.showcaseCatSaints;
+  if (item.category === "mass") return t.showcaseCatMass;
+  if (item.category === "advent-christmas") return t.showcaseCatAdvent;
+  if (item.category === "lent-easter") return t.showcaseCatLent;
+  if (item.category === "liturgical-year") return t.showcaseCatYear;
+  return printableCategory(item, lang);
+}
+
 function firstUrl(...urls: Array<string | undefined>) {
   return urls.find((url) => Boolean(url)) || "";
 }
@@ -149,6 +169,8 @@ function PrintableSheet({
   const [pinned, setPinned] = useState<"color" | "bw" | null>(null);
   const [hovering, setHovering] = useState(false);
   const [canHover, setCanHover] = useState(false);
+  const [colorLandscape, setColorLandscape] = useState(false);
+  const [bwLandscape, setBwLandscape] = useState(false);
 
   useEffect(() => {
     const media = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -161,17 +183,20 @@ function PrintableSheet({
   useEffect(() => {
     setPinned(null);
     setHovering(false);
+    setColorLandscape(false);
+    setBwLandscape(false);
   }, [lang, colorSrc, bwSrc]);
 
   const showBw = canFlip && (pinned === "bw" || (pinned === null && hovering && canHover));
   const active = showBw ? "bw" : "color";
+  const landscape = showBw ? bwLandscape : colorLandscape;
   const colorAlt = title;
   const bwAlt = `${title} · ${t.previewBw}`;
 
   return (
     <div className={`${styles.sheetBlock} ${styles[`sheetBlock_${size}`] ?? ""}`}>
       <div
-        className={`${styles.sheetFrame} ${showBw ? styles.sheetFrameBw : ""}`}
+        className={`${styles.sheetFrame} ${showBw ? styles.sheetFrameBw : ""} ${landscape ? styles.sheetFrameLandscape : ""}`}
         onMouseEnter={() => setHovering(true)}
         onMouseLeave={() => setHovering(false)}
       >
@@ -184,8 +209,12 @@ function PrintableSheet({
                 fill
                 sizes={size === "hero" ? "(max-width: 980px) 80vw, 340px" : "(max-width: 767px) 90vw, 420px"}
                 draggable={false}
-                className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerHidden : styles.sheetLayerVisible}`}
+                className={`${styles.sheetLayer} ${styles.sheetProtected} ${colorLandscape ? styles.sheetLayerLandscape : ""} ${showBw ? styles.sheetLayerHidden : styles.sheetLayerVisible}`}
                 priority={priority}
+                onLoad={(event) => {
+                  const image = event.currentTarget;
+                  setColorLandscape(image.naturalWidth > image.naturalHeight * 1.05);
+                }}
               />
             ) : null}
             {bwSrc ? (
@@ -195,8 +224,12 @@ function PrintableSheet({
                 fill
                 sizes={size === "hero" ? "(max-width: 980px) 80vw, 340px" : "(max-width: 767px) 90vw, 420px"}
                 draggable={false}
-                className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerVisible : styles.sheetLayerHidden}`}
+                className={`${styles.sheetLayer} ${styles.sheetProtected} ${bwLandscape ? styles.sheetLayerLandscape : ""} ${showBw ? styles.sheetLayerVisible : styles.sheetLayerHidden}`}
                 priority={priority}
+                onLoad={(event) => {
+                  const image = event.currentTarget;
+                  setBwLandscape(image.naturalWidth > image.naturalHeight * 1.05);
+                }}
               />
             ) : null}
           </ProtectedWorksheetPreview>
@@ -252,6 +285,127 @@ function PrintablePreview({
   );
 }
 
+function peekPreviewSrc(item: LandingPrintable, lang: Lang) {
+  const previews = printablePreviews(item, lang);
+  return previews.color || previews.bw;
+}
+
+function PeekSheet({
+  className,
+  src,
+  title,
+  label,
+  onSelect,
+}: {
+  className: string;
+  src: string;
+  title: string;
+  label: string;
+  onSelect: () => void;
+}) {
+  const [landscape, setLandscape] = useState(false);
+
+  useEffect(() => {
+    setLandscape(false);
+  }, [src]);
+
+  return (
+    <button type="button" className={className} onClick={onSelect} aria-label={label}>
+      {src ? (
+        <Image
+          src={src}
+          alt=""
+          fill
+          sizes="(max-width: 980px) 62vw, 260px"
+          draggable={false}
+          className={`${styles.paperPeekImage} ${landscape ? styles.paperPeekImageLandscape : ""}`}
+          onLoad={(event) => {
+            const image = event.currentTarget;
+            setLandscape(image.naturalWidth > image.naturalHeight * 1.05);
+          }}
+        />
+      ) : (
+        <span className={styles.previewFallback}>{title}</span>
+      )}
+    </button>
+  );
+}
+
+function HeroPrintableStack({
+  lang,
+  printables,
+  activeIndex,
+  onSelect,
+}: {
+  lang: Lang;
+  printables: LandingPrintable[];
+  activeIndex: number;
+  onSelect: (index: number) => void;
+}) {
+  const t = LANDING_COPY[lang];
+  const sheets = printables.slice(0, 3);
+  const count = sheets.length;
+  const featured = sheets[activeIndex] ?? sheets[0] ?? null;
+
+  if (count <= 1) {
+    return (
+      <div className={styles.paperStack}>
+        <div className={styles.letterSheet}>
+          <PrintablePreview lang={lang} printable={featured} />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.paperStack} data-count={count}>
+      {sheets.map((item, index) => {
+        const offset = (index - activeIndex + count) % count;
+        if (offset === 0) {
+          return (
+            <div className={styles.letterSheet} key={item.slug}>
+              <PrintablePreview lang={lang} printable={item} />
+            </div>
+          );
+        }
+
+        const peekClass = offset === 1 ? styles.paperMid : styles.paperBack;
+        const src = peekPreviewSrc(item, lang);
+        const title = printableTitle(item, lang);
+
+        return (
+          <PeekSheet
+            key={item.slug}
+            className={peekClass}
+            src={src}
+            title={title}
+            label={`${t.showcaseSwitch}: ${title}`}
+            onSelect={() => onSelect(index)}
+          />
+        );
+      })}
+      <div className={styles.showcaseSwitch} role="tablist" aria-label={t.showcaseSheets}>
+        {sheets.map((item, index) => {
+          const selected = index === activeIndex;
+          return (
+            <button
+              type="button"
+              key={`switch-${item.slug}`}
+              role="tab"
+              aria-selected={selected}
+              aria-label={`${showcaseSwitchLabel(item, lang)}: ${printableTitle(item, lang)}`}
+              className={selected ? styles.showcaseSwitchOn : styles.showcaseSwitchBtn}
+              onClick={() => onSelect(index)}
+            >
+              {showcaseSwitchLabel(item, lang)}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function dateBadge(isoDate: string, lang: Lang) {
   const date = new Date(`${isoDate}T12:00:00`);
   const month = date.toLocaleString(lang === "es" ? "es-US" : "en-US", { month: "short" }).replace(".", "").toUpperCase();
@@ -275,10 +429,14 @@ export default function LandingPage({
 }) {
   const [lang, setLang] = useState<Lang>("en");
   const [week, setWeek] = useState<WeekInTheChurch | null>(null);
+  const [activeSheet, setActiveSheet] = useState(0);
   const t = LANDING_COPY[lang];
   const featuredSaints = FEATURED_SAINTS.map((slug) => SAINTS.find((saint) => saint.slug === slug)).filter(Boolean);
-  const featuredPrintable = printables[0] ?? null;
+  const showcasePrintables = printables.slice(0, 3);
+  const featuredPrintable = showcasePrintables[activeSheet] ?? showcasePrintables[0] ?? null;
   const featuredTitle = featuredPrintable ? printableTitle(featuredPrintable, lang) : t.showcaseKicker;
+  const featuredKind = featuredPrintable ? printableKindLabel(featuredPrintable, lang) : "";
+  const featuredHref = featuredPrintable ? discoverHref(featuredPrintable, lang) : printablesDirectoryHref(lang);
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.search).get("lang");
@@ -304,6 +462,10 @@ export default function LandingPage({
   useEffect(() => {
     setWeek(getWeekInTheChurch(new Date()));
   }, []);
+
+  useEffect(() => {
+    if (activeSheet >= showcasePrintables.length) setActiveSheet(0);
+  }, [activeSheet, showcasePrintables.length]);
 
   const colorClass = useMemo(() => {
     const color = !week || week.seasonColor === "white" ? "gold" : week.seasonColor;
@@ -334,15 +496,19 @@ export default function LandingPage({
             <aside className={styles.showcase} aria-label={featuredTitle}>
               <p className={styles.showcaseKicker}>{t.showcaseKicker}</p>
               <div className={styles.paperMat}>
-                <div className={styles.paperStack}>
-                  <div className={styles.letterSheet}>
-                    <PrintablePreview lang={lang} printable={featuredPrintable} />
-                  </div>
-                </div>
+                <HeroPrintableStack
+                  lang={lang}
+                  printables={showcasePrintables}
+                  activeIndex={Math.min(activeSheet, Math.max(showcasePrintables.length - 1, 0))}
+                  onSelect={setActiveSheet}
+                />
               </div>
-              <p className={styles.showcaseTitle}>{featuredTitle}</p>
-              <Link href={printablesDirectoryHref(lang)} className={styles.showcaseCta}>
-                {t.openPrint}
+              {featuredKind ? <p className={styles.showcaseMeta}>{featuredKind}</p> : null}
+              <p className={styles.showcaseTitle}>
+                {featuredPrintable ? <Link href={featuredHref}>{featuredTitle}</Link> : featuredTitle}
+              </p>
+              <Link href={featuredPrintable ? featuredHref : printablesDirectoryHref(lang)} className={styles.showcaseCta}>
+                {featuredPrintable ? t.openPage : t.openPrint}
               </Link>
             </aside>
           </div>
@@ -487,7 +653,7 @@ export default function LandingPage({
                   />
                 </div>
                 <div className={styles.libraryFeatureCopy}>
-                  <p className={styles.libraryBadge}>{printableCategory(printables[0], lang)}</p>
+                  <p className={styles.libraryBadge}>{printableKindLabel(printables[0], lang)}</p>
                   <h3>
                     <Link href={discoverHref(printables[0], lang)}>
                       {printableTitle(printables[0], lang)}
@@ -496,7 +662,7 @@ export default function LandingPage({
                   {printableDescription(printables[0], lang) ? (
                     <p>{printableDescription(printables[0], lang)}</p>
                   ) : null}
-                  <Link href={printablesDirectoryHref(lang)} className={styles.libraryFeatureCta}>
+                  <Link href={discoverHref(printables[0], lang)} className={styles.libraryFeatureCta}>
                     {t.libraryFree}
                   </Link>
                   <p className={styles.libraryMore}>{t.libraryMoreSoon}</p>
@@ -521,12 +687,12 @@ export default function LandingPage({
                             size="card"
                           />
                         </div>
-                        <p className={styles.libraryBadge}>{printableCategory(item, lang)}</p>
+                        <p className={styles.libraryBadge}>{printableKindLabel(item, lang)}</p>
                         <h3>
                           <Link href={discoverHref(item, lang)}>{printableTitle(item, lang)}</Link>
                         </h3>
                         {printableDescription(item, lang) ? <span>{printableDescription(item, lang)}</span> : null}
-                        <Link href={printablesDirectoryHref(lang)} className={styles.libraryCardCta}>
+                        <Link href={discoverHref(item, lang)} className={styles.libraryCardCta}>
                           {t.libraryFree} →
                         </Link>
                       </article>

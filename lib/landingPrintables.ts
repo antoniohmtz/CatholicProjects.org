@@ -1,21 +1,23 @@
-import { mergePublishedWithBundled } from "./bundledPrintables";
 import {
   RESOURCE_CATEGORY_LABELS,
-  asResourceRecord,
   previewPublicUrl,
   resourceDescription,
   resourceTitle,
+  resourceTypeLabel,
   type ResourceCategory,
   type ResourceLang,
   type ResourceRecord,
 } from "./resources";
-import { loadPublishedResourceRows } from "./publishedResourceRows";
+import { getPublishedPrintables, selectLandingShowcasePrintables } from "./publicPrintables";
 
 export type LandingPrintable = {
   slug: string;
   category: ResourceCategory;
   categoryLabelEn: string;
   categoryLabelEs: string;
+  resourceType: string;
+  resourceTypeLabelEn: string;
+  resourceTypeLabelEs: string;
   titleEn: string;
   titleEs: string;
   descriptionEn: string;
@@ -27,22 +29,6 @@ export type LandingPrintable = {
   coverEn: string;
   coverEs: string;
 };
-
-const LANDING_PRINTABLE_SELECT = [
-  "slug",
-  "category",
-  "title_en",
-  "title_es",
-  "description_en",
-  "description_es",
-  "en_color_preview_path",
-  "en_bw_preview_path",
-  "es_color_preview_path",
-  "es_bw_preview_path",
-  "status",
-  "sort_order",
-  "created_at",
-].join(", ");
 
 function firstPreviewUrl(paths: Array<string | null | undefined>) {
   for (const path of paths) {
@@ -77,6 +63,9 @@ export function toLandingPrintable(resource: ResourceRecord): LandingPrintable {
     category: resource.category,
     categoryLabelEn: RESOURCE_CATEGORY_LABELS[resource.category].en,
     categoryLabelEs: RESOURCE_CATEGORY_LABELS[resource.category].es,
+    resourceType: resource.resource_type,
+    resourceTypeLabelEn: resourceTypeLabel(resource.resource_type, "en"),
+    resourceTypeLabelEs: resourceTypeLabel(resource.resource_type, "es"),
     titleEn: resourceTitle(resource, "en"),
     titleEs: resourceTitle(resource, "es"),
     descriptionEn: resourceDescription(resource, "en"),
@@ -100,14 +89,7 @@ export function withLandingPreviewUrls(item: LandingPrintable): LandingPrintable
   };
 }
 
-async function loadPublishedResources(): Promise<ResourceRecord[]> {
-  const data = await loadPublishedResourceRows(LANDING_PRINTABLE_SELECT);
-  return data
-    .map((row) => asResourceRecord(row))
-    .filter((row): row is ResourceRecord => Boolean(row));
-}
-
-export async function getLandingPrintables(limit = 3): Promise<LandingPrintable[]> {
-  const published = await loadPublishedResources();
-  return mergePublishedWithBundled(published).slice(0, limit).map(toLandingPrintable);
+export async function getLandingPrintables(limit = 6): Promise<LandingPrintable[]> {
+  const published = await getPublishedPrintables();
+  return selectLandingShowcasePrintables(published, limit).map(toLandingPrintable);
 }

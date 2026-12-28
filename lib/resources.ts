@@ -113,6 +113,22 @@ export function isResourceType(value: unknown): value is ResourceType {
   return typeof value === "string" && (RESOURCE_TYPES as readonly string[]).includes(value);
 }
 
+export function canonicalResourceType(value: string | null | undefined): ResourceType | null {
+  const raw = typeof value === "string" ? value.trim().toLowerCase() : "";
+  if (!raw) return null;
+  const normalized = raw.replace(/[\s-]+/g, "_");
+  if (normalized === "worksheet" || normalized === "wks" || normalized === "worksheets") return "worksheet";
+  if (
+    normalized === "reference" ||
+    normalized === "ref" ||
+    normalized === "reference_sheet" ||
+    normalized === "referencesheet"
+  ) {
+    return "reference";
+  }
+  return isResourceType(normalized) ? normalized : null;
+}
+
 function titleCaseResourceType(value: string) {
   return value
     .trim()
@@ -126,9 +142,8 @@ function titleCaseResourceType(value: string) {
 export function resourceTypeLabel(type: string | null | undefined, lang: ResourceLang) {
   const raw = typeof type === "string" ? type.trim() : "";
   if (!raw) return RESOURCE_TYPE_LABELS.worksheet[lang];
-  if (isResourceType(raw)) return RESOURCE_TYPE_LABELS[raw][lang];
-  const normalized = raw.toLowerCase();
-  if (isResourceType(normalized)) return RESOURCE_TYPE_LABELS[normalized][lang];
+  const canonical = canonicalResourceType(raw);
+  if (canonical) return RESOURCE_TYPE_LABELS[canonical][lang];
   return titleCaseResourceType(raw) || RESOURCE_TYPE_LABELS.worksheet[lang];
 }
 
