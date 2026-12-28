@@ -26,13 +26,34 @@ export type PackageCover = {
   lang?: ResourceLang;
 };
 
+export type PackageDetailsFile = "details.json" | "meta.json";
+
+export type PackageDetails = {
+  slug?: string;
+  category?: ResourceCategory;
+  resourceType?: ResourceType;
+  titleEn?: string;
+  titleEs?: string;
+  gradeRange?: string;
+  descriptionEn?: string;
+  descriptionEs?: string;
+};
+
 export type ParsedPackage = {
   slug: string;
   titleEn: string;
+  titleEs?: string;
+  descriptionEn?: string;
+  descriptionEs?: string;
+  gradeRange?: string;
   category: ResourceCategory | null;
   resourceType: ResourceType | null;
   files: PackagePdf[];
   covers: PackageCover[];
+  details?: PackageDetails;
+  detailsFile?: PackageDetailsFile;
+  detailsLoaded?: boolean;
+  detailsUnreadable?: boolean;
 };
 
 const CATEGORY_PREFIXES: { prefix: string; category: ResourceCategory; alias?: boolean }[] = [
@@ -121,6 +142,17 @@ export function isCoverFilename(filename: string) {
 
 export function isZipFilename(filename: string) {
   return ZIP_EXT.test(basename(filename));
+}
+
+export function detailsFileKind(filename: string): PackageDetailsFile | null {
+  const name = basename(filename).toLowerCase();
+  if (name === "details.json") return "details.json";
+  if (name === "meta.json") return "meta.json";
+  return null;
+}
+
+export function isDetailsFilename(filename: string) {
+  return Boolean(detailsFileKind(filename));
 }
 
 export function categoryFromName(value: string): ResourceCategory | null {
@@ -275,6 +307,156 @@ function firstResourceType(values: Array<ResourceType | null | undefined>) {
   return values.find((value): value is ResourceType => value === "reference" || value === "worksheet") || null;
 }
 
+function trimmedText(value: unknown): string | undefined {
+  if (typeof value === "number" && Number.isFinite(value)) {
+    const text = String(value).trim();
+    return text || undefined;
+  }
+  if (typeof value !== "string") return undefined;
+  const text = value.trim();
+  return text || undefined;
+}
+
+function categoryFromDetails(value: unknown): ResourceCategory | undefined {
+  const text = trimmedText(value);
+  if (!text) return undefined;
+  if (isResourceCategory(text)) return text;
+  const lower = text.toLowerCase();
+  if (isResourceCategory(lower)) return lower;
+  return categoryFromName(text) || undefined;
+}
+
+function resourceTypeFromDetails(value: unknown): ResourceType | undefined {
+  const text = trimmedText(value)?.toLowerCase();
+  if (!text) return undefined;
+  if (text === "reference" || text === "ref") return "reference";
+  if (text === "worksheet" || text === "wks") return "worksheet";
+  return undefined;
+}
+
+function slugFromDetails(value: unknown): string | undefined {
+  const text = trimmedText(value);
+  if (!text) return undefined;
+  const slug = slugifyResource(text);
+  return slug || undefined;
+}
+
+export function parsePackageDetailsText(raw: string): { ok: boolean; details: PackageDetails } {
+  const text = raw.replace(/^\uFEFF/, "").trim();
+  if (!text) return { ok: false, details: {} };
+  try {
+    const parsed = JSON.parse(text) as unknown;
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return { ok: false, details: {} };
+    }
+    const record = parsed as Record<string, unknown>;
+    const details: PackageDetails = {};
+    const slug = slugFromDetails(record.slug);
+    const category = categoryFromDetails(record.category);
+    const resourceType = resourceTypeFromDetails(record.resource_type);
+    const titleEn = trimmedText(record.title_en);
+    const titleEs = trimmedText(record.title_es);
+    const gradeRange = trimmedText(record.grade_range);
+    const descriptionEn = trimmedText(record.description_en);
+    const descriptionEs = trimmedText(record.description_es);
+    if (slug) details.slug = slug;
+    if (category) details.category = category;
+    if (resourceType) details.resourceType = resourceType;
+    if (titleEn) details.titleEn = titleEn;
+    if (titleEs) details.titleEs = titleEs;
+    if (gradeRange) details.gradeRange = gradeRange;
+    if (descriptionEn) details.descriptionEn = descriptionEn;
+    if (descriptionEs) details.descriptionEs = descriptionEs;
+    return { ok: true, details };
+  } catch {
+    return { ok: false, details: {} };
+  }
+}
+
+export function applyPackageDetails(
+  parsed: ParsedPackage,
+  details: PackageDetails | null,
+  options: { source?: PackageDetailsFile; unreadable?: boolean } = {},
+): ParsedPackage {
+  if (options.unreadable) {
+    return {
+      ...parsed,
+      detailsFile: options.source,
+      detailsLoaded: false,
+      detailsUnreadable: true,
+    };
+  }
+  if (!details) return parsed;
+
+  const resourceType = details.resourceType || parsed.resourceType;
+  const slugSource = details.slug || parsed.slug;
+  const slug = slugSource
+    ? withResourceTypeSlug(slugSource, resourceType || resourceTypeFromToken(detectResourceTypeToken(slugSource)))
+    : "";
+  return {
+    ...parsed,
+    slug,
+    titleEn: details.titleEn || parsed.titleEn || (slug ? titleFromResourceSlug(slug) : ""),
+    titleEs: details.titleEs || parsed.titleEs,
+    descriptionEn: details.descriptionEn || parsed.descriptionEn,
+    descriptionEs: details.descriptionEs || parsed.descriptionEs,
+    gradeRange: details.gradeRange || parsed.gradeRange,
+    category: details.category || parsed.category,
+    resourceType,
+    details,
+    detailsFile: options.source,
+    detailsLoaded: true,
+    detailsUnreadable: false,
+  };
+}
+
+function isIgnoredZipEntry(name: string) {
+  const normalized = name.replace(/\\/g, "/");
+  if (normalized.startsWith("__MACOSX/") || /(^|\/)__MACOSX\//.test(normalized)) return true;
+  return pathParts(normalized).some((part) => part.startsWith("."));
+}
+
+function zipDetailsCandidate(name: string): { file: PackageDetailsFile; depth: number } | null {
+  if (isIgnoredZipEntry(name)) return null;
+  const parts = pathParts(name);
+  if (parts.length < 1 || parts.length > 2) return null;
+  const file = detailsFileKind(parts[parts.length - 1] || "");
+  if (!file) return null;
+  return { file, depth: parts.length };
+}
+
+function pickZipDetailsEntry(entries: { name: string; async: (type: "string") => Promise<string> }[]) {
+  let best: { entry: (typeof entries)[number]; file: PackageDetailsFile; depth: number } | null = null;
+  for (const entry of entries) {
+    const candidate = zipDetailsCandidate(entry.name);
+    if (!candidate) continue;
+    if (!best) {
+      best = { entry, ...candidate };
+      continue;
+    }
+    const detailsWins = candidate.file === "details.json" && best.file !== "details.json";
+    const sameFileShallower = candidate.file === best.file && candidate.depth < best.depth;
+    if (detailsWins || sameFileShallower) best = { entry, ...candidate };
+  }
+  return best;
+}
+
+function pickDroppedDetailsFile(files: File[]) {
+  const details = files.find((file) => detailsFileKind(file.name) === "details.json");
+  if (details) return details;
+  return files.find((file) => detailsFileKind(file.name) === "meta.json") || null;
+}
+
+async function mergeDetailsFromText(
+  parsed: ParsedPackage,
+  text: string,
+  source: PackageDetailsFile,
+): Promise<ParsedPackage> {
+  const parsedDetails = parsePackageDetailsText(text);
+  if (!parsedDetails.ok) return applyPackageDetails(parsed, null, { source, unreadable: true });
+  return applyPackageDetails(parsed, parsedDetails.details, { source });
+}
+
 export function parseDroppedFiles(files: File[], fallbackSlug = "", fallbackCategory: ResourceCategory | null = null): ParsedPackage {
   const mapped: PackagePdf[] = [];
   const covers: PackageCover[] = [];
@@ -320,6 +502,22 @@ export function parsePdfFiles(files: File[], fallbackSlug = ""): ParsedPackage {
   return parseDroppedFiles(files, fallbackSlug);
 }
 
+export async function parseDroppedPackage(
+  files: File[],
+  fallbackSlug = "",
+  fallbackCategory: ResourceCategory | null = null,
+): Promise<ParsedPackage> {
+  const parsed = parseDroppedFiles(files, fallbackSlug, fallbackCategory);
+  const detailsFile = pickDroppedDetailsFile(files);
+  if (!detailsFile) return parsed;
+  const source = detailsFileKind(detailsFile.name) || "details.json";
+  try {
+    return await mergeDetailsFromText(parsed, await detailsFile.text(), source);
+  } catch {
+    return applyPackageDetails(parsed, null, { source, unreadable: true });
+  }
+}
+
 function zipEntryFile(name: string, blob: Blob) {
   const type = mimeFromFilename(name) || blob.type;
   return new File([blob], basename(name), { type });
@@ -358,13 +556,21 @@ export async function parseZipPackage(file: File): Promise<ParsedPackage> {
   const resourceType = parsed.resourceType || zipType;
   const slugSource = parsed.slug || folderSlug || zipSlug;
   const slug = slugSource ? withResourceTypeSlug(slugSource, resourceType || resourceTypeFromToken(detectResourceTypeToken(slugSource))) : "";
-  return {
+  const result: ParsedPackage = {
     ...parsed,
     category: parsed.category || folderCategory || zipCategory,
     resourceType,
     slug,
     titleEn: parsed.titleEn || (slug ? titleFromResourceSlug(slug) : ""),
   };
+
+  const detailsEntry = pickZipDetailsEntry(entries);
+  if (!detailsEntry) return result;
+  try {
+    return await mergeDetailsFromText(result, await detailsEntry.entry.async("string"), detailsEntry.file);
+  } catch {
+    return applyPackageDetails(result, null, { source: detailsEntry.file, unreadable: true });
+  }
 }
 
 export function coverForSlot(
@@ -401,4 +607,8 @@ export function previewSourceForSlot(
   if (cover) return { kind: "cover", cover };
   if (hasPdf) return { kind: "pdf" };
   return { kind: "none" };
+}
+
+export function shouldRenderPreviewFromPdfOnSave(coverOverride: boolean, hasPdfFile: boolean) {
+  return hasPdfFile && !coverOverride;
 }

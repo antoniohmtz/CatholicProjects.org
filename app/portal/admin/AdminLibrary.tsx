@@ -42,14 +42,16 @@ import { useSiteLang } from "../../../lib/useSiteLang";
 import BusyLabel from "../../../components/BusyLabel";
 import {
   isCoverFilename,
+  isDetailsFilename,
   isPdfFilename,
   isZipFilename,
-  parseDroppedFiles,
+  parseDroppedPackage,
   parseZipPackage,
   mimeFromFilename,
   prefixFromFilename,
   previewSourceForSlot,
   resourceTypeFromFilename,
+  shouldRenderPreviewFromPdfOnSave,
   slotFromFilename,
   type ParsedPackage,
 } from "../../../lib/zipPackage";
@@ -107,7 +109,8 @@ const SLOT_LABELS: Record<ResourceSlot, { en: string; es: string }> = {
   "es-bw": { en: "ES B&W", es: "ES B/N" },
 };
 
-const FILE_ACCEPT = ".zip,.pdf,.png,.jpg,.jpeg,.webp,application/zip,application/pdf,image/png,image/jpeg,image/webp";
+const FILE_ACCEPT =
+  ".zip,.pdf,.png,.jpg,.jpeg,.webp,.json,application/zip,application/pdf,image/png,image/jpeg,image/webp,application/json";
 
 const COPY = {
   en: {
@@ -167,6 +170,10 @@ const COPY = {
     none: "No resources uploaded yet.",
     footer: "Free for parish, school & home use · CatholicProjects.org · Not for resale",
     unmatched: "Those files didn’t match a language and Color or B&W slot. Try names like prayers_the-hail-mary_en_color.pdf, or add -ref / -wks such as hail-mary-en-color-ref.pdf.",
+    detailsLoaded: "Loaded details from details.json",
+    metaLoaded: "Loaded details from meta.json",
+    detailsUnreadable: "We couldn’t read details.json in this package. The files were still imported — please fill in the details yourself.",
+    metaUnreadable: "We couldn’t read meta.json in this package. The files were still imported — please fill in the details yourself.",
   },
   es: {
     kicker: "Administración",
@@ -225,6 +232,10 @@ const COPY = {
     none: "Todavía no hay recursos cargados.",
     footer: "Gratis para uso parroquial, escolar y familiar · CatholicProjects.org · Prohibida su reventa",
     unmatched: "Esos archivos no coinciden con un idioma y Color o B/N. Prueba nombres como prayers_the-hail-mary_en_color.pdf, o agrega -ref / -wks como hail-mary-en-color-ref.pdf.",
+    detailsLoaded: "Se cargaron los datos de details.json",
+    metaLoaded: "Se cargaron los datos de meta.json",
+    detailsUnreadable: "No pudimos leer details.json en este paquete. Los archivos sí se importaron; completa los datos tú mismo.",
+    metaUnreadable: "No pudimos leer meta.json en este paquete. Los archivos sí se importaron; completa los datos tú mismo.",
   },
 } as const;
 
@@ -381,28 +392,6 @@ export default function AdminLibrary() {
   }, [editing, form, slotFilled, slots]);
 
   async function previewForSlot(pdf: File | null, cover: File | null) {
-    if (pdf) {
-      try {
-        const preview = await renderPdfCover(pdf);
-        return {
-          previewBlob: preview.blob,
-          previewUrl: preview.previewUrl,
-          previewExt: preview.ext,
-          status: "preview" as const,
-          coverOverride: false,
-        };
-      } catch {
-        if (!cover) {
-          return {
-            previewBlob: null,
-            previewUrl: "",
-            previewExt: "webp" as const,
-            status: "ready" as const,
-            coverOverride: false,
-          };
-        }
-      }
-    }
     if (cover) {
       if (cover.size > MAX_PREVIEW_BYTES) throw new Error("too_big");
       const typed = cover.type ? cover : new File([cover], cover.name, { type: mimeFromFilename(cover.name) });
@@ -414,6 +403,26 @@ export default function AdminLibrary() {
         status: "preview" as const,
         coverOverride: true,
       };
+    }
+    if (pdf) {
+      try {
+        const preview = await renderPdfCover(pdf);
+        return {
+          previewBlob: preview.blob,
+          previewUrl: preview.previewUrl,
+          previewExt: preview.ext,
+          status: "preview" as const,
+          coverOverride: false,
+        };
+      } catch {
+        return {
+          previewBlob: null,
+          previewUrl: "",
+          previewExt: "webp" as const,
+          status: "ready" as const,
+          coverOverride: false,
+        };
+      }
     }
     return {
       previewBlob: null,
@@ -472,15 +481,38 @@ export default function AdminLibrary() {
     }
 
     setSlots(next);
-    setForm((current) => ({
-      ...current,
-      slug: replaceForm && !editing ? parsed.slug || current.slug : current.slug || parsed.slug,
-      title_en: replaceForm && !editing ? parsed.titleEn || current.title_en : current.title_en || parsed.titleEn,
-      category: parsed.category || current.category || "prayers",
-      resource_type: parsed.resourceType || current.resource_type,
-    }));
+    setForm((current) => {
+      const keepExistingSlug = Boolean(editing) || !replaceForm;
+      const slug = keepExistingSlug ? current.slug || parsed.slug : parsed.slug || current.slug;
+      if (parsed.detailsLoaded && parsed.details) {
+        return {
+          ...current,
+          slug,
+          title_en: parsed.details.titleEn
+            || (replaceForm && !editing ? parsed.titleEn || current.title_en : current.title_en || parsed.titleEn),
+          title_es: parsed.details.titleEs || current.title_es,
+          description_en: parsed.details.descriptionEn || current.description_en,
+          description_es: parsed.details.descriptionEs || current.description_es,
+          grade_range: parsed.details.gradeRange || current.grade_range,
+          category: parsed.details.category || parsed.category || current.category || "prayers",
+          resource_type: parsed.details.resourceType || parsed.resourceType || current.resource_type,
+        };
+      }
+      return {
+        ...current,
+        slug: replaceForm && !editing ? parsed.slug || current.slug : current.slug || parsed.slug,
+        title_en: replaceForm && !editing ? parsed.titleEn || current.title_en : current.title_en || parsed.titleEn,
+        category: parsed.category || current.category || "prayers",
+        resource_type: parsed.resourceType || current.resource_type,
+      };
+    });
     setReviewing(true);
     setProgress("");
+    if (parsed.detailsUnreadable) {
+      setNotice(parsed.detailsFile === "meta.json" ? t.metaUnreadable : t.detailsUnreadable);
+    } else if (parsed.detailsLoaded) {
+      setNotice(parsed.detailsFile === "meta.json" ? t.metaLoaded : t.detailsLoaded);
+    }
   }
 
   async function handleIncoming(fileList: FileList | File[]) {
@@ -507,9 +539,14 @@ export default function AdminLibrary() {
     }
 
     const usable = files.filter(
-      (file) => isPdfFilename(file.name) || file.type === "application/pdf" || isCoverFilename(file.name) || file.type.startsWith("image/"),
+      (file) =>
+        isPdfFilename(file.name) ||
+        file.type === "application/pdf" ||
+        isCoverFilename(file.name) ||
+        file.type.startsWith("image/") ||
+        isDetailsFilename(file.name),
     );
-    const parsed = parseDroppedFiles(usable);
+    const parsed = await parseDroppedPackage(usable);
     if (parsed.files.length || parsed.covers.length) {
       await applyPackage(parsed, replaceForm);
       return;
@@ -521,8 +558,9 @@ export default function AdminLibrary() {
       const slug = prefixFromFilename(firstPdf.name) || slugifyResource(firstPdf.name.replace(/\.pdf$/i, ""));
       await applyPackage(
         {
-          slug,
-          titleEn: slug ? titleFromResourceSlug(slug) : "",
+          ...parsed,
+          slug: parsed.slug || slug,
+          titleEn: parsed.titleEn || (slug ? titleFromResourceSlug(slug) : ""),
           category: parsed.category,
           resourceType: parsed.resourceType || resourceTypeFromFilename(firstPdf.name),
           files: [{ slot, file: firstPdf, sourceName: firstPdf.name }],
@@ -691,8 +729,7 @@ export default function AdminLibrary() {
       const prepared = { ...slots };
       for (const slot of filledSlots) {
         const pdfFile = prepared[slot].pdf;
-        const shouldRenderFromPdf = Boolean(pdfFile) && !prepared[slot].coverOverride;
-        if (shouldRenderFromPdf || (!prepared[slot].previewBlob && pdfFile)) {
+        if (shouldRenderPreviewFromPdfOnSave(prepared[slot].coverOverride, Boolean(pdfFile))) {
           const preview = await renderPdfCover(pdfFile as File);
           if (prepared[slot].previewUrl.startsWith("blob:")) URL.revokeObjectURL(prepared[slot].previewUrl);
           prepared[slot] = {
