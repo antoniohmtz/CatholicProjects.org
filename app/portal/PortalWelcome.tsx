@@ -48,7 +48,7 @@ const COPY = {
     supportCta: "Support the Mission",
     adminBar: "Admin Upload & Preview",
     adminLead: "Prepare Wave 1 printables, generate covers, and preview the member library before launch.",
-    footer: "Free for parish, school & home use · CatholicProjects.org · Not for resale · A.M.D.G.",
+    footer: "Free for parish, school & home use · CatholicProjects.org · Not for resale",
     categories: [
       { id: "mass", title: "The Mass", text: "Follow Holy Mass from the Sign of the Cross to the dismissal." },
       { id: "sacraments", title: "The Sacraments", text: "First Reconciliation, First Holy Communion, and Confirmation." },
@@ -89,7 +89,7 @@ const COPY = {
     supportCta: "Apoyar la misión",
     adminBar: "Carga y vista previa",
     adminLead: "Prepara las hojas de la Oleada 1, genera las portadas y revisa la biblioteca antes de abrirla.",
-    footer: "Gratis para uso parroquial, escolar y familiar · CatholicProjects.org · Prohibida su reventa · A.M.D.G.",
+    footer: "Gratis para uso parroquial, escolar y familiar · CatholicProjects.org · Prohibida su reventa",
     categories: [
       { id: "mass", title: "La Santa Misa", text: "Sigue la Santa Misa desde la Señal de la Cruz hasta la despedida." },
       { id: "sacraments", title: "Los Sacramentos", text: "Primera Reconciliación, Primera Comunión y Confirmación." },

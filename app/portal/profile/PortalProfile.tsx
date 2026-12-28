@@ -29,7 +29,7 @@ const COPY = {
     missing: "Your account is being connected. Please try again shortly.",
     generic: "Something went quiet on our side. Please try again.",
     signOut: "Sign out",
-    footer: "Free for parish, school & home use · CatholicProjects.org · Not for resale · A.M.D.G.",
+    footer: "Free for parish, school & home use · CatholicProjects.org · Not for resale",
   },
   es: {
     kicker: "Cuenta",
@@ -43,7 +43,7 @@ const COPY = {
     missing: "Tu cuenta se está conectando. Inténtalo de nuevo en un momento.",
     generic: "Algo se detuvo de nuestro lado. Inténtalo de nuevo.",
     signOut: "Salir",
-    footer: "Gratis para uso parroquial, escolar y familiar · CatholicProjects.org · Prohibida su reventa · A.M.D.G.",
+    footer: "Gratis para uso parroquial, escolar y familiar · CatholicProjects.org · Prohibida su reventa",
   },
 } as const;
 

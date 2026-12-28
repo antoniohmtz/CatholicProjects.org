@@ -608,7 +608,6 @@ export default function LandingPage({
               </blockquote>
               <h2>{t.missionTitle}</h2>
               <p>{t.missionBody}</p>
-              <p className={styles.missionAmdg}>A.M.D.G.</p>
             </div>
             <div className={styles.missionSide}>
               <aside className={styles.patronBox}>

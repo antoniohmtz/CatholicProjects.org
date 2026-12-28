@@ -84,7 +84,6 @@ const COPY = {
     notDeductible: "not tax-deductible",
     ask: "Questions?",
     saintsPray: "All Saints, pray for us.",
-    amdg: "A.M.D.G.",
     modeLabel: "Gift type",
     amountLabel: "Monthly amount",
   },
@@ -134,7 +133,6 @@ const COPY = {
     notDeductible: "no son deducibles de impuestos",
     ask: "¿Preguntas?",
     saintsPray: "Todos los santos, rueguen por nosotros.",
-    amdg: "A.M.D.G.",
     modeLabel: "Tipo de aporte",
     amountLabel: "Cantidad mensual",
   },
@@ -459,8 +457,6 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
               <a href={`mailto:${CONTACT}`}>{CONTACT}</a>
             </p>
           </section>
-
-          <p className="sp-amdg">{t.amdg}</p>
         </article>
       </main>
 
@@ -893,16 +889,6 @@ const CSS = `
   border-bottom:1px solid rgba(110,25,38,.28);
 }
 .sp-ask a:hover{border-bottom-color:var(--crimson);}
-
-.sp-amdg{
-  margin:22px 0 0;
-  text-align:center;
-  color:var(--gold);
-  font-family:var(--serif);
-  font-style:italic;
-  font-size:15px;
-  letter-spacing:.08em;
-}
 
 .sp-stickyGive{display:none;}
 
