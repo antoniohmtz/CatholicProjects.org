@@ -449,6 +449,80 @@
 }
 .showcaseCta:hover { background: #2a241c; }
 
+.needToday {
+  border-bottom: 1px solid #e8e2d8;
+  background: #faf8f5;
+}
+
+.needTodayInner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 28px 44px;
+}
+
+.needTodayInner h2 {
+  margin: 0 0 18px;
+  color: #1a1410;
+  font-family: var(--lp-serif), Georgia, serif;
+  font-size: clamp(1.7rem, 2.8vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.needTodayList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.needTodayList a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid #e6e0d4;
+  background: #ffffff;
+  color: #1a1410;
+  font-size: 14.5px;
+  font-weight: 650;
+}
+
+.needTodayList a:hover {
+  border-color: #6e1926;
+  color: #6e1926;
+}
+
+.antonio {
+  border-bottom: 1px solid #e8e2d8;
+  background: #ffffff;
+}
+
+.antonioInner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 28px 52px;
+}
+
+.antonioInner h2 {
+  margin: 0 0 14px;
+  color: #1a1410;
+  font-family: var(--lp-serif), Georgia, serif;
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.antonioInner p {
+  margin: 0;
+  color: #3d342e;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
 .direction {
   border-top: 1px solid #e8e2d8;
   border-bottom: 1px solid #e8e2d8;
@@ -1417,7 +1491,7 @@
   .categoryGrid { grid-template-columns: 1fr; }
   .libraryFeature { padding: 18px; }
   .page a.libraryFeatureCta { width: 100%; }
-  .libraryInner, .galleryInner, .projectsInner, .storiesInner, .missionInner, .weekInner, .footerInner, .footerPrayer, .footerBase, .directionGrid, .directionKicker, .heroInner, .categoriesInner {
+  .libraryInner, .galleryInner, .projectsInner, .storiesInner, .missionInner, .weekInner, .footerInner, .footerPrayer, .footerBase, .directionGrid, .directionKicker, .heroInner, .categoriesInner, .antonioInner, .needTodayInner {
     padding-left: 18px;
     padding-right: 18px;
   }

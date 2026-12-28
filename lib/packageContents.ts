@@ -16,10 +16,10 @@ export type PackageContentsOptions = {
 };
 
 const SLOT_LABELS: Record<ResourceSlot, { en: string; es: string }> = {
-  "en-color": { en: "English Color PDF", es: "PDF a color en inglés" },
-  "en-bw": { en: "English B&W PDF", es: "PDF en blanco y negro en inglés" },
-  "es-color": { en: "Spanish Color PDF", es: "PDF a color en español" },
-  "es-bw": { en: "Spanish B&W PDF", es: "PDF en blanco y negro en español" },
+  "en-color": { en: "English Color Version PDF", es: "PDF a color en inglés" },
+  "en-bw": { en: "English Coloring Page PDF", es: "PDF para colorear en inglés" },
+  "es-color": { en: "Spanish Color Version PDF", es: "PDF a color en español" },
+  "es-bw": { en: "Spanish Coloring Page PDF", es: "PDF para colorear en español" },
 };
 
 function descriptionBlob(resource: ResourceRecord) {
@@ -63,13 +63,13 @@ export function printablePackageNote(
   if (lang === "es") {
     const first = storybook
       ? folding
-        ? "Minilibro imprimible + guía paso a paso para doblarlo."
-        : "Minilibro imprimible para armar y leer."
+        ? "Librito para doblar y colorear + guía paso a paso para doblarlo."
+        : "Librito para doblar y colorear, listo para armar y leer."
       : reference
-        ? "Hoja de referencia lista para catequesis y el hogar."
-        : "Hoja de trabajo lista para catequesis y el hogar.";
+        ? "Hoja para aprender, lista para el catecismo y el hogar."
+        : "Hoja lista para el catecismo y el hogar.";
     const versions = [
-      hasColor && hasBw ? "PDF tamaño carta a color y B/N" : hasColor ? "PDF tamaño carta a color" : "PDF tamaño carta",
+      hasColor && hasBw ? "Listo para imprimir, a color y para colorear" : hasColor ? "Listo para imprimir, a color" : "Listo para imprimir",
       bilingual ? "en inglés y español" : resourceHasLang(resource, "es") ? "en español" : "en inglés",
       pages > 1 ? `${pages} páginas por archivo` : "",
     ]
@@ -80,13 +80,13 @@ export function printablePackageNote(
 
   const first = storybook
     ? folding
-      ? "Printable storybook sheet + step-by-step folding instructions."
-      : "Printable mini-storybook sheet to fold and read."
+      ? "Fold-and-Color Saint Book + step-by-step folding instructions."
+      : "Fold-and-Color Saint Book to fold and read."
     : reference
-      ? "Reference sheet ready for CCD, Faith Formation, and home."
-      : "Worksheet ready for CCD, Faith Formation, and home.";
+      ? "Learn About It sheet ready for catechism class and home."
+      : "Worksheet ready for catechism class and home.";
   const versions = [
-    hasColor && hasBw ? "Color & B&W US Letter PDFs" : hasColor ? "Color US Letter PDF" : "US Letter PDF",
+    hasColor && hasBw ? "Ready to print, Color Version and Coloring Page" : hasColor ? "Ready to print, Color Version" : "Ready to print",
     bilingual ? "in English & Spanish" : resourceHasLang(resource, "es") ? "in Spanish" : "in English",
     pages > 1 ? `${pages} pages in each file` : "",
   ]
@@ -107,7 +107,7 @@ export function printableIncludedItems(
 
   if (storybook) {
     items.unshift(
-      lang === "es" ? "Hoja del minilibro para armar y leer" : "Printable storybook sheet to fold and read",
+      lang === "es" ? "Librito para doblar y colorear" : "Fold-and-Color Saint Book to fold and read",
     );
   }
   if (folding) {
@@ -123,8 +123,8 @@ export function printableIncludedItems(
   if (!items.length) {
     items.push(
       lang === "es"
-        ? "PDF tamaño carta a color y en blanco y negro"
-        : "Color and B&W US Letter PDFs",
+        ? "Listo para imprimir, a color y para colorear"
+        : "Ready to print, Color Version and Coloring Page",
     );
   }
 

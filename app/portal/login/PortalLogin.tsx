@@ -12,12 +12,12 @@ import {
 import { isValidEmail, normalizeEmail } from "../../../lib/parishForms";
 import { writePortalAccessCookie } from "../../../lib/portalAuth";
 import { getSupabaseBrowser } from "../../../lib/supabaseBrowser";
+import { languageSwitchHref } from "../../../lib/languageRoutes";
 import { useSiteLang, type Lang } from "../../../lib/useSiteLang";
 import BusyLabel from "../../../components/BusyLabel";
 import styles from "./portalLogin.module.css";
 
 const CROSS = "/brand/catholicprojects-crucifix.png";
-const LANG_KEY = "cp-lang";
 
 const COPY = {
   en: {
@@ -102,8 +102,7 @@ function GoogleMark() {
 }
 
 export default function PortalLogin() {
-  const siteLang = useSiteLang();
-  const [lang, setLang] = useState<Lang>(siteLang);
+  const lang = useSiteLang();
   const t = COPY[lang];
   const [tab, setTab] = useState<Tab>("signin");
   const [email, setEmail] = useState("");
@@ -114,10 +113,6 @@ export default function PortalLogin() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [nextPath, setNextPath] = useState(PORTAL_HOME);
-
-  useEffect(() => {
-    setLang(siteLang);
-  }, [siteLang]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -140,10 +135,8 @@ export default function PortalLogin() {
   }, [lang]);
 
   const chooseLang = (next: Lang) => {
-    setLang(next);
-    window.localStorage.setItem(LANG_KEY, next);
-    window.dispatchEvent(new CustomEvent("cp-lang", { detail: next }));
-    document.documentElement.lang = next;
+    const destination = languageSwitchHref(window.location.pathname, next);
+    if (destination !== window.location.pathname) window.location.assign(destination);
   };
 
   const redirectTo = useMemo(() => {

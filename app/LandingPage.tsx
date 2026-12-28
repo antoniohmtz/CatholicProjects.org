@@ -20,6 +20,7 @@ import ReachStrip from "./catholic-saint-stories/_components/ReachStrip";
 import type { LandingPrintable } from "../lib/landingPrintables";
 import { printableCategoryPath, printableDetailPath, printableHubPath } from "../lib/publicPrintables";
 import type { ResourceCategory } from "../lib/resources";
+import { LIBRARY_NEEDS, firstSentence, type LibraryNeedId } from "../lib/printableKind";
 import ProtectedWorksheetPreview from "../components/printables/ProtectedWorksheetPreview";
 import StudioPreviewFrame from "../components/printables/StudioPreviewFrame";
 import { usePreviewOrientation } from "../components/printables/usePreviewOrientation";
@@ -41,7 +42,6 @@ function categoryHref(category: ResourceCategory, lang: Lang) {
 }
 
 const CRUCIFIX = "/brand/catholicprojects-crucifix.png";
-const LANG_KEY = "cp-lang";
 
 const SOCIAL = [
   { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61592672761916" },
@@ -106,7 +106,8 @@ function printableTitle(item: LandingPrintable, lang: Lang) {
 }
 
 function printableDescription(item: LandingPrintable, lang: Lang) {
-  return lang === "es" ? item.descriptionEs : item.descriptionEn;
+  const sentence = firstSentence(lang === "es" ? item.descriptionEs : item.descriptionEn);
+  return sentence;
 }
 
 function printableCategory(item: LandingPrintable, lang: Lang) {
@@ -409,36 +410,25 @@ function colorName(lang: Lang, color: WeekInTheChurch["seasonColor"] | WeekInThe
 
 export default function LandingPage({
   printables,
+  lang,
+  populatedCategories,
+  availableNeeds,
 }: {
   printables: LandingPrintable[];
+  lang: Lang;
+  populatedCategories: ResourceCategory[];
+  availableNeeds: LibraryNeedId[];
 }) {
-  const [lang, setLang] = useState<Lang>("en");
   const [week, setWeek] = useState<WeekInTheChurch | null>(null);
   const [activeSheet, setActiveSheet] = useState(0);
   const t = LANDING_COPY[lang];
   const featuredSaints = FEATURED_SAINTS.map((slug) => SAINTS.find((saint) => saint.slug === slug)).filter(Boolean);
   const showcasePrintables = printables.slice(0, 3);
+  const familyHref = lang === "es" ? "/es#library" : "/#library";
   const featuredPrintable = showcasePrintables[activeSheet] ?? showcasePrintables[0] ?? null;
   const featuredTitle = featuredPrintable ? printableTitle(featuredPrintable, lang) : t.showcaseKicker;
   const featuredKind = featuredPrintable ? printableKindLabel(featuredPrintable, lang) : "";
   const featuredHref = featuredPrintable ? discoverHref(featuredPrintable, lang) : printablesDirectoryHref(lang);
-
-  useEffect(() => {
-    const query = new URLSearchParams(window.location.search).get("lang");
-    const stored = window.localStorage.getItem(LANG_KEY);
-    if (query === "es" || query === "en") {
-      setLang(query);
-      window.localStorage.setItem(LANG_KEY, query);
-      window.dispatchEvent(new CustomEvent("cp-lang", { detail: query }));
-    } else if (stored === "es" || stored === "en") setLang(stored);
-
-    const onLang = (event: Event) => {
-      const next = (event as CustomEvent<Lang>).detail;
-      if (next === "es" || next === "en") setLang(next);
-    };
-    window.addEventListener("cp-lang", onLang);
-    return () => window.removeEventListener("cp-lang", onLang);
-  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -499,6 +489,28 @@ export default function LandingPage({
           </div>
         </section>
 
+        <section className={styles.antonio} aria-labelledby="antonio-title">
+          <div className={styles.antonioInner}>
+            <h2 id="antonio-title">{t.antonioTitle}</h2>
+            <p>{t.antonioBody}</p>
+          </div>
+        </section>
+
+        {availableNeeds.length ? (
+          <section className={styles.needToday} aria-labelledby="need-today-title">
+            <div className={styles.needTodayInner}>
+              <h2 id="need-today-title">{t.needTitle}</h2>
+              <ul className={styles.needTodayList}>
+                {LIBRARY_NEEDS.filter((need) => availableNeeds.includes(need.id)).map((need) => (
+                  <li key={need.id}>
+                    <Link href={`${printableHubPath(lang)}?need=${need.id}`}>{lang === "es" ? need.es : need.en}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ) : null}
+
         <section className={styles.direction} id="audience" aria-labelledby="audience-title">
           <h2 className={styles.directionKicker} id="audience-title">{t.directionKicker}</h2>
           <div className={styles.directionGrid}>
@@ -508,7 +520,7 @@ export default function LandingPage({
               <span>{t.dirCatechistText}</span>
               <em>{t.dirCatechistCta}</em>
             </Link>
-            <Link href={t.familyHref} className={styles.directionCard}>
+            <Link href={familyHref} className={styles.directionCard}>
               <span className={styles.directionBadge} aria-hidden="true">✠</span>
               <strong>{t.dirFamilyTitle}</strong>
               <span>{t.dirFamilyText}</span>
@@ -596,7 +608,9 @@ export default function LandingPage({
               </div>
             </div>
             <ul className={styles.categoryGrid}>
-              {CATEGORIES.map((item) => (
+              {CATEGORIES.map((item) => {
+                const populated = populatedCategories.includes(item.category);
+                return (
                 <li key={item.kind}>
                   <Link href={categoryHref(item.category, lang)} className={styles.categoryCard}>
                     <CategoryBanner kind={item.kind} lang={lang} />
@@ -604,13 +618,14 @@ export default function LandingPage({
                       <h3>{t[item.title]}</h3>
                       <span>{t[item.text]}</span>
                       <span className={styles.categoryFooter}>
-                        <span className={styles.categoryPill}>{t.categoryPill}</span>
-                        <em>{t.categoryCta}</em>
+                        <span className={styles.categoryPill}>{populated ? t.categoryPill : t.categorySoon}</span>
+                        <em>{populated ? t.categoryCta : t.categorySoon}</em>
                       </span>
                     </span>
                   </Link>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </div>
         </section>
@@ -754,7 +769,7 @@ export default function LandingPage({
               <Image src={CRUCIFIX} alt="" width={180} height={180} className={styles.missionCrucifix} />
               <p className={styles.eyebrow}>{t.missionEyebrow}</p>
               <blockquote className={styles.pullQuote}>
-                <p>“{t.missionQuote}”</p>
+                <p>{lang === "es" ? t.missionQuote : `“${t.missionQuote}”`}</p>
                 <cite>{t.missionCite}</cite>
               </blockquote>
               <h2>{t.missionTitle}</h2>

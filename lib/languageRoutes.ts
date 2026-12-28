@@ -10,6 +10,10 @@ import {
 
 export type SiteLang = "en" | "es";
 
+export function homePath(lang: SiteLang) {
+  return lang === "es" ? "/es" : "/";
+}
+
 export function isSpanishPath(pathname: string) {
   return (
     pathname.includes("/santos") ||
@@ -19,8 +23,16 @@ export function isSpanishPath(pathname: string) {
   );
 }
 
-export function languageSwitchHref(pathname: string, next: SiteLang): string | null {
+export function langFromPath(pathname: string): SiteLang {
+  return isSpanishPath(pathname) ? "es" : "en";
+}
+
+export function languageSwitchHref(pathname: string, next: SiteLang): string {
   const path = pathname.replace(/\/+$/, "") || "/";
+
+  if (path === "/" || path === "/es") {
+    return homePath(next);
+  }
 
   if (path === "/catholic-saint-stories") {
     return next === "es" ? SAINT_PATHS.es : SAINT_PATHS.en;
@@ -62,5 +74,5 @@ export function languageSwitchHref(pathname: string, next: SiteLang): string | n
     }
   }
 
-  return null;
+  return homePath(next);
 }

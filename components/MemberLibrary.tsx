@@ -11,22 +11,27 @@ import {
   type ResourceRecord,
 } from "../lib/resources";
 import { getSupabaseBrowser } from "../lib/supabaseBrowser";
+import { languageSwitchHref } from "../lib/languageRoutes";
+import { compareLibraryOrder, librarySheetKind, type LibrarySheetKind } from "../lib/printableKind";
 import { useSiteLang, type Lang } from "../lib/useSiteLang";
 import ResourceCard from "./ResourceCard";
 import LoadingMark from "./loading/LoadingMark";
 import styles from "./memberLibrary.module.css";
 
-const LANG_KEY = "cp-lang";
-
 const COPY = {
   en: {
     title: "Printable Library",
-    search: "Search printables",
+    search: "Search worksheets",
     clear: "Clear search",
     all: "All",
-    empty: "No printables match this search yet.",
+    empty: "No worksheets match this search yet.",
     searchScope: "Showing matches from every category.",
-    upcoming: "New printables for this section are on the way.",
+    upcoming: "Coming soon",
+    types: "Sheet type",
+    storybook: "Fold-and-Color Saint Book",
+    reference: "Learn About It",
+    coloring: "Coloring Page",
+    prayer: "Prayer",
     loading: "Loading…",
     unavailable: "The library is being connected. Please try again shortly.",
     language: "Language",
@@ -36,10 +41,15 @@ const COPY = {
     title: "Biblioteca",
     search: "Buscar hojas",
     clear: "Borrar búsqueda",
-    all: "Todas",
+    all: "Todos",
     empty: "Todavía no hay hojas que coincidan con esta búsqueda.",
     searchScope: "Mostrando coincidencias de todas las categorías.",
-    upcoming: "Pronto habrá nuevas hojas para esta sección.",
+    upcoming: "Próximamente",
+    types: "Tipo de hoja",
+    storybook: "Librito para doblar y colorear",
+    reference: "Para aprender",
+    coloring: "Para colorear",
+    prayer: "Oración",
     loading: "Cargando…",
     unavailable: "La biblioteca se está conectando. Inténtalo de nuevo en un momento.",
     language: "Idioma",
@@ -48,9 +58,8 @@ const COPY = {
 } as const;
 
 function chooseLang(next: Lang) {
-  window.localStorage.setItem(LANG_KEY, next);
-  window.dispatchEvent(new CustomEvent("cp-lang", { detail: next }));
-  document.documentElement.lang = next;
+  const destination = languageSwitchHref(window.location.pathname, next);
+  if (destination !== window.location.pathname) window.location.assign(destination);
 }
 
 export default function MemberLibrary({
@@ -64,8 +73,11 @@ export default function MemberLibrary({
 }) {
   const lang = useSiteLang();
   const t = COPY[lang];
-  const [resources, setResources] = useState<ResourceRecord[]>(() => mergePublishedWithBundled(bundledResources));
-  const [category, setCategory] = useState<ResourceCategory | "all">("prayers");
+  const [resources, setResources] = useState<ResourceRecord[]>(() =>
+    mergePublishedWithBundled(bundledResources).sort(compareLibraryOrder),
+  );
+  const [category, setCategory] = useState<ResourceCategory | "all">("all");
+  const [kind, setKind] = useState<"all" | LibrarySheetKind>("all");
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(true);
   const [unavailable, setUnavailable] = useState(false);
@@ -81,7 +93,7 @@ export default function MemberLibrary({
       const supabase = getSupabaseBrowser();
       if (!supabase) {
         if (active) {
-          setResources(mergePublishedWithBundled(bundledResources));
+          setResources(mergePublishedWithBundled(bundledResources).sort(compareLibraryOrder));
           setUnavailable(false);
           setLoading(false);
         }
@@ -95,7 +107,7 @@ export default function MemberLibrary({
       const { data, error } = await request;
       if (!active) return;
       if (error) {
-        setResources(mergePublishedWithBundled(bundledResources));
+        setResources(mergePublishedWithBundled(bundledResources).sort(compareLibraryOrder));
         setUnavailable(false);
         setLoading(false);
         return;
@@ -105,7 +117,7 @@ export default function MemberLibrary({
         .map((row) => asResourceRecord(row as Record<string, unknown>))
         .filter((row): row is ResourceRecord => Boolean(row));
 
-      setResources(mergePublishedWithBundled(published));
+      setResources(mergePublishedWithBundled(published).sort(compareLibraryOrder));
       setUnavailable(false);
       setLoading(false);
     }
@@ -134,9 +146,10 @@ export default function MemberLibrary({
 
   const visible = useMemo(() => {
     const pool = searching ? searched : resources;
-    if (category === "all") return pool;
-    return pool.filter((resource) => resource.category === category);
-  }, [category, resources, searched, searching]);
+    const byCategory = category === "all" ? pool : pool.filter((resource) => resource.category === category);
+    const byKind = kind === "all" ? byCategory : byCategory.filter((resource) => librarySheetKind(resource) === kind);
+    return [...byKind].sort(compareLibraryOrder);
+  }, [category, kind, resources, searched, searching]);
 
   const updateQuery = (next: string) => {
     const wasSearching = query.trim().length > 0;
@@ -245,10 +258,24 @@ export default function MemberLibrary({
               onClick={() => chooseCategory(id)}
             >
               {RESOURCE_CATEGORY_LABELS[id][lang]}
-              {count > 0 ? <span className={styles.count}>{count}</span> : null}
+              {count > 0 ? <span className={styles.count}>{count}</span> : empty ? ` · ${t.upcoming}` : null}
             </button>
           );
         })}
+      </div>
+
+      <div className={styles.tabs} role="group" aria-label={t.types}>
+        {(["all", "storybook", "reference", "coloring", "prayer"] as const).map((id) => (
+          <button
+            key={id}
+            type="button"
+            className={kind === id ? styles.tabOn : styles.tab}
+            aria-pressed={kind === id}
+            onClick={() => setKind(id)}
+          >
+            {id === "all" ? t.all : t[id]}
+          </button>
+        ))}
       </div>
 
       {searching && category === "all" && !loading && !unavailable ? (

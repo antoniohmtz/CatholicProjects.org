@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { getWeekInTheChurch } from "../lib/liturgicalCalendar";
 import { SEASON_LABEL, observanceLabel } from "../app/landingCopy";
-import { isSpanishPath, languageSwitchHref } from "../lib/languageRoutes";
+import { homePath, langFromPath, languageSwitchHref } from "../lib/languageRoutes";
 import { printableCategoryPath, printableHubPath } from "../lib/publicPrintables";
 import type { ResourceCategory } from "../lib/resources";
 import PortalAccount from "./PortalAccount";
@@ -19,8 +20,6 @@ import PortalAccount from "./PortalAccount";
 ------------------------------------------------------------ */
 
 const CROSS_SRC = "/brand/catholicprojects-crucifix.png";
-const HOME_URL = "/";
-const LANG_KEY = "cp-lang";
 
 type Lang = "en" | "es";
 type MenuKey = "printables" | "saints" | null;
@@ -37,8 +36,8 @@ const PRINTABLE_CATEGORIES: ResourceCategory[] = [
 
 const COPY = {
   en: {
-    printables: "Printables",
-    allPrintables: "All Printables",
+    printables: "Free Catholic Worksheets",
+    allPrintables: "All Free Catholic Worksheets",
     saints: "Saint Stories",
     year: "Liturgical Year",
     mission: "Mission",
@@ -62,8 +61,8 @@ const COPY = {
     } satisfies Record<ResourceCategory, string>,
   },
   es: {
-    printables: "Hojas para imprimir",
-    allPrintables: "Todos los imprimibles",
+    printables: "Hojas gratis para catecismo",
+    allPrintables: "Todas las hojas gratis para catecismo",
     saints: "Historias de los santos",
     year: "Año Litúrgico",
     mission: "Misión",
@@ -108,8 +107,9 @@ const Chevron = () => (
 );
 
 export default function SiteNav({ onHome }: SiteNavProps) {
+  const pathname = usePathname() || "/";
+  const lang = langFromPath(pathname);
   const [open, setOpen] = useState(false);
-  const [lang, setLang] = useState<Lang>("en");
   const [liturgy, setLiturgy] = useState("†");
   const [desktopMenu, setDesktopMenu] = useState<MenuKey>(null);
   const [mobilePrintables, setMobilePrintables] = useState(false);
@@ -119,24 +119,9 @@ export default function SiteNav({ onHome }: SiteNavProps) {
   const saintsMenuId = useId();
   const t = COPY[lang];
   const printablesHref = printableHubPath(lang);
-
-  useEffect(() => {
-    const path = window.location.pathname;
-    const query = new URLSearchParams(window.location.search).get("lang");
-    const stored = window.localStorage.getItem(LANG_KEY);
-    if (isSpanishPath(path)) setLang("es");
-    else if (query === "es" || query === "en") {
-      setLang(query);
-      window.localStorage.setItem(LANG_KEY, query);
-    } else if (stored === "es" || stored === "en") setLang(stored);
-
-    const onLang = (event: Event) => {
-      const next = (event as CustomEvent<Lang>).detail;
-      if (next === "es" || next === "en") setLang(next);
-    };
-    window.addEventListener("cp-lang", onLang);
-    return () => window.removeEventListener("cp-lang", onLang);
-  }, []);
+  const homeHref = homePath(lang);
+  const yearHref = `${homeHref}#this-week`;
+  const missionHref = `${homeHref}#mission`;
 
   useEffect(() => {
     const week = getWeekInTheChurch(new Date());
@@ -179,15 +164,9 @@ export default function SiteNav({ onHome }: SiteNavProps) {
   };
 
   const chooseLang = (next: Lang) => {
-    setLang(next);
-    window.localStorage.setItem(LANG_KEY, next);
-    window.dispatchEvent(new CustomEvent("cp-lang", { detail: next }));
-    document.documentElement.lang = next;
     close();
-    const destination = languageSwitchHref(window.location.pathname, next);
-    if (destination && destination !== window.location.pathname) {
-      window.location.assign(destination);
-    }
+    const destination = languageSwitchHref(pathname, next);
+    if (destination !== pathname) window.location.assign(destination);
   };
 
   const toggleDesktopMenu = (key: Exclude<MenuKey, null>) => {
@@ -224,7 +203,7 @@ export default function SiteNav({ onHome }: SiteNavProps) {
         {onHome ? (
           <button className="cpn-brand" type="button" onClick={() => { close(); onHome(); }} aria-label="CatholicProjects.org home">{brand}</button>
         ) : (
-          <Link className="cpn-brand" href={HOME_URL} onClick={close} aria-label="CatholicProjects.org home">{brand}</Link>
+          <Link className="cpn-brand" href={homeHref} onClick={close} aria-label="CatholicProjects.org home">{brand}</Link>
         )}
 
         <nav className="cpn-nav" aria-label="Primary">
@@ -289,8 +268,8 @@ export default function SiteNav({ onHome }: SiteNavProps) {
             </div>
           </div>
 
-          <Link className="cpn-link" href={t.yearHref}>{t.year}</Link>
-          <Link className="cpn-link" href={t.missionHref}>{t.mission}</Link>
+          <Link className="cpn-link" href={yearHref}>{t.year}</Link>
+          <Link className="cpn-link" href={missionHref}>{t.mission}</Link>
         </nav>
 
         <div className="cpn-actions">
@@ -360,8 +339,8 @@ export default function SiteNav({ onHome }: SiteNavProps) {
               )}
             </div>
 
-            <Link className="cpn-sheetRow" href={t.yearHref} onClick={close}>{t.year}</Link>
-            <Link className="cpn-sheetRow" href={t.missionHref} onClick={close}>{t.mission}</Link>
+            <Link className="cpn-sheetRow" href={yearHref} onClick={close}>{t.year}</Link>
+            <Link className="cpn-sheetRow" href={missionHref} onClick={close}>{t.mission}</Link>
             <PortalAccount lang={lang} variant="sheet" onNavigate={close} />
             <Link className="cpn-sheetCta" href={t.supportHref} onClick={close}>{t.support}</Link>
           </div>
@@ -416,21 +395,21 @@ const CSS = `
 .cpn-cross{height:58px;width:58px;object-fit:contain;display:block;padding:0;background:transparent;}
 .cpn-word{
   color:#1A1410;font-family:"Cormorant Garamond",Georgia,serif;
-  font-size:1.7rem;font-weight:600;letter-spacing:-.02em;line-height:1;white-space:nowrap;
+  font-size:1.45rem;font-weight:600;letter-spacing:-.02em;line-height:1;white-space:nowrap;
 }
 .cpn-word span{color:#9E7328;}
 
 .cpn-nav{display:flex;align-items:center;justify-content:center;gap:8px;flex:1 1 auto;min-width:0;}
 .cpn-link,.cpn button.cpn-dropTrigger{
-  position:relative;display:inline-flex;align-items:center;height:40px;padding:0 12px;
-  color:#1A1410;font:650 14.5px/1.2 "DM Sans",system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap;
+  position:relative;display:inline-flex;align-items:center;height:40px;padding:0 8px;
+  color:#1A1410;font:650 13.5px/1.2 "DM Sans",system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap;
 }
 .cpn a.cpn-link:hover,.cpn button.cpn-dropTrigger:hover,.cpn-drop.is-open > .cpn-dropTrigger{color:#6E1926;box-shadow:inset 0 -1px 0 #9E7328;}
 
 .cpn-drop{position:relative;display:inline-flex;align-items:center;}
 .cpn-dropTrigger{
   gap:6px;border:0;background:none;cursor:pointer;
-  font:650 14.5px/1.2 "DM Sans",system-ui,sans-serif !important;letter-spacing:.02em !important;
+  font:650 13.5px/1.2 "DM Sans",system-ui,sans-serif !important;letter-spacing:.02em !important;
 }
 .cpn-dropTrigger > span{
   font:inherit;letter-spacing:inherit;line-height:inherit;

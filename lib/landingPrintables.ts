@@ -2,13 +2,12 @@ import {
   RESOURCE_CATEGORY_LABELS,
   previewPublicUrl,
   resourceDescription,
-  resourceTitle,
-  resourceTypeLabel,
   type ResourceCategory,
   type ResourceLang,
   type ResourceRecord,
 } from "./resources";
 import { getPublishedPrintables, selectLandingShowcasePrintables } from "./publicPrintables";
+import { displayResourceTitle, libraryTypeLabel } from "./printableKind";
 
 export type LandingPrintable = {
   slug: string;
@@ -64,10 +63,10 @@ export function toLandingPrintable(resource: ResourceRecord): LandingPrintable {
     categoryLabelEn: RESOURCE_CATEGORY_LABELS[resource.category].en,
     categoryLabelEs: RESOURCE_CATEGORY_LABELS[resource.category].es,
     resourceType: resource.resource_type,
-    resourceTypeLabelEn: resourceTypeLabel(resource.resource_type, "en"),
-    resourceTypeLabelEs: resourceTypeLabel(resource.resource_type, "es"),
-    titleEn: resourceTitle(resource, "en"),
-    titleEs: resourceTitle(resource, "es"),
+    resourceTypeLabelEn: libraryTypeLabel(resource, "en"),
+    resourceTypeLabelEs: libraryTypeLabel(resource, "es"),
+    titleEn: displayResourceTitle(resource, "en"),
+    titleEs: displayResourceTitle(resource, "es"),
     descriptionEn: resourceDescription(resource, "en"),
     descriptionEs: resourceDescription(resource, "es"),
     preview_en_color_path: previewPublicUrl(resource.en_color_preview_path),

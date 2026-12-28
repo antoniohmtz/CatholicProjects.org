@@ -18,20 +18,20 @@ import styles from "./printables.module.css";
 
 const COPY = {
   en: {
-    download: "Download Free PDF (Create Free Account)",
+    download: "Sign up free to print",
     signIn: "Already have an account? Sign in to download",
-    color: "Download Color Cover PDF",
-    bw: "Download B&W Activity PDF",
+    color: "Download Color Version PDF",
+    bw: "Download Coloring Page PDF",
     reassure: "Free forever for catechists, parishes, and families. No credit card.",
     checking: "Checking your account…",
     downloading: "Downloading…",
     downloadFailed: "Could not download right now. Please try again.",
   },
   es: {
-    download: "Descargar PDF Gratis (Crear Cuenta Gratis)",
+    download: "Regístrate gratis para imprimir",
     signIn: "¿Ya tienes cuenta? Inicia sesión para descargar",
-    color: "Descargar portada a color (PDF)",
-    bw: "Descargar actividad B&N (PDF)",
+    color: "Descargar PDF a color",
+    bw: "Descargar PDF para colorear",
     reassure: "Gratis para siempre para catequistas, parroquias y familias. Sin tarjeta de crédito.",
     checking: "Comprobando tu cuenta…",
     downloading: "Descargando…",

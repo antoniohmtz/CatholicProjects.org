@@ -9,17 +9,16 @@ import {
   printableHubAlternates,
   printableHubPath,
   printableLanguageAlternates,
-  printablePreviewUrls,
 } from "./publicPrintables";
 import {
   isReferenceSheet,
   resourceDescription,
-  resourceTitle,
   type ResourceCategory,
   type ResourceLang,
   type ResourceRecord,
 } from "./resources";
 import { BRAND, SITE, jsonLdScript } from "./siteSeo";
+import { displayResourceTitle } from "./printableKind";
 
 const educationalAudience = [
   { "@type": "EducationalAudience", educationalRole: "teacher" },
@@ -33,12 +32,12 @@ const educationalAudience = [
 export function buildPrintablesHubMetadata(lang: ResourceLang): Metadata {
   const title =
     lang === "es"
-      ? "Hojas de Catequesis Católicas Gratis para Imprimir | CatholicProjects.org"
-      : "Free Catholic Printable Worksheets for CCD & Faith Formation | CatholicProjects.org";
+      ? "Hojas gratis para catecismo | CatholicProjects.org"
+      : "Free Catholic Worksheets | CatholicProjects.org";
   const description =
     lang === "es"
-      ? "Hojas católicas gratis para catequesis y Formación en la Fe. Portada a color y actividad en blanco y negro, en inglés y español. Gratis para catequistas, parroquias y familias."
-      : "Free Catholic worksheets for CCD and Faith Formation. Color Cover and B&W Activity PDFs in English and Spanish. Free for catechists, parishes, and families.";
+      ? "Hojas gratis para catecismo, a color y para colorear, en inglés y español. Gratis para catequistas, parroquias y familias."
+      : "Free Catholic worksheets for catechism class. Color Version and Coloring Page PDFs in English and Spanish. Free for catechists, parishes, and families.";
   const path = printableHubPath(lang);
   const languages = printableHubAlternates();
   return {
@@ -89,9 +88,8 @@ export function buildPrintableDetailMetadata(lang: ResourceLang, resource: Resou
   const content = getPrintableSeoContent(resource, lang);
   const path = printableDetailPath(lang, resource.category, resource.slug);
   const languages = printableLanguageAlternates(resource.category, resource.slug);
-  const image = printablePreviewUrls(resource, lang).color || "/opengraph-image";
-  const imageUrl = image.startsWith("http") ? image : absoluteUrl(image);
-  const titleName = resourceTitle(resource, lang);
+  const titleName = displayResourceTitle(resource, lang);
+  const imageUrl = absoluteUrl(`${path}/opengraph-image`);
 
   return {
     metadataBase: new URL(SITE),
@@ -105,7 +103,7 @@ export function buildPrintableDetailMetadata(lang: ResourceLang, resource: Resou
       title: content.seoTitle,
       description: content.seoDescription,
       locale: lang === "en" ? "en_US" : "es_LA",
-      images: [{ url: imageUrl, width: 900, height: 1165, alt: `${titleName} Color Cover printable` }],
+      images: [{ url: imageUrl, width: 1200, height: 630, alt: `${titleName} cover` }],
     },
     twitter: {
       card: "summary_large_image",
@@ -120,7 +118,7 @@ export function buildPrintableDetailMetadata(lang: ResourceLang, resource: Resou
 export function buildPrintablesHubJsonLd(lang: ResourceLang, printables: ResourceRecord[]) {
   const url = absoluteUrl(printableHubPath(lang));
   const title =
-    lang === "es" ? "Hojas de Catequesis Católicas Gratis para Imprimir" : "Free Catholic Printable Worksheets";
+    lang === "es" ? "Hojas gratis para catecismo" : "Free Catholic Worksheets";
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -142,7 +140,7 @@ export function buildPrintablesHubJsonLd(lang: ResourceLang, printables: Resourc
           "@type": "ListItem",
           position: index + 1,
           url: absoluteUrl(printableDetailPath(lang, item.category, item.slug)),
-          name: resourceTitle(item, lang),
+          name: displayResourceTitle(item, lang),
           description: resourceDescription(item, lang),
         })),
       },
@@ -187,7 +185,7 @@ export function buildPrintablesCategoryJsonLd(
           "@type": "ListItem",
           position: index + 1,
           url: absoluteUrl(printableDetailPath(lang, item.category, item.slug)),
-          name: resourceTitle(item, lang),
+          name: displayResourceTitle(item, lang),
           description: resourceDescription(item, lang),
         })),
       },
@@ -198,7 +196,7 @@ export function buildPrintablesCategoryJsonLd(
           {
             "@type": "ListItem",
             position: 2,
-            name: lang === "es" ? "Imprimibles" : "Printables",
+            name: lang === "es" ? "Hojas gratis para catecismo" : "Free Catholic Worksheets",
             item: absoluteUrl(printableHubPath(lang)),
           },
           { "@type": "ListItem", position: 3, name: label, item: url },
@@ -212,9 +210,8 @@ export function buildPrintableDetailJsonLd(lang: ResourceLang, resource: Resourc
   const content = getPrintableSeoContent(resource, lang);
   const path = printableDetailPath(lang, resource.category, resource.slug);
   const url = absoluteUrl(path);
-  const image = printablePreviewUrls(resource, lang).color;
-  const imageUrl = image ? (image.startsWith("http") ? image : absoluteUrl(image)) : undefined;
-  const title = resourceTitle(resource, lang);
+  const imageUrl = absoluteUrl(`${path}/opengraph-image`);
+  const title = displayResourceTitle(resource, lang);
 
   return {
     "@context": "https://schema.org",
@@ -229,8 +226,8 @@ export function buildPrintableDetailJsonLd(lang: ResourceLang, resource: Resourc
         inLanguage: lang,
         learningResourceType: isReferenceSheet(resource)
           ? lang === "es"
-            ? "Hoja de referencia"
-            : "Reference Sheet"
+            ? "Para aprender"
+            : "Learn About It"
           : "Worksheet",
         educationalUse: "instruction",
         educationalLevel: content.tags[0] || (lang === "es" ? "Grados K–8" : "Grades K–8"),
@@ -239,7 +236,7 @@ export function buildPrintableDetailJsonLd(lang: ResourceLang, resource: Resourc
           ? {
               "@type": "ImageObject",
               url: imageUrl,
-              name: `${title} Color Cover`,
+              name: `${title} Color Version`,
             }
           : undefined,
         publisher: { "@id": `${SITE}/#organization` },
@@ -251,7 +248,7 @@ export function buildPrintableDetailJsonLd(lang: ResourceLang, resource: Resourc
           {
             "@type": "ListItem",
             position: 2,
-            name: lang === "es" ? "Imprimibles" : "Printables",
+            name: lang === "es" ? "Hojas gratis para catecismo" : "Free Catholic Worksheets",
             item: absoluteUrl(printableHubPath(lang)),
           },
           {

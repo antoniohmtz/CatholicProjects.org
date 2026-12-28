@@ -1,6 +1,8 @@
 import { redirect } from "next/navigation";
 import LandingPage from "./LandingPage";
 import { getLandingPrintables, withLandingPreviewUrls } from "../lib/landingPrintables";
+import { categoriesWithPrintables, getPublishedPrintables } from "../lib/publicPrintables";
+import { availableLibraryNeeds } from "../lib/printableKind";
 import { buildHomeJsonLd, homeMetadata, jsonLdScript } from "../lib/siteSeo";
 
 export const revalidate = 60;
@@ -18,7 +20,7 @@ export default async function HomePage({
     redirect(`/resources?${params.toString()}`);
   }
 
-  const published = await getLandingPrintables(6);
+  const [published, allPrintables] = await Promise.all([getLandingPrintables(6), getPublishedPrintables()]);
   const printables = published.slice(0, 6).map((item) => {
     const mapped = withLandingPreviewUrls(item);
     return {
@@ -33,7 +35,12 @@ export default async function HomePage({
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(buildHomeJsonLd()) }} />
-      <LandingPage printables={printables} />
+      <LandingPage
+        printables={printables}
+        lang="en"
+        populatedCategories={categoriesWithPrintables(allPrintables)}
+        availableNeeds={availableLibraryNeeds(allPrintables).map((need) => need.id)}
+      />
     </>
   );
 }

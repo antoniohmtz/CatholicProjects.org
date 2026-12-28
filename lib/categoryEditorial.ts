@@ -37,11 +37,11 @@ const CATEGORY_SEO_TITLES: Record<ResourceCategory, { en: string; es: string }> 
     es: "Actividades de la Misa Católica para Niños Gratis (PDF)",
   },
   sacraments: {
-    en: "Free Catholic Sacraments Worksheets for CCD & Faith Formation",
+    en: "Free Catholic Sacraments Worksheets for Catechism Class (CCD)",
     es: "Hojas de Trabajo de los Sacramentos para Catequesis Gratis",
   },
   saints: {
-    en: "Free Catholic Saints Worksheets & Printables",
+    en: "Free Catholic Saints Worksheets",
     es: "Hojas de Trabajo de Santos Católicos Gratis para Imprimir",
   },
   "advent-christmas": {
@@ -53,18 +53,18 @@ const CATEGORY_SEO_TITLES: Record<ResourceCategory, { en: string; es: string }> 
     es: "Hojas de Cuaresma y Pascua para Catequesis Gratis (PDF)",
   },
   "liturgical-year": {
-    en: "Free Catholic Liturgical Year Worksheets & Calendar Printables",
+    en: "Free Catholic Liturgical Year Worksheets",
     es: "Actividades del Año Litúrgico Católico para Niños Gratis",
   },
 };
 
 const CATEGORY_SEO_DESCRIPTIONS: Record<ResourceCategory, { en: string; es: string }> = {
   prayers: {
-    en: "Free Catholic prayer worksheets for CCD and Faith Formation. Color Cover and B&W Activity PDFs in English and Spanish. Ready for parish class and home.",
-    es: "Hojas de oraciones católicas gratis para catequesis y Formación en la Fe. Portada a color y actividad en blanco y negro, en inglés y español.",
+    en: "Free Catholic prayer worksheets for catechism class. Color Version and Coloring Page PDFs in English and Spanish. Ready for parish class and home.",
+    es: "Hojas de oraciones católicas gratis para catecismo. A color y para colorear, en inglés y español.",
   },
   mass: {
-    en: "Free Catholic Mass worksheets for CCD and Faith Formation. Parts of the Mass, responses, vessels, and vestments for kids. English and Spanish.",
+    en: "Free Catholic Mass worksheets for catechism class. Parts of the Mass, responses, vessels, and vestments for kids. English and Spanish.",
     es: "Actividades de la Misa católica gratis para catequesis. Partes de la Misa, respuestas, vasos sagrados y ornamentos. Inglés y español.",
   },
   sacraments: {
@@ -72,7 +72,7 @@ const CATEGORY_SEO_DESCRIPTIONS: Record<ResourceCategory, { en: string; es: stri
     es: "Hojas de los Sacramentos gratis para catequesis, Primera Reconciliación, Primera Comunión y Confirmación. Inglés y español.",
   },
   saints: {
-    en: "Free Catholic saints worksheets for CCD and Faith Formation. Short lives of the saints pages children can color, read, and take home.",
+    en: "Free Catholic saints worksheets for catechism class. Short lives of the saints pages children can color, read, and take home.",
     es: "Hojas de santos católicos gratis para catequesis. Vidas breves de los santos para colorear, leer y llevar a casa.",
   },
   "advent-christmas": {
@@ -80,7 +80,7 @@ const CATEGORY_SEO_DESCRIPTIONS: Record<ResourceCategory, { en: string; es: stri
     es: "Actividades de Adviento y Navidad para catequesis. Corona, Nacimiento y fiestas para el aula parroquial y las familias católicas.",
   },
   "lent-easter": {
-    en: "Free Lent and Easter worksheets for CCD and Faith Formation. Holy Week, Triduum, and Easter pages for parish and home.",
+    en: "Free Lent and Easter worksheets for catechism class. Holy Week, Triduum, and Easter pages for parish and home.",
     es: "Hojas de Cuaresma y Pascua gratis para catequesis. Semana Santa, Triduo y Pascua para la parroquia y el hogar.",
   },
   "liturgical-year": {
@@ -292,12 +292,12 @@ const HOW: Record<ResourceCategory, { en: [string, string, string]; es: [string,
     en: [
       "Open or close CCD with the prayer on the B&W page while children color. Keep a small stack ready for First Communion and First Reconciliation prep.",
       "Send the sheet home in the folder so parents can pray the same words with their child during the week.",
-      "Use the Color Cover on the board or classroom prayer table, then hand out the ink-friendly B&W Activity for each child.",
+      "Use the Color Version on the board or classroom prayer table, then hand out the ink-friendly Coloring Page for each child.",
     ],
     es: [
       "Abre o cierra la catequesis con la oración de la página en blanco y negro mientras los niños colorean. Guarda un pequeño paquete para la preparación a la Primera Comunión y la Primera Reconciliación.",
       "Envía la hoja a casa en la carpeta para que los padres recen las mismas palabras con su hijo durante la semana.",
-      "Usa la portada a color en el pizarrón o en la mesa de oración del aula, y reparte la actividad en blanco y negro a cada niño.",
+      "Usa la versión a color en el pizarrón o en la mesa de oración del aula, y reparte la página para colorear a cada niño.",
     ],
   },
   mass: {
@@ -384,11 +384,11 @@ const H1: Record<ResourceCategory, { en: string; es: string }> = {
     es: "Actividades de la Misa Católica para Niños",
   },
   sacraments: {
-    en: "Catholic Sacraments Worksheets for CCD & Faith Formation",
+    en: "Catholic Sacraments Worksheets for Catechism Class (CCD)",
     es: "Hojas de Trabajo de los Sacramentos para Catequesis",
   },
   saints: {
-    en: "Catholic Saints Worksheets & Printables",
+    en: "Catholic Saints Worksheets",
     es: "Hojas de Trabajo de Santos Católicos",
   },
   "advent-christmas": {
@@ -400,15 +400,15 @@ const H1: Record<ResourceCategory, { en: string; es: string }> = {
     es: "Hojas de Cuaresma y Pascua para Catequesis",
   },
   "liturgical-year": {
-    en: "Catholic Liturgical Year Worksheets & Calendar Printables",
+    en: "Catholic Liturgical Year Worksheets",
     es: "Actividades del Año Litúrgico Católico para Niños",
   },
 };
 
 const LEDE: Record<ResourceCategory, { en: string; es: string }> = {
   prayers: {
-    en: "Free prayer worksheets for CCD, Faith Formation, Catholic school, and home. Each pack includes a Color Cover and a printer-friendly B&W Activity in English and Spanish.",
-    es: "Hojas de oraciones gratis para catequesis, Formación en la Fe, escuela católica y el hogar. Cada paquete incluye portada a color y actividad en blanco y negro, en inglés y español.",
+    en: "Free prayer worksheets for CCD, Faith Formation, Catholic school, and home. Each pack includes a Color Version and a printer-friendly Coloring Page in English and Spanish.",
+    es: "Hojas de oraciones gratis para catecismo, escuela católica y el hogar. Cada paquete incluye versión a color y página para colorear, en inglés y español.",
   },
   mass: {
     en: "Printable pages to help children follow Holy Mass with reverence: parts of the Mass, responses, vessels, and vestments, for CCD and First Communion prep.",
@@ -464,18 +464,18 @@ export function getCategoryEditorial(category: ResourceCategory, lang: ResourceL
     accountTitle:
       lang === "es"
         ? "Crea una cuenta gratuita para recibir las nuevas hojas cuando se publiquen"
-        : "Create a free account to get new printables as they're added",
+        : "Create a free account to get new worksheets as they're added",
     accountCta: lang === "es" ? "Crear cuenta gratuita" : "Create free account",
     prayersCta:
       lang === "es"
         ? "Ver las 8 hojas gratis de oraciones católicas disponibles ahora"
         : "Browse our 8 free Catholic Prayer worksheets available now",
     exploreTitle: lang === "es" ? "Explorar otras categorías para imprimir" : "Explore other printable categories",
-    hubLink: lang === "es" ? "Todas las hojas para imprimir" : "All printables",
+    hubLink: lang === "es" ? "Todas las hojas gratis para catecismo" : "All Free Catholic Worksheets",
     homeLink: lang === "es" ? "Inicio" : "Home",
     openPrintable: lang === "es" ? "Abrir hoja" : "Open printable",
-    colorLabel: lang === "es" ? "Portada a color" : "Color Cover",
-    bwLabel: lang === "es" ? "Actividad B&N" : "B&W Activity",
+    colorLabel: lang === "es" ? "A color" : "Color Version",
+    bwLabel: lang === "es" ? "Para colorear" : "Coloring Page",
     toggleLabel: lang === "es" ? "Vista previa de la hoja" : "Worksheet preview",
     worksheetsHeading:
       lang === "es" ? "Hojas listas para imprimir" : "Worksheets ready to print",

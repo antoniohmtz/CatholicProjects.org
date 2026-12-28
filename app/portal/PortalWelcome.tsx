@@ -26,7 +26,7 @@ const COPY = {
     launchKicker: "Getting Ready to Launch Soon",
     launchTitle: "A free library for the work of handing on the faith.",
     launchLead:
-      "CatholicProjects.org is building a completely free, high-quality bilingual Religious Education library so catechists, parish leaders, and Catholic families can focus on teaching instead of hunting through outdated or paid worksheet sites.",
+      "CatholicProjects.org is building a completely free, high-quality bilingual Religious Education library so catechists, parish leaders, and Catholic families can focus on teaching.",
     launchNote:
       "The first wave of printables is still being prepared with care. Until the library opens, this page is a quiet place to settle in, complete your profile, and pray for the work ahead.",
     wave: "Wave 1 · Coming Soon",
@@ -67,7 +67,7 @@ const COPY = {
     launchKicker: "Nos preparamos para abrir pronto",
     launchTitle: "Una biblioteca gratuita para la tarea de transmitir la fe.",
     launchLead:
-      "CatholicProjects.org está preparando una biblioteca de educación religiosa bilingüe, completamente gratuita y de alta calidad, para que catequistas, líderes parroquiales y familias católicas puedan dedicarse a enseñar en lugar de buscar en sitios de hojas anticuadas o de pago.",
+      "CatholicProjects.org está preparando una biblioteca de educación religiosa bilingüe, completamente gratuita y de alta calidad, para que catequistas, líderes parroquiales y familias católicas puedan dedicarse a enseñar.",
     launchNote:
       "La primera oleada de hojas para imprimir se está preparando con cuidado. Mientras se abre la biblioteca, esta página es un lugar sereno para acomodarte, completar tu perfil y rezar por el trabajo que viene.",
     wave: "Oleada 1 · Próximamente",

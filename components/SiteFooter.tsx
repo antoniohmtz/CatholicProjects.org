@@ -2,14 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { isSpanishPath, languageSwitchHref } from "../lib/languageRoutes";
+import { usePathname } from "next/navigation";
+import { homePath, langFromPath, languageSwitchHref } from "../lib/languageRoutes";
 import { printableCategoryPath, printableHubPath } from "../lib/publicPrintables";
-import type { Lang } from "../lib/useSiteLang";
 import styles from "./siteFooter.module.css";
 
 const CROSS = "/brand/catholicprojects-crucifix.png";
-const LANG_KEY = "cp-lang";
 
 const SOCIAL = [
   { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61592672761916" },
@@ -22,8 +20,8 @@ const COPY = {
   en: {
     mission:
       "Fresh, free pages across subjects for catechists and parish leaders, and saint stories that point young people back to the parish.",
-    printables: "Printables",
-    allPrintables: "All printables",
+    printables: "Free Catholic Worksheets",
+    allPrintables: "All Free Catholic Worksheets",
     prayers: "Catholic Prayers",
     mass: "The Mass",
     sacraments: "The Sacraments",
@@ -43,8 +41,8 @@ const COPY = {
   es: {
     mission:
       "Páginas frescas y gratuitas de muchos temas para catequistas y líderes parroquiales, e historias de los santos que acercan a los jóvenes de vuelta a la parroquia.",
-    printables: "Hojas para imprimir",
-    allPrintables: "Todas las hojas",
+    printables: "Hojas gratis para catecismo",
+    allPrintables: "Todas las hojas gratis para catecismo",
     prayers: "Oraciones Católicas",
     mass: "La Santa Misa",
     sacraments: "Los Sacramentos",
@@ -64,47 +62,21 @@ const COPY = {
 } as const;
 
 export default function SiteFooter() {
-  const [lang, setLang] = useState<Lang>("en");
+  const pathname = usePathname() || "/";
+  const lang = langFromPath(pathname);
   const t = COPY[lang];
+  const homeHref = homePath(lang);
 
-  useEffect(() => {
-    const path = window.location.pathname;
-    const query = new URLSearchParams(window.location.search).get("lang");
-    const stored = window.localStorage.getItem(LANG_KEY);
-    if (isSpanishPath(path)) setLang("es");
-    else if (query === "es" || query === "en") {
-      setLang(query);
-      window.localStorage.setItem(LANG_KEY, query);
-    } else if (stored === "es" || stored === "en") setLang(stored);
-
-    const onLang = (event: Event) => {
-      const next = (event as CustomEvent<Lang>).detail;
-      if (next === "es" || next === "en") setLang(next);
-    };
-    window.addEventListener("cp-lang", onLang);
-    return () => window.removeEventListener("cp-lang", onLang);
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
-
-  const chooseLang = (next: Lang) => {
-    setLang(next);
-    window.localStorage.setItem(LANG_KEY, next);
-    window.dispatchEvent(new CustomEvent("cp-lang", { detail: next }));
-    document.documentElement.lang = next;
-    const destination = languageSwitchHref(window.location.pathname, next);
-    if (destination && destination !== window.location.pathname) {
-      window.location.assign(destination);
-    }
+  const chooseLang = (next: "en" | "es") => {
+    const destination = languageSwitchHref(pathname, next);
+    if (destination !== pathname) window.location.assign(destination);
   };
 
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <div className={styles.brand}>
-          <Link href="/" className={styles.lockup} aria-label="CatholicProjects.org home">
+          <Link href={homeHref} className={styles.lockup} aria-label="CatholicProjects.org home">
             <Image src={CROSS} alt="" width={160} height={160} className={styles.cross} />
             <span className={styles.word}>
               CatholicProjects<span>.org</span>

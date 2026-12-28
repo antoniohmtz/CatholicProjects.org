@@ -13,13 +13,13 @@ import {
   previewPublicUrl,
   resourceHasLang,
   resourceHasVariant,
-  resourceTitle,
   resourceTypeLabel,
   type ResourceLang,
   type ResourceRecord,
   type ResourceVariant,
 } from "../lib/resources";
 import { printablePackageNote } from "../lib/packageContents";
+import { displayResourceTitle } from "../lib/printableKind";
 import StudioPreviewFrame from "./printables/StudioPreviewFrame";
 import { usePreviewOrientation } from "./printables/usePreviewOrientation";
 import styles from "./resourceCard.module.css";
@@ -30,14 +30,14 @@ const COPY = {
     spanish: "ES",
     englishFull: "English",
     spanishFull: "Español",
-    downloadBw: "Download B&W Activity",
+    downloadBw: "Download Coloring Page",
     downloadPdf: "Download PDF",
-    colorCover: "Color Cover PDF",
+    colorCover: "Color Version PDF",
     draft: "Draft",
     hoverHint: "Hover for B&W activity",
     tapHint: "Tap for B&W activity",
-    colorCoverState: "Color Cover",
-    bwActivity: "B&W Activity",
+    colorCoverState: "Color Version",
+    bwActivity: "Coloring Page",
     reveal: "Show the B&W activity sheet",
     hide: "Show the color cover",
     missing: "Preview coming soon",
@@ -51,12 +51,12 @@ const COPY = {
     spanishFull: "Español",
     downloadBw: "Descargar actividad B&N",
     downloadPdf: "Descargar PDF",
-    colorCover: "Portada a color PDF",
+    colorCover: "PDF a color",
     draft: "Borrador",
     hoverHint: "Pasa el cursor para la actividad B/N",
     tapHint: "Toca para la actividad B/N",
-    colorCoverState: "Portada a color",
-    bwActivity: "Actividad B/N",
+    colorCoverState: "A color",
+    bwActivity: "Para colorear",
     reveal: "Mostrar la hoja de actividad en blanco y negro",
     hide: "Mostrar la portada a color",
     missing: "Vista previa próximamente",
@@ -109,7 +109,7 @@ export default function ResourceCard({
   const restUrl = colorPreview || bwPreview;
   const canReveal = Boolean(colorPreview && bwPreview);
   const showBw = canReveal && revealed;
-  const title = resourceTitle(resource, cardLang);
+  const title = displayResourceTitle(resource, cardLang);
   const packageNote = printablePackageNote(resource, cardLang);
   const primaryVariant = hasBw ? "bw" : "color";
   const canDownload = hasBw || hasColor;
