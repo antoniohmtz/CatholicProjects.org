@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { PORTAL_HOME, PORTAL_LIBRARY_LAUNCHED, isResourcesPath } from "./lib/portal";
+import { parsePrintableDetailPath, publishedPrintableDetailExists } from "./lib/printableDetailGuard";
 
 function isSpanishPath(pathname: string) {
   return (
@@ -23,7 +24,13 @@ function withLang(request: NextRequest) {
   return requestHeaders;
 }
 
-export function middleware(request: NextRequest) {
+function rewritePrintableNotFound(request: NextRequest, requestHeaders: Headers) {
+  const notFoundUrl = request.nextUrl.clone();
+  notFoundUrl.pathname = "/__printable-not-found";
+  return NextResponse.rewrite(notFoundUrl, { request: { headers: requestHeaders } });
+}
+
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const requestHeaders = withLang(request);
 
@@ -33,6 +40,17 @@ export function middleware(request: NextRequest) {
     }
     if (isResourcesPath(pathname)) {
       return NextResponse.redirect(new URL(PORTAL_HOME, request.url));
+    }
+  }
+
+  const printableDetail = parsePrintableDetailPath(pathname);
+  if (printableDetail.kind === "invalid") {
+    return rewritePrintableNotFound(request, requestHeaders);
+  }
+  if (printableDetail.kind === "detail") {
+    const exists = await publishedPrintableDetailExists(printableDetail.category, printableDetail.slug);
+    if (exists === false) {
+      return rewritePrintableNotFound(request, requestHeaders);
     }
   }
 
