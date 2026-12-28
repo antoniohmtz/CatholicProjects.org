@@ -1,14 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { portalLoginHref } from "../../lib/portal";
 import { writePortalAccessCookie } from "../../lib/portalAuth";
+import { downloadPortalPdf } from "../../lib/portalPdfDownload";
 import {
   downloadHref,
   resourceHasVariant,
   type ResourceLang,
   type ResourceRecord,
+  type ResourceVariant,
 } from "../../lib/resources";
 import { getSupabaseBrowser } from "../../lib/supabaseBrowser";
 import styles from "./printables.module.css";
@@ -75,6 +77,16 @@ export default function DiscoverDownloadCta({ lang, resource, returnPath }: Prop
   const createAccountHref = `/portal/login?tab=create&next=${encodeURIComponent(returnPath)}`;
   const signInHref = portalLoginHref(returnPath);
 
+  const startDownload = (variant: ResourceVariant) => async (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    const href = downloadHref(resource.slug, lang, variant);
+    try {
+      await downloadPortalPdf(href, `${resource.slug}-${lang}-${variant}.pdf`);
+    } catch {
+      // Stay on the printable page if the file cannot be retrieved.
+    }
+  };
+
   if (!ready) {
     return <p className={styles.reassure}>{t.checking}</p>;
   }
@@ -83,7 +95,11 @@ export default function DiscoverDownloadCta({ lang, resource, returnPath }: Prop
     return (
       <div className={styles.downloadStack}>
         {hasColor ? (
-          <a className={styles.ctaPrimary} href={downloadHref(resource.slug, lang, "color")}>
+          <a
+            className={styles.ctaPrimary}
+            href={downloadHref(resource.slug, lang, "color")}
+            onClick={startDownload("color")}
+          >
             {t.color}
           </a>
         ) : null}
@@ -91,6 +107,7 @@ export default function DiscoverDownloadCta({ lang, resource, returnPath }: Prop
           <a
             className={hasColor ? styles.ctaSecondaryBtn : styles.ctaPrimary}
             href={downloadHref(resource.slug, lang, "bw")}
+            onClick={startDownload("bw")}
           >
             {t.bw}
           </a>

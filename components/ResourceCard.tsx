@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
+import { downloadPortalPdf } from "../lib/portalPdfDownload";
 import {
   RESOURCE_CATEGORY_ACCENTS,
   RESOURCE_CATEGORY_LABELS,
@@ -15,6 +16,7 @@ import {
   resourceTypeLabel,
   type ResourceLang,
   type ResourceRecord,
+  type ResourceVariant,
 } from "../lib/resources";
 import styles from "./resourceCard.module.css";
 
@@ -117,6 +119,16 @@ export default function ResourceCard({
     setRevealed((current) => !current);
   };
 
+  const startDownload = (variant: ResourceVariant) => async (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    const href = downloadHref(resource.slug, cardLang, variant);
+    try {
+      await downloadPortalPdf(href, `${resource.slug}-${cardLang}-${variant}.pdf`);
+    } catch {
+      // Stay on the library if the file cannot be retrieved.
+    }
+  };
+
   return (
     <article className={styles.card}>
       <div
@@ -186,11 +198,19 @@ export default function ResourceCard({
         ) : null}
         {canDownload ? (
           <div className={styles.actions}>
-            <a className={styles.download} href={downloadHref(resource.slug, cardLang, primaryVariant)}>
+            <a
+              className={styles.download}
+              href={downloadHref(resource.slug, cardLang, primaryVariant)}
+              onClick={startDownload(primaryVariant)}
+            >
               {hasBw ? t.downloadBw : t.downloadPdf}
             </a>
             {hasColor && hasBw ? (
-              <a className={styles.secondary} href={downloadHref(resource.slug, cardLang, "color")}>
+              <a
+                className={styles.secondary}
+                href={downloadHref(resource.slug, cardLang, "color")}
+                onClick={startDownload("color")}
+              >
                 {t.colorCover}
               </a>
             ) : null}
