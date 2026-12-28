@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "../SiteFooter";
 import SiteNav from "../SiteNav";
@@ -26,8 +25,8 @@ import {
   type ResourceLang,
   type ResourceRecord,
 } from "../../lib/resources";
+import PrintableCardArt from "./PrintableCardArt";
 import PrintablePreviewToggle from "./PrintablePreviewToggle";
-import ProtectedWorksheetPreview from "./ProtectedWorksheetPreview";
 import { PrintableBreadcrumbs, PrintableLangSwitch } from "./PrintableChrome";
 import styles from "./printables.module.css";
 
@@ -105,22 +104,17 @@ export function PrintablesHubView({ lang, printables, populatedCategories }: Hub
               return (
                 <li key={item.slug}>
                   <Link href={printableDetailPath(lang, item.category, item.slug)} className={styles.card}>
-                    <div className={styles.cardArt}>
-                      {preview.color ? (
-                        <ProtectedWorksheetPreview lang={lang}>
-                          <Image
-                            src={preview.color}
-                            alt={`${title} printable worksheet`}
-                            fill
-                            sizes="(max-width: 900px) 45vw, 280px"
-                            draggable={false}
-                            className={styles.sheetProtected}
-                          />
-                        </ProtectedWorksheetPreview>
-                      ) : (
+                    {preview.color ? (
+                      <PrintableCardArt
+                        src={preview.color}
+                        alt={`${title} printable worksheet`}
+                        lang={lang}
+                      />
+                    ) : (
+                      <div className={styles.cardArt}>
                         <span className={styles.previewFallback}>{title}</span>
-                      )}
-                    </div>
+                      </div>
+                    )}
                     <p className={styles.cardBadge}>{categoryLabel(item.category, lang)}</p>
                     <p className={styles.cardType}>{resourceTypeLabel(item.resource_type, lang)}</p>
                     <h2>{title}</h2>

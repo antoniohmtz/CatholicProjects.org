@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "../SiteFooter";
 import SiteNav from "../SiteNav";
@@ -15,7 +14,7 @@ import type { PrintablePreviewView } from "../../lib/printablePreviewGallery";
 import { resourceTitle, type ResourceLang, type ResourceRecord } from "../../lib/resources";
 import DiscoverDownloadCta from "./DiscoverDownloadCta";
 import PrintablePreviewGallery from "./PrintablePreviewGallery";
-import ProtectedWorksheetPreview from "./ProtectedWorksheetPreview";
+import RelatedPreviewThumb from "./RelatedPreviewThumb";
 import { PrintableBreadcrumbs, PrintableLangSwitch } from "./PrintableChrome";
 import styles from "./printables.module.css";
 
@@ -133,18 +132,7 @@ export default function DiscoverView({ lang, resource, related, content, preview
                       className={styles.relatedCard}
                     >
                       <span className={styles.relatedThumb}>
-                        {relatedPreview ? (
-                          <ProtectedWorksheetPreview lang={lang}>
-                            <Image
-                              src={relatedPreview}
-                              alt=""
-                              fill
-                              sizes="72px"
-                              draggable={false}
-                              className={styles.sheetProtected}
-                            />
-                          </ProtectedWorksheetPreview>
-                        ) : null}
+                        {relatedPreview ? <RelatedPreviewThumb src={relatedPreview} lang={lang} /> : null}
                       </span>
                       <span className={styles.relatedCopy}>
                         <strong>{relatedTitle}</strong>

@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import ProtectedWorksheetPreview from "./ProtectedWorksheetPreview";
+import StudioPreviewFrame from "./StudioPreviewFrame";
+import { usePreviewOrientation } from "./usePreviewOrientation";
 import styles from "./printables.module.css";
 
 type Props = {
@@ -33,6 +35,8 @@ export default function PrintablePreviewToggle({
   const [pinned, setPinned] = useState<"color" | "bw" | null>(null);
   const [hovering, setHovering] = useState(false);
   const [canHover, setCanHover] = useState(false);
+  const colorOrient = usePreviewOrientation(colorSrc);
+  const bwOrient = usePreviewOrientation(bwSrc);
 
   useEffect(() => {
     const media = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -49,47 +53,64 @@ export default function PrintablePreviewToggle({
 
   const showBw = canFlip && (pinned === "bw" || (pinned === null && hovering && canHover));
   const active = showBw ? "bw" : "color";
+  const orientation = showBw
+    ? bwOrient.orientation !== "pending"
+      ? bwOrient.orientation
+      : colorOrient.orientation
+    : colorOrient.orientation !== "pending"
+      ? colorOrient.orientation
+      : bwOrient.orientation;
   const colorAlt = `${title} — ${colorLabel}`;
   const bwAlt = `${title} — ${bwLabel}`;
   const sizes =
-    size === "hero" ? "(max-width: 900px) 90vw, 420px" : "(max-width: 640px) 90vw, 280px";
+    size === "hero" ? "(max-width: 900px) 90vw, 420px" : "(max-width: 640px) 90vw, 320px";
 
   return (
     <div className={styles.sheetBlock}>
-      <div
-        className={styles.sheetFrame}
-        onMouseEnter={() => setHovering(true)}
-        onMouseLeave={() => setHovering(false)}
+      <StudioPreviewFrame
+        orientation={orientation}
+        variant="card"
+        className={styles.studioCardFrame}
       >
-        {restSrc ? (
-          <ProtectedWorksheetPreview lang={lang}>
-            {colorSrc ? (
-              <Image
-                src={colorSrc}
-                alt={showBw ? "" : colorAlt}
-                fill
-                sizes={sizes}
-                draggable={false}
-                className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerHidden : styles.sheetLayerVisible}`}
-                priority={priority}
-              />
-            ) : null}
-            {bwSrc ? (
-              <Image
-                src={bwSrc}
-                alt={showBw ? bwAlt : ""}
-                fill
-                sizes={sizes}
-                draggable={false}
-                className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerVisible : styles.sheetLayerHidden}`}
-                priority={priority}
-              />
-            ) : null}
-          </ProtectedWorksheetPreview>
-        ) : (
-          <span className={styles.previewFallback}>{title}</span>
-        )}
-      </div>
+        <div
+          className={styles.studioFill}
+          onMouseEnter={() => setHovering(true)}
+          onMouseLeave={() => setHovering(false)}
+        >
+          {restSrc ? (
+            <ProtectedWorksheetPreview lang={lang}>
+              {colorSrc ? (
+                <Image
+                  src={colorSrc}
+                  alt={showBw ? "" : colorAlt}
+                  fill
+                  sizes={sizes}
+                  draggable={false}
+                  className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerHidden : styles.sheetLayerVisible}`}
+                  priority={priority}
+                  ref={colorOrient.setImageNode}
+                  onLoad={colorOrient.onLoad}
+                />
+              ) : null}
+              {bwSrc ? (
+                <Image
+                  src={bwSrc}
+                  alt={showBw ? bwAlt : ""}
+                  fill
+                  sizes={sizes}
+                  draggable={false}
+                  className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerVisible : styles.sheetLayerHidden}`}
+                  priority={priority}
+                  ref={bwOrient.setImageNode}
+                  onLoad={bwOrient.onLoad}
+                />
+              ) : null}
+            </ProtectedWorksheetPreview>
+          ) : (
+            <span className={styles.previewFallback}>{title}</span>
+          )}
+        </div>
+      </StudioPreviewFrame>
       {canFlip ? (
         <div className={styles.previewToggle} role="group" aria-label={toggleLabel}>
           <button

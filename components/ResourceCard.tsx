@@ -20,6 +20,8 @@ import {
   type ResourceVariant,
 } from "../lib/resources";
 import { printablePackageNote } from "../lib/packageContents";
+import StudioPreviewFrame from "./printables/StudioPreviewFrame";
+import { usePreviewOrientation } from "./printables/usePreviewOrientation";
 import styles from "./resourceCard.module.css";
 
 const COPY = {
@@ -82,12 +84,12 @@ export default function ResourceCard({
   const [hoverCapable, setHoverCapable] = useState(true);
   const [downloading, setDownloading] = useState<ResourceVariant | null>(null);
   const [downloadError, setDownloadError] = useState("");
-  const [landscape, setLandscape] = useState(false);
+  const colorOrient = usePreviewOrientation(`${resource.slug}-${cardLang}-color`);
+  const bwOrient = usePreviewOrientation(`${resource.slug}-${cardLang}-bw`);
 
   useEffect(() => {
     setCardLang(preferredLang(resource, lang));
     setRevealed(false);
-    setLandscape(false);
   }, [lang, resource]);
 
   useEffect(() => {
@@ -111,15 +113,18 @@ export default function ResourceCard({
   const packageNote = printablePackageNote(resource, cardLang);
   const primaryVariant = hasBw ? "bw" : "color";
   const canDownload = hasBw || hasColor;
-
-  const markLandscape = (image: HTMLImageElement) => {
-    setLandscape(image.naturalWidth > image.naturalHeight);
-  };
+  const orientation =
+    showBw || !colorPreview
+      ? bwOrient.orientation !== "pending"
+        ? bwOrient.orientation
+        : colorOrient.orientation
+      : colorOrient.orientation !== "pending"
+        ? colorOrient.orientation
+        : bwOrient.orientation;
 
   const chooseLang = (next: ResourceLang) => {
     setCardLang(next);
     setRevealed(false);
-    setLandscape(false);
   };
 
   const reveal = () => {
@@ -168,39 +173,45 @@ export default function ResourceCard({
           aria-pressed={canReveal ? showBw : undefined}
           disabled={!canReveal}
         >
-          <span className={`${styles.cover} ${showBw ? styles.coverBw : ""} ${landscape ? styles.coverLandscape : ""}`}>
-            {restUrl ? (
-              <>
-                <img
-                  src={restUrl}
-                  alt=""
-                  className={styles.image}
-                  onLoad={(event) => markLandscape(event.currentTarget)}
-                />
-                {canReveal ? (
+          <StudioPreviewFrame
+            orientation={orientation}
+            variant="card"
+            className={`${styles.cover} ${showBw ? styles.coverBw : ""}`}
+          >
+            <span className={styles.coverMedia}>
+              {restUrl ? (
+                <>
                   <img
-                    src={bwPreview}
+                    src={restUrl}
                     alt=""
-                    className={styles.imageBw}
-                    onLoad={(event) => {
-                      if (showBw) markLandscape(event.currentTarget);
-                    }}
+                    className={styles.image}
+                    ref={colorPreview ? colorOrient.setImageNode : bwOrient.setImageNode}
+                    onLoad={colorPreview ? colorOrient.onLoad : bwOrient.onLoad}
                   />
-                ) : null}
-              </>
-            ) : (
-              <span className={styles.placeholder}>{t.missing}</span>
-            )}
-            {canReveal ? (
-              <span className={styles.statePill}>
-                {showBw ? t.bwActivity : hoverCapable ? t.hoverHint : t.tapHint}
-              </span>
-            ) : restUrl && colorPreview && !bwPreview ? (
-              <span className={styles.statePill}>{t.colorCoverState}</span>
-            ) : restUrl && bwPreview && !colorPreview ? (
-              <span className={styles.statePill}>{t.bwActivity}</span>
-            ) : null}
-          </span>
+                  {canReveal ? (
+                    <img
+                      src={bwPreview}
+                      alt=""
+                      className={styles.imageBw}
+                      ref={bwOrient.setImageNode}
+                      onLoad={bwOrient.onLoad}
+                    />
+                  ) : null}
+                </>
+              ) : (
+                <span className={styles.placeholder}>{t.missing}</span>
+              )}
+              {canReveal ? (
+                <span className={styles.statePill}>
+                  {showBw ? t.bwActivity : hoverCapable ? t.hoverHint : t.tapHint}
+                </span>
+              ) : restUrl && colorPreview && !bwPreview ? (
+                <span className={styles.statePill}>{t.colorCoverState}</span>
+              ) : restUrl && bwPreview && !colorPreview ? (
+                <span className={styles.statePill}>{t.bwActivity}</span>
+              ) : null}
+            </span>
+          </StudioPreviewFrame>
         </button>
       </div>
       <div className={styles.body}>

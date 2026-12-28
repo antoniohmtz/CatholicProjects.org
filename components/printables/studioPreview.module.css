@@ -1,0 +1,115 @@
+.frame {
+  --studio-mat: #f4efe6;
+  --studio-line: rgba(28, 25, 23, 0.08);
+  --studio-paper-shadow: 0 8px 22px rgba(28, 25, 23, 0.12), 0 1px 3px rgba(28, 25, 23, 0.08);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--studio-mat);
+  border: 1px solid var(--studio-line);
+}
+
+.frame[data-orientation="pending"] > * {
+  opacity: 0;
+}
+
+.landscape {
+  background: var(--studio-mat);
+}
+
+.portrait {
+  padding: 12px 16px;
+}
+
+.paper {
+  position: relative;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 8.5 / 11;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: var(--studio-paper-shadow);
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+}
+
+.landscape .coverImage,
+.landscape img {
+  object-fit: cover !important;
+  object-position: center center !important;
+}
+
+.portrait .coverImage,
+.portrait img,
+.paper img {
+  object-fit: contain !important;
+  object-position: center center !important;
+  background: #ffffff;
+}
+
+.thumb {
+  aspect-ratio: 4 / 3;
+  width: 88px;
+  padding: 0;
+}
+
+.thumb.portrait {
+  padding: 6px 8px;
+}
+
+.thumb .paper {
+  box-shadow: 0 4px 10px rgba(28, 25, 23, 0.12), 0 1px 2px rgba(28, 25, 23, 0.08);
+}
+
+.detailLandscape {
+  width: min(100%, 540px);
+  aspect-ratio: 4 / 3;
+  padding: 0;
+}
+
+.detailPortrait {
+  width: min(100%, 360px);
+  aspect-ratio: auto;
+  min-height: 0;
+  padding: 16px 18px 18px;
+  background:
+    linear-gradient(180deg, #f7f2ea 0%, #f3ede3 100%);
+}
+
+.detailPortrait .paper {
+  height: min(58vh, 520px);
+  max-height: min(58vh, 520px);
+}
+
+.hero {
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .detailPortrait {
+    width: min(100%, 320px);
+    padding: 12px 14px 14px;
+  }
+
+  .detailPortrait .paper {
+    height: min(52vh, 420px);
+    max-height: min(52vh, 420px);
+  }
+
+  .detailLandscape {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame[data-orientation="pending"] > * {
+    opacity: 1;
+  }
+}

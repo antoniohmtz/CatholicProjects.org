@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type TouchEvent } from "react";
 import SiteNav from "../components/SiteNav";
 import SiteFooter from "../components/SiteFooter";
 import ParishPrepCard from "../components/ParishPrepCard";
@@ -21,6 +21,8 @@ import type { LandingPrintable } from "../lib/landingPrintables";
 import { printableCategoryPath, printableDetailPath, printableHubPath } from "../lib/publicPrintables";
 import type { ResourceCategory } from "../lib/resources";
 import ProtectedWorksheetPreview from "../components/printables/ProtectedWorksheetPreview";
+import StudioPreviewFrame from "../components/printables/StudioPreviewFrame";
+import { usePreviewOrientation } from "../components/printables/usePreviewOrientation";
 
 function discoverHref(item: LandingPrintable, lang: Lang) {
   return printableDetailPath(lang, item.category, item.slug);
@@ -169,8 +171,8 @@ function PrintableSheet({
   const [pinned, setPinned] = useState<"color" | "bw" | null>(null);
   const [hovering, setHovering] = useState(false);
   const [canHover, setCanHover] = useState(false);
-  const [colorLandscape, setColorLandscape] = useState(false);
-  const [bwLandscape, setBwLandscape] = useState(false);
+  const colorOrient = usePreviewOrientation(`${colorSrc}-${lang}`);
+  const bwOrient = usePreviewOrientation(`${bwSrc}-${lang}`);
 
   useEffect(() => {
     const media = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -183,60 +185,66 @@ function PrintableSheet({
   useEffect(() => {
     setPinned(null);
     setHovering(false);
-    setColorLandscape(false);
-    setBwLandscape(false);
   }, [lang, colorSrc, bwSrc]);
 
   const showBw = canFlip && (pinned === "bw" || (pinned === null && hovering && canHover));
   const active = showBw ? "bw" : "color";
-  const landscape = showBw ? bwLandscape : colorLandscape;
+  const orientation = showBw
+    ? bwOrient.orientation !== "pending"
+      ? bwOrient.orientation
+      : colorOrient.orientation
+    : colorOrient.orientation !== "pending"
+      ? colorOrient.orientation
+      : bwOrient.orientation;
   const colorAlt = title;
   const bwAlt = `${title} · ${t.previewBw}`;
 
   return (
     <div className={`${styles.sheetBlock} ${styles[`sheetBlock_${size}`] ?? ""}`}>
-      <div
-        className={`${styles.sheetFrame} ${showBw ? styles.sheetFrameBw : ""} ${landscape ? styles.sheetFrameLandscape : ""}`}
-        onMouseEnter={() => setHovering(true)}
-        onMouseLeave={() => setHovering(false)}
+      <StudioPreviewFrame
+        orientation={orientation}
+        variant={size === "hero" ? "hero" : "card"}
+        className={styles.studioSheet}
       >
-        {restSrc ? (
-          <ProtectedWorksheetPreview lang={lang}>
-            {colorSrc ? (
-              <Image
-                src={colorSrc}
-                alt={showBw ? "" : colorAlt}
-                fill
-                sizes={size === "hero" ? "(max-width: 980px) 80vw, 340px" : "(max-width: 767px) 90vw, 420px"}
-                draggable={false}
-                className={`${styles.sheetLayer} ${styles.sheetProtected} ${colorLandscape ? styles.sheetLayerLandscape : ""} ${showBw ? styles.sheetLayerHidden : styles.sheetLayerVisible}`}
-                priority={priority}
-                onLoad={(event) => {
-                  const image = event.currentTarget;
-                  setColorLandscape(image.naturalWidth > image.naturalHeight * 1.05);
-                }}
-              />
-            ) : null}
-            {bwSrc ? (
-              <Image
-                src={bwSrc}
-                alt={showBw ? bwAlt : ""}
-                fill
-                sizes={size === "hero" ? "(max-width: 980px) 80vw, 340px" : "(max-width: 767px) 90vw, 420px"}
-                draggable={false}
-                className={`${styles.sheetLayer} ${styles.sheetProtected} ${bwLandscape ? styles.sheetLayerLandscape : ""} ${showBw ? styles.sheetLayerVisible : styles.sheetLayerHidden}`}
-                priority={priority}
-                onLoad={(event) => {
-                  const image = event.currentTarget;
-                  setBwLandscape(image.naturalWidth > image.naturalHeight * 1.05);
-                }}
-              />
-            ) : null}
-          </ProtectedWorksheetPreview>
-        ) : (
-          <span className={styles.previewFallback}>{title}</span>
-        )}
-      </div>
+        <div
+          className={styles.studioFill}
+          onMouseEnter={() => setHovering(true)}
+          onMouseLeave={() => setHovering(false)}
+        >
+          {restSrc ? (
+            <ProtectedWorksheetPreview lang={lang}>
+              {colorSrc ? (
+                <Image
+                  src={colorSrc}
+                  alt={showBw ? "" : colorAlt}
+                  fill
+                  sizes={size === "hero" ? "(max-width: 980px) 88vw, 400px" : "(max-width: 767px) 90vw, 420px"}
+                  draggable={false}
+                  className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerHidden : styles.sheetLayerVisible}`}
+                  priority={priority}
+                  ref={colorOrient.setImageNode}
+                  onLoad={colorOrient.onLoad}
+                />
+              ) : null}
+              {bwSrc ? (
+                <Image
+                  src={bwSrc}
+                  alt={showBw ? bwAlt : ""}
+                  fill
+                  sizes={size === "hero" ? "(max-width: 980px) 88vw, 400px" : "(max-width: 767px) 90vw, 420px"}
+                  draggable={false}
+                  className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerVisible : styles.sheetLayerHidden}`}
+                  priority={priority}
+                  ref={bwOrient.setImageNode}
+                  onLoad={bwOrient.onLoad}
+                />
+              ) : null}
+            </ProtectedWorksheetPreview>
+          ) : (
+            <span className={styles.previewFallback}>{title}</span>
+          )}
+        </div>
+      </StudioPreviewFrame>
       {canFlip ? (
         <div className={styles.previewToggle} role="group" aria-label={t.previewToggle}>
           <button
@@ -285,52 +293,6 @@ function PrintablePreview({
   );
 }
 
-function peekPreviewSrc(item: LandingPrintable, lang: Lang) {
-  const previews = printablePreviews(item, lang);
-  return previews.color || previews.bw;
-}
-
-function PeekSheet({
-  className,
-  src,
-  title,
-  label,
-  onSelect,
-}: {
-  className: string;
-  src: string;
-  title: string;
-  label: string;
-  onSelect: () => void;
-}) {
-  const [landscape, setLandscape] = useState(false);
-
-  useEffect(() => {
-    setLandscape(false);
-  }, [src]);
-
-  return (
-    <button type="button" className={className} onClick={onSelect} aria-label={label}>
-      {src ? (
-        <Image
-          src={src}
-          alt=""
-          fill
-          sizes="(max-width: 980px) 62vw, 260px"
-          draggable={false}
-          className={`${styles.paperPeekImage} ${landscape ? styles.paperPeekImageLandscape : ""}`}
-          onLoad={(event) => {
-            const image = event.currentTarget;
-            setLandscape(image.naturalWidth > image.naturalHeight * 1.05);
-          }}
-        />
-      ) : (
-        <span className={styles.previewFallback}>{title}</span>
-      )}
-    </button>
-  );
-}
-
 function HeroPrintableStack({
   lang,
   printables,
@@ -346,62 +308,85 @@ function HeroPrintableStack({
   const sheets = printables.slice(0, 3);
   const count = sheets.length;
   const featured = sheets[activeIndex] ?? sheets[0] ?? null;
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const showNav = count > 1;
 
-  if (count <= 1) {
-    return (
-      <div className={styles.paperStack}>
-        <div className={styles.letterSheet}>
-          <PrintablePreview lang={lang} printable={featured} />
-        </div>
-      </div>
-    );
-  }
+  const goTo = useCallback(
+    (index: number) => {
+      if (!count) return;
+      onSelect((index + count) % count);
+    },
+    [count, onSelect],
+  );
+
+  const onTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    const touch = event.changedTouches[0];
+    touchStart.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const onTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start || !showNav) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    if (dx < 0) goTo(activeIndex + 1);
+    else goTo(activeIndex - 1);
+  };
 
   return (
     <div className={styles.paperStack} data-count={count}>
-      {sheets.map((item, index) => {
-        const offset = (index - activeIndex + count) % count;
-        if (offset === 0) {
-          return (
-            <div className={styles.letterSheet} key={item.slug}>
-              <PrintablePreview lang={lang} printable={item} />
-            </div>
-          );
-        }
-
-        const peekClass = offset === 1 ? styles.paperMid : styles.paperBack;
-        const src = peekPreviewSrc(item, lang);
-        const title = printableTitle(item, lang);
-
-        return (
-          <PeekSheet
-            key={item.slug}
-            className={peekClass}
-            src={src}
-            title={title}
-            label={`${t.showcaseSwitch}: ${title}`}
-            onSelect={() => onSelect(index)}
-          />
-        );
-      })}
-      <div className={styles.showcaseSwitch} role="tablist" aria-label={t.showcaseSheets}>
-        {sheets.map((item, index) => {
-          const selected = index === activeIndex;
-          return (
-            <button
-              type="button"
-              key={`switch-${item.slug}`}
-              role="tab"
-              aria-selected={selected}
-              aria-label={`${showcaseSwitchLabel(item, lang)}: ${printableTitle(item, lang)}`}
-              className={selected ? styles.showcaseSwitchOn : styles.showcaseSwitchBtn}
-              onClick={() => onSelect(index)}
-            >
-              {showcaseSwitchLabel(item, lang)}
-            </button>
-          );
-        })}
+      <div
+        className={styles.heroStage}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+      >
+        {showNav ? (
+          <button
+            type="button"
+            className={`${styles.heroNav} ${styles.heroNavPrev}`}
+            onClick={() => goTo(activeIndex - 1)}
+            aria-label={t.showcasePrev}
+          >
+            <span aria-hidden="true">‹</span>
+          </button>
+        ) : null}
+        <div className={styles.letterSheet}>
+          <PrintablePreview lang={lang} printable={featured} />
+        </div>
+        {showNav ? (
+          <button
+            type="button"
+            className={`${styles.heroNav} ${styles.heroNavNext}`}
+            onClick={() => goTo(activeIndex + 1)}
+            aria-label={t.showcaseNext}
+          >
+            <span aria-hidden="true">›</span>
+          </button>
+        ) : null}
       </div>
+      {showNav ? (
+        <div className={styles.showcaseSwitch} role="tablist" aria-label={t.showcaseSheets}>
+          {sheets.map((item, index) => {
+            const selected = index === activeIndex;
+            return (
+              <button
+                type="button"
+                key={`switch-${item.slug}`}
+                role="tab"
+                aria-selected={selected}
+                aria-label={`${showcaseSwitchLabel(item, lang)}: ${printableTitle(item, lang)}`}
+                className={selected ? styles.showcaseSwitchOn : styles.showcaseSwitchBtn}
+                onClick={() => onSelect(index)}
+              >
+                {showcaseSwitchLabel(item, lang)}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
     </div>
   );
 }
