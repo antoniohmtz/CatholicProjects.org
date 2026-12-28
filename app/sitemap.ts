@@ -13,6 +13,20 @@ import { RESOURCE_CATEGORIES } from "../lib/resources";
 import { SITE, PATHS } from "./catholic-saint-stories/_lib/seo";
 import { SAINTS, SAINT_PATHS, saintPath } from "./catholic-saint-stories/_lib/saints";
 
+export const revalidate = 60;
+
+function printableLastModified(
+  item: { updated_at: string | null; created_at: string | null },
+  fallback: Date,
+) {
+  for (const value of [item.updated_at, item.created_at]) {
+    if (!value) continue;
+    const date = new Date(value);
+    if (!Number.isNaN(date.getTime())) return date;
+  }
+  return fallback;
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
   const supportLanguages = { en: `${SITE}${PATHS.en}`, es: `${SITE}${PATHS.es}` };
@@ -134,10 +148,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const item of printables) {
     const alts = printableLanguageAlternates(item.category, item.slug);
+    const printableModified = printableLastModified(item, lastModified);
     entries.push(
       {
         url: absoluteUrl(printableDetailPath("en", item.category, item.slug)),
-        lastModified,
+        lastModified: printableModified,
         changeFrequency: "weekly",
         priority: 0.85,
         alternates: {
@@ -150,7 +165,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       },
       {
         url: absoluteUrl(printableDetailPath("es", item.category, item.slug)),
-        lastModified,
+        lastModified: printableModified,
         changeFrequency: "weekly",
         priority: 0.85,
         alternates: {
