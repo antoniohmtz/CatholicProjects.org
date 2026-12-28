@@ -214,9 +214,43 @@ export function resourceTitle(resource: ResourceRecord, lang: ResourceLang) {
   return resource.title_en;
 }
 
+function gradePhrase(gradeRange: string | null | undefined, lang: ResourceLang) {
+  const raw = gradeRange?.trim();
+  if (!raw) return "";
+  const cleaned = raw.replace(/^(grades?|grados?)\s+/i, "");
+  return lang === "es" ? ` para grados ${cleaned}` : ` for Grades ${cleaned}`;
+}
+
+export function isReferenceSheet(resource: ResourceRecord) {
+  const type = resource.resource_type.trim().toLowerCase();
+  return type === "reference" || type === "reference_sheet" || type.includes("reference");
+}
+
+/** Natural EN/ES copy when a sheet has no stored description. */
+export function fallbackResourceDescription(resource: ResourceRecord, lang: ResourceLang) {
+  const title = resourceTitle(resource, lang);
+  const category = RESOURCE_CATEGORY_LABELS[resource.category][lang];
+  const grade = gradePhrase(resource.grade_range, lang);
+  const reference = isReferenceSheet(resource);
+
+  if (lang === "es") {
+    if (reference) {
+      return `${title}: hoja de referencia de ${category}${grade}. PDF tamaño carta a color y en blanco y negro, en inglés y español. Gratis para catequistas, maestros y familias.`;
+    }
+    return `${title}: hoja de trabajo de ${category}${grade}. PDF tamaño carta a color y en blanco y negro, en inglés y español, para catequesis, Formación en la Fe y el hogar.`;
+  }
+
+  if (reference) {
+    return `${title}: a ${category} reference sheet${grade}. Color and Black & White US Letter PDFs in English and Spanish. Free for catechists, teachers, and families.`;
+  }
+  return `${title}: a ${category} worksheet${grade}. Color and Black & White US Letter PDFs in English and Spanish for CCD, Faith Formation, and home.`;
+}
+
 export function resourceDescription(resource: ResourceRecord, lang: ResourceLang) {
   if (lang === "es" && resource.description_es?.trim()) return resource.description_es.trim();
-  return resource.description_en?.trim() || "";
+  if (resource.description_en?.trim()) return resource.description_en.trim();
+  if (lang === "en" && resource.description_es?.trim()) return resource.description_es.trim();
+  return fallbackResourceDescription(resource, lang);
 }
 
 export function resourceHasLang(resource: ResourceRecord, lang: ResourceLang) {
