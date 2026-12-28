@@ -75,7 +75,6 @@ const COPY = {
     newest: "Newest signup",
     mostDownloads: "Most downloads",
     byName: "Name",
-    exportUsers: "Export CSV",
     exportSubs: "Export subscribers",
     name: "Name",
     email: "Email",
@@ -87,6 +86,7 @@ const COPY = {
     loading: "Loading the dashboard…",
     failed: "The dashboard could not be loaded just now.",
     emptyUsers: "No members match these filters.",
+    emptyUsersSetup: "No users loaded yet. Run the admin setup SQL in Supabase so your admin account can read the member list.",
     empty: "Nothing recorded yet.",
     worksheetRequests: "Worksheet requests",
     subscribers: "Thursday Parish Sheet subscribers",
@@ -150,7 +150,6 @@ const COPY = {
     newest: "Alta más reciente",
     mostDownloads: "Más descargas",
     byName: "Nombre",
-    exportUsers: "Exportar CSV",
     exportSubs: "Exportar suscriptores",
     name: "Nombre",
     email: "Correo",
@@ -162,6 +161,7 @@ const COPY = {
     loading: "Cargando el panel…",
     failed: "No se pudo cargar el panel en este momento.",
     emptyUsers: "Ningún miembro coincide con estos filtros.",
+    emptyUsersSetup: "Todavía no se cargaron usuarios. Ejecuta el SQL de configuración en Supabase para que tu cuenta de administrador pueda leer la lista de miembros.",
     empty: "Todavía no hay registros.",
     worksheetRequests: "Solicitudes de hojas",
     subscribers: "Suscriptores de la hoja parroquial del jueves",
@@ -419,26 +419,6 @@ export default function AdminDashboard() {
     }
   }
 
-  function exportUsers() {
-    downloadCsv("catholicprojects-members.csv", [
-      ["Name", "Email", "Role", "Parish", "City", "State", "Country", "Grades", "Language", "Onboarding", "Signed up", "Downloads"],
-      ...filteredMembers.map((member) => [
-        member.full_name,
-        member.email,
-        member.title,
-        member.parish_name,
-        member.city,
-        member.state_region,
-        member.country,
-        member.grade_level,
-        member.preferred_language,
-        member.onboarding_completed ? "complete" : "incomplete",
-        member.created_at || "",
-        member.downloads,
-      ]),
-    ]);
-  }
-
   function exportSubscribers() {
     downloadCsv("catholicprojects-parish-subscribers.csv", [
       ["Email", "Role", "Language", "Date"],
@@ -666,10 +646,13 @@ export default function AdminDashboard() {
                 <option value="downloads">{t.mostDownloads}</option>
                 <option value="name">{t.byName}</option>
               </select>
-              <button type="button" className={styles.primary} onClick={exportUsers}>{t.exportUsers}</button>
             </div>
 
-            {!filteredMembers.length ? <p className={styles.empty}>{t.emptyUsers}</p> : null}
+            {!filteredMembers.length ? (
+              <p className={styles.empty}>
+                {members.length === 0 ? t.emptyUsersSetup : t.emptyUsers}
+              </p>
+            ) : null}
 
             <div className={styles.tableWrap}>
               <table className={styles.table}>

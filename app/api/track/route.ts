@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { isMissingRelation } from "../../../lib/parishForms";
 import {
   cleanReferrerHost,
@@ -7,18 +8,30 @@ import {
   isAdminPath,
   isBotUserAgent,
 } from "../../../lib/siteTrack";
-import { getSupabaseService } from "../../../lib/supabaseServer";
+import { getSupabaseServer, getSupabaseService } from "../../../lib/supabaseServer";
 
 export const dynamic = "force-dynamic";
 
 const TYPES = new Set(["page_view", "click"]);
 const LANGS = new Set(["en", "es"]);
 
+type SiteEventInsert = {
+  event_type: string;
+  path: string;
+  label: string | null;
+  referrer_host: string | null;
+  lang: string | null;
+};
+
 function ok(stored: boolean, reason?: string) {
   return NextResponse.json(
     { ok: true, stored, ...(reason ? { reason } : {}) },
     { headers: { "Cache-Control": "no-store" } },
   );
+}
+
+async function insertSiteEvent(client: SupabaseClient, row: SiteEventInsert) {
+  return client.from("site_events").insert(row);
 }
 
 export async function POST(request: Request) {
@@ -44,18 +57,26 @@ export async function POST(request: Request) {
     return ok(false, "ignored");
   }
 
+  const row: SiteEventInsert = {
+    event_type: eventType,
+    path,
+    label,
+    referrer_host: referrerHost,
+    lang,
+  };
+
   try {
-    const supabase = getSupabaseService();
-    if (!supabase) return ok(false, "unconfigured");
+    const service = getSupabaseService();
+    if (service) {
+      const { error } = await insertSiteEvent(service, row);
+      if (!error) return ok(true);
+      if (isMissingRelation(error)) return ok(false, "unavailable");
+    }
 
-    const { error } = await supabase.from("site_events").insert({
-      event_type: eventType,
-      path,
-      label,
-      referrer_host: referrerHost,
-      lang,
-    });
+    const anon = getSupabaseServer();
+    if (!anon) return ok(false, "unconfigured");
 
+    const { error } = await insertSiteEvent(anon, row);
     if (!error) return ok(true);
     if (isMissingRelation(error)) return ok(false, "unavailable");
     return ok(false, "unavailable");
