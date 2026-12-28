@@ -1,14 +1,14 @@
-import { createReadStream } from "fs";
-import { access } from "fs/promises";
+import { readFile } from "fs/promises";
 import path from "path";
-import { Readable } from "stream";
 import { NextResponse } from "next/server";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import {
   bundledPdfFilename,
   findBundledPrintable,
   isBundledPdfPath,
 } from "../../../../../../lib/bundledPrintables";
 import { isMissingRelation, isValidEmail, normalizeEmail } from "../../../../../../lib/parishForms";
+import { isPdfBytes, pdfAttachmentName, pdfDownloadCandidates } from "../../../../../../lib/pdfStorage";
 import { getSignedInAuth } from "../../../../../../lib/portalServerAuth";
 import {
   asResourceRecord,
@@ -79,6 +79,51 @@ async function logDownload({
   }
 }
 
+function pdfResponse(bytes: Buffer, filename: string) {
+  return new NextResponse(new Uint8Array(bytes), {
+    status: 200,
+    headers: {
+      "Content-Type": "application/pdf",
+      "Content-Disposition": `attachment; filename="${filename}"`,
+      "Cache-Control": "private, no-store",
+    },
+  });
+}
+
+async function loadResourceRow(client: SupabaseClient, slug: string) {
+  const { data, error } = await client.from("resources").select("*").eq("slug", slug).maybeSingle();
+  if (error || !data) return null;
+  return asResourceRecord(data as Record<string, unknown>);
+}
+
+async function loadDownloadResource(slug: string, userClient: SupabaseClient) {
+  const service = getSupabaseService();
+  if (service) {
+    try {
+      const fromService = await loadResourceRow(service, slug);
+      if (fromService) return fromService;
+    } catch {
+      // Fall through to the signed-in member client.
+    }
+  }
+
+  try {
+    const fromUser = await loadResourceRow(userClient, slug);
+    if (fromUser) return fromUser;
+  } catch {
+    // Bundled prayers can still be served without a database row.
+  }
+
+  return findBundledPrintable(slug);
+}
+
+async function downloadStoragePdf(client: SupabaseClient, storagePath: string) {
+  const downloaded = await client.storage.from(PDF_BUCKET).download(storagePath);
+  if (downloaded.error || !downloaded.data) return null;
+  const bytes = Buffer.from(await downloaded.data.arrayBuffer());
+  return isPdfBytes(bytes) ? bytes : null;
+}
+
 async function serveBundledPdf({
   resource,
   lang,
@@ -95,9 +140,14 @@ async function serveBundledPdf({
   const filename = bundledPdfFilename(resource.slug, lang, variant);
   const absolute = path.join(process.cwd(), "content", "printables", "prayers", filename);
 
+  let bytes: Buffer;
   try {
-    await access(absolute);
+    bytes = await readFile(absolute);
   } catch {
+    return NextResponse.json({ ok: false, error: "missing_file" }, { status: 404 });
+  }
+
+  if (!isPdfBytes(bytes)) {
     return NextResponse.json({ ok: false, error: "missing_file" }, { status: 404 });
   }
 
@@ -110,17 +160,7 @@ async function serveBundledPdf({
     variant,
   });
 
-  const stream = createReadStream(absolute);
-  const webStream = Readable.toWeb(stream) as unknown as ReadableStream;
-
-  return new NextResponse(webStream, {
-    status: 200,
-    headers: {
-      "Content-Type": "application/pdf",
-      "Content-Disposition": `attachment; filename="${resource.slug}-${lang}-${variant}.pdf"`,
-      "Cache-Control": "private, no-store",
-    },
-  });
+  return pdfResponse(bytes, pdfAttachmentName(resource.slug, lang, variant));
 }
 
 export async function GET(request: Request, { params }: { params: { slug: string } }) {
@@ -142,22 +182,7 @@ export async function GET(request: Request, { params }: { params: { slug: string
   const email = normalizeEmail(auth.user.email);
   const safeEmail = email && isValidEmail(email) ? email : auth.user.email || null;
 
-  let resource: ResourceRecord | null = null;
-  const reader = getSupabaseService() || auth.supabase;
-
-  try {
-    const { data, error } = await reader.from("resources").select("*").eq("slug", slug).maybeSingle();
-    if (!error && data) {
-      resource = asResourceRecord(data as Record<string, unknown>);
-    }
-  } catch {
-    resource = null;
-  }
-
-  if (!resource) {
-    resource = findBundledPrintable(slug);
-  }
-
+  const resource = await loadDownloadResource(slug, auth.supabase);
   if (!resource) {
     return NextResponse.json({ ok: false, error: "not_found" }, { status: 404 });
   }
@@ -167,55 +192,33 @@ export async function GET(request: Request, { params }: { params: { slug: string
   }
 
   const bundled = findBundledPrintable(slug);
-  const storagePath = resource[pdfColumn(makeSlot(lang, variant))];
-  if (!storagePath) {
-    if (bundled) {
-      return serveBundledPdf({
-        resource: bundled,
-        lang,
-        variant,
-        userId: auth.user.id,
-        email: safeEmail,
-      });
-    }
-    return NextResponse.json({ ok: false, error: "missing_file" }, { status: 404 });
-  }
+  const storedPath = resource[pdfColumn(makeSlot(lang, variant))];
+  const filename = pdfAttachmentName(resource.slug, lang, variant);
 
-  const service = getSupabaseService();
+  if (storedPath && !isBundledPdfPath(storedPath)) {
+    const clients = [getSupabaseService(), auth.supabase].filter(
+      (client): client is SupabaseClient => Boolean(client),
+    );
+    const candidates = pdfDownloadCandidates(resource, lang, variant, storedPath);
 
-  if (!isBundledPdfPath(storagePath) && service) {
-    const filename = `${resource.slug}-${lang}-${variant}.pdf`;
-    const signed = await service.storage.from(PDF_BUCKET).createSignedUrl(storagePath, 60, { download: filename });
-    if (!signed.error && signed.data?.signedUrl) {
-      await logDownload({
-        userId: auth.user.id,
-        email: safeEmail,
-        slug: resource.slug,
-        title: resource.title_en,
-        lang,
-        variant,
-      });
-      return NextResponse.redirect(signed.data.signedUrl, 302);
-    }
-
-    const downloaded = await service.storage.from(PDF_BUCKET).download(storagePath);
-    if (!downloaded.error && downloaded.data) {
-      await logDownload({
-        userId: auth.user.id,
-        email: safeEmail,
-        slug: resource.slug,
-        title: resource.title_en,
-        lang,
-        variant,
-      });
-      return new NextResponse(downloaded.data, {
-        status: 200,
-        headers: {
-          "Content-Type": "application/pdf",
-          "Content-Disposition": `attachment; filename="${filename}"`,
-          "Cache-Control": "private, no-store",
-        },
-      });
+    for (const client of clients) {
+      for (const storagePath of candidates) {
+        try {
+          const bytes = await downloadStoragePdf(client, storagePath);
+          if (!bytes) continue;
+          await logDownload({
+            userId: auth.user.id,
+            email: safeEmail,
+            slug: resource.slug,
+            title: resource.title_en,
+            lang,
+            variant,
+          });
+          return pdfResponse(bytes, filename);
+        } catch {
+          // Try the next path or client.
+        }
+      }
     }
   }
 
@@ -229,8 +232,8 @@ export async function GET(request: Request, { params }: { params: { slug: string
     });
   }
 
-  if (!service) {
-    return NextResponse.json({ ok: false, error: "unavailable" }, { status: 503 });
+  if (!storedPath) {
+    return NextResponse.json({ ok: false, error: "missing_file" }, { status: 404 });
   }
 
   return NextResponse.json({ ok: false, error: "unavailable" }, { status: 503 });
