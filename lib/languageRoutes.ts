@@ -34,6 +34,10 @@ export function languageSwitchHref(pathname: string, next: SiteLang): string {
     return homePath(next);
   }
 
+  if (path === "/privacy" || path === "/es/privacidad") {
+    return next === "es" ? "/es/privacidad" : "/privacy";
+  }
+
   if (path === "/catholic-saint-stories") {
     return next === "es" ? SAINT_PATHS.es : SAINT_PATHS.en;
   }

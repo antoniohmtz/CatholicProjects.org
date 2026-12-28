@@ -37,9 +37,20 @@
   margin: 0 auto;
   padding: 56px 28px 48px;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: 48px;
   align-items: center;
+}
+
+.heroCopy,
+.showcase,
+.lede {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.lede {
+  overflow-wrap: break-word;
 }
 
 .hero .kicker { margin: 0 0 18px; }
@@ -126,6 +137,8 @@
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 24px;
+  width: 100%;
+  max-width: 100%;
 }
 
 .heroPrimary,
@@ -134,8 +147,10 @@
   align-items: center;
   justify-content: center;
   min-height: 48px;
+  max-width: 100%;
   padding: 0 18px;
   font-weight: 700;
+  box-sizing: border-box;
 }
 
 .page a.heroPrimary {
@@ -244,7 +259,7 @@
 
 .showcaseSwitch {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
   width: 100%;
@@ -1465,7 +1480,7 @@
   .libraryFeature { grid-template-columns: 1fr; gap: 24px; }
   .sectionHead, .weekHead, .gallerySocial { flex-direction: column; align-items: flex-start; }
   .footerBase { flex-direction: column; }
-  .heroInner { padding: 36px 20px 28px; gap: 32px; }
+  .heroInner { padding: 36px 20px 28px; gap: 32px; width: 100%; }
 }
 
 @media (max-width: 767px) {
@@ -1510,7 +1525,11 @@
   .footerLogo { height: 60px; }
   .paperMat { padding: 16px 8px 14px; }
   .paperStack { min-height: 0; padding: 4px 0 0; }
-  .letterSheet { width: min(100%, 340px); padding: 0 22px; }
+  .letterSheet { width: 100%; max-width: 340px; padding: 0 12px; }
+  .heroNavPrev { left: 0; }
+  .heroNavNext { right: 0; }
+  .heroPrimary,
+  .heroSecondary { width: 100%; }
   .showcaseMeta { letter-spacing: 0.05em; }
   .showcaseSwitchBtn,
   .showcaseSwitchOn { font-size: 12px; padding: 0 12px; min-height: 40px; }

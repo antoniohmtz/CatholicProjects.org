@@ -93,6 +93,15 @@
   color: #e8c77e;
 }
 
+.legal {
+  margin: 0;
+}
+
+.legal a {
+  color: #faf8f5;
+  width: fit-content;
+}
+
 .socials {
   display: grid;
   gap: 8px;

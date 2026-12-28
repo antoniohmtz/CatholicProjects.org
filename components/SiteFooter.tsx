@@ -34,6 +34,8 @@ const COPY = {
     support: "Support the Mission",
     request: "Request a parish printable",
     language: "Language",
+    privacy: "Privacy",
+    privacyHref: "/privacy",
     note: "CatholicProjects.org is an independent Catholic project and does not claim parish, diocesan, or ecclesial endorsement unless specifically stated.",
     storiesHref: "/catholic-saint-stories",
     supportHref: "/catholic-saint-stories/support",
@@ -55,6 +57,8 @@ const COPY = {
     support: "Apoyar la misión",
     request: "Pedir una hoja para la parroquia",
     language: "Idioma",
+    privacy: "Privacidad",
+    privacyHref: "/es/privacidad",
     note: "CatholicProjects.org es un proyecto católico independiente y no afirma el respaldo de una parroquia, diócesis u otra autoridad eclesial, salvo que se indique expresamente.",
     storiesHref: "/catholic-saint-stories/santos",
     supportHref: "/catholic-saint-stories/apoyo",
@@ -136,6 +140,9 @@ export default function SiteFooter() {
 
       <div className={styles.base}>
         <p>© 2026 CatholicProjects.org</p>
+        <p className={styles.legal}>
+          <Link href={t.privacyHref}>{t.privacy}</Link>
+        </p>
         <p className={styles.note}>{t.note}</p>
       </div>
     </footer>

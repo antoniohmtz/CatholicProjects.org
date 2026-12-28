@@ -1,0 +1,51 @@
+.page {
+  min-height: 100svh;
+  background: #faf9f6;
+  color: #1a1410;
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+.main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 64px 28px 88px;
+}
+
+.main h1 {
+  margin: 0 0 18px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.main p,
+.main li {
+  color: #3d342e;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.main p {
+  margin: 0 0 18px;
+}
+
+.main ul {
+  margin: 0 0 22px;
+  padding: 0 0 0 1.15rem;
+}
+
+.main li + li {
+  margin-top: 12px;
+}
+
+.main a {
+  color: #6e1926;
+}
+
+@media (max-width: 620px) {
+  .main {
+    padding: 40px 18px 64px;
+  }
+}
