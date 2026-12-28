@@ -16,9 +16,9 @@ const PRAYERS: BundledPrayer[] = [
     title_en: "The Hail Mary",
     title_es: "El Ave María",
     description_en:
-      "Learn and pray the Hail Mary with children in Grades K–6. Color and Black & White US Letter PDFs in English and Spanish for CCD, Faith Formation, and home.",
+      "The Hail Mary, prayed line by line with children. Great for First Communion classes and family prayer at home.",
     description_es:
-      "Aprende y reza el Ave María con niños de Grados K–6. PDF tamaño carta a color y en blanco y negro, en inglés y español, para catequesis, Formación en la Fe y el hogar.",
+      "El Ave María, rezada línea por línea con los niños. Ideal para clases de Primera Comunión y la oración en familia.",
     grade_range: "K–6",
     sort_order: 1,
   },
@@ -27,9 +27,9 @@ const PRAYERS: BundledPrayer[] = [
     title_en: "The Lord's Prayer",
     title_es: "El Padre Nuestro",
     description_en:
-      "Practice the Our Father with children in Grades K–6. Color and Black & White US Letter PDFs in English and Spanish for CCD, Mass prep, and family prayer.",
+      "The Our Father, practiced one petition at a time. Great for catechism class, Mass prep, and family prayer.",
     description_es:
-      "Practica el Padre Nuestro con niños de Grados K–6. PDF tamaño carta a color y en blanco y negro, en inglés y español, para catequesis, la Misa y la oración en familia.",
+      "El Padre Nuestro, practicado petición por petición. Ideal para el catecismo, la preparación a la Misa y la oración en familia.",
     grade_range: "K–6",
     sort_order: 2,
   },
@@ -38,9 +38,9 @@ const PRAYERS: BundledPrayer[] = [
     title_en: "The Glory Be",
     title_es: "El Gloria al Padre",
     description_en:
-      "Teach the Glory Be to children in Grades K–5 as they learn to praise the Holy Trinity. Color and Black & White US Letter PDFs in English and Spanish for CCD and home.",
+      "The Glory Be, a short prayer of praise to the Holy Trinity. Great for younger catechism classes and the Rosary at home.",
     description_es:
-      "Enseña el Gloria al Padre a niños de Grados K–5 mientras aprenden a alabar a la Santísima Trinidad. PDF tamaño carta a color y en blanco y negro, en inglés y español.",
+      "El Gloria al Padre, una oración breve de alabanza a la Santísima Trinidad. Ideal para catecismo de los más pequeños y el Rosario en casa.",
     grade_range: "K–5",
     sort_order: 3,
   },
@@ -49,9 +49,9 @@ const PRAYERS: BundledPrayer[] = [
     title_en: "Guardian Angel Prayer",
     title_es: "Oración al Ángel de la Guarda",
     description_en:
-      "A gentle Guardian Angel prayer for children in Grades K–4. Color and Black & White US Letter PDFs in English and Spanish for morning prayer, CCD, and bedtime at home.",
+      "The Guardian Angel prayer for morning and bedtime. Great for young children in catechism class and at home.",
     description_es:
-      "Una oración sencilla al Ángel de la Guarda para niños de Grados K–4. PDF tamaño carta a color y en blanco y negro, en inglés y español, para la mañana, la catequesis y la noche.",
+      "La oración al Ángel de la Guarda para la mañana y la noche. Ideal para los niños pequeños en el catecismo y en casa.",
     grade_range: "K–4",
     sort_order: 4,
   },
@@ -60,9 +60,9 @@ const PRAYERS: BundledPrayer[] = [
     title_en: "Act of Contrition",
     title_es: "Acto de Contrición",
     description_en:
-      "Practice the Act of Contrition with children in Grades 2–6 for First Reconciliation. Color and Black & White US Letter PDFs in English and Spanish for CCD and home.",
+      "The Act of Contrition for asking God's forgiveness. Great for Confession (Reconciliation) prep and catechism class.",
     description_es:
-      "Practica el Acto de Contrición con niños de Grados 2–6 para la Primera Reconciliación. PDF tamaño carta a color y en blanco y negro, en inglés y español.",
+      "El Acto de Contrición para pedir perdón a Dios. Ideal para la preparación a la Confesión (Reconciliación) y el catecismo.",
     grade_range: "2–6",
     sort_order: 5,
   },
@@ -71,9 +71,9 @@ const PRAYERS: BundledPrayer[] = [
     title_en: "Grace Before Meals",
     title_es: "Bendición de los Alimentos",
     description_en:
-      "A short Grace Before Meals for children in Grades K–5. Color and Black & White US Letter PDFs in English and Spanish for CCD, Catholic school, and the family table.",
+      "A short Grace Before Meals to thank God at the table. Great for catechism class, Catholic school, and family meals.",
     description_es:
-      "Una bendición breve de los alimentos para niños de Grados K–5. PDF tamaño carta a color y en blanco y negro, en inglés y español, para catequesis, escuela católica y la mesa familiar.",
+      "Una breve bendición de los alimentos para dar gracias a Dios en la mesa. Ideal para el catecismo, la escuela católica y las comidas en familia.",
     grade_range: "K–5",
     sort_order: 6,
   },
@@ -82,9 +82,9 @@ const PRAYERS: BundledPrayer[] = [
     title_en: "Prayer to St. Michael",
     title_es: "Oración a San Miguel Arcángel",
     description_en:
-      "Pray the Prayer to St. Michael with students in Grades 3–8. Color and Black & White US Letter PDFs in English and Spanish for CCD, Confirmation prep, and home.",
+      "The Prayer to St. Michael, asking his protection. Great for older catechism classes, Confirmation prep, and home.",
     description_es:
-      "Reza la Oración a San Miguel Arcángel con alumnos de Grados 3–8. PDF tamaño carta a color y en blanco y negro, en inglés y español, para catequesis, Confirmación y el hogar.",
+      "La Oración a San Miguel Arcángel, pidiendo su protección. Ideal para catecismo de mayores, Confirmación y el hogar.",
     grade_range: "3–8",
     sort_order: 7,
   },
@@ -93,9 +93,9 @@ const PRAYERS: BundledPrayer[] = [
     title_en: "The Apostles' Creed",
     title_es: "El Credo de los Apóstoles",
     description_en:
-      "Teach the Apostles' Creed to children in Grades 2–8. Color and Black & White US Letter PDFs in English and Spanish for CCD, First Communion prep, and home.",
+      "The Apostles' Creed, the essentials of the Catholic faith. Great for catechism class and First Communion prep.",
     description_es:
-      "Enseña el Credo de los Apóstoles a niños de Grados 2–8. PDF tamaño carta a color y en blanco y negro, en inglés y español, para catequesis, Primera Comunión y el hogar.",
+      "El Credo de los Apóstoles, lo esencial de la fe católica. Ideal para el catecismo y la preparación a la Primera Comunión.",
     grade_range: "2–8",
     sort_order: 8,
   },

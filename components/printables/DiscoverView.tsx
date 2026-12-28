@@ -8,11 +8,15 @@ import {
   printableDetailPath,
   printableHubPath,
   printablePreviewUrls,
+  absoluteUrl,
   type PrintableSeoContent,
 } from "../../lib/publicPrintables";
 import type { PrintablePreviewView } from "../../lib/printablePreviewGallery";
-import { resourceTitle, type ResourceLang, type ResourceRecord } from "../../lib/resources";
+import { displayResourceTitle } from "../../lib/printableKind";
+import { type ResourceLang, type ResourceRecord } from "../../lib/resources";
+import { homePath } from "../../lib/languageRoutes";
 import DiscoverDownloadCta from "./DiscoverDownloadCta";
+import SheetShareButton from "./SheetShareButton";
 import PrintablePreviewGallery from "./PrintablePreviewGallery";
 import RelatedPreviewThumb from "./RelatedPreviewThumb";
 import { PrintableBreadcrumbs, PrintableLangSwitch } from "./PrintableChrome";
@@ -21,13 +25,13 @@ import styles from "./printables.module.css";
 const UI = {
   en: {
     home: "Home",
-    printables: "Printables",
+    printables: "Free Catholic Worksheets",
     open: "View printable",
     previewNote: "Clean, print-ready PDF available free with an account.",
   },
   es: {
     home: "Inicio",
-    printables: "Imprimibles",
+    printables: "Hojas gratis para catecismo",
     open: "Ver hoja",
     previewNote: "PDF limpio y listo para imprimir, gratis con tu cuenta.",
   },
@@ -43,7 +47,7 @@ type Props = {
 
 export default function DiscoverView({ lang, resource, related, content, previewViews }: Props) {
   const t = UI[lang];
-  const title = resourceTitle(resource, lang);
+  const title = displayResourceTitle(resource, lang);
   const enHref = printableDetailPath("en", resource.category, resource.slug);
   const esHref = printableDetailPath("es", resource.category, resource.slug);
   const categoryHref = printableCategoryPath(lang, resource.category);
@@ -56,7 +60,7 @@ export default function DiscoverView({ lang, resource, related, content, preview
         <div className={styles.topBar}>
           <PrintableBreadcrumbs
             items={[
-              { label: t.home, href: "/" },
+              { label: t.home, href: homePath(lang) },
               { label: t.printables, href: printableHubPath(lang) },
               { label: categoryLabel(resource.category, lang), href: categoryHref },
               { label: title },
@@ -84,15 +88,8 @@ export default function DiscoverView({ lang, resource, related, content, preview
             <h1>{content.h1}</h1>
             <p className={styles.summary}>{content.summary}</p>
             {content.packageNote ? <p className={styles.packageNote}>{content.packageNote}</p> : null}
-            <div className={styles.heroIncluded}>
-              <h2>{content.includedHeading}</h2>
-              <ul className={styles.includeList}>
-                {content.included.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
             <DiscoverDownloadCta lang={lang} resource={resource} returnPath={returnPath} />
+            <SheetShareButton lang={lang} title={content.h1} url={absoluteUrl(returnPath)} />
           </div>
         </section>
 
@@ -122,7 +119,7 @@ export default function DiscoverView({ lang, resource, related, content, preview
             <h2 id="related-heading">{content.relatedHeading}</h2>
             <ul className={styles.relatedGrid}>
               {related.map((item) => {
-                const relatedTitle = resourceTitle(item, lang);
+                const relatedTitle = displayResourceTitle(item, lang);
                 const relatedPreview = printablePreviewUrls(item, lang).color;
                 const relatedContent = getPrintableSeoContent(item, lang);
                 return (

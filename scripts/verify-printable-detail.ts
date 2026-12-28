@@ -82,27 +82,54 @@ assert(
 assert(storedResourceDescription(empty, "en") === "", "missing descriptions should stay empty");
 
 const storyContent = getPrintableSeoContent(storybook, "en");
-assert(storyContent.summary === storybook.description_en, "detail summary should show the stored English description");
-assert(storyContent.seoDescription === storybook.description_en, "SEO description should use description_en");
+assert(
+  storyContent.summary ===
+    "The story of St. Tarcisius, the boy who died protecting the Eucharist. Great for altar servers and First Communion classes.",
+  "detail summary should use the two-sentence Tarcisius copy",
+);
+assert(storyContent.seoDescription === storyContent.summary, "SEO description should use the two-sentence copy");
 assert(storyContent.tags[0] === "Grades 5–6", `expected Grades 5–6, got ${storyContent.tags[0]}`);
-assert(storyContent.h1.includes("Printable Worksheet"), "storybook H1 should stay a worksheet heading");
+assert(
+  storyContent.h1 === "The Story of St. Tarcisius Fold-and-Color Saint Book",
+  `storybook H1 should use the visitor label, got ${storyContent.h1}`,
+);
+assert(!storyContent.h1.includes("Printable Worksheet"), "storybook H1 should not include Printable Worksheet");
+assert(!storyContent.seoTitle.includes("Printable Worksheet"), "storybook SEO title should drop Printable Worksheet");
+assert(
+  storyContent.classroom ===
+    "Print one-sided at 100%. Fold one ahead of time as a sample. Let students color it, fold it, and then retell the story to a partner.",
+  "storybook classroom copy should match the specified English text",
+);
+
+const storyEs = getPrintableSeoContent(storybook, "es");
+assert(storyEs.h1.includes("Librito para doblar y colorear"), `Spanish storybook H1 should use the visitor label, got ${storyEs.h1}`);
+assert(storyEs.seoTitle.includes("San Tarsicio para colorear: minilibro gratis (PDF)"), `unexpected Spanish SEO title: ${storyEs.seoTitle}`);
+assert(
+  storyEs.classroom ===
+    "Imprime por una sola cara al 100%. Dobla uno antes como ejemplo. Deja que los niños lo coloreen, lo doblen y luego cuenten la historia a un compañero.",
+  "storybook classroom copy should match the specified Spanish text",
+);
 assert(
   storyContent.included.some((item) => /folding/i.test(item)),
   "storybook included list should mention folding instructions",
 );
 assert(
-  storyContent.included.includes("English Color PDF") && storyContent.included.includes("Spanish B&W PDF"),
+  storyContent.included.includes("English Color Version PDF") && storyContent.included.includes("Spanish Coloring Page PDF"),
   "included list should name each available PDF",
 );
-assert(/storybook sheet/i.test(storyContent.packageNote), "package note should mention the storybook sheet");
+assert(/Fold-and-Color Saint Book/i.test(storyContent.packageNote), "package note should mention the saint book");
 
 const refContent = getPrintableSeoContent(reference, "en");
-assert(refContent.h1 === "St. Augustine Reference Sheet", `unexpected reference H1: ${refContent.h1}`);
-assert(refContent.seoTitle.includes("Reference Sheet"), "reference SEO title should say Reference Sheet");
+assert(refContent.h1 === "St. Augustine · Learn About It", `unexpected reference H1: ${refContent.h1}`);
+assert(
+  refContent.classroom === "Read it together, talk about it, and send it home in the folder.",
+  "reference classroom copy should match the specified English text",
+);
+assert(refContent.seoTitle.includes("Learn About It"), "reference SEO title should use the visitor label");
 assert(refContent.tags[0] === "Grades 5–8", `Spanish-prefixed grade should normalize, got ${refContent.tags[0]}`);
 
 const esRef = getPrintableSeoContent(reference, "es");
-assert(esRef.h1.startsWith("Hoja de Referencia:"), `unexpected Spanish reference H1: ${esRef.h1}`);
+assert(esRef.h1.includes("Para aprender"), `unexpected Spanish reference H1: ${esRef.h1}`);
 
 const fallback = getPrintableSeoContent(empty, "en");
 assert(fallback.summary.includes("Plain Sheet"), "empty descriptions should fall back to generated copy");
@@ -122,6 +149,6 @@ assert(
 
 const note = printablePackageNote(storybook, "en");
 assert(note.split(".").filter(Boolean).length <= 2, "portal package note should stay concise");
-assert(printableIncludedItems(reference, "en").includes("English Color PDF"), "reference sheets should list PDFs");
+assert(printableIncludedItems(reference, "en").includes("English Color Version PDF"), "reference sheets should list PDFs");
 
 console.log("printable detail checks passed");

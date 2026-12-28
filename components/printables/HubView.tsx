@@ -12,44 +12,42 @@ import {
 import {
   categoryLabel,
   printableCategoryPath,
-  printableDetailPath,
   printableHubPath,
-  printablePreviewUrls,
 } from "../../lib/publicPrintables";
+import { homePath } from "../../lib/languageRoutes";
 import {
   RESOURCE_CATEGORIES,
-  resourceDescription,
-  resourceTitle,
-  resourceTypeLabel,
   type ResourceCategory,
   type ResourceLang,
   type ResourceRecord,
 } from "../../lib/resources";
-import PrintableCardArt from "./PrintableCardArt";
-import PrintablePreviewToggle from "./PrintablePreviewToggle";
+import { LibraryCategoryGrid, LibraryHubGrid } from "./LibraryBrowser";
+import { isLibraryNeedId, sheetMatchesNeed } from "../../lib/printableKind";
 import { PrintableBreadcrumbs, PrintableLangSwitch } from "./PrintableChrome";
 import styles from "./printables.module.css";
 
 const UI = {
   en: {
     home: "Home",
-    printables: "Printables",
-    title: "Free Catholic Printable Worksheets",
-    lede: "Simple Color Cover and B&W Activity sheets for CCD, Faith Formation, Catholic school, and home. English and Spanish. Free for catechists, parishes, and families.",
+    printables: "Free Catholic Worksheets",
+    title: "Free Catholic Worksheets",
+    lede: "Simple Color Version and Coloring Page sheets for catechism class, Catholic school, and home. English and Spanish. Free for catechists, parishes, and families.",
     open: "Open printable",
     comingTitle: "Coming soon",
     comingBody: "More worksheets for this topic are on the way. Check back soon, or browse the prayers already ready to print.",
     empty: "No worksheets in this category yet. More are coming soon.",
+    comingSoon: "Coming soon",
   },
   es: {
     home: "Inicio",
-    printables: "Imprimibles",
-    title: "Hojas de Catequesis Católicas Gratis para Imprimir",
-    lede: "Hojas sencillas con portada a color y actividad en blanco y negro para catequesis, Formación en la Fe, escuela católica y el hogar. Inglés y español. Gratis para catequistas, parroquias y familias.",
+    printables: "Hojas gratis para catecismo",
+    title: "Hojas gratis para catecismo",
+    lede: "Hojas sencillas a color y para colorear para el catecismo, la escuela católica y el hogar. Inglés y español. Gratis para catequistas, parroquias y familias.",
     open: "Abrir hoja",
     comingTitle: "Próximamente",
     comingBody: "Pronto habrá más hojas para este tema. Mientras tanto, puedes ver las oraciones que ya están listas para imprimir.",
     empty: "Aún no hay hojas en esta categoría. Pronto habrá más.",
+    comingSoon: "Próximamente",
   },
 } as const;
 
@@ -57,18 +55,20 @@ type HubProps = {
   lang: ResourceLang;
   printables: ResourceRecord[];
   populatedCategories: ResourceCategory[];
+  need?: string;
 };
 
-export function PrintablesHubView({ lang, printables, populatedCategories }: HubProps) {
+export function PrintablesHubView({ lang, printables, populatedCategories, need }: HubProps) {
   const t = UI[lang];
-  const featured = printables;
+  const activeNeed = isLibraryNeedId(need) ? need : null;
+  const featured = activeNeed ? printables.filter((item) => sheetMatchesNeed(item, activeNeed)) : printables;
 
   return (
     <div className={styles.page}>
       <SiteNav />
       <main className={styles.wrap}>
         <div className={styles.topBar}>
-          <PrintableBreadcrumbs items={[{ label: t.home, href: "/" }, { label: t.printables }]} />
+          <PrintableBreadcrumbs items={[{ label: t.home, href: homePath(lang) }, { label: t.printables }]} />
           <PrintableLangSwitch
             enHref={printableHubPath("en")}
             esHref={printableHubPath("es")}
@@ -88,7 +88,7 @@ export function PrintablesHubView({ lang, printables, populatedCategories }: Hub
               <li key={category}>
                 <Link href={printableCategoryPath(lang, category)}>
                   {categoryLabel(category, lang)}
-                  {!populated ? " · …" : ""}
+                  {!populated ? ` · ${t.comingSoon}` : ""}
                 </Link>
               </li>
             );
@@ -96,35 +96,7 @@ export function PrintablesHubView({ lang, printables, populatedCategories }: Hub
         </ul>
 
         {featured.length ? (
-          <ul className={styles.grid}>
-            {featured.map((item) => {
-              const title = resourceTitle(item, lang);
-              const description = resourceDescription(item, lang);
-              const preview = printablePreviewUrls(item, lang);
-              return (
-                <li key={item.slug}>
-                  <Link href={printableDetailPath(lang, item.category, item.slug)} className={styles.card}>
-                    {preview.color ? (
-                      <PrintableCardArt
-                        src={preview.color}
-                        alt={`${title} printable worksheet`}
-                        lang={lang}
-                      />
-                    ) : (
-                      <div className={styles.cardArt}>
-                        <span className={styles.previewFallback}>{title}</span>
-                      </div>
-                    )}
-                    <p className={styles.cardBadge}>{categoryLabel(item.category, lang)}</p>
-                    <p className={styles.cardType}>{resourceTypeLabel(item.resource_type, lang)}</p>
-                    <h2>{title}</h2>
-                    {description ? <p className={styles.cardSummary}>{description}</p> : null}
-                    <span className={styles.cardCta}>{t.open} →</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+          <LibraryHubGrid lang={lang} printables={featured} openLabel={t.open} />
         ) : (
           <div className={styles.comingSoon}>
             <strong>{t.comingTitle}</strong>
@@ -162,7 +134,7 @@ export function PrintablesCategoryView({ lang, category, printables, populatedCa
         <div className={styles.topBar}>
           <PrintableBreadcrumbs
             items={[
-              { label: t.home, href: "/" },
+              { label: t.home, href: homePath(lang) },
               { label: t.printables, href: printableHubPath(lang) },
               { label },
             ]}
@@ -188,7 +160,7 @@ export function PrintablesCategoryView({ lang, category, printables, populatedCa
                 aria-current={item === category ? "page" : undefined}
               >
                 {categoryLabel(item, lang)}
-                {!populatedCategories.includes(item) ? " · …" : ""}
+                {!populatedCategories.includes(item) ? ` · ${t.comingSoon}` : ""}
               </Link>
             </li>
           ))}
@@ -199,40 +171,14 @@ export function PrintablesCategoryView({ lang, category, printables, populatedCa
             <h2 id="worksheets-heading" className={styles.sectionTitle}>
               {editorial.worksheetsHeading}
             </h2>
-            <ul className={styles.worksheetGrid}>
-              {printables.map((item) => {
-                const title = resourceTitle(item, lang);
-                const description = resourceDescription(item, lang);
-                const preview = printablePreviewUrls(item, lang);
-                return (
-                  <li key={item.slug} className={styles.worksheetItem}>
-                    <PrintablePreviewToggle
-                      title={title}
-                      colorSrc={preview.color}
-                      bwSrc={preview.bw}
-                      colorLabel={editorial.colorLabel}
-                      bwLabel={editorial.bwLabel}
-                      toggleLabel={editorial.toggleLabel}
-                      lang={lang}
-                      size="card"
-                    />
-                    <div className={styles.worksheetCopy}>
-                      <p className={styles.cardType}>{resourceTypeLabel(item.resource_type, lang)}</p>
-                      <h3>
-                        <Link href={printableDetailPath(lang, item.category, item.slug)}>{title}</Link>
-                      </h3>
-                      {description ? <p className={styles.cardSummary}>{description}</p> : null}
-                      <Link
-                        href={printableDetailPath(lang, item.category, item.slug)}
-                        className={styles.cardCta}
-                      >
-                        {editorial.openPrintable} →
-                      </Link>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
+            <LibraryCategoryGrid
+              lang={lang}
+              printables={printables}
+              colorLabel={editorial.colorLabel}
+              bwLabel={editorial.bwLabel}
+              toggleLabel={editorial.toggleLabel}
+              openPrintable={editorial.openPrintable}
+            />
           </section>
         ) : (
           <>
@@ -295,7 +241,7 @@ export function PrintablesCategoryView({ lang, category, printables, populatedCa
               <Link href={categoryHubHref(lang)}>{editorial.hubLink}</Link>
             </li>
             <li>
-              <Link href="/">{editorial.homeLink}</Link>
+              <Link href={homePath(lang)}>{editorial.homeLink}</Link>
             </li>
           </ul>
         </section>

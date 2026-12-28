@@ -18,11 +18,11 @@ import {
 import { writePortalAccessCookie } from "../lib/portalAuth";
 import { getSupabaseBrowser } from "../lib/supabaseBrowser";
 import { usePortalUser } from "../lib/usePortalUser";
+import { languageSwitchHref } from "../lib/languageRoutes";
 import { useSiteLang, type Lang } from "../lib/useSiteLang";
 import styles from "./portalNav.module.css";
 
 const CROSS_SRC = "/brand/catholicprojects-crucifix.png";
-const LANG_KEY = "cp-lang";
 
 const COPY = {
   en: {
@@ -60,9 +60,8 @@ const COPY = {
 } as const;
 
 function chooseLang(next: Lang) {
-  window.localStorage.setItem(LANG_KEY, next);
-  window.dispatchEvent(new CustomEvent("cp-lang", { detail: next }));
-  document.documentElement.lang = next;
+  const destination = languageSwitchHref(window.location.pathname, next);
+  if (destination !== window.location.pathname) window.location.assign(destination);
 }
 
 export default function PortalNav() {

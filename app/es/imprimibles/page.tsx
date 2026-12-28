@@ -10,7 +10,11 @@ export const revalidate = 60;
 
 export const metadata = buildPrintablesHubMetadata("es");
 
-export default async function EsPrintablesHubPage() {
+export default async function EsPrintablesHubPage({
+  searchParams,
+}: {
+  searchParams?: { need?: string };
+}) {
   const printables = await getPublishedPrintables();
   const populatedCategories = categoriesWithPrintables(printables);
   const jsonLd = buildPrintablesHubJsonLd("es", printables);
@@ -18,7 +22,12 @@ export default async function EsPrintablesHubPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />
-      <PrintablesHubView lang="es" printables={printables} populatedCategories={populatedCategories} />
+      <PrintablesHubView
+        lang="es"
+        printables={printables}
+        populatedCategories={populatedCategories}
+        need={searchParams?.need}
+      />
     </>
   );
 }

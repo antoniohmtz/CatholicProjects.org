@@ -469,7 +469,7 @@ function LibraryHome({ query, onQuery, band, onBand, onOpen }: {
             Everything you need for<span className="cp-titleGold"> your next class.</span>
           </h1>
           <p className="cp-sub">
-            Most Catholic resource sites have outdated worksheets, charge money for them, and cover only a few subjects. We offer fresh, free <strong>coloring pages, crafts, worksheets, and activities</strong> across subjects so catechists and parish leaders can focus on teaching.
+            We offer fresh, free <strong>coloring pages, crafts, worksheets, and activities</strong> across subjects so catechists and parish leaders can focus on teaching.
           </p>
 
           <div className="cp-actions2">

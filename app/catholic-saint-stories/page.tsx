@@ -8,9 +8,7 @@ export default function CatholicSaintStoriesIndex() {
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.search).get("lang");
-    const stored = window.localStorage.getItem("cp-lang");
-    const spanish = query === "es" || (query !== "en" && stored === "es");
-    router.replace(spanish ? "/catholic-saint-stories/santos" : "/catholic-saint-stories/saints");
+    router.replace(query === "es" ? "/catholic-saint-stories/santos" : "/catholic-saint-stories/saints");
   }, [router]);
 
   return (

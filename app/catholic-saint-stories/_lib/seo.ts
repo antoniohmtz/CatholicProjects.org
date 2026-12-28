@@ -28,7 +28,7 @@ export const FAQ = {
   en: [
     {
       q: "What is Catholic Saint Stories?",
-      a: "Short, faithful films about the lives of the saints, shared free on Instagram, Facebook, TikTok, and YouTube, so a young person can meet an ordinary life given to Christ and be moved to return to the parish. CatholicProjects.org is a separate effort: most Catholic resource sites are outdated, paid, and cover only a few subjects, so we offer fresh, free resources across subjects to support catechists and parish leaders.",
+      a: "Short, faithful films about the lives of the saints, shared free on Instagram, Facebook, TikTok, and YouTube, so a young person can meet an ordinary life given to Christ and be moved to return to the parish. CatholicProjects.org is a separate effort: we offer fresh, free resources across subjects to support catechists and parish leaders.",
     },
     {
       q: "Why do you need support?",
@@ -54,7 +54,7 @@ export const FAQ = {
   es: [
     {
       q: "¿Qué es Catholic Saint Stories?",
-      a: "Películas breves y fieles sobre las vidas de los santos, compartidas gratis en Instagram, Facebook, TikTok y YouTube, para que un joven encuentre una vida común entregada a Cristo y se sienta movido a volver a la parroquia. CatholicProjects.org es un esfuerzo aparte: la mayoría de los sitios de recursos católicos están anticuados, cobran y cubren solo unos pocos temas, así que ofrecemos recursos frescos y gratuitos de muchos temas para apoyar a catequistas y líderes parroquiales.",
+      a: "Películas breves y fieles sobre las vidas de los santos, compartidas gratis en Instagram, Facebook, TikTok y YouTube, para que un joven encuentre una vida común entregada a Cristo y se sienta movido a volver a la parroquia. CatholicProjects.org es un esfuerzo aparte: ofrecemos recursos frescos y gratuitos de muchos temas para apoyar a catequistas y líderes parroquiales.",
     },
     {
       q: "¿Por qué necesitan apoyo?",

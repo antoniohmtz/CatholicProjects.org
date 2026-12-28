@@ -37,7 +37,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified,
       changeFrequency: "weekly",
       priority: 1,
-      alternates: { languages: { en: `${SITE}/`, es: `${SITE}/`, "x-default": `${SITE}/` } },
+      alternates: { languages: { en: `${SITE}/`, es: `${SITE}/es`, "x-default": `${SITE}/` } },
+    },
+    {
+      url: `${SITE}/es`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 1,
+      alternates: { languages: { en: `${SITE}/`, es: `${SITE}/es`, "x-default": `${SITE}/` } },
+    },
+    {
+      url: `${SITE}/privacy`,
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.3,
+      alternates: { languages: { en: `${SITE}/privacy`, es: `${SITE}/es/privacidad`, "x-default": `${SITE}/privacy` } },
+    },
+    {
+      url: `${SITE}/es/privacidad`,
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.3,
+      alternates: { languages: { en: `${SITE}/privacy`, es: `${SITE}/es/privacidad`, "x-default": `${SITE}/privacy` } },
     },
   ];
 

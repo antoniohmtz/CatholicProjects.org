@@ -17,13 +17,13 @@ export const HOME_DESCRIPTION =
 
 export const RESOURCES_TITLE = "Free Catholic CCD Worksheets for Catechists and Families | CatholicProjects.org";
 export const RESOURCES_DESCRIPTION =
-  "Most Catholic resource sites have outdated worksheets, charge money, and cover only a few subjects. CatholicProjects.org offers fresh, free pages across subjects for catechists and parish leaders. English and Spanish. Free for catechists, parishes, and families.";
+  "CatholicProjects.org offers fresh, free pages across subjects for catechists and parish leaders. English and Spanish. Free for catechists, parishes, and families.";
 
 export const AUGUSTINE_TITLE = "St. Augustine Mini Stand-Up Saint Printable | CatholicProjects.org";
 export const AUGUSTINE_DESCRIPTION =
   "Free printable St. Augustine stand-up saint for volunteer catechists and the home. Color, cut, fold, and stand, with a 30-second Catechist’s Companion. English and Spanish. Free account for catechists, parishes, and families.";
 
-const HOME_LANGUAGES = { en: "/", es: "/", "x-default": "/" } as const;
+const HOME_LANGUAGES = { en: "/", es: "/es", "x-default": "/" } as const;
 const RESOURCES_LANGUAGES = { en: "/resources", es: "/resources", "x-default": "/resources" } as const;
 const AUGUSTINE_LANGUAGES = {
   en: AUGUSTINE_PATH,
@@ -91,6 +91,21 @@ export const homeMetadata = pageMetadata({
   languages: HOME_LANGUAGES,
   image: "/opengraph-image",
   imageAlt: "CatholicProjects.org — free Catholic printables and saint stories",
+  imageWidth: 1200,
+  imageHeight: 630,
+});
+
+export const HOME_TITLE_ES = "Hojas católicas gratuitas, materiales de catequesis e historias de santos | CatholicProjects.org";
+export const HOME_DESCRIPTION_ES =
+  "Materiales católicos gratuitos en español e inglés, hechos por un catequista. Minilibros de santos, oraciones y hojas de los sacramentos para tu clase o tu hogar.";
+
+export const homeEsMetadata = pageMetadata({
+  title: HOME_TITLE_ES,
+  description: HOME_DESCRIPTION_ES,
+  path: "/es",
+  languages: HOME_LANGUAGES,
+  image: "/opengraph-image",
+  imageAlt: "CatholicProjects.org — materiales católicos gratuitos e historias de santos",
   imageWidth: 1200,
   imageHeight: 630,
 });

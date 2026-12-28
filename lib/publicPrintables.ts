@@ -7,8 +7,6 @@ import {
   isReferenceSheet,
   previewPublicUrl,
   resourceDescription,
-  resourceTitle,
-  storedResourceDescription,
   type ResourceCategory,
   type ResourceLang,
   type ResourceRecord,
@@ -16,6 +14,14 @@ import {
   canonicalResourceType,
 } from "./resources";
 import { printableIncludedItems, printablePackageNote, type PackageContentsOptions } from "./packageContents";
+import {
+  classroomCopyForSheet,
+  compareLibraryOrder,
+  displayResourceTitle,
+  librarySheetKind,
+  seoSaintOrTopicName,
+} from "./printableKind";
+import { catalogSheetDescription } from "./sheetCopy";
 import { loadPublishedResourceRows } from "./publishedResourceRows";
 import { SITE } from "./siteSeo";
 
@@ -73,8 +79,8 @@ type BundledPrayerCopy = {
   summaryEs: string;
 };
 
-const DEFAULT_TAGS_EN = ["Grades K–8", "CCD & Faith Formation", "Color Cover + B&W Activity", "English & Español"];
-const DEFAULT_TAGS_ES = ["Grados K–8", "Catequesis y Formación en la Fe", "Portada a color + Actividad B&N", "Inglés y Español"];
+const DEFAULT_TAGS_EN = ["Grades K–8", "Catechism Class (CCD)", "Color Version + Coloring Page", "English & Español"];
+const DEFAULT_TAGS_ES = ["Grados K–8", "Catecismo", "A color + Para colorear", "Inglés y Español"];
 
 const BUNDLED_PRAYER_COPY: Record<string, BundledPrayerCopy> = {
   "the-hail-mary": {
@@ -98,8 +104,8 @@ const BUNDLED_PRAYER_COPY: Record<string, BundledPrayerCopy> = {
       "Use the B&W page while children color and say each line aloud. Many catechists keep a stack ready for First Communion prep and for families who want to pray the Hail Mary at home.",
     classroomEs:
       "Usa la página en blanco y negro mientras los niños colorean y dicen cada línea en voz alta. Muchos catequistas la tienen lista para la preparación a la Primera Comunión y para familias que quieren rezar el Ave María en casa.",
-    tagsEn: ["Grades K–6", "CCD & Faith Formation", "First Communion", "Color Cover + B&W Activity"],
-    tagsEs: ["Grados K–6", "Catequesis y Formación en la Fe", "Primera Comunión", "Portada a color + Actividad B&N"],
+    tagsEn: ["Grades K–6", "Catechism Class (CCD)", "First Communion", "Color Version + Coloring Page"],
+    tagsEs: ["Grados K–6", "Catecismo", "Primera Comunión", "A color + Para colorear"],
   },
   "the-lords-prayer": {
     h1En: "The Lord's Prayer / Our Father Printable Worksheet",
@@ -108,7 +114,7 @@ const BUNDLED_PRAYER_COPY: Record<string, BundledPrayerCopy> = {
       "A clear Our Father sheet with a Color Cover and calm B&W Activity page. English and Spanish PDFs, free for CCD and Faith Formation.",
     summaryEs:
       "Una hoja clara del Padre Nuestro con portada a color y actividad en blanco y negro. PDFs en inglés y español, gratis para catequesis y Formación en la Fe.",
-    seoTitleEn: "Free Our Father / Lord's Prayer Worksheet for CCD & Faith Formation",
+    seoTitleEn: "Free Our Father / Lord's Prayer Worksheet for Catechism Class (CCD)",
     seoTitleEs: "El Padre Nuestro para Niños — Actividad de Catequesis Gratis",
     seoDescriptionEn:
       "Free Our Father (Lord's Prayer) printable for CCD and Faith Formation. Color Cover and B&W Activity in English and Spanish. Free for parish and home.",
@@ -122,8 +128,8 @@ const BUNDLED_PRAYER_COPY: Record<string, BundledPrayerCopy> = {
       "Have the class recite one petition at a time while coloring. It works well early in the year when children are still learning the Our Father for Mass and for class prayer.",
     classroomEs:
       "Haz que la clase recite una petición a la vez mientras colorean. Sirve muy bien al inicio del año, cuando los niños todavía están aprendiendo el Padre Nuestro para la Misa y la oración en clase.",
-    tagsEn: ["Grades K–6", "CCD & Faith Formation", "Mass Prep", "Color Cover + B&W Activity"],
-    tagsEs: ["Grados K–6", "Catequesis y Formación en la Fe", "Preparación para la Misa", "Portada a color + Actividad B&N"],
+    tagsEn: ["Grades K–6", "Catechism Class (CCD)", "Mass Prep", "Color Version + Coloring Page"],
+    tagsEs: ["Grados K–6", "Catecismo", "Preparación para la Misa", "A color + Para colorear"],
   },
   "the-glory-be": {
     h1En: "The Glory Be Printable Worksheet",
@@ -146,8 +152,8 @@ const BUNDLED_PRAYER_COPY: Record<string, BundledPrayerCopy> = {
       "Pair this sheet with a simple talk on the Holy Trinity. Children can color while repeating the prayer until it becomes familiar for the Rosary and class closing prayer.",
     classroomEs:
       "Combina esta hoja con una explicación sencilla de la Santísima Trinidad. Los niños pueden colorear mientras repiten la oración hasta que les quede natural para el Rosario y el cierre de la clase.",
-    tagsEn: ["Grades K–5", "CCD & Faith Formation", "Rosary Prep", "Color Cover + B&W Activity"],
-    tagsEs: ["Grados K–5", "Catequesis y Formación en la Fe", "Preparación al Rosario", "Portada a color + Actividad B&N"],
+    tagsEn: ["Grades K–5", "Catechism Class (CCD)", "Rosary Prep", "Color Version + Coloring Page"],
+    tagsEs: ["Grados K–5", "Catecismo", "Preparación al Rosario", "A color + Para colorear"],
   },
   "guardian-angel-prayer": {
     h1En: "Guardian Angel Prayer Printable Worksheet",
@@ -170,8 +176,8 @@ const BUNDLED_PRAYER_COPY: Record<string, BundledPrayerCopy> = {
       "A calm morning or dismissal prayer. Send the B&W page home so families can tape it near a child's bed or backpack hook.",
     classroomEs:
       "Una oración sencilla para la mañana o la despedida. Envía la página en blanco y negro a casa para que la familia la pegue cerca de la cama o de la mochila.",
-    tagsEn: ["Grades K–4", "CCD & Faith Formation", "Home Prayer", "Color Cover + B&W Activity"],
-    tagsEs: ["Grados K–4", "Catequesis y Formación en la Fe", "Oración en casa", "Portada a color + Actividad B&N"],
+    tagsEn: ["Grades K–4", "Catechism Class (CCD)", "Home Prayer", "Color Version + Coloring Page"],
+    tagsEs: ["Grados K–4", "Catecismo", "Oración en casa", "A color + Para colorear"],
   },
   "act-of-contrition": {
     h1En: "Act of Contrition Printable Worksheet",
@@ -194,8 +200,8 @@ const BUNDLED_PRAYER_COPY: Record<string, BundledPrayerCopy> = {
       "Use this sheet during First Reconciliation prep. Children can color while practicing the prayer slowly, then take the page home to review with their parents.",
     classroomEs:
       "Usa esta hoja en la preparación a la Primera Reconciliación. Los niños pueden colorear mientras practican la oración despacio, y luego llevarla a casa para repasarla con sus padres.",
-    tagsEn: ["Grades 2–6", "First Reconciliation", "CCD & Faith Formation", "Color Cover + B&W Activity"],
-    tagsEs: ["Grados 2–6", "Primera Reconciliación", "Catequesis y Formación en la Fe", "Portada a color + Actividad B&N"],
+    tagsEn: ["Grades 2–6", "First Reconciliation", "Catechism Class (CCD)", "Color Version + Coloring Page"],
+    tagsEs: ["Grados 2–6", "Primera Reconciliación", "Catecismo", "A color + Para colorear"],
   },
   "grace-before-meals": {
     h1En: "Grace Before Meals Printable Worksheet",
@@ -218,8 +224,8 @@ const BUNDLED_PRAYER_COPY: Record<string, BundledPrayerCopy> = {
       "Practice the blessing before snack time in class, then send the B&W page home so families can keep it at the table.",
     classroomEs:
       "Practica la bendición antes del refrigerio en clase, y luego envía la página en blanco y negro a casa para que la familia la tenga en la mesa.",
-    tagsEn: ["Grades K–5", "CCD & Faith Formation", "Family Prayer", "Color Cover + B&W Activity"],
-    tagsEs: ["Grados K–5", "Catequesis y Formación en la Fe", "Oración familiar", "Portada a color + Actividad B&N"],
+    tagsEn: ["Grades K–5", "Catechism Class (CCD)", "Family Prayer", "Color Version + Coloring Page"],
+    tagsEs: ["Grados K–5", "Catecismo", "Oración familiar", "A color + Para colorear"],
   },
   "prayer-to-st-michael": {
     h1En: "Prayer to St. Michael Printable Worksheet",
@@ -242,8 +248,8 @@ const BUNDLED_PRAYER_COPY: Record<string, BundledPrayerCopy> = {
       "Good for older CCD classes and Confirmation prep. Read the prayer together, talk briefly about asking St. Michael's help, then let students color while reviewing the words.",
     classroomEs:
       "Sirve bien para catequesis de niños mayores y preparación a la Confirmación. Lean juntos la oración, hablen un momento de pedir la ayuda de san Miguel, y luego dejen que coloreen mientras repasan las palabras.",
-    tagsEn: ["Grades 3–8", "CCD & Confirmation Prep", "Color Cover + B&W Activity", "English & Español"],
-    tagsEs: ["Grados 3–8", "Catequesis y Confirmación", "Portada a color + Actividad B&N", "Inglés y Español"],
+    tagsEn: ["Grades 3–8", "CCD & Confirmation Prep", "Color Version + Coloring Page", "English & Español"],
+    tagsEs: ["Grados 3–8", "Catequesis y Confirmación", "A color + Para colorear", "Inglés y Español"],
   },
   "the-apostles-creed": {
     h1En: "The Apostles' Creed Printable Worksheet",
@@ -266,8 +272,8 @@ const BUNDLED_PRAYER_COPY: Record<string, BundledPrayerCopy> = {
       "Break the Creed into short sections across a few weeks. Students can color while listening, then practice saying one section from memory before class ends.",
     classroomEs:
       "Divide el Credo en secciones cortas a lo largo de varias semanas. Los alumnos pueden colorear mientras escuchan, y luego practicar de memoria una sección antes de terminar la clase.",
-    tagsEn: ["Grades 2–8", "CCD & Faith Formation", "First Communion", "Color Cover + B&W Activity"],
-    tagsEs: ["Grados 2–8", "Catequesis y Formación en la Fe", "Primera Comunión", "Portada a color + Actividad B&N"],
+    tagsEn: ["Grades 2–8", "Catechism Class (CCD)", "First Communion", "Color Version + Coloring Page"],
+    tagsEs: ["Grados 2–8", "Catecismo", "Primera Comunión", "A color + Para colorear"],
   },
 };
 
@@ -377,35 +383,32 @@ export function printablePreviewUrls(resource: ResourceRecord, lang: ResourceLan
 
 function genericClassroom(lang: ResourceLang) {
   return lang === "es"
-    ? "Imprime la portada a color para mostrar en clase y reparte la actividad en blanco y negro para colorear o completar. Sirve bien en catequesis, Formación en la Fe y en casa."
-    : "Print the Color Cover to show in class, then hand out the B&W Activity for coloring or filling in. It works well in CCD, Faith Formation, and at home.";
+    ? "Imprime la versión a color para mostrar en clase y reparte la página para colorear. Sirve bien en el catecismo y en casa."
+    : "Print the Color Version to show in class, then hand out the Coloring Page. It works well in catechism class and at home.";
 }
 
 function genericSummary(resource: ResourceRecord, lang: ResourceLang) {
-  return storedResourceDescription(resource, lang) || resourceDescription(resource, lang);
+  return catalogSheetDescription(resource.slug, lang) || resourceDescription(resource, lang);
 }
 
 function genericSeoTitle(resource: ResourceRecord, lang: ResourceLang) {
-  const title = resourceTitle(resource, lang);
-  const reference = isReferenceSheet(resource);
+  const title = displayResourceTitle(resource, lang);
+  const kind = librarySheetKind(resource);
   if (lang === "es") {
-    return reference
-      ? `${title} — Hoja de Referencia Católica Gratis para Imprimir (PDF)`
-      : `${title} — Hoja de Catequesis Gratis para Imprimir (PDF)`;
+    const name = seoSaintOrTopicName(resource, "es");
+    if (kind === "storybook") return `${name} para colorear: minilibro gratis (PDF)`;
+    if (kind === "coloring") return `${name} para colorear: dibujo gratis (PDF)`;
+    if (kind === "reference") return `${name}: hoja católica gratis (PDF)`;
+    return `${title}: hoja católica gratis (PDF)`;
   }
-  return reference
-    ? `Free ${title} Catholic Reference Sheet (Color & B&W PDF)`
-    : `Free ${title} Printable Worksheet (Color & B&W PDF)`;
+  if (kind === "storybook") return `Free ${title} (Color & B&W PDF)`;
+  if (kind === "reference") return `Free ${title} Catholic Learn About It Sheet (Color & B&W PDF)`;
+  if (kind === "coloring") return `Free ${title} (Color & B&W PDF)`;
+  return `Free ${title} Printable Worksheet (Color & B&W PDF)`;
 }
 
 function genericSeoDescription(resource: ResourceRecord, lang: ResourceLang) {
-  const title = resourceTitle(resource, lang);
-  const base = storedResourceDescription(resource, lang);
-  if (base) return base;
-  if (lang === "es") {
-    return `${title} gratis para catequesis y Formación en la Fe. Portada a color y actividad en blanco y negro. Gratis para catequistas, parroquias y familias.`;
-  }
-  return `Free ${title} printable for CCD and Faith Formation. Color Cover and B&W Activity PDFs. Free for catechists, parishes, and families.`;
+  return genericSummary(resource, lang);
 }
 
 export function getPrintableSeoContent(
@@ -414,23 +417,22 @@ export function getPrintableSeoContent(
   options: PackageContentsOptions = {},
 ): PrintableSeoContent {
   const known = BUNDLED_PRAYER_COPY[resource.slug];
-  const title = resourceTitle(resource, lang);
-  const stored = storedResourceDescription(resource, lang);
+  const title = displayResourceTitle(resource, lang);
   const included = printableIncludedItems(resource, lang, options);
   const packageNote = printablePackageNote(resource, lang, options);
 
   if (known) {
     return {
       h1: lang === "es" ? known.h1Es : known.h1En,
-      summary: stored || (lang === "es" ? known.summaryEs : known.summaryEn),
+      summary: genericSummary(resource, lang),
       seoTitle: `${lang === "es" ? known.seoTitleEs : known.seoTitleEn} | CatholicProjects.org`,
-      seoDescription: stored || (lang === "es" ? known.seoDescriptionEs : known.seoDescriptionEn),
+      seoDescription: genericSummary(resource, lang),
       prayerText: lang === "es" ? known.prayerTextEs : known.prayerTextEn,
       classroom: lang === "es" ? known.classroomEs : known.classroomEn,
       tags: lang === "es" ? known.tagsEs : known.tagsEn,
       included,
       relatedHeading:
-        lang === "es" ? "Más hojas gratis de oraciones católicas" : "More Free Catholic Prayer Printables",
+        lang === "es" ? "Más hojas gratis de oraciones católicas" : "More Free Catholic Prayer Worksheets",
       classroomHeading: lang === "es" ? "En la catequesis" : "In the Classroom",
       prayerHeading: lang === "es" ? "Texto tradicional de la oración" : "Traditional Prayer Text",
       includedHeading: lang === "es" ? "Incluido en este imprimible" : "Included in this printable",
@@ -442,33 +444,40 @@ export function getPrintableSeoContent(
     lang === "es"
       ? [
           gradeRangeTag(resource.grade_range, "es"),
-          "Catequesis y Formación en la Fe",
-          "Portada a color + Actividad B&N",
+          "Catecismo",
+          "A color + Para colorear",
           "Inglés y Español",
         ]
       : [
           gradeRangeTag(resource.grade_range, "en"),
-          "CCD & Faith Formation",
-          "Color Cover + B&W Activity",
+          "Catechism Class (CCD)",
+          "Color Version + Coloring Page",
           "English & Español",
         ];
 
+  const kind = librarySheetKind(resource);
   return {
     h1:
-      lang === "es"
-        ? `${isReferenceSheet(resource) ? "Hoja de Referencia" : "Hoja de Trabajo"}: ${title}`
-        : `${title} ${isReferenceSheet(resource) ? "Reference Sheet" : "Printable Worksheet"}`,
+      kind === "storybook" || kind === "coloring"
+        ? title
+        : kind === "reference"
+          ? lang === "es"
+            ? `${title} · Para aprender`
+            : `${title} · Learn About It`
+          : lang === "es"
+            ? `Hoja de Trabajo: ${title}`
+            : `${title} Printable Worksheet`,
     summary: genericSummary(resource, lang),
     seoTitle: `${genericSeoTitle(resource, lang)} | CatholicProjects.org`,
     seoDescription: genericSeoDescription(resource, lang),
     prayerText: null,
-    classroom: genericClassroom(lang),
+    classroom: classroomCopyForSheet(resource, lang) || genericClassroom(lang),
     tags,
     included,
     relatedHeading:
       lang === "es"
         ? `Más hojas gratis: ${categoryLabel(resource.category, "es")}`
-        : `More Free ${categoryLabel(resource.category, "en")} Printables`,
+        : `More Free ${categoryLabel(resource.category, "en")} Worksheets`,
     classroomHeading: lang === "es" ? "En la catequesis" : "In the Classroom",
     prayerHeading: lang === "es" ? "Texto de la oración" : "Prayer Text",
     includedHeading: lang === "es" ? "Incluido en este imprimible" : "Included in this printable",
@@ -486,7 +495,9 @@ async function loadPublishedResources(): Promise<ResourceRecord[]> {
 /** All published printables: Supabase rows merged with bundled, deduped by slug (Supabase wins). */
 export async function getPublishedPrintables(): Promise<ResourceRecord[]> {
   const published = await loadPublishedResources();
-  return mergePublishedWithBundled(published).filter((item) => item.status === "published");
+  return mergePublishedWithBundled(published)
+    .filter((item) => item.status === "published")
+    .sort(compareLibraryOrder);
 }
 
 export async function getPublishedPrintablesByCategory(category: ResourceCategory): Promise<ResourceRecord[]> {
@@ -686,7 +697,12 @@ export function selectLandingShowcasePrintables(printables: ResourceRecord[], li
     used.add(item.slug);
   }
 
-  const hero = selected.sort((a, b) => landingDisplayOrder(a) - landingDisplayOrder(b)).slice(0, Math.min(limit, 3));
+  const featuredStorybook = pool.find((item) => item.slug === "st-tarcisius-storybook-wks") ?? null;
+  let hero = selected.sort((a, b) => landingDisplayOrder(a) - landingDisplayOrder(b)).slice(0, Math.min(limit, 3));
+  if (featuredStorybook) {
+    hero = [featuredStorybook, ...hero.filter((item) => item.slug !== featuredStorybook.slug)].slice(0, Math.min(limit, 3));
+    used.add(featuredStorybook.slug);
+  }
   if (limit <= 3) return hero;
 
   return [...hero, ...pickLibraryExtras(pool, used, limit - hero.length)];

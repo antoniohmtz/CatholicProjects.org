@@ -3,9 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import SiteNav from "../components/SiteNav";
-import { isSpanishPath } from "../lib/languageRoutes";
+import { homePath, isSpanishPath } from "../lib/languageRoutes";
 
 const CROSS = "/brand/catholicprojects-crucifix.png";
 
@@ -30,14 +30,8 @@ const COPY = {
 
 export default function NotFound() {
   const pathname = usePathname() || "/";
-  const [lang, setLang] = useState<"en" | "es">(isSpanishPath(pathname) ? "es" : "en");
+  const lang = isSpanishPath(pathname) ? "es" : "en";
   const t = COPY[lang];
-
-  useEffect(() => {
-    const stored = window.localStorage.getItem("cp-lang");
-    if (isSpanishPath(pathname) || stored === "es") setLang("es");
-    else setLang("en");
-  }, [pathname]);
 
   useEffect(() => {
     document.title = lang === "es" ? "Página no encontrada | CatholicProjects.org" : "Page not found | CatholicProjects.org";
@@ -94,7 +88,7 @@ export default function NotFound() {
         </p>
         <div style={{ display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
           <Link
-            href="/"
+            href={homePath(lang)}
             style={{
               display: "inline-flex",
               alignItems: "center",

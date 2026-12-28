@@ -1,4 +1,5 @@
 import { getSupabasePublicConfig } from "./supabaseConfig";
+import { catalogSheetDescription, twoSentenceDescription } from "./sheetCopy";
 
 export const RESOURCE_CATEGORIES = [
   "prayers",
@@ -30,7 +31,7 @@ export type ResourceType = (typeof RESOURCE_TYPES)[number];
 
 export const RESOURCE_TYPE_LABELS: Record<ResourceType, { en: string; es: string }> = {
   worksheet: { en: "Worksheet", es: "Hoja de trabajo" },
-  reference: { en: "Reference Sheet", es: "Hoja de referencia" },
+  reference: { en: "Learn About It", es: "Para aprender" },
 };
 
 export const RESOURCE_SLOTS = [
@@ -296,15 +297,15 @@ export function fallbackResourceDescription(resource: ResourceRecord, lang: Reso
 
   if (lang === "es") {
     if (reference) {
-      return `${title}: hoja de referencia de ${category}${grade}. PDF tamaño carta a color y en blanco y negro, en inglés y español. Gratis para catequistas, maestros y familias.`;
+      return `${title}: una hoja para aprender sobre ${category}${grade}. Ideal para catequistas, maestros y familias.`;
     }
-    return `${title}: hoja de trabajo de ${category}${grade}. PDF tamaño carta a color y en blanco y negro, en inglés y español, para catequesis, Formación en la Fe y el hogar.`;
+    return `${title}: una hoja de ${category}${grade}. Ideal para el catecismo y el hogar.`;
   }
 
   if (reference) {
-    return `${title}: a ${category} reference sheet${grade}. Color and Black & White US Letter PDFs in English and Spanish. Free for catechists, teachers, and families.`;
+    return `${title}: a sheet to learn about ${category}${grade}. Great for catechists, teachers, and families.`;
   }
-  return `${title}: a ${category} worksheet${grade}. Color and Black & White US Letter PDFs in English and Spanish for CCD, Faith Formation, and home.`;
+  return `${title}: a ${category} worksheet${grade}. Great for catechism class and home.`;
 }
 
 /** Stored details.json copy only. Empty when neither language has a description. */
@@ -317,7 +318,11 @@ export function storedResourceDescription(resource: ResourceRecord, lang: Resour
 }
 
 export function resourceDescription(resource: ResourceRecord, lang: ResourceLang) {
-  return storedResourceDescription(resource, lang) || fallbackResourceDescription(resource, lang);
+  const catalog = catalogSheetDescription(resource.slug, lang);
+  if (catalog) return catalog;
+  const stored = storedResourceDescription(resource, lang);
+  if (stored) return twoSentenceDescription(stored);
+  return fallbackResourceDescription(resource, lang);
 }
 
 export function resourceHasLang(resource: ResourceRecord, lang: ResourceLang) {
