@@ -19,6 +19,7 @@ import {
   type ResourceRecord,
   type ResourceVariant,
 } from "../lib/resources";
+import { printablePackageNote } from "../lib/packageContents";
 import styles from "./resourceCard.module.css";
 
 const COPY = {
@@ -81,10 +82,12 @@ export default function ResourceCard({
   const [hoverCapable, setHoverCapable] = useState(true);
   const [downloading, setDownloading] = useState<ResourceVariant | null>(null);
   const [downloadError, setDownloadError] = useState("");
+  const [landscape, setLandscape] = useState(false);
 
   useEffect(() => {
     setCardLang(preferredLang(resource, lang));
     setRevealed(false);
+    setLandscape(false);
   }, [lang, resource]);
 
   useEffect(() => {
@@ -105,12 +108,18 @@ export default function ResourceCard({
   const canReveal = Boolean(colorPreview && bwPreview);
   const showBw = canReveal && revealed;
   const title = resourceTitle(resource, cardLang);
+  const packageNote = printablePackageNote(resource, cardLang);
   const primaryVariant = hasBw ? "bw" : "color";
   const canDownload = hasBw || hasColor;
+
+  const markLandscape = (image: HTMLImageElement) => {
+    setLandscape(image.naturalWidth > image.naturalHeight);
+  };
 
   const chooseLang = (next: ResourceLang) => {
     setCardLang(next);
     setRevealed(false);
+    setLandscape(false);
   };
 
   const reveal = () => {
@@ -159,11 +168,25 @@ export default function ResourceCard({
           aria-pressed={canReveal ? showBw : undefined}
           disabled={!canReveal}
         >
-          <span className={`${styles.cover} ${showBw ? styles.coverBw : ""}`}>
+          <span className={`${styles.cover} ${showBw ? styles.coverBw : ""} ${landscape ? styles.coverLandscape : ""}`}>
             {restUrl ? (
               <>
-                <img src={restUrl} alt="" className={styles.image} />
-                {canReveal ? <img src={bwPreview} alt="" className={styles.imageBw} /> : null}
+                <img
+                  src={restUrl}
+                  alt=""
+                  className={styles.image}
+                  onLoad={(event) => markLandscape(event.currentTarget)}
+                />
+                {canReveal ? (
+                  <img
+                    src={bwPreview}
+                    alt=""
+                    className={styles.imageBw}
+                    onLoad={(event) => {
+                      if (showBw) markLandscape(event.currentTarget);
+                    }}
+                  />
+                ) : null}
               </>
             ) : (
               <span className={styles.placeholder}>{t.missing}</span>
@@ -186,6 +209,7 @@ export default function ResourceCard({
         </p>
         <p className={styles.resourceType}>{resourceTypeLabel(resource.resource_type, cardLang)}</p>
         <h3>{title}</h3>
+        {packageNote ? <p className={styles.packageNote}>{packageNote}</p> : null}
         {hasEn && hasEs ? (
           <div className={styles.toggle} role="group" aria-label={lang === "es" ? "Idioma" : "Language"}>
             <button

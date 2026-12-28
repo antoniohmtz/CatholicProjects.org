@@ -11,9 +11,10 @@ import {
   printablePreviewUrls,
   type PrintableSeoContent,
 } from "../../lib/publicPrintables";
+import type { PrintablePreviewView } from "../../lib/printablePreviewGallery";
 import { resourceTitle, type ResourceLang, type ResourceRecord } from "../../lib/resources";
 import DiscoverDownloadCta from "./DiscoverDownloadCta";
-import PrintablePreviewToggle from "./PrintablePreviewToggle";
+import PrintablePreviewGallery from "./PrintablePreviewGallery";
 import ProtectedWorksheetPreview from "./ProtectedWorksheetPreview";
 import { PrintableBreadcrumbs, PrintableLangSwitch } from "./PrintableChrome";
 import styles from "./printables.module.css";
@@ -22,18 +23,12 @@ const UI = {
   en: {
     home: "Home",
     printables: "Printables",
-    color: "Color Cover",
-    bw: "B&W Activity",
-    toggle: "Worksheet preview",
     open: "View printable",
     previewNote: "Clean, print-ready PDF available free with an account.",
   },
   es: {
     home: "Inicio",
     printables: "Imprimibles",
-    color: "Portada a color",
-    bw: "Actividad B&N",
-    toggle: "Vista previa de la hoja",
     open: "Ver hoja",
     previewNote: "PDF limpio y listo para imprimir, gratis con tu cuenta.",
   },
@@ -44,12 +39,12 @@ type Props = {
   resource: ResourceRecord;
   related: ResourceRecord[];
   content: PrintableSeoContent;
+  previewViews: PrintablePreviewView[];
 };
 
-export default function DiscoverView({ lang, resource, related, content }: Props) {
+export default function DiscoverView({ lang, resource, related, content, previewViews }: Props) {
   const t = UI[lang];
   const title = resourceTitle(resource, lang);
-  const previews = printablePreviewUrls(resource, lang);
   const enHref = printableDetailPath("en", resource.category, resource.slug);
   const esHref = printableDetailPath("es", resource.category, resource.slug);
   const categoryHref = printableCategoryPath(lang, resource.category);
@@ -73,16 +68,7 @@ export default function DiscoverView({ lang, resource, related, content }: Props
 
         <section className={styles.hero}>
           <div className={styles.previewCol}>
-            <PrintablePreviewToggle
-              title={title}
-              colorSrc={previews.color}
-              bwSrc={previews.bw}
-              colorLabel={t.color}
-              bwLabel={t.bw}
-              toggleLabel={t.toggle}
-              lang={lang}
-              priority
-            />
+            <PrintablePreviewGallery title={title} views={previewViews} lang={lang} priority />
             <p className={styles.previewNote}>{t.previewNote}</p>
           </div>
 
@@ -98,6 +84,15 @@ export default function DiscoverView({ lang, resource, related, content }: Props
             ) : null}
             <h1>{content.h1}</h1>
             <p className={styles.summary}>{content.summary}</p>
+            {content.packageNote ? <p className={styles.packageNote}>{content.packageNote}</p> : null}
+            <div className={styles.heroIncluded}>
+              <h2>{content.includedHeading}</h2>
+              <ul className={styles.includeList}>
+                {content.included.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
             <DiscoverDownloadCta lang={lang} resource={resource} returnPath={returnPath} />
           </div>
         </section>

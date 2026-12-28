@@ -26,6 +26,13 @@ export type PackageCover = {
   lang?: ResourceLang;
 };
 
+export type PackageExtraPreview = {
+  slot: ResourceSlot;
+  page: number;
+  file: File;
+  sourceName: string;
+};
+
 export type PackageDetailsFile = "details.json" | "meta.json";
 
 export type PackageDetails = {
@@ -50,6 +57,7 @@ export type ParsedPackage = {
   resourceType: ResourceType | null;
   files: PackagePdf[];
   covers: PackageCover[];
+  extraPreviews: PackageExtraPreview[];
   details?: PackageDetails;
   detailsFile?: PackageDetailsFile;
   detailsLoaded?: boolean;
@@ -273,6 +281,17 @@ export function prefixFromFilename(filename: string) {
   return withResourceTypeSlug(base, resourceType);
 }
 
+export function extraPreviewFromFilename(filename: string): { slot: ResourceSlot; page: number } | null {
+  if (!isCoverFilename(filename)) return null;
+  const stem = stemFromFilename(filename);
+  const match = stem.match(/^(.*?)(?:[-_]+)(?:p|page)[-_]?(\d+)$/i);
+  if (!match) return null;
+  const page = Number.parseInt(match[2], 10);
+  if (!Number.isFinite(page) || page < 2) return null;
+  const slot = slotFromFilename(`${match[1]}.pdf`);
+  return slot ? { slot, page } : null;
+}
+
 export function coverFromFilename(filename: string): Omit<PackageCover, "file" | "sourceName"> | null {
   if (!isCoverFilename(filename)) return null;
   const stem = stemFromFilename(filename);
@@ -460,6 +479,7 @@ async function mergeDetailsFromText(
 export function parseDroppedFiles(files: File[], fallbackSlug = "", fallbackCategory: ResourceCategory | null = null): ParsedPackage {
   const mapped: PackagePdf[] = [];
   const covers: PackageCover[] = [];
+  const extraPreviews: PackageExtraPreview[] = [];
   const prefixes: string[] = [];
   const categories: Array<ResourceCategory | null> = [fallbackCategory];
   const resourceTypes: Array<ResourceType | null> = [];
@@ -474,6 +494,14 @@ export function parseDroppedFiles(files: File[], fallbackSlug = "", fallbackCate
       if (!slot) continue;
       mapped.push({ slot, file, sourceName: file.name });
       const prefix = prefixFromFilename(file.name);
+      if (prefix) prefixes.push(prefix);
+      continue;
+    }
+
+    const extra = extraPreviewFromFilename(file.name);
+    if (extra) {
+      extraPreviews.push({ ...extra, file, sourceName: file.name });
+      const prefix = prefixFromFilename(`${file.name.replace(/\.[^.]+$/, "")}.pdf`);
       if (prefix) prefixes.push(prefix);
       continue;
     }
@@ -495,6 +523,7 @@ export function parseDroppedFiles(files: File[], fallbackSlug = "", fallbackCate
     resourceType,
     files: mapped,
     covers,
+    extraPreviews,
   };
 }
 

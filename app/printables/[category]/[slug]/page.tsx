@@ -13,6 +13,7 @@ import {
   isResourceCategorySlug,
 } from "../../../../lib/publicPrintables";
 import { getPrintableSeoContent } from "../../../../lib/publicPrintables";
+import { galleryPageCount, loadPrintablePreviewGallery } from "../../../../lib/printablePreviewGallery";
 
 export const revalidate = 60;
 
@@ -52,13 +53,17 @@ export default async function PrintableDiscoverPage({ params }: { params: Params
   if (!resource || resource.category !== params.category) notFound();
 
   const related = await getRelatedPrintables(resource, 4);
-  const content = getPrintableSeoContent(resource, "en");
+  const previewViews = await loadPrintablePreviewGallery(resource, "en");
+  const content = getPrintableSeoContent(resource, "en", {
+    pageCount: galleryPageCount(previewViews),
+    extraPageCount: previewViews.filter((view) => view.page > 1).length,
+  });
   const jsonLd = buildPrintableDetailJsonLd("en", resource);
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />
-      <DiscoverView lang="en" resource={resource} related={related} content={content} />
+      <DiscoverView lang="en" resource={resource} related={related} content={content} previewViews={previewViews} />
     </>
   );
 }
