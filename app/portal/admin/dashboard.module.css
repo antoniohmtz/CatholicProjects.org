@@ -224,7 +224,7 @@
 
 .toolbar {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 0.8fr)) auto;
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 0.8fr));
   gap: 10px;
   margin-bottom: 16px;
 }
