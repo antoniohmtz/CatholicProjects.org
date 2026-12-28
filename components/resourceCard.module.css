@@ -191,6 +191,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   min-height: 40px;
   padding: 0 14px;
   border: 1px solid #6e1926;
@@ -206,6 +207,9 @@
 }
 
 .secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: #6e1926 !important;
   font-size: 13px;
   font-weight: 700;
@@ -213,6 +217,19 @@
 
 .secondary:hover {
   box-shadow: inset 0 -1px 0 #9e7328;
+}
+
+.downloadBusy {
+  pointer-events: none;
+  opacity: 0.86;
+  cursor: wait;
+}
+
+.downloadError {
+  margin: 4px 0 0;
+  color: #6e1926;
+  font-size: 12px;
+  line-height: 1.45;
 }
 
 @media (prefers-reduced-motion: reduce) {

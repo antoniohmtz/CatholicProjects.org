@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type MouseEvent } from "react";
+import BusyLabel from "./BusyLabel";
 import { downloadPortalPdf } from "../lib/portalPdfDownload";
 import {
   RESOURCE_CATEGORY_ACCENTS,
@@ -37,6 +38,8 @@ const COPY = {
     reveal: "Show the B&W activity sheet",
     hide: "Show the color cover",
     missing: "Preview coming soon",
+    downloading: "Downloading…",
+    downloadFailed: "Could not download right now. Please try again.",
   },
   es: {
     english: "EN",
@@ -54,6 +57,8 @@ const COPY = {
     reveal: "Mostrar la hoja de actividad en blanco y negro",
     hide: "Mostrar la portada a color",
     missing: "Vista previa próximamente",
+    downloading: "Descargando…",
+    downloadFailed: "No se pudo descargar ahora. Inténtalo de nuevo.",
   },
 } as const;
 
@@ -74,6 +79,8 @@ export default function ResourceCard({
   const [cardLang, setCardLang] = useState<ResourceLang>(() => preferredLang(resource, lang));
   const [revealed, setRevealed] = useState(false);
   const [hoverCapable, setHoverCapable] = useState(true);
+  const [downloading, setDownloading] = useState<ResourceVariant | null>(null);
+  const [downloadError, setDownloadError] = useState("");
 
   useEffect(() => {
     setCardLang(preferredLang(resource, lang));
@@ -121,11 +128,16 @@ export default function ResourceCard({
 
   const startDownload = (variant: ResourceVariant) => async (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
+    if (downloading) return;
+    setDownloadError("");
+    setDownloading(variant);
     const href = downloadHref(resource.slug, cardLang, variant);
     try {
       await downloadPortalPdf(href, `${resource.slug}-${cardLang}-${variant}.pdf`);
     } catch {
-      // Stay on the library if the file cannot be retrieved.
+      setDownloadError(t.downloadFailed);
+    } finally {
+      setDownloading(null);
     }
   };
 
@@ -199,22 +211,31 @@ export default function ResourceCard({
         {canDownload ? (
           <div className={styles.actions}>
             <a
-              className={styles.download}
+              className={`${styles.download} ${downloading === primaryVariant ? styles.downloadBusy : ""}`}
               href={downloadHref(resource.slug, cardLang, primaryVariant)}
               onClick={startDownload(primaryVariant)}
+              aria-busy={downloading === primaryVariant}
+              aria-disabled={Boolean(downloading)}
             >
-              {hasBw ? t.downloadBw : t.downloadPdf}
+              {downloading === primaryVariant ? <BusyLabel label={t.downloading} /> : hasBw ? t.downloadBw : t.downloadPdf}
             </a>
             {hasColor && hasBw ? (
               <a
-                className={styles.secondary}
+                className={`${styles.secondary} ${downloading === "color" ? styles.downloadBusy : ""}`}
                 href={downloadHref(resource.slug, cardLang, "color")}
                 onClick={startDownload("color")}
+                aria-busy={downloading === "color"}
+                aria-disabled={Boolean(downloading)}
               >
-                {t.colorCover}
+                {downloading === "color" ? <BusyLabel label={t.downloading} /> : t.colorCover}
               </a>
             ) : null}
           </div>
+        ) : null}
+        {downloadError ? (
+          <p className={styles.downloadError} role="alert">
+            {downloadError}
+          </p>
         ) : null}
       </div>
     </article>

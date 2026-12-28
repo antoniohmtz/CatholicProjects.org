@@ -35,6 +35,7 @@ const COPY = {
     support: "Support the Mission",
     donate: "Donate",
     signOut: "Sign out",
+    signingOut: "Signing out…",
     language: "Language",
     weekday: "Weekday in the Church year",
     menu: "Open menu",
@@ -50,6 +51,7 @@ const COPY = {
     support: "Apoyar la misión",
     donate: "Donar",
     signOut: "Salir",
+    signingOut: "Saliendo…",
     language: "Idioma",
     weekday: "Día de semana del año de la Iglesia",
     menu: "Abrir menú",
@@ -70,6 +72,7 @@ export default function PortalNav() {
   const { profile } = usePortalUser();
   const isAdmin = "account_role" in profile && profile.account_role === "admin";
   const [open, setOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
   const [liturgy, setLiturgy] = useState("†");
 
   useEffect(() => {
@@ -82,6 +85,8 @@ export default function PortalNav() {
   const close = () => setOpen(false);
 
   async function signOut() {
+    if (signingOut) return;
+    setSigningOut(true);
     const supabase = getSupabaseBrowser();
     if (supabase) await supabase.auth.signOut();
     writePortalAccessCookie(null);
@@ -141,8 +146,8 @@ export default function PortalNav() {
               <span className={styles.donateFull}>{t.support}</span>
               <span className={styles.donateShort}>{t.donate}</span>
             </Link>
-            <button type="button" className={styles.signOut} onClick={signOut}>
-              {t.signOut}
+            <button type="button" className={styles.signOut} onClick={signOut} disabled={signingOut} aria-busy={signingOut}>
+              {signingOut ? t.signingOut : t.signOut}
             </button>
             <button
               type="button"
@@ -177,8 +182,8 @@ export default function PortalNav() {
               <Link className={styles.sheetDonate} href={PORTAL_SUPPORT} onClick={close}>
                 {t.support}
               </Link>
-              <button type="button" className={styles.sheetOut} onClick={signOut}>
-                {t.signOut}
+              <button type="button" className={styles.sheetOut} onClick={signOut} disabled={signingOut} aria-busy={signingOut}>
+                {signingOut ? t.signingOut : t.signOut}
               </button>
             </div>
           ) : null}

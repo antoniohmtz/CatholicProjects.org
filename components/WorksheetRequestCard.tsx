@@ -139,7 +139,7 @@ export default function WorksheetRequestCard() {
               onChange={(event) => setEmail(event.target.value)}
             />
           </label>
-          <button className={styles.submit} type="submit" disabled={status === "sending"}>
+          <button className={styles.submit} type="submit" disabled={status === "sending"} aria-busy={status === "sending"}>
             {status === "sending" ? t.sending : t.submit}
           </button>
           {error ? <p className={styles.error}>{error}</p> : <p className={styles.note}>{t.note}</p>}

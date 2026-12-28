@@ -14,6 +14,7 @@ import {
 import { getSupabaseBrowser } from "../../../lib/supabaseBrowser";
 import { usePortalUser } from "../../../lib/usePortalUser";
 import { useSiteLang } from "../../../lib/useSiteLang";
+import BusyLabel from "../../../components/BusyLabel";
 import styles from "../portal.module.css";
 
 type FeedbackItem = {
@@ -35,6 +36,7 @@ const COPY = {
     message: "Message",
     send: "Send message",
     sending: "Sending…",
+    loading: "Loading…",
     sent: "Thank you. Your note is with us, and we will read it with care.",
     history: "Your earlier notes",
     empty: "You have not sent a note yet.",
@@ -54,6 +56,7 @@ const COPY = {
     message: "Mensaje",
     send: "Enviar mensaje",
     sending: "Enviando…",
+    loading: "Cargando…",
     sent: "Gracias. Tu nota ya está con nosotros y la leeremos con cuidado.",
     history: "Tus notas anteriores",
     empty: "Aún no has enviado una nota.",
@@ -234,8 +237,8 @@ export default function PortalFeedback() {
               />
             </label>
 
-            <button type="submit" className={styles.submit} disabled={busy || !ready}>
-              {busy ? t.sending : t.send}
+            <button type="submit" className={styles.submit} disabled={busy || !ready} aria-busy={busy}>
+              {busy ? <BusyLabel label={t.sending} /> : t.send}
             </button>
           </form>
 
@@ -250,6 +253,12 @@ export default function PortalFeedback() {
             </p>
           ) : null}
         </section>
+
+        {!historyReady ? (
+          <p className={styles.historyEmpty} role="status">
+            {t.loading}
+          </p>
+        ) : null}
 
         {historyReady && history.length > 0 ? (
           <section className={styles.history} aria-labelledby="feedback-history-title">

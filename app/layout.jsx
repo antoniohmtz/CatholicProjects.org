@@ -1,5 +1,7 @@
 import { Analytics } from '@vercel/analytics/next';
 import { headers } from 'next/headers';
+import { Suspense } from 'react';
+import RouteProgress from '../components/RouteProgress';
 import './globals.css';
 
 export const metadata = {
@@ -26,6 +28,9 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body style={{ margin: 0, background: '#faf9f6' }}>
+        <Suspense fallback={null}>
+          <RouteProgress />
+        </Suspense>
         {children}
         <Analytics />
       </body>
