@@ -36,7 +36,7 @@ export const FAQ = {
     },
     {
       q: "How does a gift help?",
-      a: "It keeps the saint stories free and running, and it helps fund longer films, Saint Stories for Kids, more languages, and fresh, free resources across subjects for catechists and parish leaders.",
+      a: "It keeps cinematic saint stories reaching people in their daily social media feed, pointing them back to Christ and their local parish, and it keeps CatholicProjects.org printables free for catechists, parishes, and families.",
     },
     {
       q: "Are gifts tax-deductible?",
@@ -62,7 +62,7 @@ export const FAQ = {
     },
     {
       q: "¿En qué ayuda un aporte?",
-      a: "Mantiene las historias de los santos gratis y en marcha, y ayuda a financiar películas más largas, Historias de Santos para Niños, más idiomas y recursos frescos y gratuitos de muchos temas para catequistas y líderes parroquiales.",
+      a: "Mantiene las historias cinematográficas de los santos llegando a las personas en su día a día en las redes, invitándolas a volver a Cristo y a su parroquia, y conserva gratuitas las hojas de CatholicProjects.org para catequistas, parroquias y familias.",
     },
     {
       q: "¿Los aportes son deducibles de impuestos?",
@@ -81,28 +81,28 @@ export const FAQ = {
 
 export const SEO = {
   en: {
-    title: "Support Catholic Saint Stories | Keep the Saint Films Free",
+    title: "Support the Mission | Be Part of the Impact",
     description:
-      "Short saint stories, free on the feeds where young people already live. Support an independent Catholic project so the stories stay free and can move someone back toward the parish. Give once or monthly.",
-    ogTitle: "Support Catholic Saint Stories",
-    ogSub: "Free saint stories · English & Español",
+      "Be part of the impact. Your gift puts cinematic saint stories into the daily social media feed and keeps CatholicProjects.org printables free for parishes, catechists, and families. Give once or monthly.",
+    ogTitle: "Support the Mission",
+    ogSub: "Be part of the impact · English & Español",
     locale: "en_US",
     breadcrumb: "Support",
-    donateName: "Support Catholic Saint Stories",
+    donateName: "Support the Mission",
     donateDescription:
-      "A voluntary gift that keeps free saint stories reaching young people on social media and helps keep CatholicProjects.org printables free too.",
+      "A voluntary gift that keeps free saint stories reaching younger audiences on social media and keeps every CatholicProjects.org printable free.",
   },
   es: {
-    title: "Apoya Catholic Saint Stories | Mantén gratis las historias de los santos",
+    title: "Apoyar la misión | Sé parte del impacto",
     description:
-      "Historias breves de los santos, gratis en las redes donde ya viven los jóvenes. Apoya un proyecto católico independiente para que las historias sigan gratis y puedan mover a alguien de vuelta a la parroquia. Dona una vez o cada mes.",
-    ogTitle: "Apoya a Catholic Saint Stories",
-    ogSub: "Historias gratuitas · Español e inglés",
+      "Sé parte del impacto. Tu aporte pone historias cinematográficas de los santos en el día a día de las redes y conserva gratuitas las hojas de CatholicProjects.org para parroquias, catequistas y familias. Dona una vez o cada mes.",
+    ogTitle: "Apoyar la misión",
+    ogSub: "Sé parte del impacto · Español e inglés",
     locale: "es_LA",
     breadcrumb: "Apoyar",
-    donateName: "Apoyar Catholic Saint Stories",
+    donateName: "Apoyar la misión",
     donateDescription:
-      "Un aporte voluntario que mantiene las historias gratuitas de los santos llegando a los jóvenes en redes sociales y ayuda a conservar gratuitas también las hojas de CatholicProjects.org.",
+      "Un aporte voluntario que mantiene las historias gratuitas de los santos llegando a las audiencias más jóvenes en redes sociales y conserva gratuita cada hoja de CatholicProjects.org.",
   },
 } as const;
 
