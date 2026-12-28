@@ -2,12 +2,11 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BUNDLED_PRINTABLES, mergePublishedWithBundled } from "../lib/bundledPrintables";
+import { filterLibraryResources } from "../lib/librarySearch";
 import {
   RESOURCE_CATEGORIES,
   RESOURCE_CATEGORY_LABELS,
   asResourceRecord,
-  resourceDescription,
-  resourceTitle,
   type ResourceCategory,
   type ResourceRecord,
 } from "../lib/resources";
@@ -23,8 +22,10 @@ const COPY = {
   en: {
     title: "Printable Library",
     search: "Search printables",
+    clear: "Clear search",
     all: "All",
     empty: "No printables match this search yet.",
+    searchScope: "Showing matches from every category.",
     upcoming: "New printables for this section are on the way.",
     loading: "Loading…",
     unavailable: "The library is being connected. Please try again shortly.",
@@ -34,8 +35,10 @@ const COPY = {
   es: {
     title: "Biblioteca",
     search: "Buscar hojas",
+    clear: "Borrar búsqueda",
     all: "Todas",
     empty: "Todavía no hay hojas que coincidan con esta búsqueda.",
+    searchScope: "Mostrando coincidencias de todas las categorías.",
     upcoming: "Pronto habrá nuevas hojas para esta sección.",
     loading: "Cargando…",
     unavailable: "La biblioteca se está conectando. Inténtalo de nuevo en un momento.",
@@ -67,6 +70,9 @@ export default function MemberLibrary({
   const [loading, setLoading] = useState(true);
   const [unavailable, setUnavailable] = useState(false);
   const choseCategory = useRef(false);
+  const browseCategory = useRef<ResourceCategory | "all">("prayers");
+  const searchInput = useRef<HTMLInputElement>(null);
+  const searching = query.trim().length > 0;
 
   useEffect(() => {
     let active = true;
@@ -110,11 +116,14 @@ export default function MemberLibrary({
     };
   }, [bundledResources, includeDrafts]);
 
+  const searched = useMemo(() => filterLibraryResources(resources, query), [query, resources]);
+
   const counts = useMemo(() => {
     const next = Object.fromEntries(RESOURCE_CATEGORIES.map((id) => [id, 0])) as Record<ResourceCategory, number>;
-    for (const resource of resources) next[resource.category] += 1;
+    const pool = searching ? searched : resources;
+    for (const resource of pool) next[resource.category] += 1;
     return next;
-  }, [resources]);
+  }, [resources, searched, searching]);
 
   useEffect(() => {
     if (loading || unavailable || choseCategory.current) return;
@@ -124,32 +133,39 @@ export default function MemberLibrary({
   }, [counts.prayers, loading, resources.length, unavailable]);
 
   const visible = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    return resources.filter((resource) => {
-      if (category !== "all" && resource.category !== category) return false;
-      if (!needle) return true;
-      const haystack = [
-        resource.slug,
-        resourceTitle(resource, "en"),
-        resourceTitle(resource, "es"),
-        resourceDescription(resource, "en"),
-        resourceDescription(resource, "es"),
-        resource.grade_range || "",
-      ]
-        .join(" ")
-        .toLowerCase();
-      return haystack.includes(needle);
-    });
-  }, [category, query, resources]);
+    const pool = searching ? searched : resources;
+    if (category === "all") return pool;
+    return pool.filter((resource) => resource.category === category);
+  }, [category, resources, searched, searching]);
+
+  const updateQuery = (next: string) => {
+    const wasSearching = query.trim().length > 0;
+    const nowSearching = next.trim().length > 0;
+    if (!wasSearching && nowSearching) {
+      browseCategory.current = category;
+      choseCategory.current = true;
+      setCategory("all");
+    } else if (wasSearching && !nowSearching) {
+      setCategory(browseCategory.current);
+    }
+    setQuery(next);
+  };
+
+  const clearSearch = () => {
+    updateQuery("");
+    searchInput.current?.focus();
+  };
 
   const chooseCategory = (next: ResourceCategory | "all") => {
     choseCategory.current = true;
+    if (!searching) browseCategory.current = next;
     setCategory(next);
   };
 
-  const emptyCategory = category !== "all" && counts[category] === 0;
-  const showUpcoming = !loading && !unavailable && (emptyCategory || (resources.length === 0 && !query.trim()));
+  const emptyCategory = !searching && category !== "all" && counts[category] === 0;
+  const showUpcoming = !loading && !unavailable && (emptyCategory || (resources.length === 0 && !searching));
   const showSearchEmpty = !loading && !unavailable && !showUpcoming && visible.length === 0;
+  const tabTotal = searching ? searched.length : resources.length;
 
   return (
     <section className={preview ? styles.preview : styles.library} aria-labelledby="library-title" aria-busy={loading}>
@@ -166,7 +182,21 @@ export default function MemberLibrary({
         <div className={styles.barTools}>
           <label className={styles.search}>
             <span className={styles.srOnly}>{t.search}</span>
-            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t.search} />
+            <input
+              ref={searchInput}
+              type="search"
+              value={query}
+              onChange={(event) => updateQuery(event.target.value)}
+              placeholder={t.search}
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
+            />
+            {searching ? (
+              <button type="button" className={styles.searchClear} onClick={clearSearch} aria-label={t.clear}>
+                ×
+              </button>
+            ) : null}
           </label>
           <div className={styles.lang} role="group" aria-label={t.language}>
             <button
@@ -199,7 +229,7 @@ export default function MemberLibrary({
           onClick={() => chooseCategory("all")}
         >
           {t.all}
-          {resources.length > 0 ? <span className={styles.count}>{resources.length}</span> : null}
+          {tabTotal > 0 ? <span className={styles.count}>{tabTotal}</span> : null}
         </button>
         {RESOURCE_CATEGORIES.map((id) => {
           const count = counts[id];
@@ -220,6 +250,10 @@ export default function MemberLibrary({
           );
         })}
       </div>
+
+      {searching && category === "all" && !loading && !unavailable ? (
+        <p className={styles.scope}>{t.searchScope}</p>
+      ) : null}
 
       {loading ? <LoadingMark label={t.loading} compact /> : null}
       {!loading && unavailable ? <p className={styles.note}>{t.unavailable}</p> : null}

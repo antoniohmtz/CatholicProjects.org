@@ -28,14 +28,15 @@
 }
 
 .search {
+  position: relative;
   display: block;
   min-width: 0;
 }
 
 .search input {
-  width: min(240px, 42vw);
+  width: min(280px, 52vw);
   min-height: 36px;
-  padding: 0 12px;
+  padding: 0 32px 0 12px;
   border: 1px solid #e0d8ce;
   background: #ffffff;
   color: #1a1410;
@@ -43,9 +44,44 @@
   font-size: 13px;
 }
 
+.search input::-webkit-search-cancel-button,
+.search input::-webkit-search-decoration {
+  appearance: none;
+}
+
 .search input:focus {
   outline: 2px solid #6e1926;
   outline-offset: 1px;
+}
+
+.searchClear {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #6e1926;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.searchClear:focus-visible {
+  outline: 2px solid #6e1926;
+  outline-offset: 1px;
+}
+
+.scope {
+  margin: 0 0 12px;
+  color: #5f5348;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .lang {
