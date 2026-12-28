@@ -68,11 +68,16 @@ export default function PrintablePreviewGallery({ title, views, lang, priority =
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const thumbRailRef = useRef<HTMLDivElement | null>(null);
   const { orientation, setImageNode, onLoad } = usePreviewOrientation(activeId);
+  const [stageOrientation, setStageOrientation] = useState(orientation);
 
   useEffect(() => {
     setActiveId(usable[0]?.id || "");
     setFailedIds({});
   }, [usable]);
+
+  useEffect(() => {
+    if (orientation !== "pending") setStageOrientation(orientation);
+  }, [orientation]);
 
   const visible = usable.filter((view) => !failedIds[view.id]);
   const activeIndex = Math.max(
@@ -190,7 +195,7 @@ export default function PrintablePreviewGallery({ title, views, lang, priority =
             <span aria-hidden="true">‹</span>
           </button>
         ) : null}
-        <StudioPreviewFrame orientation={orientation} variant="detail">
+        <StudioPreviewFrame orientation={stageOrientation === "pending" ? orientation : stageOrientation} variant="detail">
           <ProtectedWorksheetPreview lang={lang}>
             <Image
               key={active.id}

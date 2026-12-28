@@ -30,9 +30,12 @@ export function usePreviewOrientation(resetKey?: string) {
   );
 
   useLayoutEffect(() => {
-    setOrientation("pending");
     const image = imageRef.current;
-    if (image?.complete) applyFromImage(image);
+    if (image?.complete && image.naturalWidth) {
+      applyFromImage(image);
+      return;
+    }
+    setOrientation("pending");
   }, [applyFromImage, resetKey]);
 
   return { orientation, setImageNode, onLoad, imageRef };

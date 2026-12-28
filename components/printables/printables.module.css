@@ -170,8 +170,10 @@
   display: grid;
   place-items: center;
   width: 100%;
+  padding: 0 18px;
   outline: none;
   touch-action: pan-y;
+  overflow: visible;
 }
 
 .galleryStage:focus-visible {
@@ -200,11 +202,11 @@
 }
 
 .galleryNavPrev {
-  left: 4px;
+  left: 0;
 }
 
 .galleryNavNext {
-  right: 4px;
+  right: 0;
 }
 
 .galleryNav:hover,

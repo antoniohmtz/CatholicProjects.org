@@ -215,8 +215,8 @@
   box-shadow: 0 8px 18px rgba(28, 25, 23, 0.12);
 }
 
-.heroNavPrev { left: 0; }
-.heroNavNext { right: 0; }
+.heroNavPrev { left: -4px; }
+.heroNavNext { right: -4px; }
 
 .heroNav:hover,
 .heroNav:focus-visible {
@@ -227,8 +227,8 @@
 .letterSheet {
   position: relative;
   z-index: 2;
-  width: min(100%, 400px);
-  padding: 0 36px;
+  width: min(100%, 420px);
+  padding: 0 28px;
   background: transparent;
   color: #1a1a1a;
 }
@@ -1436,7 +1436,7 @@
   .footerLogo { height: 60px; }
   .paperMat { padding: 16px 8px 14px; }
   .paperStack { min-height: 0; padding: 4px 0 0; }
-  .letterSheet { width: min(100%, 360px); padding: 0 28px; }
+  .letterSheet { width: min(100%, 340px); padding: 0 22px; }
   .showcaseMeta { letter-spacing: 0.05em; }
   .showcaseSwitchBtn,
   .showcaseSwitchOn { font-size: 12px; padding: 0 12px; min-height: 40px; }
