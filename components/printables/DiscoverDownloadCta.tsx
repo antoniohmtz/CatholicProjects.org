@@ -83,7 +83,7 @@ export default function DiscoverDownloadCta({ lang, resource, returnPath }: Prop
     try {
       await downloadPortalPdf(href, `${resource.slug}-${lang}-${variant}.pdf`);
     } catch {
-      window.location.assign(href);
+      // Stay on the printable page if the file cannot be retrieved.
     }
   };
 

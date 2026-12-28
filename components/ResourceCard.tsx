@@ -125,7 +125,7 @@ export default function ResourceCard({
     try {
       await downloadPortalPdf(href, `${resource.slug}-${cardLang}-${variant}.pdf`);
     } catch {
-      window.location.assign(href);
+      // Stay on the library if the file cannot be retrieved.
     }
   };
 
