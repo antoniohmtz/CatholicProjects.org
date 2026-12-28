@@ -24,13 +24,13 @@ export const REACH_COPY = {
   en: {
     followers: "Followers across 4 platforms",
     views: "Views on YouTube Shorts",
-    videos: "Bilingual short saint videos published",
+    videos: "Short saint videos in English and Spanish",
     bilingual: "Reaching English & Spanish audiences since July 2026",
   },
   es: {
     followers: "Seguidores en 4 plataformas",
     views: "Vistas en YouTube Shorts",
-    videos: "Videos cortos bilingües de santos publicados",
+    videos: "Videos cortos de santos en español e inglés",
     bilingual: "Llegando a audiencias en inglés y español desde julio de 2026",
   },
 } as const;
