@@ -41,7 +41,6 @@ import { usePortalUser } from "../../../lib/usePortalUser";
 import { useSiteLang } from "../../../lib/useSiteLang";
 import BusyLabel from "../../../components/BusyLabel";
 import {
-  coverForSlot,
   isCoverFilename,
   isPdfFilename,
   isZipFilename,
@@ -49,6 +48,7 @@ import {
   parseZipPackage,
   mimeFromFilename,
   prefixFromFilename,
+  previewSourceForSlot,
   resourceTypeFromFilename,
   slotFromFilename,
   type ParsedPackage,
@@ -64,6 +64,7 @@ type SlotState = {
   previewExt: "webp" | "png" | "jpg";
   status: "empty" | "ready" | "preview" | "error";
   message: string;
+  coverOverride: boolean;
 };
 
 type FormState = {
@@ -137,6 +138,8 @@ const COPY = {
     ready: "PDF ready",
     previewReady: "Preview ready",
     generating: "Generating previews…",
+    regenerate: "Regenerate previews from PDFs",
+    regenerating: "Regenerating previews from PDFs…",
     reading: "Reading files…",
     uploading: "Uploading PDFs…",
     savingRow: "Saving resource…",
@@ -193,6 +196,8 @@ const COPY = {
     ready: "PDF listo",
     previewReady: "Vista lista",
     generating: "Generando vistas previas…",
+    regenerate: "Regenerar vistas desde los PDFs",
+    regenerating: "Regenerando vistas desde los PDFs…",
     reading: "Leyendo archivos…",
     uploading: "Subiendo PDFs…",
     savingRow: "Guardando el recurso…",
@@ -224,7 +229,15 @@ const COPY = {
 } as const;
 
 function emptySlot(): SlotState {
-  return { pdf: null, previewBlob: null, previewUrl: "", previewExt: "webp", status: "empty", message: "" };
+  return {
+    pdf: null,
+    previewBlob: null,
+    previewUrl: "",
+    previewExt: "webp",
+    status: "empty",
+    message: "",
+    coverOverride: false,
+  };
 }
 
 function blankSlots(): Record<ResourceSlot, SlotState> {
@@ -255,6 +268,7 @@ function slotsFromResource(resource: ResourceRecord): Record<ResourceSlot, SlotS
       previewExt: "webp",
       status: previewUrl ? "preview" : "ready",
       message: "",
+      coverOverride: false,
     };
   }
   return next;
@@ -367,6 +381,28 @@ export default function AdminLibrary() {
   }, [editing, form, slotFilled, slots]);
 
   async function previewForSlot(pdf: File | null, cover: File | null) {
+    if (pdf) {
+      try {
+        const preview = await renderPdfCover(pdf);
+        return {
+          previewBlob: preview.blob,
+          previewUrl: preview.previewUrl,
+          previewExt: preview.ext,
+          status: "preview" as const,
+          coverOverride: false,
+        };
+      } catch {
+        if (!cover) {
+          return {
+            previewBlob: null,
+            previewUrl: "",
+            previewExt: "webp" as const,
+            status: "ready" as const,
+            coverOverride: false,
+          };
+        }
+      }
+    }
     if (cover) {
       if (cover.size > MAX_PREVIEW_BYTES) throw new Error("too_big");
       const typed = cover.type ? cover : new File([cover], cover.name, { type: mimeFromFilename(cover.name) });
@@ -376,22 +412,16 @@ export default function AdminLibrary() {
         previewUrl: preview.previewUrl,
         previewExt: preview.ext,
         status: "preview" as const,
+        coverOverride: true,
       };
     }
-    if (!pdf) {
-      return { previewBlob: null, previewUrl: "", previewExt: "webp" as const, status: "empty" as const };
-    }
-    try {
-      const preview = await renderPdfCover(pdf);
-      return {
-        previewBlob: preview.blob,
-        previewUrl: preview.previewUrl,
-        previewExt: preview.ext,
-        status: "preview" as const,
-      };
-    } catch {
-      return { previewBlob: null, previewUrl: "", previewExt: "webp" as const, status: "ready" as const };
-    }
+    return {
+      previewBlob: null,
+      previewUrl: "",
+      previewExt: "webp" as const,
+      status: "empty" as const,
+      coverOverride: false,
+    };
   }
 
   async function applyPackage(parsed: ParsedPackage, replaceForm: boolean) {
@@ -405,7 +435,10 @@ export default function AdminLibrary() {
     const incoming = new Map(parsed.files.map((item) => [item.slot, item.file]));
     const slotsToRefresh = new Set<ResourceSlot>([
       ...parsed.files.map((item) => item.slot),
-      ...RESOURCE_SLOTS.filter((slot) => coverForSlot(slot, parsed.covers, { hasPdf: incoming.has(slot) || Boolean(next[slot].pdf) })),
+      ...RESOURCE_SLOTS.filter((slot) => {
+        const hasPdf = incoming.has(slot) || Boolean(next[slot].pdf) || Boolean(editing?.[pdfColumn(slot)]);
+        return previewSourceForSlot(slot, parsed.covers, hasPdf).kind !== "none";
+      }),
     ]);
 
     for (const slot of Array.from(slotsToRefresh)) {
@@ -415,7 +448,9 @@ export default function AdminLibrary() {
         setProgress("");
         return;
       }
-      const cover = coverForSlot(slot, parsed.covers, { hasPdf: Boolean(pdf || editing?.[pdfColumn(slot)]) });
+      const hasPdf = Boolean(pdf || editing?.[pdfColumn(slot)]);
+      const source = previewSourceForSlot(slot, parsed.covers, hasPdf);
+      const cover = source.kind === "cover" ? source.cover : null;
       if (!pdf && !cover && !editing?.[pdfColumn(slot)]) continue;
       if (next[slot].previewUrl.startsWith("blob:")) URL.revokeObjectURL(next[slot].previewUrl);
       try {
@@ -423,10 +458,11 @@ export default function AdminLibrary() {
         next[slot] = {
           pdf: pdf || next[slot].pdf,
           previewBlob: preview.previewBlob,
-          previewUrl: preview.previewUrl,
+          previewUrl: preview.previewUrl || next[slot].previewUrl,
           previewExt: preview.previewExt,
           status: preview.status === "empty" ? next[slot].status : preview.status,
           message: "",
+          coverOverride: preview.coverOverride,
         };
       } catch (caught) {
         setError(caught instanceof Error && caught.message === "too_big" ? t.tooBig : t.failed);
@@ -535,6 +571,7 @@ export default function AdminLibrary() {
             previewUrl: preview.previewUrl,
             previewExt: preview.ext,
             status: current[slot].pdf || editing?.[pdfColumn(slot)] ? "preview" : current[slot].status,
+            coverOverride: true,
           },
         };
       });
@@ -557,6 +594,64 @@ export default function AdminLibrary() {
     setError("");
     setNotice("");
     setReviewing(true);
+  }
+
+  async function pdfFileForSlot(slot: ResourceSlot) {
+    if (slots[slot].pdf) return slots[slot].pdf;
+    const storedPath = editing?.[pdfColumn(slot)];
+    if (!storedPath) return null;
+    const supabase = getSupabaseBrowser();
+    if (!supabase) return null;
+    const downloaded = await supabase.storage.from(PDF_BUCKET).download(storedPath);
+    if (downloaded.error || !downloaded.data) return null;
+    return new File([downloaded.data], `${form.slug || "resource"}-${slot}.pdf`, { type: "application/pdf" });
+  }
+
+  async function regeneratePreviewsFromPdfs() {
+    setError("");
+    setNotice("");
+    setProgress(t.regenerating);
+    const next = { ...slots };
+    try {
+      let regenerated = 0;
+      for (const slot of RESOURCE_SLOTS) {
+        if (!slotFilled(slot)) continue;
+        const pdf = await pdfFileForSlot(slot);
+        if (!pdf) {
+          setError(t.failed);
+          setProgress("");
+          return;
+        }
+        if (pdf.size > MAX_PDF_BYTES) {
+          setError(t.tooBig);
+          setProgress("");
+          return;
+        }
+        const preview = await renderPdfCover(pdf);
+        if (next[slot].previewUrl.startsWith("blob:")) URL.revokeObjectURL(next[slot].previewUrl);
+        next[slot] = {
+          ...next[slot],
+          pdf: next[slot].pdf || pdf,
+          previewBlob: preview.blob,
+          previewUrl: preview.previewUrl,
+          previewExt: preview.ext,
+          status: "preview",
+          message: "",
+          coverOverride: false,
+        };
+        regenerated += 1;
+      }
+      if (!regenerated) {
+        setError(t.needPdf);
+        setProgress("");
+        return;
+      }
+      setSlots(next);
+    } catch {
+      setError(t.failed);
+    } finally {
+      setProgress("");
+    }
   }
 
   function startEdit(resource: ResourceRecord) {
@@ -595,14 +690,18 @@ export default function AdminLibrary() {
       setProgress(t.generating);
       const prepared = { ...slots };
       for (const slot of filledSlots) {
-        if (!prepared[slot].previewBlob && prepared[slot].pdf) {
-          const preview = await renderPdfCover(prepared[slot].pdf as File);
+        const pdfFile = prepared[slot].pdf;
+        const shouldRenderFromPdf = Boolean(pdfFile) && !prepared[slot].coverOverride;
+        if (shouldRenderFromPdf || (!prepared[slot].previewBlob && pdfFile)) {
+          const preview = await renderPdfCover(pdfFile as File);
+          if (prepared[slot].previewUrl.startsWith("blob:")) URL.revokeObjectURL(prepared[slot].previewUrl);
           prepared[slot] = {
             ...prepared[slot],
             previewBlob: preview.blob,
             previewUrl: preview.previewUrl,
             previewExt: preview.ext,
             status: "preview",
+            coverOverride: false,
           };
         }
         if (prepared[slot].previewBlob && prepared[slot].previewBlob!.size > MAX_PREVIEW_BYTES) {
@@ -851,6 +950,14 @@ export default function AdminLibrary() {
                         onClick={() => void saveResource("published")}
                       >
                         {busy ? <BusyLabel label={t.saving} /> : t.savePublish}
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.secondary}
+                        disabled={busy || Boolean(progress) || !filledSlots.length}
+                        onClick={() => void regeneratePreviewsFromPdfs()}
+                      >
+                        {t.regenerate}
                       </button>
                       <button type="button" className={styles.ghost} onClick={resetForm} disabled={busy}>
                         {t.reset}

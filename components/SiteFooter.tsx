@@ -2,8 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { isSpanishPath, languageSwitchHref } from "../lib/languageRoutes";
 import { printableCategoryPath, printableHubPath } from "../lib/publicPrintables";
-import { useSiteLang, type Lang } from "../lib/useSiteLang";
+import type { Lang } from "../lib/useSiteLang";
 import styles from "./siteFooter.module.css";
 
 const CROSS = "/brand/catholicprojects-crucifix.png";
@@ -61,15 +63,42 @@ const COPY = {
   },
 } as const;
 
-function chooseLang(next: Lang) {
-  window.localStorage.setItem(LANG_KEY, next);
-  window.dispatchEvent(new CustomEvent("cp-lang", { detail: next }));
-  document.documentElement.lang = next;
-}
-
 export default function SiteFooter() {
-  const lang = useSiteLang();
+  const [lang, setLang] = useState<Lang>("en");
   const t = COPY[lang];
+
+  useEffect(() => {
+    const path = window.location.pathname;
+    const query = new URLSearchParams(window.location.search).get("lang");
+    const stored = window.localStorage.getItem(LANG_KEY);
+    if (isSpanishPath(path)) setLang("es");
+    else if (query === "es" || query === "en") {
+      setLang(query);
+      window.localStorage.setItem(LANG_KEY, query);
+    } else if (stored === "es" || stored === "en") setLang(stored);
+
+    const onLang = (event: Event) => {
+      const next = (event as CustomEvent<Lang>).detail;
+      if (next === "es" || next === "en") setLang(next);
+    };
+    window.addEventListener("cp-lang", onLang);
+    return () => window.removeEventListener("cp-lang", onLang);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  const chooseLang = (next: Lang) => {
+    setLang(next);
+    window.localStorage.setItem(LANG_KEY, next);
+    window.dispatchEvent(new CustomEvent("cp-lang", { detail: next }));
+    document.documentElement.lang = next;
+    const destination = languageSwitchHref(window.location.pathname, next);
+    if (destination && destination !== window.location.pathname) {
+      window.location.assign(destination);
+    }
+  };
 
   return (
     <footer className={styles.footer}>
