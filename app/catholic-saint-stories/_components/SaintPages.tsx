@@ -159,11 +159,6 @@ function SaintImageCredit({ image, lang, credit }: { image: SaintImage; lang: La
   );
 }
 
-function catechismInlineLabel(label: string, index: number) {
-  if (index === 0) return label;
-  return label.replace(/^(CCC|CIC)\s+/i, "");
-}
-
 function saintNameLines(name: string) {
   const lower = name.toLowerCase();
   for (const marker of [" of the ", " of ", " del ", " de "]) {
@@ -257,7 +252,20 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
             {view.facts.map((fact, index) => (
               <div key={fact.key} className={index === view.facts.length - 1 && view.facts.length % 2 === 1 ? "cst-factSpan" : undefined}>
                 <dt>{FACT_LABELS[lang][fact.key]}</dt>
-                <dd>{fact.value}{fact.note ? <span className="cst-factNote">{fact.note}</span> : null}</dd>
+                <dd>
+                  {"lines" in fact && fact.lines?.length ? (
+                    <ul className="cst-patronList">
+                      {fact.lines.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <>
+                      {fact.value}
+                      {fact.note ? <span className="cst-factNote">{fact.note}</span> : null}
+                    </>
+                  )}
+                </dd>
               </div>
             ))}
           </dl>
@@ -412,40 +420,6 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
                 })}
               </ul>
             ) : null}
-            {view.showScripture ? (
-              <div className="cst-sourceGroup">
-                <h3>{t.scripture}</h3>
-                <p className="cst-sourceRefs">
-                  {view.scripture.map((ref, index) => {
-                    const label = lang === "es" ? ref.label_es : ref.label_en;
-                    const href = lang === "es" ? ref.href_es ?? ref.href : ref.href;
-                    return (
-                      <span key={label}>
-                        {index > 0 ? <span className="cst-sourceDot" aria-hidden="true"> · </span> : null}
-                        {href ? <a href={href} target="_blank" rel="noopener noreferrer">{label}</a> : label}
-                      </span>
-                    );
-                  })}
-                </p>
-              </div>
-            ) : null}
-            {view.showCatechism ? (
-              <div className="cst-sourceGroup">
-                <h3>{t.catechismShort}</h3>
-                <p className="cst-sourceRefs">
-                  {view.catechism.map((ref, index) => {
-                    const label = catechismInlineLabel(lang === "es" ? ref.label_es : ref.label_en, index);
-                    const href = lang === "es" ? ref.href_es ?? ref.href : ref.href;
-                    return (
-                      <span key={`${label}-${index}`}>
-                        {index > 0 ? <span className="cst-sourceDot" aria-hidden="true"> · </span> : null}
-                        {href ? <a href={href} target="_blank" rel="noopener noreferrer">{label}</a> : label}
-                      </span>
-                    );
-                  })}
-                </p>
-              </div>
-            ) : null}
             {saintOgPageCredit(saint.slug, lang) ? <p className="cst-sourceCredit">{saintOgPageCredit(saint.slug, lang)}</p> : null}
           </section>
         ) : saintOgPageCredit(saint.slug, lang) ? (
@@ -536,6 +510,8 @@ const CSS = `
 .cst-quickFacts dt{margin:0 0 6px;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;}
 .cst-quickFacts dd{margin:0;font-family:var(--sans);font-size:1.02rem;line-height:1.4;color:var(--text);}
 .cst-factNote{display:block;margin-top:6px;color:var(--muted);font-size:13.5px;line-height:1.45;}
+.cst-patronList{margin:0;padding:0;list-style:none;}
+.cst-patronList li + li{margin-top:8px;}
 .cst-refWhy{color:var(--faint);}
 .cst-reelCaption{margin:12px 0 0;max-width:320px;color:var(--muted);font-family:var(--sans);font-size:14.5px;line-height:1.5;}
 .cst-heroCta,.cst-heroLang{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border:1px solid var(--gold);color:var(--gold-bright);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}

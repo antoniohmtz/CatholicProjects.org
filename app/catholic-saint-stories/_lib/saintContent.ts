@@ -185,11 +185,12 @@ export function saintContentExtras(): Record<string, SaintStoryFields> {
         const fact = saint.quick_facts[key];
         if (fact && !Array.isArray(fact)) facts[key] = factValue(fact);
       }
-      for (const key of ["patron_of", "symbols"] as const) {
-        const fact = saint.quick_facts[key];
-        if (Array.isArray(fact) && fact.length) facts[key] = joinFacts(fact);
-        else if (fact && !Array.isArray(fact)) facts[key] = factValue(fact);
-      }
+      const patrons = saint.quick_facts.patron_of;
+      if (Array.isArray(patrons) && patrons.length) facts.patron_of = patrons.map(factValue);
+      else if (patrons && !Array.isArray(patrons)) facts.patron_of = factValue(patrons);
+      const symbols = saint.quick_facts.symbols;
+      if (Array.isArray(symbols) && symbols.length) facts.symbols = joinFacts(symbols);
+      else if (symbols && !Array.isArray(symbols)) facts.symbols = factValue(symbols);
       if (Object.keys(facts).length) fields.quick_facts = facts;
     }
 

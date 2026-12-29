@@ -516,7 +516,7 @@ export const SAINT_EDITORIAL: Record<string, SaintEditorial> = {
       hook: "The poor man of Assisi who took the Gospel as his rule of life.",
       beats: [
         { heading: "Assisi", body: "The Catholic Encyclopedia records that Francis was born at Assisi in 1181 or 1182 and died there on 3 October 1226. After captivity and a failed military venture, he began to seek God in prayer." },
-        { heading: "Repair my Church", body: "While praying before the crucifix in the ruined chapel of Saint Damian, he heard Christ speaking from the San Damiano crucifix: “Go, Francis, and repair my Church in ruins.” He later understood that call as a mission to the Church. In 1208 he took poverty as his rule and began to preach penance." },
+        { heading: "Repair my Church", body: "While praying before the crucifix in the ruined chapel of San Damiano, he heard Christ speaking from the San Damiano crucifix: “Go, Francis, and repair my Church in ruins.” He later understood that call as a mission to the Church. In 1208 he took poverty as his rule and began to preach penance." },
         { heading: "Friars Minor", body: "Innocent III gave verbal approval to his way of life. Francis founded the Friars Minor, received Saint Clare, and formed the Brothers and Sisters of Penance. He died at the Porziuncola. His feast is 4 October." },
       ],
       whyToday: "Francis still unsettles a comfortable Church. The Gospel, lived without padding, remains his reform.",
@@ -526,7 +526,7 @@ export const SAINT_EDITORIAL: Record<string, SaintEditorial> = {
       hook: "El pobre de Asís que tomó el Evangelio como regla de vida.",
       beats: [
         { heading: "Asís", body: "La Enciclopedia Católica recoge que Francisco nació en Asís en 1181 o 1182 y murió allí el 3 de octubre de 1226. Después del cautiverio y de un intento militar fallido, comenzó a buscar a Dios en la oración." },
-        { heading: "Repara mi Iglesia", body: "Mientras rezaba ante el crucifijo de la capilla en ruinas de San Damián, oyó a Cristo hablar desde el crucifijo de San Damián: «Ve, Francisco, y repara mi Iglesia en ruinas». Más tarde entendió esa llamada como una misión hacia la Iglesia. En 1208 tomó la pobreza como regla y comenzó a predicar la penitencia." },
+        { heading: "Repara mi Iglesia", body: "Mientras rezaba ante el crucifijo de la capilla en ruinas de San Damiano, oyó a Cristo hablar desde el crucifijo de San Damiano: «Ve, Francisco, y repara mi Iglesia en ruinas». Más tarde entendió esa llamada como una misión hacia la Iglesia. En 1208 tomó la pobreza como regla y comenzó a predicar la penitencia." },
         { heading: "Frailes Menores", body: "Inocencio III aprobó de viva voz su forma de vida. Francisco fundó a los Frailes Menores, recibió a Santa Clara y formó a los Hermanos y Hermanas de la Penitencia. Murió en la Porciúncula. Su fiesta es el 4 de octubre." },
       ],
       whyToday: "Francisco todavía inquieta a una Iglesia cómoda. El Evangelio, vivido sin relleno, sigue siendo su reforma.",
