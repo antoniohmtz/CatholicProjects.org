@@ -184,8 +184,14 @@ export default function SaintStoriesPage({ lang = "en", index }: { lang?: Lang; 
                             alt=""
                             width={1080}
                             height={1920}
-                            loading="lazy"
+                            loading="eager"
                             decoding="async"
+                            onError={(event) => {
+                              const img = event.currentTarget;
+                              if (img.dataset.fallback === "1") return;
+                              img.dataset.fallback = "1";
+                              img.src = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
+                            }}
                           />
                           <LangBadge videoLang={video.lang} />
                           <PlayIcon />

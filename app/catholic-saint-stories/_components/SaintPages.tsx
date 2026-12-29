@@ -52,7 +52,7 @@ const COPY = {
     sourcesNote: "This life follows the sources named below. Feast days follow the Church's liturgical calendar. Where a later legend goes beyond what those sources can prove, the page says so.",
     more: "Explore more saints",
     related: "Related saints",
-    back: "All saints",
+    back: "← All saint stories",
     quickFacts: "Quick facts",
     born: "Born",
     died: "Died",
@@ -103,7 +103,7 @@ const COPY = {
     sourcesNote: "Esta vida sigue las fuentes nombradas abajo. Las fiestas siguen el calendario litúrgico de la Iglesia. Cuando una leyenda posterior va más allá de lo que esas fuentes pueden probar, la página lo dice.",
     more: "Seguir con otros santos",
     related: "Santos relacionados",
-    back: "Todos los santos",
+    back: "← Todas las historias de santos",
     quickFacts: "Datos principales",
     born: "Nacimiento",
     died: "Muerte",
@@ -272,8 +272,8 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
         <section className="cst-quickFacts" data-saint-section="quick-facts" aria-labelledby="saint-quick-facts">
           <h2 id="saint-quick-facts">{t.quickFacts}</h2>
           <dl>
-            {view.facts.map((fact) => (
-              <div key={fact.key}>
+            {view.facts.map((fact, index) => (
+              <div key={fact.key} className={index === view.facts.length - 1 && view.facts.length % 2 === 1 ? "cst-factSpan" : undefined}>
                 <dt>{FACT_LABELS[lang][fact.key]}</dt>
                 <dd>{fact.value}{fact.note ? <span className="cst-factNote">{fact.note}</span> : null}</dd>
               </div>
@@ -530,13 +530,15 @@ const CSS = `
 .cst-saintFrame{position:relative;width:100%;aspect-ratio:3/4;max-height:500px;overflow:hidden;border:1px solid rgba(196,161,90,.48);background:#1A140F;}
 .cst-saintFrame img{object-fit:cover;}
 .cst-saintImage figcaption{margin-top:10px;color:var(--faint);font-family:var(--sans);font-size:12px;line-height:1.45;text-wrap:pretty;}
-.cst-saintImage figcaption a{color:var(--muted);text-decoration:underline;text-underline-offset:2px;}
+.cst-saintImage figcaption a{color:var(--faint);text-decoration:none;}
+.cst-saintImage figcaption a:hover,.cst-saintImage figcaption a:focus-visible{color:var(--muted);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;}
 .cst-cardThumb{position:relative;display:block;width:72px;height:96px;overflow:hidden;border:1px solid var(--gold-dim);background:#1A140F;flex:0 0 72px;}
 .cst-cardThumb img{object-fit:cover;}
 .cst-quickFacts{width:min(860px,calc(100% - 40px));margin:0 auto;padding:28px 0 8px;}
 .cst-quickFacts h2{margin:0 0 16px;font-family:var(--serif);font-weight:600;font-size:1.5rem;}
 .cst-quickFacts dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0;border:1px solid var(--hair);background:#16110D;}
 .cst-quickFacts dl div{padding:16px 18px;border-bottom:1px solid var(--hair);border-right:1px solid var(--hair);}
+.cst-quickFacts dl div.cst-factSpan{grid-column:1 / -1;border-right:0;}
 .cst-quickFacts dt{margin:0 0 6px;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;}
 .cst-quickFacts dd{margin:0;font-family:var(--sans);font-size:1.02rem;line-height:1.4;color:var(--text);}
 .cst-factNote{display:block;margin-top:6px;color:var(--muted);font-size:13.5px;line-height:1.45;}
@@ -644,7 +646,7 @@ const CSS = `
 .cst-moreWrap{margin-top:48px;}
 .cst-all{margin:18px 0 0;}
 .cst-back{margin:0 0 22px;}
-.cst-back a{color:var(--gold-bright);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
+.cst-back a{color:var(--gold-bright);font-size:14px;font-weight:600;letter-spacing:.01em;text-transform:none;}
 .cst-foot{margin-top:auto;padding:40px 20px 48px;border-top:1px solid var(--hair-soft);text-align:center;}
 .cst-footLogo{display:block;height:36px;width:auto;margin:0 auto 14px;}
 .cst-footLine{margin:0 0 10px;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--muted);}
