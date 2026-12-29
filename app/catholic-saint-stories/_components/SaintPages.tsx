@@ -689,7 +689,7 @@ const CSS = `
 .cst-sourcesBlock h2{font-size:12px;}
 .cst-sourceGroup{margin-top:22px;}
 .cst-sourceGroup h3{margin-bottom:8px;font-size:11px;}
-.cst-sourceList{margin:0;padding:0;list-style:none;color:var(--muted);font-family:var(--sans);font-size:13.5px;line-height:1.55;}
+.cst-sourceList{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none;color:var(--muted);font-family:var(--sans);font-size:15px;line-height:1.55;}
 .cst-sourceList li{margin:0;overflow-wrap:anywhere;}
 .cst-sourceList a,.cst-sourceRefs a{color:var(--muted);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(196,161,90,.42);}
 .cst-sourceList a:hover,.cst-sourceRefs a:hover{color:var(--gold-bright);text-decoration-color:var(--gold);}
@@ -735,8 +735,10 @@ const CSS = `
   .cst-quoteCard,.cst-holyCard{padding-left:18px;padding-right:18px;}
   .cst-printables h2{font-size:1.5rem;}
   .cst-sourcesBlock{margin-top:52px;padding-top:28px;}
-  .cst-sourceList a,.cst-sourceList li,.cst-sourceRefs a{display:inline-flex;align-items:center;min-height:44px;}
-  .cst-sourceList li{display:flex;}
+  .cst-sourceList{gap:10px;font-size:16px;line-height:1.55;}
+  .cst-sourceList a{display:block;padding-block:10px;}
+  .cst-sourceList li:not(:has(> a)){padding-block:10px;}
+  .cst-sourceRefs a{display:inline-flex;align-items:center;min-height:44px;}
   .cst-sourceRefs{line-height:1.4;}
   .cst-printableGrid{grid-template-columns:1fr;gap:12px;}
   .cst-printableCard{flex-direction:row;align-items:center;gap:14px;min-height:44px;}
