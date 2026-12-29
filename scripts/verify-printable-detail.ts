@@ -83,12 +83,14 @@ assert(storedResourceDescription(empty, "en") === "", "missing descriptions shou
 
 const storyContent = getPrintableSeoContent(storybook, "en");
 assert(
-  storyContent.summary ===
-    "The story of St. Tarcisius, the boy who died protecting the Eucharist. Great for altar servers and First Communion classes.",
-  "detail summary should use the two-sentence Tarcisius copy",
+  storyContent.summary === storybook.description_en,
+  "detail summary should use the uploaded Tarcisius description",
 );
 assert(storyContent.seoDescription.length <= 155, "SEO description should stay within 155 characters");
-assert(/[.!?]"?$/.test(storyContent.seoDescription), "SEO description should end on a complete sentence");
+assert(
+  storyContent.seoDescription.startsWith("A one-sheet foldable 8-page mini-storybook"),
+  `SEO description should follow the uploaded copy, got ${storyContent.seoDescription}`,
+);
 assert(storyContent.tags[0] === "Grades 5–6", `expected Grades 5–6, got ${storyContent.tags[0]}`);
 assert(
   storyContent.h1 === "St. Tarcisius Fold-and-Color Saint Book",

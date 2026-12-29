@@ -318,10 +318,10 @@ export function storedResourceDescription(resource: ResourceRecord, lang: Resour
 }
 
 export function resourceDescription(resource: ResourceRecord, lang: ResourceLang) {
-  const catalog = catalogSheetDescription(resource.slug, lang);
-  if (catalog) return catalog;
   const stored = storedResourceDescription(resource, lang);
   if (stored) return twoSentenceDescription(stored);
+  const catalog = catalogSheetDescription(resource.slug, lang);
+  if (catalog) return catalog;
   return fallbackResourceDescription(resource, lang);
 }
 

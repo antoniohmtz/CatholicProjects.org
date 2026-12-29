@@ -1,4 +1,4 @@
-import { catalogSheetDescription, twoSentenceDescription } from "./sheetCopy";
+import { catalogSheetDescription, firstQuotedSentence, twoSentenceDescription } from "./sheetCopy";
 import {
   resourceTitle,
   type ResourceLang,
@@ -163,22 +163,13 @@ export function spanishSaintName(resource: ResourceRecord) {
 export function firstSentence(text: string) {
   const value = text.trim();
   if (!value) return "";
-
-  for (let index = 0; index < value.length; index += 1) {
-    const char = value[index];
-    if (char !== "." && char !== "!" && char !== "?") continue;
-    const next = value[index + 1];
-    if (next && next !== " " && next !== '"' && next !== "'" && next !== "”" && next !== "’") continue;
-    const before = value.slice(0, index + 1);
-    if (char === "." && /\b(?:St|Sta|Ste|Mr|Mrs|Ms|Dr|Fr|Sr|Jr|Mt|Rev|cf|etc)\.$/i.test(before)) continue;
-    return before.trim();
-  }
-
-  return value;
+  return firstQuotedSentence(value);
 }
 
 export function sheetDescription(resource: ResourceRecord, lang: ResourceLang, fallback: string) {
-  return catalogSheetDescription(resource.slug, lang) || twoSentenceDescription(fallback);
+  const stored = fallback.trim();
+  if (stored) return twoSentenceDescription(stored);
+  return catalogSheetDescription(resource.slug, lang);
 }
 
 export function libraryCardDescription(resource: ResourceRecord, lang: ResourceLang, description: string) {

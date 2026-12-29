@@ -1,32 +1,80 @@
 import type { ResourceLang } from "./resources";
 
-function firstSentenceLocal(text: string) {
+const SENTENCE_END = new Set([".", "!", "?"]);
+const CLAUSE_END_FOLLOWERS = new Set([" ", '"', "'", "”", "’", "»"]);
+
+type QuoteScan = {
+  straight: boolean;
+  curly: number;
+  guillemet: number;
+};
+
+function scanQuotes(text: string, end = text.length): QuoteScan {
+  const state: QuoteScan = { straight: false, curly: 0, guillemet: 0 };
+  for (let index = 0; index < end; index += 1) {
+    const char = text[index];
+    if (char === '"') state.straight = !state.straight;
+    else if (char === "“") state.curly += 1;
+    else if (char === "”") state.curly -= 1;
+    else if (char === "«") state.guillemet += 1;
+    else if (char === "»") state.guillemet -= 1;
+  }
+  return state;
+}
+
+export function quotesBalanced(text: string) {
+  const state = scanQuotes(text);
+  return !state.straight && state.curly === 0 && state.guillemet === 0;
+}
+
+export function indexInsideQuote(text: string, index: number) {
+  const state = scanQuotes(text, index);
+  return state.straight || state.curly > 0 || state.guillemet > 0;
+}
+
+function isAbbreviationPeriod(text: string, index: number) {
+  if (text[index] !== ".") return false;
+  const before = text.slice(0, index + 1);
+  return /\b(?:St|Sta|Ste|Mr|Mrs|Ms|Dr|Fr|Sr|Jr|Mt|Rev|cf|etc)\.$/i.test(before.trim());
+}
+
+export function splitQuotedSentences(text: string) {
   const value = text.trim();
-  if (!value) return "";
+  if (!value) return [];
+  const sentences: string[] = [];
+  let start = 0;
   for (let index = 0; index < value.length; index += 1) {
     const char = value[index];
-    if (char !== "." && char !== "!" && char !== "?") continue;
+    if (!SENTENCE_END.has(char)) continue;
+    if (indexInsideQuote(value, index)) continue;
     const next = value[index + 1];
-    if (next && next !== " " && next !== '"' && next !== "'" && next !== "”" && next !== "’") continue;
-    const before = value.slice(0, index + 1);
-    if (char === "." && /\b(?:St|Sta|Ste|Mr|Mrs|Ms|Dr|Fr|Sr|Jr|Mt|Rev|cf|etc)\.$/i.test(before)) continue;
-    return before.trim();
+    if (next && !CLAUSE_END_FOLLOWERS.has(next)) continue;
+    if (isAbbreviationPeriod(value, index)) continue;
+    let end = index + 1;
+    while (end < value.length && (value[end] === '"' || value[end] === "”" || value[end] === "»" || value[end] === "'")) {
+      end += 1;
+    }
+    sentences.push(value.slice(start, end).trim());
+    start = end;
   }
-  return value;
+  const tail = value.slice(start).trim();
+  if (tail) sentences.push(tail);
+  return sentences.filter(Boolean);
+}
+
+export function firstQuotedSentence(text: string) {
+  return splitQuotedSentences(text)[0] || text.trim();
+}
+
+function firstSentenceLocal(text: string) {
+  return firstQuotedSentence(text);
 }
 
 export function twoSentenceDescription(text: string) {
   const value = text.trim();
   if (!value) return "";
-  const sentences: string[] = [];
-  let rest = value;
-  while (sentences.length < 2 && rest) {
-    const sentence = firstSentenceLocal(rest);
-    if (!sentence) break;
-    sentences.push(sentence);
-    rest = rest.slice(sentence.length).trim();
-  }
-  return sentences.join(" ") || value;
+  const sentences = splitQuotedSentences(value);
+  return sentences.slice(0, 2).join(" ") || value;
 }
 
 type SheetCopy = { en: string; es: string };

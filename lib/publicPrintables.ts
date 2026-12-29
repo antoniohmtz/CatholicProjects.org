@@ -7,6 +7,7 @@ import {
   isReferenceSheet,
   previewPublicUrl,
   resourceDescription,
+  storedResourceDescription,
   type ResourceCategory,
   type ResourceLang,
   type ResourceRecord,
@@ -389,7 +390,7 @@ function genericClassroom(lang: ResourceLang) {
 }
 
 function genericSummary(resource: ResourceRecord, lang: ResourceLang) {
-  return catalogSheetDescription(resource.slug, lang) || resourceDescription(resource, lang);
+  return storedResourceDescription(resource, lang) || catalogSheetDescription(resource.slug, lang) || resourceDescription(resource, lang);
 }
 
 function genericSeoTitle(resource: ResourceRecord, lang: ResourceLang) {

@@ -1,5 +1,5 @@
 import { librarySheetKind, saintNameFromRecord, spanishSaintName } from "./printableKind";
-import { catalogSheetDescription } from "./sheetCopy";
+import { catalogSheetDescription, quotesBalanced, splitQuotedSentences } from "./sheetCopy";
 import {
   resourceTitle,
   storedResourceDescription,
@@ -196,38 +196,8 @@ export function printableSeoTitle(resource: ResourceRecord, lang: ResourceLang) 
   return fitSeoTitle(titleCandidates(resource, lang));
 }
 
-function quoteState(text: string, index: number) {
-  let inQuote = false;
-  for (let i = 0; i < index; i += 1) {
-    const char = text[i];
-    if (char === '"' || char === "“" || char === "”") inQuote = !inQuote;
-  }
-  return inQuote;
-}
-
 export function splitSeoSentences(text: string) {
-  const value = text.trim();
-  if (!value) return [];
-  const sentences: string[] = [];
-  let start = 0;
-  for (let index = 0; index < value.length; index += 1) {
-    const char = value[index];
-    if (char !== "." && char !== "!" && char !== "?") continue;
-    if (quoteState(value, index)) continue;
-    const next = value[index + 1];
-    if (next && next !== " " && next !== '"' && next !== "'" && next !== "”" && next !== "’") continue;
-    const before = value.slice(start, index + 1);
-    if (char === "." && /\b(?:St|Sta|Ste|Mr|Mrs|Ms|Dr|Fr|Sr|Jr|Mt|Rev|cf|etc)\.$/i.test(before.trim())) continue;
-    sentences.push(before.trim());
-    start = index + 1;
-  }
-  const tail = value.slice(start).trim();
-  if (tail) sentences.push(tail);
-  return sentences.filter(Boolean);
-}
-
-function endsCleanly(text: string) {
-  return /[.!?]"?$/.test(text.trim()) || /[.!?]"$/.test(text.trim()) || /[.!?]"$/.test(text.trim());
+  return splitQuotedSentences(text);
 }
 
 function descriptionFallback(resource: ResourceRecord, lang: ResourceLang) {
@@ -236,44 +206,74 @@ function descriptionFallback(resource: ResourceRecord, lang: ResourceLang) {
   return DESCRIPTION_FALLBACKS[key][lang];
 }
 
-function completeSentences(text: string) {
-  return splitSeoSentences(text).filter((sentence) => /[.!?]"?$/.test(sentence) || /[.!?]"$/.test(sentence));
+function lastUnbalancedQuoteIndex(text: string) {
+  let straightOpen = -1;
+  let curlyOpen = -1;
+  let guillemetOpen = -1;
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index];
+    if (char === '"') straightOpen = straightOpen === -1 ? index : -1;
+    else if (char === "“") curlyOpen = index;
+    else if (char === "”") curlyOpen = -1;
+    else if (char === "«") guillemetOpen = index;
+    else if (char === "»") guillemetOpen = -1;
+  }
+  return Math.max(straightOpen, curlyOpen, guillemetOpen);
 }
 
-function takeSentences(sentences: string[], start = "") {
-  let built = start;
-  for (const sentence of sentences) {
-    const next = built ? `${built} ${sentence}` : sentence;
-    if (next.length > SEO_DESCRIPTION_MAX) break;
-    built = next;
-    if (built.length >= SEO_DESCRIPTION_MIN) return built;
+function cutAtWordBoundary(text: string, max: number) {
+  const value = text.trim();
+  if (!value) return "";
+  if (value.length <= max && quotesBalanced(value)) return value;
+
+  let cut = value.length <= max ? value : value.slice(0, max);
+  if (value.length > max) {
+    const lastSpace = cut.lastIndexOf(" ");
+    if (lastSpace > 0) cut = cut.slice(0, lastSpace);
   }
-  return built;
+  cut = cut.trim().replace(/[.,;:]+$/, "").trim();
+
+  while (cut && !quotesBalanced(cut)) {
+    const openAt = lastUnbalancedQuoteIndex(cut);
+    if (openAt <= 0) {
+      cut = cut.replace(/["“”«»]/g, "").trim();
+      break;
+    }
+    cut = cut.slice(0, openAt).trim().replace(/[.,;:]+$/, "").trim();
+    const lastSpace = cut.lastIndexOf(" ");
+    if (lastSpace > 0 && cut.length === openAt) cut = cut.slice(0, lastSpace).trim();
+  }
+
+  if (cut.length > max) return cutAtWordBoundary(cut, max);
+  return cut;
+}
+
+export function truncateSeoDescription(text: string, max = SEO_DESCRIPTION_MAX) {
+  const value = text.trim();
+  if (!value) return "";
+  if (value.length <= max && quotesBalanced(value)) return value;
+
+  let built = "";
+  for (const sentence of splitSeoSentences(value)) {
+    const next = built ? `${built} ${sentence}` : sentence;
+    if (next.length > max) break;
+    if (!quotesBalanced(next)) break;
+    built = next;
+  }
+  if (built) return built;
+  return cutAtWordBoundary(value, max);
 }
 
 export function fitSeoDescription(source: string, fallback: string) {
-  const fromSource = takeSentences(completeSentences(source));
-  if (fromSource.length >= SEO_DESCRIPTION_MIN && fromSource.length <= SEO_DESCRIPTION_MAX) return fromSource;
-
-  if (fromSource && fromSource.length < SEO_DESCRIPTION_MIN) {
-    const pad =
-      fallback.startsWith("Hoja") || fallback.startsWith("Dibujo") || fallback.startsWith("Librito")
-        ? "Gratis para el catecismo y el hogar."
-        : "Free for catechism class and home.";
-    const padded = `${fromSource} ${pad}`;
-    if (padded.length >= SEO_DESCRIPTION_MIN && padded.length <= SEO_DESCRIPTION_MAX) return padded;
-  }
-
-  const fallbackOnly = takeSentences(completeSentences(fallback));
-  if (fallbackOnly.length >= SEO_DESCRIPTION_MIN) return fallbackOnly;
-  if (fallback.length >= SEO_DESCRIPTION_MIN && fallback.length <= SEO_DESCRIPTION_MAX) return fallback;
-  return fallbackOnly || fallback;
+  const fromSource = truncateSeoDescription(source);
+  if (fromSource) return fromSource;
+  return truncateSeoDescription(fallback) || fallback.trim();
 }
 
 export function printableSeoDescription(resource: ResourceRecord, lang: ResourceLang) {
   const source =
-    catalogSheetDescription(resource.slug, lang) ||
     storedResourceDescription(resource, lang) ||
+    catalogSheetDescription(resource.slug, lang) ||
     "";
   return fitSeoDescription(source, descriptionFallback(resource, lang));
 }
