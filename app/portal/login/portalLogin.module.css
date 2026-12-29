@@ -4,7 +4,7 @@
     radial-gradient(ellipse 80% 50% at 50% -10%, rgba(158, 115, 40, 0.07), transparent 55%),
     linear-gradient(180deg, #faf8f4 0%, #ffffff 42%, #f7f4ee 100%);
   color: #1a1410;
-  font-family: var(--pl-sans), "DM Sans", system-ui, sans-serif;
+  font-family: var(--pl-sans), var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
 }
 
 .page *,
@@ -38,7 +38,7 @@
   gap: 10px;
   min-width: 0;
   color: #1a1410;
-  font-family: var(--pl-serif), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--pl-serif), var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: 1.35rem;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -125,7 +125,7 @@
 
 .title {
   margin: 0 0 8px;
-  font-family: var(--pl-serif), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--pl-serif), var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: clamp(1.85rem, 5vw, 2.15rem);
   font-weight: 600;
   letter-spacing: -0.02em;

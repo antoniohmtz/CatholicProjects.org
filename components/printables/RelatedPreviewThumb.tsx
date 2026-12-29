@@ -9,9 +9,10 @@ import styles from "./printables.module.css";
 type Props = {
   src: string;
   lang: "en" | "es";
+  alt: string;
 };
 
-export default function RelatedPreviewThumb({ src, lang }: Props) {
+export default function RelatedPreviewThumb({ src, lang, alt }: Props) {
   const { orientation, setImageNode, onLoad } = usePreviewOrientation(src);
 
   return (
@@ -19,7 +20,7 @@ export default function RelatedPreviewThumb({ src, lang }: Props) {
       <ProtectedWorksheetPreview lang={lang}>
         <Image
           src={src}
-          alt=""
+          alt={alt}
           fill
           sizes="88px"
           draggable={false}

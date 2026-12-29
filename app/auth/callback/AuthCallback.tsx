@@ -197,7 +197,7 @@ export default function AuthCallback() {
         placeItems: "center",
         background: "#FFFFFF",
         color: "#1A1410",
-        fontFamily: '"DM Sans", system-ui, sans-serif',
+        fontFamily: 'var(--font-dm-sans), "DM Sans", system-ui, sans-serif',
         padding: 24,
       }}
     >
@@ -205,7 +205,7 @@ export default function AuthCallback() {
         <Image src={CROSS} alt="" width={80} height={80} priority style={{ width: 72, height: 72, objectFit: "contain" }} />
         {recovery ? (
           <form onSubmit={onSavePassword} style={{ marginTop: 20, textAlign: "left" }}>
-            <h1 style={{ fontFamily: '"Cormorant Garamond", Georgia, serif', fontWeight: 600 }}>{t.recoverTitle}</h1>
+            <h1 style={{ fontFamily: 'var(--font-cormorant), "Cormorant Garamond", Georgia, serif', fontWeight: 600 }}>{t.recoverTitle}</h1>
             <p>{t.recoverLead}</p>
             <label style={{ display: "grid", gap: 6 }}>
               {t.password}
@@ -239,7 +239,7 @@ export default function AuthCallback() {
           </form>
         ) : (
           <>
-            <p style={{ marginTop: 18, fontFamily: '"Cormorant Garamond", Georgia, serif', fontSize: 22 }}>{message}</p>
+            <p style={{ marginTop: 18, fontFamily: 'var(--font-cormorant), "Cormorant Garamond", Georgia, serif', fontSize: 22 }}>{message}</p>
             {failed ? (
               <p>
                 <a href={`/portal/login?next=${encodeURIComponent(nextPath)}`} style={{ color: "#6E1926", fontWeight: 700 }}>

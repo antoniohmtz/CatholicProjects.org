@@ -19,12 +19,12 @@ import {
   compareLibraryOrder,
   displayResourceTitle,
   librarySheetKind,
-  seoSaintOrTopicName,
 } from "./printableKind";
 import { catalogSheetDescription } from "./sheetCopy";
+import { printableSeoDescription, printableSeoTitle } from "./printableSeoTemplates";
 import { loadPublishedResourceRows } from "./publishedResourceRows";
 import { SITE } from "./siteSeo";
-import { relatedPrintableSlugs, resolveRelatedPrintables, storybookSeoTitle } from "./storybooks";
+import { relatedPrintableSlugs, resolveRelatedPrintables } from "./storybooks";
 
 export const PRINTABLES_HUB_EN = "/printables";
 export const PRINTABLES_HUB_ES = "/es/imprimibles";
@@ -393,28 +393,11 @@ function genericSummary(resource: ResourceRecord, lang: ResourceLang) {
 }
 
 function genericSeoTitle(resource: ResourceRecord, lang: ResourceLang) {
-  const custom = storybookSeoTitle(resource.slug, lang);
-  if (custom) return custom;
-  const title = displayResourceTitle(resource, lang);
-  const kind = librarySheetKind(resource);
-  if (lang === "es") {
-    const name = seoSaintOrTopicName(resource, "es");
-    if (kind === "storybook") return `${name} para colorear: minilibro gratis (PDF)`;
-    if (kind === "coloring") return `${name} para colorear: dibujo gratis (PDF)`;
-    if (kind === "reference") return `${name}: hoja católica gratis (PDF)`;
-    return `${title}: hoja católica gratis (PDF)`;
-  }
-  if (kind === "storybook") {
-    const natural = title.replace(/^The Story of /i, "").trim();
-    return `Free ${natural} (Color & B&W PDF)`;
-  }
-  if (kind === "reference") return `Free ${title} Catholic Learn About It Sheet (Color & B&W PDF)`;
-  if (kind === "coloring") return `Free ${title} (Color & B&W PDF)`;
-  return `Free ${title} Printable Worksheet (Color & B&W PDF)`;
+  return printableSeoTitle(resource, lang);
 }
 
 function genericSeoDescription(resource: ResourceRecord, lang: ResourceLang) {
-  return genericSummary(resource, lang);
+  return printableSeoDescription(resource, lang);
 }
 
 export function getPrintableSeoContent(
@@ -431,8 +414,8 @@ export function getPrintableSeoContent(
     return {
       h1: lang === "es" ? known.h1Es : known.h1En,
       summary: genericSummary(resource, lang),
-      seoTitle: `${lang === "es" ? known.seoTitleEs : known.seoTitleEn} | CatholicProjects.org`,
-      seoDescription: genericSummary(resource, lang),
+      seoTitle: printableSeoTitle(resource, lang),
+      seoDescription: printableSeoDescription(resource, lang),
       prayerText: lang === "es" ? known.prayerTextEs : known.prayerTextEn,
       classroom: lang === "es" ? known.classroomEs : known.classroomEn,
       tags: lang === "es" ? known.tagsEs : known.tagsEn,
@@ -470,14 +453,12 @@ export function getPrintableSeoContent(
           ? lang === "es"
             ? `${title} · Para aprender`
             : `${title} · Learn About It`
-          : lang === "es"
-            ? `Hoja de Trabajo: ${title}`
-            : `${title} Printable Worksheet`,
+          : title,
     summary: genericSummary(resource, lang),
-    seoTitle: `${genericSeoTitle(resource, lang)} | CatholicProjects.org`,
+    seoTitle: genericSeoTitle(resource, lang),
     seoDescription: genericSeoDescription(resource, lang),
     prayerText: null,
-    classroom: classroomCopyForSheet(resource, lang) || genericClassroom(lang),
+    classroom: classroomCopyForSheet(resource, lang) || (kind === "other" ? "" : genericClassroom(lang)),
     tags,
     included,
     relatedHeading:

@@ -1,15 +1,15 @@
 :root {
-  --pr-serif: "Cormorant Garamond", Georgia, serif;
-  --pr-sans: "DM Sans", system-ui, sans-serif;
-  --rh-serif: "Cormorant Garamond", Georgia, serif;
-  --rh-sans: "DM Sans", system-ui, sans-serif;
-  --lp-serif: "Cormorant Garamond", Georgia, serif;
-  --lp-sans: "DM Sans", system-ui, sans-serif;
-  --pl-serif: "Cormorant Garamond", Georgia, serif;
-  --pl-sans: "DM Sans", system-ui, sans-serif;
-  --pp-serif: "Cormorant Garamond", Georgia, serif;
-  --pp-sans: "DM Sans", system-ui, sans-serif;
-  --cst-serif: "Cormorant Garamond", Georgia, serif;
-  --cst-ui: "Inter", system-ui, sans-serif;
-  --cp-ui: "Inter", system-ui, sans-serif;
+  --pr-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --pr-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  --rh-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --rh-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  --lp-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --lp-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  --pl-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --pl-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  --pp-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --pp-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  --cst-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --cst-ui: var(--font-inter), "Inter", system-ui, sans-serif;
+  --cp-ui: var(--font-inter), "Inter", system-ui, sans-serif;
 }

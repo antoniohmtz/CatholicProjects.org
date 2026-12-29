@@ -4,7 +4,7 @@
     radial-gradient(rgba(90, 70, 40, 0.035) 0.6px, transparent 0.7px) 0 0 / 3px 3px,
     #faf9f6;
   color: #1a1410;
-  font-family: var(--pp-sans), "DM Sans", system-ui, sans-serif;
+  font-family: var(--pp-sans), var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
 }
 
 .page *,
@@ -81,7 +81,7 @@
 .actions h2,
 .profileHead h1 {
   margin: 0 0 14px;
-  font-family: var(--pp-serif), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--pp-serif), var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: #1a1410;
@@ -154,7 +154,7 @@
 
 .card h3 {
   margin: 16px 20px 10px;
-  font-family: var(--pp-serif), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--pp-serif), var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: 1.7rem;
   font-weight: 600;
   line-height: 1.1;
@@ -208,7 +208,7 @@
 
 .actionCard h3 {
   margin: 0;
-  font-family: var(--pp-serif), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--pp-serif), var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: 1.7rem;
   font-weight: 600;
 }
@@ -362,7 +362,7 @@
 
 .history h2 {
   margin: 0 0 14px;
-  font-family: var(--pp-serif), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--pp-serif), var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: 1.8rem;
   font-weight: 600;
 }
@@ -394,7 +394,7 @@
 
 .historyItem h3 {
   margin: 10px 0 8px;
-  font-family: var(--pp-serif), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--pp-serif), var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: 1.35rem;
   font-weight: 600;
 }

@@ -3,7 +3,7 @@
   top: 0;
   z-index: 50;
   background: #ffffff;
-  font-family: var(--pp-sans), "DM Sans", system-ui, sans-serif;
+  font-family: var(--pp-sans), var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
 }
 
 .header *,
@@ -106,7 +106,7 @@
 
 .word {
   color: #1a1410;
-  font-family: var(--pp-serif), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--pp-serif), var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: 1.55rem;
   font-weight: 600;
   letter-spacing: -0.02em;

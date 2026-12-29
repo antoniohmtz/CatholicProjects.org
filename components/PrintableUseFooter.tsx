@@ -16,7 +16,7 @@ export default function PrintableUseFooter() {
         .printable-use-footer {
           margin: 18px 0 0;
           color: #8a7d70;
-          font-family: "DM Sans", system-ui, sans-serif;
+          font-family: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
           font-size: 11px;
           letter-spacing: 0.04em;
           line-height: 1.5;

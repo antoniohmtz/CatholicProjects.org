@@ -1,6 +1,5 @@
 import {
   RESOURCE_SLOTS,
-  isReferenceSheet,
   pdfColumn,
   resourceHasLang,
   resourceHasVariant,
@@ -22,18 +21,17 @@ const SLOT_LABELS: Record<ResourceSlot, { en: string; es: string }> = {
   "es-bw": { en: "Spanish Coloring Page PDF", es: "PDF para colorear en español" },
 };
 
-function descriptionBlob(resource: ResourceRecord) {
-  return `${resource.description_en || ""} ${resource.description_es || ""} ${resource.slug}`.toLowerCase();
+function slugOf(resource: ResourceRecord) {
+  return resource.slug.trim().toLowerCase();
 }
 
+/** Storybooks are identified only by the `-storybook-wks` slug suffix. */
 export function printableLooksLikeStorybook(resource: ResourceRecord) {
-  const blob = descriptionBlob(resource);
-  return /storybook|mini-storybook|minilibro|foldable|folding|plegable|doblar/.test(blob);
+  return slugOf(resource).endsWith("-storybook-wks");
 }
 
 export function printableHasFoldingGuide(resource: ResourceRecord) {
-  const blob = descriptionBlob(resource);
-  return /folding|foldable|page 2|página 2|pagina 2|doblar|plegable|instrucc/.test(blob);
+  return printableLooksLikeStorybook(resource);
 }
 
 function filledSlots(resource: ResourceRecord) {
@@ -42,7 +40,7 @@ function filledSlots(resource: ResourceRecord) {
 
 export function printablePageCount(resource: ResourceRecord, options: PackageContentsOptions = {}) {
   if (options.pageCount && options.pageCount > 0) return options.pageCount;
-  if (printableLooksLikeStorybook(resource) || printableHasFoldingGuide(resource)) return 2;
+  if (printableLooksLikeStorybook(resource)) return 2;
   return 1;
 }
 
@@ -53,12 +51,12 @@ export function printablePackageNote(
 ) {
   const pages = printablePageCount(resource, options);
   const storybook = printableLooksLikeStorybook(resource);
-  const folding = printableHasFoldingGuide(resource) || pages > 1;
+  const folding = storybook;
   const bilingual = resourceHasLang(resource, "en") && resourceHasLang(resource, "es");
   const hasColor =
     resourceHasVariant(resource, "en", "color") || resourceHasVariant(resource, "es", "color");
   const hasBw = resourceHasVariant(resource, "en", "bw") || resourceHasVariant(resource, "es", "bw");
-  const reference = isReferenceSheet(resource);
+  const reference = slugOf(resource).endsWith("-ref");
 
   if (lang === "es") {
     const first = storybook
@@ -103,7 +101,7 @@ export function printableIncludedItems(
   const items = filledSlots(resource).map((slot) => SLOT_LABELS[slot][lang]);
   const pages = printablePageCount(resource, options);
   const storybook = printableLooksLikeStorybook(resource);
-  const folding = printableHasFoldingGuide(resource) || (options.extraPageCount || 0) > 0 || pages > 1;
+  const folding = storybook && (printableHasFoldingGuide(resource) || pages > 1);
 
   if (storybook) {
     items.unshift(
