@@ -45,15 +45,16 @@ export function LibraryHubGrid({ lang, printables, openLabel }: HubProps) {
       <LibraryTypeFilters lang={lang} value={kind} onChange={setKind} />
       {visible.length ? (
         <ul className={styles.grid}>
-          {visible.map((item) => {
+          {visible.map((item, index) => {
             const title = displayResourceTitle(item, lang);
             const description = libraryCardDescription(item, lang, resourceDescription(item, lang));
             const preview = printablePreviewUrls(item, lang);
+            const alt = lang === "es" ? `Vista previa de ${title}` : `${title} preview`;
             return (
               <li key={item.slug}>
                 <Link href={printableDetailPath(lang, item.category, item.slug)} className={styles.card} data-track={`sheet:${item.slug}`}>
                   {preview.color ? (
-                    <PrintableCardArt src={preview.color} alt={`${title} printable worksheet`} lang={lang} />
+                    <PrintableCardArt src={preview.color} alt={alt} lang={lang} priority={index < 2} />
                   ) : (
                     <div className={styles.cardArt}>
                       <span className={styles.previewFallback}>{title}</span>
@@ -105,7 +106,7 @@ export function LibraryCategoryGrid({
     <>
       <LibraryTypeFilters lang={lang} value={kind} onChange={setKind} />
       <ul className={styles.worksheetGrid}>
-        {visible.map((item) => {
+        {visible.map((item, index) => {
           const title = displayResourceTitle(item, lang);
           const description = libraryCardDescription(item, lang, resourceDescription(item, lang));
           const preview = printablePreviewUrls(item, lang);
@@ -120,6 +121,7 @@ export function LibraryCategoryGrid({
                 toggleLabel={toggleLabel}
                 lang={lang}
                 size="card"
+                priority={index < 2}
               />
               <div className={styles.worksheetCopy}>
                 <p className={styles.cardType}>{libraryTypeLabel(item, lang)}</p>

@@ -88,6 +88,8 @@ export default function PrintablePreviewToggle({
                   draggable={false}
                   className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerHidden : styles.sheetLayerVisible}`}
                   priority={priority}
+                  fetchPriority={priority ? "high" : "auto"}
+                  loading={priority ? "eager" : "lazy"}
                   ref={colorOrient.setImageNode}
                   onLoad={colorOrient.onLoad}
                 />
@@ -100,7 +102,7 @@ export default function PrintablePreviewToggle({
                   sizes={sizes}
                   draggable={false}
                   className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerVisible : styles.sheetLayerHidden}`}
-                  priority={priority}
+                  loading="lazy"
                   ref={bwOrient.setImageNode}
                   onLoad={bwOrient.onLoad}
                 />

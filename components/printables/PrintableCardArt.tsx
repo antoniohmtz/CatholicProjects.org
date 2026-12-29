@@ -11,6 +11,7 @@ type Props = {
   alt: string;
   lang: "en" | "es";
   sizes?: string;
+  priority?: boolean;
 };
 
 export default function PrintableCardArt({
@@ -18,6 +19,7 @@ export default function PrintableCardArt({
   alt,
   lang,
   sizes = "(max-width: 900px) 92vw, 320px",
+  priority = false,
 }: Props) {
   const { orientation, setImageNode, onLoad } = usePreviewOrientation(src);
 
@@ -29,6 +31,9 @@ export default function PrintableCardArt({
           alt={alt}
           fill
           sizes={sizes}
+          priority={priority}
+          fetchPriority={priority ? "high" : "auto"}
+          loading={priority ? "eager" : "lazy"}
           draggable={false}
           className={styles.sheetProtected}
           ref={setImageNode}

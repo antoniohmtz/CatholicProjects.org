@@ -18,7 +18,7 @@ export default async function HomePage({
     const params = new URLSearchParams();
     if (searchParams.category) params.set("category", searchParams.category);
     if (searchParams.grade) params.set("grade", searchParams.grade);
-    redirect(`/resources?${params.toString()}`);
+    redirect(`/printables?${params.toString()}`);
   }
 
   const [published, carousel, allPrintables] = await Promise.all([

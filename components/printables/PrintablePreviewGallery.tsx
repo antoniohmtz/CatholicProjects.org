@@ -208,6 +208,8 @@ export default function PrintablePreviewGallery({ title, views, lang, priority =
               draggable={false}
               className={`${styles.sheetLayer} ${styles.sheetProtected} ${styles.sheetLayerVisible}`}
               priority={priority}
+              fetchPriority={priority ? "high" : "auto"}
+              loading={priority ? "eager" : "lazy"}
               ref={setImageNode}
               onLoad={onLoad}
               onError={() => {

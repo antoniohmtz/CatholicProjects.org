@@ -19,7 +19,7 @@ export default async function SpanishHomePage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(buildHomeJsonLd()) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(buildHomeJsonLd("es")) }} />
       <LandingPage
         printables={printables}
         carouselPrintables={carouselPrintables}

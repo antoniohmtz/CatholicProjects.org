@@ -1,5 +1,10 @@
 import { redirect } from "next/navigation";
 
+export const metadata = {
+  title: "Sign in | CatholicProjects.org",
+  robots: { index: false, follow: false },
+};
+
 export default function LoginRedirectPage({
   searchParams,
 }: {

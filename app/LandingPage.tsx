@@ -225,6 +225,8 @@ function PrintableSheet({
                 draggable={false}
                 className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerHidden : styles.sheetLayerVisible}`}
                 priority={priority}
+                fetchPriority={priority ? "high" : "auto"}
+                loading={priority ? "eager" : "lazy"}
                 ref={colorOrient.setImageNode}
                 onLoad={colorOrient.onLoad}
               />
@@ -237,7 +239,7 @@ function PrintableSheet({
                 sizes={size === "hero" ? "(max-width: 980px) 88vw, 400px" : "(max-width: 767px) 90vw, 420px"}
                 draggable={false}
                 className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerVisible : styles.sheetLayerHidden}`}
-                priority={priority}
+                loading="lazy"
                 ref={bwOrient.setImageNode}
                 onLoad={bwOrient.onLoad}
               />
@@ -599,7 +601,7 @@ function StoriesReel({ lang }: { lang: Lang }) {
         {reduceMotion || !reelNear ? (
           <Image
             src={STORIES_REEL_POSTER}
-            alt=""
+            alt={lang === "es" ? "Vista previa de la historia de San Tarsicio" : "St. Tarcisius saint story preview"}
             width={720}
             height={1280}
             sizes="(max-width: 620px) 66vw, (max-width: 980px) 340px, (max-width: 1023px) 360px, 472px"

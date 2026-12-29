@@ -165,7 +165,7 @@ export default function SiteNav({ onHome }: SiteNavProps) {
 
   const brand = (
     <>
-      <Image src={CROSS_SRC} alt="" width={160} height={160} priority className="cpn-cross" />
+      <Image src={CROSS_SRC} alt="" width={160} height={160} className="cpn-cross" />
       <span className="cpn-word">
         CatholicProjects<span>.org</span>
       </span>

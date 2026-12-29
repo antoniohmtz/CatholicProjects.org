@@ -9,8 +9,10 @@ import {
   printableHubAlternates,
   printableHubPath,
   printableLanguageAlternates,
+  printablePreviewUrls,
 } from "./publicPrintables";
 import {
+  gradeRangeTag,
   isReferenceSheet,
   resourceDescription,
   type ResourceCategory,
@@ -206,18 +208,31 @@ export function buildPrintablesCategoryJsonLd(
   };
 }
 
+function coverImageUrl(resource: ResourceRecord, lang: ResourceLang) {
+  const preview = printablePreviewUrls(resource, lang).color;
+  if (!preview) return "";
+  return preview.startsWith("http") ? preview : absoluteUrl(preview);
+}
+
+function educationalLevelFromPage(resource: ResourceRecord, lang: ResourceLang, tags: string[]) {
+  if (!resource.grade_range?.trim()) return undefined;
+  const visible = tags.find((tag) => /grade|grado/i.test(tag));
+  return visible || gradeRangeTag(resource.grade_range, lang);
+}
+
 export function buildPrintableDetailJsonLd(lang: ResourceLang, resource: ResourceRecord) {
   const content = getPrintableSeoContent(resource, lang);
   const path = printableDetailPath(lang, resource.category, resource.slug);
   const url = absoluteUrl(path);
-  const imageUrl = absoluteUrl(`${path}/opengraph-image`);
+  const imageUrl = coverImageUrl(resource, lang);
   const title = displayResourceTitle(resource, lang);
+  const educationalLevel = educationalLevelFromPage(resource, lang, content.tags);
 
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "LearningResource",
+        "@type": ["LearningResource", "CreativeWork"],
         "@id": url,
         name: content.h1,
         url,
@@ -230,13 +245,13 @@ export function buildPrintableDetailJsonLd(lang: ResourceLang, resource: Resourc
             : "Learn About It"
           : "Worksheet",
         educationalUse: "instruction",
-        educationalLevel: content.tags[0] || (lang === "es" ? "Grados K–8" : "Grades K–8"),
+        ...(educationalLevel ? { educationalLevel } : {}),
         audience: educationalAudience,
         image: imageUrl
           ? {
               "@type": "ImageObject",
               url: imageUrl,
-              name: `${title} Color Version`,
+              name: lang === "es" ? `Vista previa de ${title}` : `${title} preview`,
             }
           : undefined,
         publisher: { "@id": `${SITE}/#organization` },
