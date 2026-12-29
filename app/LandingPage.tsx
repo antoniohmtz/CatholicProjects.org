@@ -16,7 +16,7 @@ import {
   type Lang,
 } from "./landingCopy";
 import { formatLongDate, getWeekInTheChurch, type WeekInTheChurch } from "../lib/liturgicalCalendar";
-import { SAINTS, saintPath } from "./catholic-saint-stories/_lib/saints";
+import { SAINTS, saintCardFeastLabel, saintPath } from "./catholic-saint-stories/_lib/saints";
 import ReachStrip from "./catholic-saint-stories/_components/ReachStrip";
 import type { LandingPrintable } from "../lib/landingPrintables";
 import { printableCategoryPath, printableDetailPath, printableHubPath } from "../lib/publicPrintables";
@@ -1045,7 +1045,7 @@ export default function LandingPage({
                   <li key={saint.slug}>
                     <Link href={saintPath(lang, saint.slug)} className={styles.saintCard}>
                       <div className={styles.saintPlate}>
-                        <p className={styles.saintFeast}>{t.feastLabel} · {copy.feast}</p>
+                        <p className={styles.saintFeast}>{saintCardFeastLabel(saint, lang)}</p>
                         <h3>{copy.name}</h3>
                         <p className={styles.saintTitle}>{copy.title}</p>
                       </div>

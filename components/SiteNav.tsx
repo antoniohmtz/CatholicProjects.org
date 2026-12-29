@@ -43,7 +43,7 @@ const COPY = {
     mission: "Mission",
     support: "Support the Mission",
     storiesLink: "Catholic Saint Stories",
-    watchSaints: "Watch Saint Videos",
+    readSaints: "Read About the Saints",
     supportMission: "Support the Mission",
     saintsHref: "/catholic-saint-stories/saints",
     supportHref: "/catholic-saint-stories/support",
@@ -68,7 +68,7 @@ const COPY = {
     mission: "Misión",
     support: "Apoyar la misión",
     storiesLink: "Catholic Saint Stories",
-    watchSaints: "Ver videos de santos",
+    readSaints: "Lee sobre los santos",
     supportMission: "Apoyar la misión",
     saintsHref: "/catholic-saint-stories/santos",
     supportHref: "/catholic-saint-stories/apoyo",
@@ -101,7 +101,7 @@ const Icon = ({ children, className }: { children: ReactNode; className?: string
 );
 
 const Chevron = () => (
-  <svg className="cpn-chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+  <svg className="cpn-chevron" viewBox="0 0 12 12" width="12" height="12" overflow="visible" aria-hidden="true" focusable="false">
     <path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
@@ -260,7 +260,7 @@ export default function SiteNav({ onHome }: SiteNavProps) {
             </button>
             <div className="cpn-menu" id={saintsMenuId} role="menu" hidden={desktopMenu !== "saints"}>
               <Link className="cpn-menuItem" role="menuitem" href={t.saintsHref} onClick={close}>
-                {t.watchSaints}
+                {t.readSaints}
               </Link>
               <Link className="cpn-menuItem" role="menuitem" href={t.supportHref} onClick={close}>
                 {t.supportMission}
@@ -330,7 +330,7 @@ export default function SiteNav({ onHome }: SiteNavProps) {
               {mobileSaints && (
                 <div className="cpn-sheetSub">
                   <Link className="cpn-sheetSubLink" href={t.saintsHref} onClick={close}>
-                    {t.watchSaints}
+                    {t.readSaints}
                   </Link>
                   <Link className="cpn-sheetSubLink" href={t.supportHref} onClick={close}>
                     {t.supportMission}
@@ -415,7 +415,8 @@ const CSS = `
   font:inherit;letter-spacing:inherit;line-height:inherit;
 }
 .cpn-chevron{
-  width:12px;height:12px;flex:0 0 auto;opacity:.72;transition:transform .18s ease;
+  width:12px;height:12px;flex:0 0 auto;opacity:.72;display:block;overflow:visible;
+  transform-box:fill-box;transform-origin:center;transition:transform .18s ease;
 }
 .cpn-drop.is-open .cpn-chevron,.cpn-sheetToggle[aria-expanded="true"] .cpn-chevron{transform:rotate(180deg);}
 .cpn-menu{
