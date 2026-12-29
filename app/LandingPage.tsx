@@ -306,9 +306,17 @@ function HeroPrintableStack({
   onSelect: (index: number) => void;
 }) {
   const t = LANDING_COPY[lang];
-  const sheets = printables.slice(0, 3);
+  const sheets = printables;
   const count = sheets.length;
   const featured = sheets[activeIndex] ?? sheets[0] ?? null;
+  const categoryPills = sheets.reduce<Array<{ category: LandingPrintable["category"]; index: number; item: LandingPrintable }>>(
+    (pills, item, index) => {
+      if (pills.some((pill) => pill.category === item.category)) return pills;
+      pills.push({ category: item.category, index, item });
+      return pills;
+    },
+    [],
+  );
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const showNav = count > 1;
 
@@ -368,21 +376,22 @@ function HeroPrintableStack({
           </button>
         ) : null}
       </div>
-      {showNav ? (
+      {categoryPills.length > 1 ? (
         <div className={styles.showcaseSwitch} role="tablist" aria-label={t.showcaseSheets}>
-          {sheets.map((item, index) => {
-            const selected = index === activeIndex;
+          {categoryPills.map((pill) => {
+            const selected = featured?.category === pill.category;
+            const labelItem = selected && featured ? featured : pill.item;
             return (
               <button
                 type="button"
-                key={`switch-${item.slug}`}
+                key={`switch-${pill.category}`}
                 role="tab"
                 aria-selected={selected}
-                aria-label={`${showcaseSwitchLabel(item, lang)}: ${printableTitle(item, lang)}`}
+                aria-label={`${showcaseSwitchLabel(labelItem, lang)}: ${printableTitle(labelItem, lang)}`}
                 className={selected ? styles.showcaseSwitchOn : styles.showcaseSwitchBtn}
-                onClick={() => onSelect(index)}
+                onClick={() => onSelect(pill.index)}
               >
-                {showcaseSwitchLabel(item, lang)}
+                {showcaseSwitchLabel(pill.item, lang)}
               </button>
             );
           })}
@@ -410,11 +419,13 @@ function colorName(lang: Lang, color: WeekInTheChurch["seasonColor"] | WeekInThe
 
 export default function LandingPage({
   printables,
+  carouselPrintables,
   lang,
   populatedCategories,
   availableNeeds,
 }: {
   printables: LandingPrintable[];
+  carouselPrintables?: LandingPrintable[];
   lang: Lang;
   populatedCategories: ResourceCategory[];
   availableNeeds: LibraryNeedId[];
@@ -423,7 +434,8 @@ export default function LandingPage({
   const [activeSheet, setActiveSheet] = useState(0);
   const t = LANDING_COPY[lang];
   const featuredSaints = FEATURED_SAINTS.map((slug) => SAINTS.find((saint) => saint.slug === slug)).filter(Boolean);
-  const showcasePrintables = printables.slice(0, 3);
+  const showcasePrintables =
+    carouselPrintables && carouselPrintables.length > 0 ? carouselPrintables : printables.slice(0, 3);
   const familyHref = lang === "es" ? "/es#library" : "/#library";
   const featuredPrintable = showcasePrintables[activeSheet] ?? showcasePrintables[0] ?? null;
   const featuredTitle = featuredPrintable ? printableTitle(featuredPrintable, lang) : t.showcaseKicker;

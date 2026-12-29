@@ -6,7 +6,7 @@ import {
   type ResourceLang,
   type ResourceRecord,
 } from "./resources";
-import { getPublishedPrintables, selectLandingShowcasePrintables } from "./publicPrintables";
+import { getPublishedPrintables, selectLandingCarouselPrintables, selectLandingShowcasePrintables } from "./publicPrintables";
 import { displayResourceTitle, libraryTypeLabel } from "./printableKind";
 
 export type LandingPrintable = {
@@ -91,4 +91,20 @@ export function withLandingPreviewUrls(item: LandingPrintable): LandingPrintable
 export async function getLandingPrintables(limit = 6): Promise<LandingPrintable[]> {
   const published = await getPublishedPrintables();
   return selectLandingShowcasePrintables(published, limit).map(toLandingPrintable);
+}
+
+export async function getLandingCarouselPrintables(): Promise<LandingPrintable[]> {
+  const published = await getPublishedPrintables();
+  return selectLandingCarouselPrintables(published).map(toLandingPrintable);
+}
+
+export function mapLandingPrintablePreviews(item: LandingPrintable): LandingPrintable {
+  const mapped = withLandingPreviewUrls(item);
+  return {
+    ...mapped,
+    preview_en_color_path: mapped.preview_en_color_path,
+    preview_en_bw_path: mapped.preview_en_bw_path,
+    preview_es_color_path: mapped.preview_es_color_path,
+    preview_es_bw_path: mapped.preview_es_bw_path,
+  };
 }
