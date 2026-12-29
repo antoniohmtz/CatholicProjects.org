@@ -4,6 +4,8 @@ import { SaintStoryPage } from "../../_components/SaintPages";
 import { getSaint, SAINTS } from "../../_lib/saints";
 import { buildSaintJsonLd, buildSaintMetadata } from "../../_lib/saintSeo";
 
+export const revalidate = 60;
+
 export function generateStaticParams() {
   return SAINTS.map((saint) => ({ slug: saint.slug }));
 }
@@ -14,7 +16,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   return buildSaintMetadata("en", saint);
 }
 
-export default function Page({ params }: { params: { slug: string } }) {
+export default async function Page({ params }: { params: { slug: string } }) {
   const saint = getSaint(params.slug);
   if (!saint) notFound();
   return (

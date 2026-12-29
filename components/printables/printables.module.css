@@ -378,6 +378,34 @@
   line-height: 1.65;
 }
 
+.storyBack {
+  margin: 0 0 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.storyBack a {
+  color: var(--crimson);
+  font-family: var(--lp-sans), "DM Sans", system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.storyBack a:hover {
+  color: var(--crimson-deep);
+}
+
+@media (max-width: 680px) {
+  .storyBack a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
 .packageNote {
   margin: 0 0 16px;
   color: var(--charcoal);

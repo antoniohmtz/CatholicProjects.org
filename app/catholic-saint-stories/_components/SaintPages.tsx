@@ -1,8 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SAINT_PATHS, saintPath, saintSlug, type Saint } from "../_lib/saints";
 import { PATHS, SITE, type Lang } from "../_lib/seo";
 import { SAINT_EDITORIAL, exploreSaints } from "../_lib/saintEditorial";
+import { publishedPrintableLinksForSaint } from "../../../lib/saintPrintableLinks";
+import { getPublishedPrintables } from "../../../lib/publicPrintables";
 import { ShareBar } from "./ShareBar";
 import { SaintCard } from "./SaintDirectory";
 import SiteNav from "../../../components/SiteNav";
@@ -100,7 +103,7 @@ function Shell({ lang, children }: { lang: Lang; otherHref?: string; children: R
   );
 }
 
-export function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Saint }) {
+export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Saint }) {
   const t = COPY[lang];
   const other: Lang = lang === "en" ? "es" : "en";
   const c = saint[lang];
@@ -109,6 +112,12 @@ export function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Saint }) {
   const pageUrl = `${SITE}${saintPath(lang, saintSlug(saint, lang))}`;
   const shareText = c.quote ? `${c.quote} — ${c.name}` : `${c.name}. ${copy.hook}`;
   const more = exploreSaints(saint, 3);
+  let printableBlock: ReturnType<typeof publishedPrintableLinksForSaint> = null;
+  try {
+    printableBlock = publishedPrintableLinksForSaint(saint, lang, await getPublishedPrintables());
+  } catch {
+    printableBlock = null;
+  }
   return (
     <Shell lang={lang} otherHref={saintPath(other, saintSlug(saint, other))}>
       <section className="cst-hero cst-heroSaint">
@@ -172,6 +181,36 @@ export function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Saint }) {
           <p className="cst-kicker">{t.whyToday}</p>
           <p>{copy.whyToday}</p>
         </aside>
+
+        {printableBlock ? (
+          <section className="cst-printables" aria-labelledby="saint-printables-heading">
+            <h2 id="saint-printables-heading">{printableBlock.heading}</h2>
+            <p className="cst-printablesLead">{printableBlock.subline}</p>
+            <ul className="cst-printableGrid">
+              {printableBlock.links.map((item) => (
+                <li key={item.slug}>
+                  <Link href={item.href} className="cst-printableCard">
+                    <span className="cst-printableThumb">
+                      {item.previewUrl ? (
+                        <Image
+                          src={item.previewUrl}
+                          alt={item.alt}
+                          fill
+                          sizes="(max-width: 680px) 78px, 220px"
+                          loading="lazy"
+                        />
+                      ) : null}
+                    </span>
+                    <span className="cst-printableCopy">
+                      <span className="cst-printableLabel">{item.label}</span>
+                      <span className="cst-printableFree">{item.freeLabel}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
         <section className="cst-holyCard">
           <p className="cst-holyOrnament" aria-hidden="true">✠</p>
@@ -307,6 +346,19 @@ const CSS = `
 .cst-beat p{margin:0;color:var(--muted);font-size:16.5px;line-height:1.7;}
 .cst-why{margin-top:12px;padding:24px 22px;border-left:2px solid var(--gold);background:rgba(196,161,90,.06);}
 .cst-why p:last-child{margin:0;color:var(--text);font-family:var(--serif);font-size:1.25rem;line-height:1.5;}
+.cst-printables{margin-top:40px;padding-top:28px;border-top:1px solid var(--hair);}
+.cst-printables h2{margin:0 0 8px;font-family:var(--serif);font-weight:600;font-size:1.7rem;line-height:1.2;}
+.cst-printablesLead{margin:0 0 20px;color:var(--muted);font-family:var(--sans);font-size:15px;line-height:1.55;}
+.cst-printableGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none;}
+.cst-printableCard{display:flex;flex-direction:column;gap:10px;min-width:0;color:var(--text);text-decoration:none;}
+.cst-printableThumb{position:relative;display:block;width:100%;aspect-ratio:3/4;overflow:hidden;border:1px solid rgba(196,161,90,.38);background:#1A140F;
+  box-shadow:0 12px 28px rgba(0,0,0,.32);}
+.cst-printableThumb img{object-fit:cover;object-position:center;}
+.cst-printableCopy{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.cst-printableLabel{color:var(--text);font-family:var(--sans);font-size:14px;font-weight:600;line-height:1.35;}
+.cst-printableFree{color:var(--faint);font-family:var(--sans);font-size:12.5px;line-height:1.3;}
+.cst-printableCard:hover .cst-printableLabel{color:var(--gold-bright);}
+.cst-printableCard:hover .cst-printableThumb{border-color:var(--gold-dim);}
 .cst-holyCard{margin-top:42px;padding:36px 28px 32px;background:var(--parchment);color:var(--ink);text-align:center;
   border:1px solid #B8924A;box-shadow:inset 0 0 0 6px var(--parchment), inset 0 0 0 7px #B8924A;}
 .cst-holyOrnament{margin:0 0 10px;color:#8A6A32;font-size:22px;letter-spacing:.2em;}
@@ -354,5 +406,10 @@ const CSS = `
   .cst-fact{border-right:0;border-bottom:1px solid var(--hair);}
   .cst-grid,.cst-gridThree{grid-template-columns:1fr;}
   .cst-quoteCard,.cst-holyCard{padding-left:18px;padding-right:18px;}
+  .cst-printables h2{font-size:1.5rem;}
+  .cst-printableGrid{grid-template-columns:1fr;gap:12px;}
+  .cst-printableCard{flex-direction:row;align-items:center;gap:14px;min-height:44px;}
+  .cst-printableThumb{width:78px;flex:0 0 78px;}
+  .cst-printableLabel{font-size:15px;}
 }
 `;
