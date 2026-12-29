@@ -708,6 +708,53 @@ export function selectLandingShowcasePrintables(printables: ResourceRecord[], li
   return [...hero, ...pickLibraryExtras(pool, used, limit - hero.length)];
 }
 
+const LANDING_CAROUSEL_CATEGORY_ORDER: ResourceCategory[] = [
+  "saints",
+  "prayers",
+  "sacraments",
+  ...RESOURCE_CATEGORIES.filter((category) => category !== "saints" && category !== "prayers" && category !== "sacraments"),
+];
+
+function isLandingCarouselWorksheet(resource: ResourceRecord) {
+  return (canonicalResourceType(resource.resource_type) ?? "worksheet") !== "reference" && !isReferenceSheet(resource);
+}
+
+function compareLandingCarouselSheets(a: ResourceRecord, b: ResourceRecord) {
+  const previewDelta = Number(printableHasPreviewImage(b)) - Number(printableHasPreviewImage(a));
+  if (previewDelta) return previewDelta;
+  const recencyDelta = landingRecency(b) - landingRecency(a);
+  if (recencyDelta) return recencyDelta;
+  if (a.sort_order !== b.sort_order) return a.sort_order - b.sort_order;
+  return a.slug.localeCompare(b.slug);
+}
+
+/**
+ * Homepage carousel slides for "From the free library".
+ * One pill per populated category; each pill can hold every published worksheet
+ * in that category so new uploads appear automatically. Categories that only
+ * have reference sheets still get a pill. Falls back to bundled prayer sheets.
+ */
+export function selectLandingCarouselPrintables(printables: ResourceRecord[]): ResourceRecord[] {
+  const published = printables.filter((item) => item.status === "published");
+  const withPreview = published.filter(printableHasPreviewImage);
+  const pool = withPreview.length > 0 ? withPreview : published;
+  const slides: ResourceRecord[] = [];
+  const seen = new Set<string>();
+
+  for (const category of LANDING_CAROUSEL_CATEGORY_ORDER) {
+    const inCategory = pool.filter((item) => item.category === category && !seen.has(item.slug));
+    if (inCategory.length === 0) continue;
+    const worksheets = inCategory.filter(isLandingCarouselWorksheet);
+    const chosen = (worksheets.length > 0 ? worksheets : inCategory).sort(compareLandingCarouselSheets);
+    for (const item of chosen) {
+      slides.push(item);
+      seen.add(item.slug);
+    }
+  }
+
+  return slides;
+}
+
 /** Safe fallback list for static params when Supabase is unavailable at build time. */
 export function bundledPrintableParams() {
   return BUNDLED_PRINTABLES.map((item) => ({
