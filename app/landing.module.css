@@ -1112,14 +1112,14 @@
   max-width: 472px;
   aspect-ratio: 9 / 16;
   height: auto;
-  padding: 7px;
+  padding: 0;
   overflow: hidden;
-  border-radius: 26px;
-  background: #16110d;
-  border: 1px solid rgba(92, 70, 42, 0.38);
+  border-radius: 22px;
+  background: #1a1410;
+  border: 2px solid rgba(138, 104, 64, 0.5);
   box-shadow:
-    0 22px 46px -28px rgba(48, 32, 18, 0.52),
-    0 8px 18px -14px rgba(48, 32, 18, 0.26);
+    0 16px 32px -22px rgba(92, 64, 36, 0.28),
+    0 4px 12px -8px rgba(122, 88, 48, 0.16);
 }
 
 .storiesReelFrame video,
@@ -1129,8 +1129,8 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  border-radius: 19px;
-  background: #16110d;
+  border-radius: 20px;
+  background: #1a1410;
 }
 
 .storiesReelCaption {
@@ -1564,15 +1564,19 @@
   .storiesInner { padding-top: 48px; padding-bottom: 48px; gap: 22px; }
   .storiesReelFrame {
     width: 65vw;
-    padding: 5px;
-    border-radius: 22px;
+    border-radius: 20px;
   }
   .storiesReelFrame video,
   .storiesReelFrame img {
-    border-radius: 17px;
+    border-radius: 18px;
   }
   .storiesReelCaption {
     font-size: 0.78rem;
+  }
+  .storiesCopy .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    white-space: nowrap;
   }
   .storiesCopy h2 { font-size: 1.85rem; }
   .goldBtn, .heroPrimary, .heroSecondary, .storiesPrimary { width: 100%; }
