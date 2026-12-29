@@ -16,19 +16,15 @@ const nextConfig = {
       "/api/portal/resources/[slug]/download": ["./content/printables/prayers/**"],
       "/catholic-saint-stories/saints/opengraph-image": [
         "./app/catholic-saint-stories/_lib/fonts/**",
-        "./public/images/saint-stories/og-art/**",
       ],
       "/catholic-saint-stories/santos/opengraph-image": [
         "./app/catholic-saint-stories/_lib/fonts/**",
-        "./public/images/saint-stories/og-art/**",
       ],
       "/catholic-saint-stories/saints/[slug]/opengraph-image": [
         "./app/catholic-saint-stories/_lib/fonts/**",
-        "./public/images/saint-stories/og-art/**",
       ],
       "/catholic-saint-stories/santos/[slug]/opengraph-image": [
         "./app/catholic-saint-stories/_lib/fonts/**",
-        "./public/images/saint-stories/og-art/**",
       ],
     },
   },
