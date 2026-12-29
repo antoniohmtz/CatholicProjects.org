@@ -86,6 +86,9 @@ export function displayResourceTitle(resource: ResourceRecord, lang: ResourceLan
         "The Story of $1 Fold-and-Color Saint Book",
       );
     }
+    if (lang === "en" && /^The Story of .+\bBook$/i.test(title)) {
+      title = title.replace(/^The Story of /i, "");
+    }
     if (lang === "es") {
       const saint = spanishSaintName(resource);
       title = saint ? `Librito para doblar y colorear: ${saint}` : `Librito para doblar y colorear: ${title}`;
@@ -103,12 +106,43 @@ export function displayResourceTitle(resource: ResourceRecord, lang: ResourceLan
   return title.replace(/\s{2,}/g, " ").trim();
 }
 
+/** Canonical Spanish names for sheets whose slug stem is an exact match. */
+const SPANISH_SAINT_SLUG_STEMS: Array<{ stem: string; name: string }> = [
+  { stem: "st-tarcisius", name: "San Tarsicio" },
+  { stem: "st-augustine", name: "San Agustín" },
+  { stem: "st-francis-of-assisi", name: "San Francisco de Asís" },
+];
+
+const SAINT_TITLE_PREFIX_ES =
+  /^(?:(?:librito para doblar y colorear|hoja para colorear|para colorear|la historia de|historia de)\s*:?\s*)+/i;
+const SAINT_TITLE_PREFIX_EN = /^(?:the story of\s+)/i;
+const SAINT_TITLE_SUFFIX_EN =
+  /\s+(?:fold-and-color saint book|coloring (?:page|sheet)|mini-storybook|printable worksheet)$/i;
+
+function slugMatchesSaintStem(slug: string, stem: string) {
+  const clean = slug.trim().toLowerCase();
+  return clean === stem || clean.startsWith(`${stem}-`);
+}
+
+/** Saint name taken from the record title, after sheet-type prefixes and suffixes are removed. */
+export function saintNameFromRecord(resource: ResourceRecord, lang: ResourceLang) {
+  const raw = (lang === "es" ? resource.title_es?.trim() : "") || resource.title_en.trim();
+  let name = visitorFacingTitleText(raw, lang);
+  if (lang === "es") {
+    name = name.replace(SAINT_TITLE_PREFIX_ES, "");
+  } else {
+    name = name.replace(SAINT_TITLE_PREFIX_EN, "").replace(SAINT_TITLE_SUFFIX_EN, "");
+  }
+  return name.replace(/\s{2,}/g, " ").trim();
+}
+
 export function spanishSaintName(resource: ResourceRecord) {
-  const blob = `${resource.slug} ${resource.title_es ?? ""} ${resource.title_en}`.toLowerCase();
-  if (blob.includes("tarcisius") || blob.includes("tarsicio")) return "San Tarsicio";
-  if (blob.includes("augustine") || blob.includes("agust")) return "San Agustín";
-  if (blob.includes("francis") || blob.includes("francisco")) return "San Francisco de Asís";
-  return "";
+  const slug = resource.slug.trim().toLowerCase();
+  for (const entry of SPANISH_SAINT_SLUG_STEMS) {
+    if (slugMatchesSaintStem(slug, entry.stem)) return entry.name;
+  }
+  if (resource.category !== "saints") return "";
+  return saintNameFromRecord(resource, "es");
 }
 
 export function firstSentence(text: string) {

@@ -98,7 +98,7 @@ const francis = sheet({
 
 const en = getPrintableSeoContent(francis, "en");
 const es = getPrintableSeoContent(francis, "es");
-assert(en.h1 === "The Story of St. Francis of Assisi Fold-and-Color Saint Book", `unexpected English H1: ${en.h1}`);
+assert(en.h1 === "St. Francis of Assisi Fold-and-Color Saint Book", `unexpected English H1: ${en.h1}`);
 assert(es.h1 === "Librito para doblar y colorear: San Francisco de Asís", `unexpected Spanish H1: ${es.h1}`);
 assert(
   en.summary === francis.description_en,

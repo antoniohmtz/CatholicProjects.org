@@ -90,7 +90,7 @@ assert(
 assert(storyContent.seoDescription === storyContent.summary, "SEO description should use the two-sentence copy");
 assert(storyContent.tags[0] === "Grades 5–6", `expected Grades 5–6, got ${storyContent.tags[0]}`);
 assert(
-  storyContent.h1 === "The Story of St. Tarcisius Fold-and-Color Saint Book",
+  storyContent.h1 === "St. Tarcisius Fold-and-Color Saint Book",
   `storybook H1 should use the visitor label, got ${storyContent.h1}`,
 );
 assert(!storyContent.h1.includes("Printable Worksheet"), "storybook H1 should not include Printable Worksheet");
