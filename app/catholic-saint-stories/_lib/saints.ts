@@ -46,6 +46,30 @@ export function saintPath(lang: Lang, slug: string) {
   return `${SAINT_PATHS[lang]}/${saint ? saintSlug(saint, lang) : slug}`;
 }
 
+function englishFeastDate(feast: string) {
+  const match = feast.trim().match(/^(\d{1,2})\s+([A-Za-z]+)$/);
+  return match ? `${match[2]} ${match[1]}` : feast;
+}
+
+function saintFeastRank(saint: Saint, lang: Lang) {
+  const title = saint[lang].seoTitle;
+  if (lang === "es") {
+    const match = title.match(/\|\s*(Fiesta|Memoria|Solemnidad)\b/i);
+    return match ? match[1] : "Fiesta";
+  }
+  const match = title.match(/\|\s*(Feast Day|Feast|Memorial|Solemnity)\b/i);
+  if (!match) return "Feast Day";
+  if (/^memorial$/i.test(match[1])) return "Memorial";
+  if (/^solemnity$/i.test(match[1])) return "Solemnity";
+  return "Feast Day";
+}
+
+/** Homepage card line: "Feast Day: October 12", "Memorial: May 10", "Fiesta: 12 de octubre". */
+export function saintCardFeastLabel(saint: Saint, lang: Lang) {
+  const date = lang === "es" ? saint.es.feast : englishFeastDate(saint.en.feast);
+  return `${saintFeastRank(saint, lang)}: ${date}`;
+}
+
 export const SAINTS: Saint[] = [
   {
     slug: "sebastian",

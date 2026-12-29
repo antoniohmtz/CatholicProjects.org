@@ -43,7 +43,7 @@ const COPY = {
     mission: "Mission",
     support: "Support the Mission",
     storiesLink: "Catholic Saint Stories",
-    watchSaints: "Watch Saint Videos",
+    readSaints: "Read About the Saints",
     supportMission: "Support the Mission",
     saintsHref: "/catholic-saint-stories/saints",
     supportHref: "/catholic-saint-stories/support",
@@ -68,7 +68,7 @@ const COPY = {
     mission: "Misión",
     support: "Apoyar la misión",
     storiesLink: "Catholic Saint Stories",
-    watchSaints: "Ver videos de santos",
+    readSaints: "Lee sobre los santos",
     supportMission: "Apoyar la misión",
     saintsHref: "/catholic-saint-stories/santos",
     supportHref: "/catholic-saint-stories/apoyo",
@@ -260,7 +260,7 @@ export default function SiteNav({ onHome }: SiteNavProps) {
             </button>
             <div className="cpn-menu" id={saintsMenuId} role="menu" hidden={desktopMenu !== "saints"}>
               <Link className="cpn-menuItem" role="menuitem" href={t.saintsHref} onClick={close}>
-                {t.watchSaints}
+                {t.readSaints}
               </Link>
               <Link className="cpn-menuItem" role="menuitem" href={t.supportHref} onClick={close}>
                 {t.supportMission}
@@ -330,7 +330,7 @@ export default function SiteNav({ onHome }: SiteNavProps) {
               {mobileSaints && (
                 <div className="cpn-sheetSub">
                   <Link className="cpn-sheetSubLink" href={t.saintsHref} onClick={close}>
-                    {t.watchSaints}
+                    {t.readSaints}
                   </Link>
                   <Link className="cpn-sheetSubLink" href={t.supportHref} onClick={close}>
                     {t.supportMission}
