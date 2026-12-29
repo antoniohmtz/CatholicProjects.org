@@ -401,6 +401,85 @@ function HeroPrintableStack({
   );
 }
 
+const STORIES_REEL_POSTER = "/media/saint-stories/st-tarcisius-poster.jpg";
+const STORIES_REEL_WEBM = "/media/saint-stories/st-tarcisius-loop.webm";
+const STORIES_REEL_MP4 = "/media/saint-stories/st-tarcisius-loop.mp4";
+
+function StoriesReel({ lang }: { lang: Lang }) {
+  const t = LANDING_COPY[lang];
+  const mediaRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [reduceMotion, setReduceMotion] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduceMotion(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    const root = mediaRef.current;
+    if (!video || !root) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+
+    if (reduceMotion) {
+      video.pause();
+      video.removeAttribute("autoplay");
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          void video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { rootMargin: "160px 0px", threshold: 0.15 },
+    );
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, [reduceMotion]);
+
+  return (
+    <figure ref={mediaRef} className={styles.storiesMedia}>
+      <div className={styles.storiesReelFrame}>
+        {reduceMotion ? (
+          <Image
+            src={STORIES_REEL_POSTER}
+            alt={t.storiesReelLabel}
+            width={720}
+            height={1280}
+            sizes="(max-width: 620px) 66vw, (max-width: 980px) 340px, (max-width: 1023px) 360px, 472px"
+          />
+        ) : (
+          <video
+            ref={videoRef}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={STORIES_REEL_POSTER}
+            aria-label={t.storiesReelLabel}
+            disablePictureInPicture
+          >
+            <source src={STORIES_REEL_WEBM} type="video/webm" />
+            <source src={STORIES_REEL_MP4} type="video/mp4" />
+          </video>
+        )}
+      </div>
+      <figcaption className={styles.storiesReelCaption}>{t.storiesReelCaption}</figcaption>
+    </figure>
+  );
+}
+
 function dateBadge(isoDate: string, lang: Lang) {
   const date = new Date(`${isoDate}T12:00:00`);
   const month = date.toLocaleString(lang === "es" ? "es-US" : "en-US", { month: "short" }).replace(".", "").toUpperCase();
@@ -722,10 +801,9 @@ export default function LandingPage({
 
         <section className={styles.stories} id="saint-stories" aria-labelledby="saint-stories-title">
           <div className={styles.storiesInner}>
-            <aside className={styles.storiesBrandCard}>
-              <p className={styles.storiesBrandTitle}>Catholic Saint Stories</p>
-              <p className={styles.storiesBrandSub}>by CatholicProjects.org</p>
-            </aside>
+            <div className={styles.storiesMediaCol}>
+              <StoriesReel lang={lang} />
+            </div>
             <div className={styles.storiesCopy}>
               <p className={styles.eyebrow}>{t.storiesEyebrow}</p>
               <h2 id="saint-stories-title">{t.storiesTitle}</h2>
