@@ -218,11 +218,17 @@ function descriptionFallback(resource: ResourceRecord, lang: ResourceLang) {
 function clipToSentence(text: string, max: number) {
   const value = text.trim();
   if (value.length <= max) return value;
-  const sliced = value.slice(0, max);
-  const lastStop = Math.max(sliced.lastIndexOf(". "), sliced.lastIndexOf("! "), sliced.lastIndexOf("? "));
-  if (lastStop >= 80) return sliced.slice(0, lastStop + 1).trim();
+  const sentences = completeSentences(value);
+  let built = "";
+  for (const sentence of sentences) {
+    const next = built ? `${built} ${sentence}` : sentence;
+    if (next.length > max) break;
+    built = next;
+  }
+  if (built) return built;
+  const sliced = value.slice(0, max - 1);
   const lastSpace = sliced.lastIndexOf(" ");
-  const clipped = (lastSpace > 80 ? sliced.slice(0, lastSpace) : sliced).replace(/[.,;:]+$/, "").trim();
+  const clipped = (lastSpace > 60 ? sliced.slice(0, lastSpace) : sliced).replace(/[.,;:]+$/, "").trim();
   return `${clipped}.`;
 }
 
