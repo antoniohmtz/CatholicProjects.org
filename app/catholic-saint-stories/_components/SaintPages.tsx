@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SAINT_PATHS, saintPath, saintSlug, type Saint } from "../_lib/saints";
-import { PATHS, SITE, type Lang } from "../_lib/seo";
+import { SITE, type Lang } from "../_lib/seo";
 import { exploreSaints } from "../_lib/saintEditorial";
 import { saintOgPageCredit } from "../_lib/saintOgPortraits";
 import { publishedPrintableLinksForSaint } from "../../../lib/saintPrintableLinks";
@@ -12,12 +12,8 @@ import type { LoadedSaint } from "../_lib/saintStoryLoader";
 import type { SaintImage } from "../_lib/saintStorySchema";
 import { ShareBar } from "./ShareBar";
 import { SaintCard } from "./SaintDirectory";
-import { SaintReelEmbed } from "./SaintReelEmbed";
 import { SaintPrayerActions } from "./SaintPrayerActions";
 import SiteNav from "../../../components/SiteNav";
-
-const GIVE_ONCE_LINK = "https://buy.stripe.com/28EbJ0ekEa5jdKE3Ks0Ba06";
-const PATRON_LINK = "https://buy.stripe.com/bJe7sK5O8cdr7mggxe0Ba04";
 
 const CP_LOGO = "/brand/catholicprojects-logo.png";
 const CP_CROSS = "/brand/catholicprojects-crucifix.png";
@@ -40,19 +36,11 @@ const COPY = {
     x: "X",
     whyToday: "Why this saint matters today",
     life: "The life",
-    afterPrayerEyebrow: "After the prayer",
-    afterPrayerH2: "Keep these stories free",
-    afterPrayerText: "If this saint has drawn you closer to Christ, you can help carry the next life to someone who has not heard it. A gift keeps the bilingual saint films free on the feeds where young people live, and it helps keep fresh, free resources available across subjects for catechists and parish leaders.",
-    giveOnce: "Give once",
-    patron: "$15/mo Patron",
-    allOptions: "See all monthly options",
-    watch: "Watch the film",
-    instagram: "Instagram",
     facebook: "Facebook",
     sources: "Sources",
     more: "Explore more saints",
     related: "Related saints",
-    back: "← All saint stories",
+    back: "← All saints",
     quickFacts: "Quick facts",
     born: "Born",
     died: "Died",
@@ -61,8 +49,6 @@ const COPY = {
     faq: "Questions and answers",
     kids: "For kids",
     teach: "Teach this saint",
-    reel: "Watch the saint story",
-    playReel: "Play",
     prayerSource: "Source",
     copyPrayer: "Copy prayer",
     copiedPrayer: "Prayer copied",
@@ -91,19 +77,11 @@ const COPY = {
     x: "X",
     whyToday: "Por qué este santo importa hoy",
     life: "La vida",
-    afterPrayerEyebrow: "Después de la oración",
-    afterPrayerH2: "Que estas historias sigan gratis",
-    afterPrayerText: "Si este santo te ha acercado a Cristo, puedes ayudar a llevar la próxima vida a alguien que aún no la ha oído. Un aporte mantiene gratis las películas bilingües de los santos en las redes donde viven los jóvenes, y ayuda a conservar recursos frescos y gratuitos de muchos temas para catequistas y líderes parroquiales.",
-    giveOnce: "Donar una vez",
-    patron: "$15/mes Patrono",
-    allOptions: "Ver todas las opciones mensuales",
-    watch: "Ver la película",
-    instagram: "Instagram",
     facebook: "Facebook",
     sources: "Fuentes",
     more: "Seguir con otros santos",
     related: "Santos relacionados",
-    back: "← Todas las historias de santos",
+    back: "← Todos los santos",
     quickFacts: "Datos principales",
     born: "Nacimiento",
     died: "Muerte",
@@ -112,8 +90,6 @@ const COPY = {
     faq: "Preguntas y respuestas",
     kids: "Para niños",
     teach: "Enseñar a este santo",
-    reel: "Ver la historia del santo",
-    playReel: "Reproducir",
     prayerSource: "Fuente",
     copyPrayer: "Copiar la oración",
     copiedPrayer: "Oración copiada",
@@ -308,19 +284,6 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
           />
         </figure>
 
-        {saint.videos.length > 0 && (
-          <section className="cst-block">
-            <h2>{t.watch}</h2>
-            <div className="cst-videos">
-              {saint.videos.map((v) => (
-                <a key={v.href} className="cst-video" href={v.href} target="_blank" rel="noopener noreferrer">
-                  {v.kind === "instagram" ? t.instagram : t.facebook}
-                </a>
-              ))}
-            </div>
-          </section>
-        )}
-
         <section className="cst-beats">
           <p className="cst-kicker">{t.life}</p>
           {view.answer ? <p className="cst-answer" data-saint-section="answer">{view.answer}</p> : null}
@@ -422,14 +385,6 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
           </section>
         ) : null}
 
-        {view.showReel && view.reelId ? (
-          <section className="cst-block" data-saint-section="reel">
-            <h2>{t.reel}</h2>
-            <SaintReelEmbed videoId={view.reelId} title={c.name} playLabel={t.playReel} />
-            {view.reelCaption ? <p className="cst-reelCaption" data-saint-section="reel-caption">{view.reelCaption}</p> : null}
-          </section>
-        ) : null}
-
         {view.showFaq ? (
           <section className="cst-block cst-faq" data-saint-section="faq">
             <h2>{t.faq}</h2>
@@ -497,17 +452,6 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
           <p className="cst-sourceCredit">{saintOgPageCredit(saint.slug, lang)}</p>
         ) : null}
 
-        <section className="cst-afterPrayer">
-          <p className="cst-kicker">{t.afterPrayerEyebrow}</p>
-          <h2>{t.afterPrayerH2}</h2>
-          <p>{t.afterPrayerText}</p>
-          <div className="cst-giveRow">
-            <a className="cst-giveBtn" href={GIVE_ONCE_LINK} target="_blank" rel="noopener noreferrer">{t.giveOnce}</a>
-            <a className="cst-giveBtn cst-giveBtnGold" href={PATRON_LINK} target="_blank" rel="noopener noreferrer">{t.patron}</a>
-          </div>
-          <p className="cst-allOptions"><Link href={PATHS[lang]}>{t.allOptions}</Link></p>
-        </section>
-
         <section className="cst-moreWrap" data-saint-section={view.showRelated ? "related" : undefined}>
           <h2>{view.showRelated ? t.related : t.more}</h2>
           <ul className="cst-grid cst-gridThree">
@@ -515,7 +459,7 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
               <li key={s.slug}><SaintCard lang={lang} saint={s} feastLabel={t.feast} /></li>
             ))}
           </ul>
-          <p className="cst-all"><Link href={SAINT_PATHS[lang]}>{t.back}</Link> · <Link href={PATHS[lang]}>{t.support}</Link></p>
+          <p className="cst-all"><Link href={SAINT_PATHS[lang]}>{t.back}</Link></p>
         </section>
       </main>
     </Shell>

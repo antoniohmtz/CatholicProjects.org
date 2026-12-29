@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { BRAND, PARENT_URL, SITE, type Lang } from "./seo";
+import { PARENT_URL, SITE, type Lang } from "./seo";
 import { SAINT_PATHS, saintPath, saintSlug, type Saint } from "./saints";
 import { loadAllSaints, loadSaint, type LoadedSaint } from "./saintStoryLoader";
 import { saintFaqForLang } from "./saintStorySchema";
 import { saintPageTitle } from "./saintStoryView";
 import { CALENDAR_PATHS, calendarHasFeastData } from "./saintCalendar";
+
+const SITE_NAME = "CatholicProjects.org";
 
 function resolveSaint(saint: Saint): LoadedSaint | Saint {
   return loadSaint(saint.slug) ?? saint;
@@ -12,11 +14,11 @@ function resolveSaint(saint: Saint): LoadedSaint | Saint {
 
 export function buildSaintIndexMetadata(lang: Lang): Metadata {
   const title = lang === "en"
-    ? "Catholic Saint Stories | Short Saint Videos"
-    : "Historias de los Santos | Videos cortos de los santos";
+    ? "Lives of the Saints | CatholicProjects.org"
+    : "Vidas de los santos | CatholicProjects.org";
   const description = lang === "en"
-    ? "Short Catholic saint videos for Instagram, Facebook, TikTok, and YouTube — so more people come across the lives of the saints in their daily feed."
-    : "Videos cortos de los santos para Instagram, Facebook, TikTok y YouTube — para que más gente encuentre las vidas de los santos en su día a día.";
+    ? "Short lives of the saints, with the feast day of each, in English and Spanish."
+    : "Vidas breves de los santos, con el día de fiesta de cada uno, en español y en inglés.";
   return {
     metadataBase: new URL(SITE),
     title: { absolute: title },
@@ -31,7 +33,7 @@ export function buildSaintIndexMetadata(lang: Lang): Metadata {
     },
     openGraph: {
       type: "website",
-      siteName: BRAND,
+      siteName: SITE_NAME,
       url: SAINT_PATHS[lang],
       title,
       description,
@@ -44,11 +46,11 @@ export function buildSaintIndexMetadata(lang: Lang): Metadata {
 
 export function buildSaintCalendarMetadata(lang: Lang): Metadata {
   const title = lang === "en"
-    ? "Catholic feast days by month | Catholic Saint Stories"
-    : "Santoral por mes | Historias de los Santos";
+    ? "Catholic feast days by month | CatholicProjects.org"
+    : "Santoral por mes | CatholicProjects.org";
   const description = lang === "en"
-    ? "Catholic Saint Stories lives listed by feast month and day."
-    : "Las vidas de Historias de los Santos, ordenadas por mes y día de fiesta.";
+    ? "Lives of the saints listed by feast month and day."
+    : "Vidas de los santos, ordenadas por mes y día de fiesta.";
   const indexable = calendarHasFeastData();
   return {
     metadataBase: new URL(SITE),
@@ -58,7 +60,7 @@ export function buildSaintCalendarMetadata(lang: Lang): Metadata {
       canonical: CALENDAR_PATHS[lang],
       languages: { en: CALENDAR_PATHS.en, es: CALENDAR_PATHS.es, "x-default": CALENDAR_PATHS.en },
     },
-    openGraph: { type: "website", siteName: BRAND, url: CALENDAR_PATHS[lang], title, description, locale: lang === "en" ? "en_US" : "es_LA" },
+    openGraph: { type: "website", siteName: SITE_NAME, url: CALENDAR_PATHS[lang], title, description, locale: lang === "en" ? "en_US" : "es_LA" },
     twitter: { card: "summary", title, description },
     robots: { index: indexable, follow: indexable },
   };
@@ -87,7 +89,7 @@ export function buildSaintMetadata(lang: Lang, saint: Saint): Metadata {
     },
     openGraph: {
       type: "article",
-      siteName: BRAND,
+      siteName: SITE_NAME,
       url: `${SITE}${saintPath(lang, saintSlug(loaded, lang))}`,
       title,
       description,
@@ -120,10 +122,10 @@ export function buildSaintIndexJsonLd(lang: Lang) {
         "@type": "CollectionPage",
         "@id": url,
         url,
-        name: lang === "en" ? "Catholic Saint Stories" : "Historias de los Santos",
+        name: lang === "en" ? "Lives of the Saints" : "Vidas de los santos",
         description: lang === "en"
-          ? "Short Catholic saint videos for social media, and a full index of saint lives."
-          : "Videos cortos de los santos para redes sociales, y un índice completo de sus vidas.",
+          ? "Short lives of the saints, with the feast day of each."
+          : "Vidas breves de los santos, con el día de fiesta de cada uno.",
         inLanguage: lang,
         isPartOf: { "@id": `${SITE}/#website` },
         publisher: PUBLISHER,
@@ -132,12 +134,12 @@ export function buildSaintIndexJsonLd(lang: Lang) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "CatholicProjects.org", item: PARENT_URL },
-          { "@type": "ListItem", position: 2, name: lang === "en" ? "Saint Stories" : "Historias de santos", item: url },
+          { "@type": "ListItem", position: 2, name: lang === "en" ? "Lives of the Saints" : "Vidas de los santos", item: url },
         ],
       },
       {
         "@type": "ItemList",
-        name: lang === "en" ? "All saint stories" : "Todas las historias de santos",
+        name: lang === "en" ? "Lives of the Saints" : "Vidas de los santos",
         numberOfItems: saints.length,
         itemListElement: saints.map((saint, i) => ({
           "@type": "ListItem",
@@ -175,7 +177,7 @@ export function buildSaintJsonLd(lang: Lang, saint: Saint) {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "CatholicProjects.org", item: PARENT_URL },
-        { "@type": "ListItem", position: 2, name: lang === "en" ? "Saint Stories" : "Historias de santos", item: `${SITE}${SAINT_PATHS[lang]}` },
+        { "@type": "ListItem", position: 2, name: lang === "en" ? "Lives of the Saints" : "Vidas de los santos", item: `${SITE}${SAINT_PATHS[lang]}` },
         { "@type": "ListItem", position: 3, name: c.name, item: url },
       ],
     },

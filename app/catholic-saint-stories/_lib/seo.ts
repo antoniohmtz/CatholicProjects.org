@@ -237,7 +237,7 @@ export function buildJsonLd(lang: Lang) {
           {
             "@type": "ListItem",
             position: 2,
-            name: BRAND,
+            name: lang === "es" ? "Vidas de los santos" : "Lives of the Saints",
             item: lang === "es" ? `${SITE}/catholic-saint-stories/santos` : `${SITE}/catholic-saint-stories/saints`,
           },
           { "@type": "ListItem", position: 3, name: s.breadcrumb, item: url },

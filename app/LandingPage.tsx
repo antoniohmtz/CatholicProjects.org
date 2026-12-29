@@ -1013,8 +1013,7 @@ export default function LandingPage({
               <p className={styles.storiesClose}>{t.storiesClose}</p>
               <ReachStrip lang={lang} compact />
               <div className={styles.storiesActions}>
-                <Link href={t.storiesHref} className={styles.storiesPrimary}>{t.storiesCta}</Link>
-                <Link href={t.supportHref} className={styles.storiesSecondary}>{t.storiesSupport}</Link>
+                <Link href={t.supportHref} className={styles.storiesPrimary}>{t.storiesCta}</Link>
               </div>
               <nav className={styles.storiesLinks} aria-label={t.storiesEyebrow}>
                 {SOCIAL.map((item, index) => (

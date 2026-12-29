@@ -32,7 +32,7 @@ export const metadata = {
   metadataBase: new URL('https://www.catholicprojects.org'),
   title: 'CatholicProjects.org',
   description:
-    'Fresh, free Catholic resources across subjects for catechists and parish leaders, and short saint films that meet young people on social media. English and Spanish.',
+    'Fresh, free Catholic resources across subjects for catechists and parish leaders, and short lives of the saints. English and Spanish.',
   icons: {
     icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
     apple: [{ url: '/apple-icon' }],

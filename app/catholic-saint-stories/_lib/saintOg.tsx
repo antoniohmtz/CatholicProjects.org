@@ -162,7 +162,7 @@ export async function renderSaintOgImage(lang: Lang, saint: Saint) {
   const name = saint[lang].name;
   const feast = feastLine(lang, saint[lang].feast);
   const nameLayout = saintNameLayout(nameFont, name, portrait ? 520 : 980);
-  const kicker = "Catholic Saint Stories";
+  const kicker = "CatholicProjects.org";
 
   return new ImageResponse(
     (
@@ -246,7 +246,7 @@ export async function renderSaintOgImage(lang: Lang, saint: Saint) {
 
 export async function renderSaintHubOgImage(lang: Lang) {
   const fonts = await loadFonts();
-  const title = lang === "es" ? "Historias de los Santos" : "Catholic Saint Stories";
+  const title = lang === "es" ? "Vidas de los santos" : "Lives of the Saints";
   return new ImageResponse(
     (
       <Frame>
@@ -261,7 +261,7 @@ export async function renderSaintHubOgImage(lang: Lang) {
           }}
         >
           <NameBlock
-            kicker="Catholic Saint Stories"
+            kicker="CatholicProjects.org"
             lines={[title]}
             fontSize={56}
             feast=""

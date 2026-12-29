@@ -13,17 +13,17 @@ const COPY = {
   en: {
     kicker: "Page not found",
     title: "This page is not here.",
-    lead: "The address may have changed, or the page may have been taken down. You can return home or continue with the saint stories.",
+    lead: "The address may have changed, or the page may have been taken down. You can return home or continue with the lives of the saints.",
     home: "Back to Home",
-    saints: "Catholic Saint Stories",
+    saints: "Lives of the Saints",
     saintsHref: "/catholic-saint-stories/saints",
   },
   es: {
     kicker: "Página no encontrada",
     title: "Esta página no está aquí.",
-    lead: "La dirección puede haber cambiado, o la página puede haberse retirado. Puedes volver al inicio o seguir con las historias de los santos.",
+    lead: "La dirección puede haber cambiado, o la página puede haberse retirado. Puedes volver al inicio o seguir con las vidas de los santos.",
     home: "Volver al inicio",
-    saints: "Historias de los santos",
+    saints: "Vidas de los santos",
     saintsHref: "/catholic-saint-stories/santos",
   },
 } as const;
