@@ -42,14 +42,14 @@ const fatimaRef = sheet({
 const fatimaColoring = sheet({
   slug: "sts-francisco-and-jacinta-marto-coloring-wks",
   category: "saints",
-  title_en: "Sts. Francisco and Jacinta Marto Coloring Page",
+  title_en: "Sts. Francisco and Jacinta Marto Coloring Sheet",
   title_es: "Hoja para colorear: San Francisco y Santa Jacinta Marto",
 });
 
 const fatimaStory = sheet({
   slug: "sts-francisco-and-jacinta-marto-storybook-wks",
   category: "saints",
-  title_en: "The Story of Sts. Francisco and Jacinta Marto Fold-and-Color Saint Book",
+  title_en: "The Story of Sts. Francisco and Jacinta Marto",
   title_es: "La historia de San Francisco y Santa Jacinta Marto",
 });
 
@@ -64,8 +64,8 @@ const francisRef = sheet({
 const francisColoring = sheet({
   slug: "st-francis-of-assisi-coloring-wks",
   category: "saints",
-  title_en: "St. Francis of Assisi Coloring Page",
-  title_es: "San Francisco de Asís",
+  title_en: "St. Francis of Assisi Coloring Sheet",
+  title_es: "Hoja para colorear: San Francisco de Asís",
 });
 
 const francisStory = sheet({
