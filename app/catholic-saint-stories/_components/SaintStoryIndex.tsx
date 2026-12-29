@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SAINT_EDITORIAL } from "../_lib/saintEditorial";
-import { saintsSortedByName } from "../_lib/saintStoryLoader";
+import { saintsSortedByFeast } from "../_lib/saintStoryLoader";
 import { saintImageObjectPosition } from "../_lib/saintStorySchema";
 import { saintCardFeastLabel, saintPath, saintSlug } from "../_lib/saints";
 import { MONTH_NAMES, calendarHasFeastData, CALENDAR_PATHS } from "../_lib/saintCalendar";
@@ -21,7 +21,7 @@ const COPY = {
 
 export function SaintStoryIndex({ lang, month }: { lang: Lang; month?: number }) {
   const t = COPY[lang];
-  const saints = saintsSortedByName(lang).filter((saint) => {
+  const saints = saintsSortedByFeast().filter((saint) => {
     if (!month) return true;
     return SAINT_EDITORIAL[saint.slug]?.feastMonth === month;
   });
@@ -55,11 +55,12 @@ export function SaintStoryIndex({ lang, month }: { lang: Lang; month?: number })
           const image = saint.image?.src ? saint.image : null;
           const imageAlt = image ? (lang === "es" ? image.alt_es : image.alt_en) : "";
           const copy = saint[lang];
+          const monogram = SAINT_EDITORIAL[saint.slug]?.monogram ?? copy.name.replace(/^(Saint|San|Santa|Holy|Blessed|Beato|Nuestra Señora de|Our Lady of)\s+/i, "").slice(0, 1);
           return (
             <li key={saint.slug}>
               <Link href={saintPath(lang, saintSlug(saint, lang))} className="ss-card">
-                {image ? (
-                  <span className="ss-cardArt">
+                <span className="ss-cardArt">
+                  {image ? (
                     <img
                       src={image.src}
                       alt={imageAlt}
@@ -69,8 +70,10 @@ export function SaintStoryIndex({ lang, month }: { lang: Lang; month?: number })
                       decoding="async"
                       style={{ objectFit: image.object_fit ?? "cover", objectPosition: saintImageObjectPosition(image) }}
                     />
-                  </span>
-                ) : null}
+                  ) : (
+                    <span className="ss-cardMono" aria-hidden="true">{monogram}</span>
+                  )}
+                </span>
                 <span className="ss-cardCopy">
                   <span className="ss-cardName">{copy.name}</span>
                   <span className="ss-cardTitle">{copy.title}</span>

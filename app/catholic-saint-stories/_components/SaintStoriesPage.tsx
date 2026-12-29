@@ -124,6 +124,10 @@ const CSS = `
   overflow:hidden;border:1px solid #D8CBB2;background:#F4EFE6;
 }
 .ss-cardArt img{display:block;width:100%;height:100%;object-fit:cover;}
+.ss-cardMono{
+  display:flex;align-items:center;justify-content:center;width:100%;height:100%;
+  color:#9E7328;font-family:var(--serif);font-size:1.7rem;font-weight:600;
+}
 .ss-cardCopy{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;}
 .ss-cardName{
   color:var(--ink);font-family:var(--serif);font-weight:600;font-size:1.28rem;line-height:1.15;

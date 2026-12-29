@@ -8,6 +8,7 @@ import {
   loadSaint,
   loadSaintRecord,
   resetSaintLoaderCache,
+  saintsSortedByFeast,
   saintsSortedByName,
 } from "../app/catholic-saint-stories/_lib/saintStoryLoader";
 import { parseSaintStoryFields, reelForLang, SAINT_STORY_JSON_SCHEMA } from "../app/catholic-saint-stories/_lib/saintStorySchema";
@@ -103,7 +104,11 @@ assert(reelForLang(loadSaint("padre-pio")!.reel, "es") === null, "flagged Padre 
 
 const names = saintsSortedByName("en").map((saint) => saint.en.name);
 const sorted = [...names].sort((a, b) => a.localeCompare(b, "en"));
-assert(names.join("|") === sorted.join("|"), "hub list must be sorted by English name");
+assert(names.join("|") === sorted.join("|"), "name sort helper must stay alphabetical");
+const feastOrder = saintsSortedByFeast().map((saint) => saint.slug);
+assert(feastOrder[0] === "mary-mother-of-god", "hub list must start with Mary, Mother of God on January 1");
+assert(feastOrder[1] === "sebastian", "hub list must follow the liturgical calendar");
+assert(feastOrder.at(-1) === "our-lady-of-guadalupe", "hub list must end with Our Lady of Guadalupe on December 12");
 assert(calendarHasFeastData(), "existing feast dates should fill the calendar");
 assert(saintsWithFeastDates().length === 20, "every current saint already has a feast date");
 

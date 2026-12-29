@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { SAINT_PATHS, saintPath, saintSlug, type Saint } from "../_lib/saints";
+import { SAINT_PATHS, saintFeastDisplay, saintPath, saintSlug, type Saint } from "../_lib/saints";
 import { SITE, type Lang } from "../_lib/seo";
 import { exploreSaints } from "../_lib/saintEditorial";
 import { saintOgPageCredit } from "../_lib/saintOgPortraits";
@@ -199,7 +199,7 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
     printableBlock = null;
   }
   const showTeach = Boolean(view.kids || printableBlock);
-  const feastKicker = view.facts.find((fact) => fact.key === "feast")?.value ?? c.feast;
+  const feastKicker = view.facts.find((fact) => fact.key === "feast")?.value ?? saintFeastDisplay(saint, lang);
   const nameLines = saintNameLines(c.name);
   const imageAlt = view.image ? (lang === "es" ? view.image.alt_es : view.image.alt_en) : "";
   const imageCredit = view.imageCredit ?? view.image?.credit ?? "";
@@ -264,7 +264,7 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
         </section>
       ) : (
         <div className="cst-facts" role="list">
-          <div className="cst-fact" role="listitem"><span>{t.feast}</span><strong>{c.feast}</strong></div>
+          <div className="cst-fact" role="listitem"><span>{t.feast}</span><strong>{saintFeastDisplay(saint, lang)}</strong></div>
           <div className="cst-fact" role="listitem"><span>{t.lived}</span><strong>{copy.lived}</strong></div>
           <div className="cst-fact" role="listitem"><span>{t.patronage}</span><strong>{c.patronage}</strong></div>
         </div>

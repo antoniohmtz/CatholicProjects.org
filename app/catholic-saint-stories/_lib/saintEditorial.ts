@@ -57,7 +57,7 @@ export const SAINT_EDITORIAL: Record<string, SaintEditorial> = {
       hook: "A Roman martyr, buried on the Via Appia, invoked against plague.",
       beats: [
         { heading: "A martyr remembered in Rome", body: "The Roman Martyrology remembers Saint Sebastian as a martyr who, according to Saint Ambrose, was born at Milan, went to Rome during the persecutions, and suffered martyrdom there. He was buried at Rome on the same day." },
-        { heading: "What the earliest sources can prove", body: "The Catholic Encyclopedia states that little more than the fact of his martyrdom can be proved. The Depositio martyrum of 354 records his burial on the Via Appia. Later Acts tell a fuller story of arrows and the imperial guard; the Encyclopedia judged those details unhistorical." },
+        { heading: "What the earliest sources can prove", body: "The Catholic Encyclopedia states that little more than the fact of his martyrdom can be proved. The Depositio martyrum of 354 records his burial on the Via Appia. Later Acts tell a fuller account of arrows and the imperial guard; the Encyclopedia judged those details unhistorical." },
         { heading: "A grave that became a basilica", body: "In 367 a basilica was built over his grave. The earliest known image, a mosaic from about 682, shows a grown, bearded man in court dress. He is invoked as a protector against plague. His feast is 20 January." },
       ],
       whyToday: "Sebastian stands for fidelity when public pressure demands a quieter faith. The Church keeps his name not because every later legend can be proved, but because a martyr’s witness is enough.",
@@ -257,7 +257,7 @@ export const SAINT_EDITORIAL: Record<string, SaintEditorial> = {
       beats: [
         { heading: "Una fiesta el 25 de agosto", body: "La Enciclopedia Católica recoge que Ginés de Roma fue un comediante, martirizado bajo Diocleciano en 286 o 303. Su fiesta es el 25 de agosto. Se le invoca contra la epilepsia y se le honra como patrono de los actores y de los músicos." },
         { heading: "Leyenda y cautela", body: "Una leyenda posterior dice que, actuando ante Diocleciano, fingió recibir el Bautismo para burlarse de los ritos cristianos y luego se declaró cristiano. La Enciclopedia dice que el valor histórico de esas Actas del siglo VII es muy dudoso, y que incluso se ha puesto en duda su existencia." },
-        { heading: "Venerado en Roma", body: "Aun así, fue venerado en Roma en el siglo IV, y Gregorio III restauró en 741 una iglesia en su honor. La Iglesia guarda su nombre incluso donde las historias posteriores no pueden probarse." },
+        { heading: "Venerado en Roma", body: "Aun así, fue venerado en Roma en el siglo IV, y Gregorio III restauró en 741 una iglesia en su honor. La Iglesia guarda su nombre incluso donde los relatos posteriores no pueden probarse." },
       ],
       whyToday: "Ginés es patrono de quienes viven de la representación. Su fiesta pregunta si los papeles que hacemos en público coinciden con la fe que decimos tener.",
     },

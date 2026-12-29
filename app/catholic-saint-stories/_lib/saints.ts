@@ -64,10 +64,14 @@ function saintFeastRank(saint: Saint, lang: Lang) {
   return "Feast Day";
 }
 
+/** Visible feast date: "October 12" in English, "12 de octubre" in Spanish. */
+export function saintFeastDisplay(saint: Saint, lang: Lang) {
+  return lang === "es" ? saint.es.feast : englishFeastDate(saint.en.feast);
+}
+
 /** Homepage card line: "Feast Day: October 12", "Memorial: May 10", "Fiesta: 12 de octubre". */
 export function saintCardFeastLabel(saint: Saint, lang: Lang) {
-  const date = lang === "es" ? saint.es.feast : englishFeastDate(saint.en.feast);
-  return `${saintFeastRank(saint, lang)}: ${date}`;
+  return `${saintFeastRank(saint, lang)}: ${saintFeastDisplay(saint, lang)}`;
 }
 
 export const SAINTS: Saint[] = [
@@ -90,11 +94,11 @@ export const SAINTS: Saint[] = [
       summary: "A Roman martyr, buried on the Via Appia, remembered by the Church on 20 January.",
       prayer: "Saint Sebastian, martyr of Christ, pray for us.",
       seoTitle: "Saint Sebastian, Martyr of Rome | Feast Day 20 January",
-      seoDescription: "Who was Saint Sebastian? A Roman martyr buried on the Via Appia, invoked against plague. Feast day 20 January. A short life from Catholic sources.",
+      seoDescription: "Who was Saint Sebastian? A Roman martyr buried on the Via Appia, invoked against plague. Feast day January 20. A short life from Catholic sources.",
       bio: [
         "The Roman Martyrology remembers Saint Sebastian as a martyr who, according to Saint Ambrose, was born at Milan, went to Rome while the persecutions were raging, and suffered martyrdom there. He was buried at Rome on the same day.",
         "The Catholic Encyclopedia states that little more than the fact of his martyrdom can be proved. The Depositio martyrum of 354 records that he was buried on the Via Appia. Saint Ambrose also says that Sebastian came from Milan and was already venerated there in his time.",
-        "Later Acts, written about the beginning of the fifth century, tell a fuller story: that he was an officer in the imperial bodyguard, helped Christians in secret, was shot with arrows, and was later beaten to death. The Catholic Encyclopedia judged those later details unhistorical. The earliest known image of him, a mosaic from about 682, shows a grown, bearded man in court dress and does not show arrows.",
+        "Later Acts, written about the beginning of the fifth century, tell a fuller account: that he was an officer in the imperial bodyguard, helped Christians in secret, was shot with arrows, and was later beaten to death. The Catholic Encyclopedia judged those later details unhistorical. The earliest known image of him, a mosaic from about 682, shows a grown, bearded man in court dress and does not show arrows.",
         "In 367 a basilica was built over his grave. He is invoked as a protector against plague. His feast is 20 January.",
       ],
     },
@@ -110,7 +114,7 @@ export const SAINTS: Saint[] = [
       bio: [
         "El Martirologio Romano recuerda a San Sebastián como mártir que, según San Ambrosio, nació en Milán, fue a Roma cuando arreciaban las persecuciones y allí padeció el martirio. Fue sepultado en Roma ese mismo día.",
         "La Enciclopedia Católica afirma que poco más puede probarse, fuera del hecho de su martirio. El Depositio martyrum del año 354 registra que fue sepultado en la Vía Apia. San Ambrosio dice también que Sebastián venía de Milán y que ya era venerado allí en su tiempo.",
-        "Unas Actas posteriores, escritas hacia comienzos del siglo V, cuentan una historia más amplia: que era oficial de la guardia imperial, que ayudaba en secreto a los cristianos, que fue asaeteado y más tarde muerto a golpes. La Enciclopedia Católica juzgó esos detalles posteriores como no históricos. La imagen más antigua que se conoce de él, un mosaico de hacia el año 682, muestra a un hombre adulto, barbado y en traje de corte, sin flechas.",
+        "Unas Actas posteriores, escritas hacia comienzos del siglo V, cuentan un relato más amplio: que era oficial de la guardia imperial, que ayudaba en secreto a los cristianos, que fue asaeteado y más tarde muerto a golpes. La Enciclopedia Católica juzgó esos detalles posteriores como no históricos. La imagen más antigua que se conoce de él, un mosaico de hacia el año 682, muestra a un hombre adulto, barbado y en traje de corte, sin flechas.",
         "En el año 367 se construyó una basílica sobre su tumba. Se le invoca como protector contra la peste. Su fiesta es el 20 de enero.",
       ],
     },
@@ -133,7 +137,7 @@ export const SAINTS: Saint[] = [
       summary: "A priest who served the poor in Paris, formed the clergy, and founded works of charity that still bear his name.",
       prayer: "Saint Vincent de Paul, servant of the poor, pray for us.",
       seoTitle: "Saint Vincent de Paul, Patron of Charity | Feast 27 September",
-      seoDescription: "Saint Vincent de Paul served the poor in Paris and founded the Congregation of the Mission and the Daughters of Charity. Feast day 27 September.",
+      seoDescription: "Saint Vincent de Paul served the poor in Paris and founded the Congregation of the Mission and the Daughters of Charity. Feast day September 27.",
       bio: [
         "The Roman Martyrology remembers Saint Vincent de Paul as a priest who, full of priestly spirit, devoted himself to the poor in Paris. In anyone who suffered, he recognized the countenance of his Lord. To restore the pattern of the early Church, to form the clergy in holiness, and to assist the poor, he founded the Congregation of the Mission and, with Saint Louise de Marillac, the Daughters of Charity.",
         "The Catholic Encyclopedia records that he was born at Pouy in Gascony in 1580, though some authorities have said 1576, and that he died in Paris on 27 September 1660. He came from a peasant family, studied at Dax and Toulouse, and was ordained in 1600. In 1605 he was captured by pirates and sold as a slave in Tunis. He escaped in 1607.",
@@ -178,7 +182,7 @@ export const SAINTS: Saint[] = [
       quote: "What have I in heaven and what do I desire on earth, but Thee alone, O my God",
       prayer: "Saint Margaret Mary, apostle of the Sacred Heart, pray for us.",
       seoTitle: "Saint Margaret Mary Alacoque and the Sacred Heart | Feast 16 October",
-      seoDescription: "Saint Margaret Mary Alacoque was a Visitation nun of Paray-le-Monial, entrusted with making known devotion to the Sacred Heart of Jesus. Feast 16 October.",
+      seoDescription: "Saint Margaret Mary Alacoque was a Visitation nun of Paray-le-Monial, entrusted with making known devotion to the Sacred Heart of Jesus. Feast October 16.",
       bio: [
         "The Roman Martyrology remembers Saint Margaret Mary Alacoque as a virgin who entered the Order of the Visitation of the Blessed Virgin Mary, advanced in holiness, and, endowed with mystical gifts, was especially devoted to the Most Sacred Heart of Jesus. She died at Paray-le-Monial on 17 October. Her memorial is kept on 16 October.",
         "The Catholic Encyclopedia records that she was born at Lhautecour, France, on 22 July 1647, and died at Paray-le-Monial on 17 October 1690. From childhood she loved the Blessed Sacrament. After her first Communion she practiced severe penance until paralysis confined her to bed for four years. She vowed to the Blessed Virgin that she would enter religious life, and she recovered.",
@@ -224,7 +228,7 @@ export const SAINTS: Saint[] = [
       summary: "A Belgian priest who went to Molokai and remained with the people quarantined there with leprosy.",
       prayer: "Saint Damien of Molokai, servant of the abandoned, pray for us.",
       seoTitle: "Saint Damien of Molokai, Missionary to the Lepers | Memorial 10 May",
-      seoDescription: "Saint Damien de Veuster went to Molokai in 1873 and remained with people quarantined with leprosy. Memorial 10 May in the United States. A short life from Holy See sources.",
+      seoDescription: "Saint Damien de Veuster went to Molokai in 1873 and remained with people quarantined with leprosy. Memorial May 10 in the United States. A short life from Holy See sources.",
       bio: [
         "The Holy See's biography records that Jozef Damien De Veuster was born at Tremelo, Belgium, on 3 January 1840. He entered the Congregation of the Sacred Hearts of Jesus and Mary in 1859 and took the name Damien. In 1863 his brother, who was to leave for the Hawaiian Islands, fell ill, and Damien received permission to take his place. He landed in Honolulu on 19 March 1864 and was ordained a priest on 21 May.",
         "The Hawaiian government had ordered that people with leprosy be sent to Molokai. Bishop Louis Maigret did not want to send anyone under obedience, because the assignment could mean death. Four brothers volunteered. Damien was the first to leave, on 10 May 1873, for Kalaupapa. At his own request and that of the people there, he remained on Molokai.",
@@ -269,7 +273,7 @@ export const SAINTS: Saint[] = [
       summary: "An American bishop who preached the Gospel by radio and television, and who kept a daily Holy Hour before the Blessed Sacrament.",
       prayer: "Blessed Fulton Sheen, preacher of the Gospel, pray for us.",
       seoTitle: "Blessed Fulton Sheen, Preacher of the Gospel | Memorial 9 December",
-      seoDescription: "Blessed Fulton Sheen was an American bishop who preached by radio and television and kept a daily Holy Hour. Memorial 9 December. Beatified 24 September 2026.",
+      seoDescription: "Blessed Fulton Sheen was an American bishop who preached by radio and television and kept a daily Holy Hour. Memorial December 9. Beatified September 24, 2026.",
       bio: [
         "The Dicastery for the Causes of Saints records that Fulton John Sheen was born on 8 May 1895 in El Paso, Illinois, and died in New York on 9 December 1979. He was ordained a priest for the Diocese of Peoria on 20 September 1919. He later earned a doctorate in philosophy at the University of Louvain and taught at the Catholic University of America.",
         "From 1930 he hosted the radio program The Catholic Hour. In 1950 he became National Director of the Society for the Propagation of the Faith. In 1951 he was named auxiliary bishop of New York and began the television program Life Is Worth Living. The Dicastery notes that the program reached about thirty million viewers a week. In 1966 he was appointed Bishop of Rochester. In 1969 he retired and was named titular Archbishop of Newport.",
@@ -314,7 +318,7 @@ export const SAINTS: Saint[] = [
       quote: "Behold the handmaid of the Lord; be it done to me according to thy word.",
       prayer: "Holy Mary, Mother of God, pray for us sinners.",
       seoTitle: "Holy Mary, Mother of God | Solemnity 1 January",
-      seoDescription: "Holy Mary, Mother of God: the Virgin Mary, Mother of Jesus Christ. Solemnity on 1 January. A short life from Scripture and Catholic sources.",
+      seoDescription: "Holy Mary, Mother of God: the Virgin Mary, Mother of Jesus Christ. Solemnity on January 1. A short life from Scripture and Catholic sources.",
     },
     es: {
       name: "Santa María, Madre de Dios",
@@ -355,7 +359,7 @@ export const SAINTS: Saint[] = [
       ],
       prayer: "Saint Joseph, guardian of the Redeemer, pray for us.",
       seoTitle: "Saint Joseph, Patron of the Catholic Church | Feast 19 March",
-      seoDescription: "Saint Joseph, spouse of Mary and foster-father of Jesus. Patron of the Catholic Church. Feast day 19 March. A short life from Scripture and Catholic sources.",
+      seoDescription: "Saint Joseph, spouse of Mary and foster-father of Jesus. Patron of the Catholic Church. Feast day March 19. A short life from Scripture and Catholic sources.",
     },
     es: {
       name: "San José",
@@ -393,7 +397,7 @@ export const SAINTS: Saint[] = [
       ],
       prayer: "Saint Genesius, martyr, pray for us.",
       seoTitle: "Saint Genesius of Rome, Patron of Actors | Feast 25 August",
-      seoDescription: "Saint Genesius of Rome, martyr, feast day 25 August, honored as patron of theatrical performers and musicians. What Catholic sources can and cannot prove.",
+      seoDescription: "Saint Genesius of Rome, martyr, feast day August 25, honored as patron of theatrical performers and musicians. What Catholic sources can and cannot prove.",
     },
     es: {
       name: "San Ginés de Roma",
@@ -431,7 +435,7 @@ export const SAINTS: Saint[] = [
       ],
       prayer: "Saint Pier Giorgio Frassati, friend of the poor, pray for us.",
       seoTitle: "Saint Pier Giorgio Frassati | Feast Day 4 July",
-      seoDescription: "Saint Pier Giorgio Frassati of Turin served the poor and died in 1925. Canonized 7 September 2025. Feast day 4 July. A short life from Holy See sources.",
+      seoDescription: "Saint Pier Giorgio Frassati of Turin served the poor and died in 1925. Canonized September 7, 2025. Feast day July 4. A short life from Holy See sources.",
     },
     es: {
       name: "San Pier Giorgio Frassati",
@@ -471,7 +475,7 @@ export const SAINTS: Saint[] = [
       quote: "The Eucharist is my highway to heaven.",
       prayer: "Saint Carlo Acutis, friend of the Eucharist, pray for us.",
       seoTitle: "Saint Carlo Acutis, Apostle of the Eucharist | Feast 12 October",
-      seoDescription: "Saint Carlo Acutis loved the Eucharist and died in 2006 at age 15. Canonized 7 September 2025. Feast day 12 October. A short life from Holy See sources.",
+      seoDescription: "Saint Carlo Acutis loved the Eucharist and died in 2006 at age 15. Canonized September 7, 2025. Feast day October 12. A short life from Holy See sources.",
     },
     es: {
       name: "San Carlo Acutis",
@@ -514,7 +518,7 @@ export const SAINTS: Saint[] = [
       quote: "I only want to be a poor friar who prays.",
       prayer: "Saint Pio of Pietrelcina, pray for us.",
       seoTitle: "Saint Padre Pio of Pietrelcina | Feast Day 23 September",
-      seoDescription: "Saint Padre Pio of Pietrelcina was a Capuchin priest of San Giovanni Rotondo, known for confession, the Mass, and care for the sick. Feast day 23 September.",
+      seoDescription: "Saint Padre Pio of Pietrelcina was a Capuchin priest of San Giovanni Rotondo, known for confession, the Mass, and care for the sick. Feast day September 23.",
     },
     es: {
       name: "San Pío de Pietrelcina",
@@ -558,7 +562,7 @@ export const SAINTS: Saint[] = [
       ],
       prayer: "Saint Anthony of Padua, pray for us.",
       seoTitle: "Saint Anthony of Padua, Finder of the Lost | Feast 13 June",
-      seoDescription: "Saint Anthony of Padua was a Franciscan preacher and Doctor of the Church, invoked for things lost. Feast day 13 June. A short life from Catholic sources.",
+      seoDescription: "Saint Anthony of Padua was a Franciscan preacher and Doctor of the Church, invoked for things lost. Feast day June 13. A short life from Catholic sources.",
     },
     es: {
       name: "San Antonio de Padua",
@@ -598,7 +602,7 @@ export const SAINTS: Saint[] = [
       ],
       prayer: "Saint Maximilian Kolbe, martyr of charity, pray for us.",
       seoTitle: "Saint Maximilian Kolbe, Martyr of Auschwitz | Feast 14 August",
-      seoDescription: "Saint Maximilian Kolbe was a Polish Franciscan priest who died at Auschwitz in 1941 after offering his life for another prisoner. Feast day 14 August.",
+      seoDescription: "Saint Maximilian Kolbe was a Polish Franciscan priest who died at Auschwitz in 1941 after offering his life for another prisoner. Feast day August 14.",
     },
     es: {
       name: "San Maximiliano Kolbe",
@@ -641,7 +645,7 @@ export const SAINTS: Saint[] = [
       quote: "My vocation is Love.",
       prayer: "Saint Therese of the Child Jesus, pray for us.",
       seoTitle: "Saint Therese of Lisieux, the Little Flower | Feast 1 October",
-      seoDescription: "Saint Therese of Lisieux was a Carmelite nun, the Little Flower, and a Doctor of the Church. Feast day 1 October. A short life from Catholic sources.",
+      seoDescription: "Saint Therese of Lisieux was a Carmelite nun, the Little Flower, and a Doctor of the Church. Feast day October 1. A short life from Catholic sources.",
     },
     es: {
       name: "Santa Teresita del Niño Jesús",
@@ -687,7 +691,7 @@ export const SAINTS: Saint[] = [
       quote: "What road is this thou takest, son?",
       prayer: "Our Lady of Guadalupe, Mother of the true God, pray for us.",
       seoTitle: "Our Lady of Guadalupe | Feast Day 12 December",
-      seoDescription: "Our Lady of Guadalupe appeared at Tepeyac in 1531 and left her image on the tilma of Saint Juan Diego. Feast day 12 December. A short account from Catholic sources.",
+      seoDescription: "Our Lady of Guadalupe appeared at Tepeyac in 1531 and left her image on the tilma of Saint Juan Diego. Feast day December 12. A short account from Catholic sources.",
     },
     es: {
       name: "Nuestra Señora de Guadalupe",
@@ -733,7 +737,7 @@ export const SAINTS: Saint[] = [
       quote: "Jude, the servant of Jesus Christ and brother of James.",
       prayer: "Saint Jude Thaddeus, apostle of hope, pray for us.",
       seoTitle: "Saint Jude Thaddeus, Apostle | Feast Day 28 October",
-      seoDescription: "Saint Jude Thaddeus was one of the Twelve Apostles, author of the Epistle of Jude. Feast day 28 October. A short life from Scripture and Catholic sources.",
+      seoDescription: "Saint Jude Thaddeus was one of the Twelve Apostles, author of the Epistle of Jude. Feast day October 28. A short life from Scripture and Catholic sources.",
     },
     es: {
       name: "San Judas Tadeo",
@@ -777,7 +781,7 @@ export const SAINTS: Saint[] = [
       ],
       prayer: "Saint Michael the Archangel, defend us in battle.",
       seoTitle: "Saint Michael the Archangel | Feast Day 29 September",
-      seoDescription: "Saint Michael the Archangel is named in Scripture as the prince who stands for God's people. Feast day 29 September. A short account from Catholic sources.",
+      seoDescription: "Saint Michael the Archangel is named in Scripture as the prince who stands for God's people. Feast day September 29. A short account from Catholic sources.",
     },
     es: {
       name: "San Miguel Arcángel",
@@ -820,7 +824,7 @@ export const SAINTS: Saint[] = [
       quote: "Go, Francis, and repair my Church in ruins.",
       prayer: "Saint Francis of Assisi, pray for us.",
       seoTitle: "Saint Francis of Assisi | Feast Day 4 October",
-      seoDescription: "Saint Francis of Assisi founded the Friars Minor and died in 1226. Feast day 4 October. A short life from the Catholic Encyclopedia.",
+      seoDescription: "Saint Francis of Assisi founded the Friars Minor and died in 1226. Feast day October 4. A short life from the Catholic Encyclopedia.",
     },
     es: {
       name: "San Francisco de Asís",
@@ -863,7 +867,7 @@ export const SAINTS: Saint[] = [
       ],
       prayer: "Saint Rita of Cascia, pray for us.",
       seoTitle: "Saint Rita of Cascia, Saint of Impossible Causes | Feast 22 May",
-      seoDescription: "Saint Rita of Cascia was an Augustinian nun, invoked in impossible causes. Canonized in 1900. Feast day 22 May. A short life from Catholic sources.",
+      seoDescription: "Saint Rita of Cascia was an Augustinian nun, invoked in impossible causes. Canonized in 1900. Feast day May 22. A short life from Catholic sources.",
     },
     es: {
       name: "Santa Rita de Casia",
@@ -905,7 +909,7 @@ export const SAINTS: Saint[] = [
       ],
       prayer: "Saint John Paul II, pray for us.",
       seoTitle: "Saint John Paul II, Pope | Memorial 22 October",
-      seoDescription: "Saint John Paul II was pope from 1978 to 2005 and was canonized on 27 April 2014. Memorial 22 October. A short life from Holy See sources.",
+      seoDescription: "Saint John Paul II was pope from 1978 to 2005 and was canonized on April 27, 2014. Memorial October 22. A short life from Holy See sources.",
     },
     es: {
       name: "San Juan Pablo II",

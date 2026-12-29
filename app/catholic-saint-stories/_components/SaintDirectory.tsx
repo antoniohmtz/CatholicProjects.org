@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { SAINTS, saintPath, saintSlug, type Saint } from "../_lib/saints";
+import { SAINTS, saintFeastDisplay, saintPath, saintSlug, type Saint } from "../_lib/saints";
 import type { Lang } from "../_lib/seo";
 import {
   CATEGORY_LABELS,
@@ -93,7 +93,7 @@ export function SaintCard({ lang, saint, feastLabel }: { lang: Lang; saint: Sain
   return (
     <Link className="cst-card" href={saintPath(lang, saintSlug(saint, lang))}>
       <span className="cst-cardTop">
-        <span className="cst-feastBadge">{c.feast}</span>
+        <span className="cst-feastBadge">{saintFeastDisplay(saint, lang)}</span>
         {image ? (
           <span className="cst-cardThumb">
             <Image src={image.src} alt={imageAlt} fill sizes="72px" loading="lazy" style={{ objectFit: "cover", objectPosition: image.object_position ?? "50% 20%" }} />
@@ -106,7 +106,7 @@ export function SaintCard({ lang, saint, feastLabel }: { lang: Lang; saint: Sain
       <span className="cst-cardTitle">{c.title}</span>
       <span className="cst-patronPill">{c.patronage}</span>
       <span className="cst-cardHook">{ed?.[lang].hook ?? c.summary}</span>
-      <span className="cst-sr">{feastLabel}: {c.feast}</span>
+      <span className="cst-sr">{feastLabel}: {saintFeastDisplay(saint, lang)}</span>
     </Link>
   );
 }
