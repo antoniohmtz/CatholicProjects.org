@@ -120,7 +120,7 @@ export const SAINT_EDITORIAL: Record<string, SaintEditorial> = {
       lived: "1647–1690",
       hook: "La religiosa de la Visitación a quien se confió el amor del Sagrado Corazón.",
       beats: [
-        { heading: "Una vida entregada al Sagrado Corazón", body: "El Martirologio Romano recuerda a Santa Margarita María de Alacoque como virgen de la Visitación que, adornada con dones místicos, se dedicó de modo especial al Sacratísimo Corazón de Jesús. Murió en Paray-le-Monial. Su memoria es el 16 de octubre." },
+        { heading: "Una vida entregada al Sagrado Corazón", body: "El Martirologio Romano recuerda a Santa Margarita María Alacoque como virgen de la Visitación que, adornada con dones místicos, se dedicó de modo especial al Sacratísimo Corazón de Jesús. Murió en Paray-le-Monial. Su memoria es el 16 de octubre." },
         { heading: "Paray-le-Monial", body: "La Enciclopedia Católica recoge que nació el 22 de julio de 1647 y murió el 17 de octubre de 1690. Entró en la Visitación de Paray en 1671. Cristo le confió dar a conocer la devoción a su Sagrado Corazón, la Hora Santa y la Comunión el primer viernes de cada mes." },
         { heading: "Una obediencia más fuerte que la sospecha", body: "Al principio su comunidad la trató como visionaria. Su humildad y su caridad hacia quienes se le oponían prevalecieron. León XII la declaró Venerable, Pío IX la declaró Beata y Benedicto XV la canonizó en 1920." },
       ],
