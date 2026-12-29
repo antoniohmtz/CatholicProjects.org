@@ -45,14 +45,22 @@ async function dataUrl(file: string) {
 }
 
 async function loadFonts() {
-  const [serif, sans] = await Promise.all([
+  const [serif, sans, sansSemibold] = await Promise.all([
     readFile(fontPath("CormorantGaramond-Medium.ttf")),
     readFile(fontPath("DMSans-Medium.ttf")),
+    readFile(fontPath("DMSans-SemiBold.ttf")),
   ]);
   return [
     { name: "Cormorant Garamond", data: serif, weight: 500 as const, style: "normal" as const },
     { name: "DM Sans", data: sans, weight: 500 as const, style: "normal" as const },
+    { name: "DM Sans", data: sansSemibold, weight: 600 as const, style: "normal" as const },
   ];
+}
+
+function saintNameSize(name: string) {
+  if (name.length > 32) return 40;
+  if (name.length > 22) return 46;
+  return 52;
 }
 
 function kicker() {
@@ -140,10 +148,11 @@ export async function renderSaintOgCard(lang: Lang, slug: string, name: string) 
           </div>
           <div
             style={{
-              fontFamily: "Cormorant Garamond",
-              fontSize: name.length > 28 ? 52 : 64,
-              fontWeight: 500,
-              lineHeight: 1.05,
+              fontFamily: "DM Sans",
+              fontSize: saintNameSize(name),
+              fontWeight: 600,
+              letterSpacing: "-0.02em",
+              lineHeight: 1.12,
               color: "#1a1410",
             }}
           >
