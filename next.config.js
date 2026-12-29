@@ -21,6 +21,12 @@ const nextConfig = {
     config.resolve.alias.encoding = false;
     return config;
   },
+  async redirects() {
+    return [
+      { source: "/saints", destination: "/catholic-saint-stories/saints", permanent: true },
+      { source: "/saints/:slug", destination: "/catholic-saint-stories/saints/:slug", permanent: true },
+    ];
+  },
 };
 
 module.exports = nextConfig;

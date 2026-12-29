@@ -3,11 +3,15 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { SAINT_PATHS, saintPath, saintSlug, type Saint } from "../_lib/saints";
 import { PATHS, SITE, type Lang } from "../_lib/seo";
-import { SAINT_EDITORIAL, exploreSaints } from "../_lib/saintEditorial";
+import { exploreSaints } from "../_lib/saintEditorial";
 import { publishedPrintableLinksForSaint } from "../../../lib/saintPrintableLinks";
 import { getPublishedPrintables } from "../../../lib/publicPrintables";
+import { saintStoryView } from "../_lib/saintStoryView";
+import type { LoadedSaint } from "../_lib/saintStoryLoader";
 import { ShareBar } from "./ShareBar";
 import { SaintCard } from "./SaintDirectory";
+import { SaintReelEmbed } from "./SaintReelEmbed";
+import { SaintPrayerActions } from "./SaintPrayerActions";
 import SiteNav from "../../../components/SiteNav";
 
 const GIVE_ONCE_LINK = "https://buy.stripe.com/28EbJ0ekEa5jdKE3Ks0Ba06";
@@ -46,7 +50,25 @@ const COPY = {
     sources: "Sources",
     sourcesNote: "This life follows the sources named below. Feast days follow the Church's liturgical calendar. Where a later legend goes beyond what those sources can prove, the page says so.",
     more: "Explore more saints",
+    related: "Related saints",
     back: "All saints",
+    quickFacts: "Quick facts",
+    born: "Born",
+    died: "Died",
+    canonized: "Canonized",
+    symbols: "Symbols",
+    faq: "Questions and answers",
+    kids: "For kids",
+    teach: "Teach this saint",
+    reel: "Watch the saint story",
+    playReel: "Play",
+    prayerSource: "Source",
+    copyPrayer: "Copy prayer",
+    copiedPrayer: "Prayer copied",
+    printPrayer: "Print",
+    scripture: "Sacred Scripture",
+    catechism: "Catechism of the Catholic Church",
+    imageCredit: "Image",
     footLine: "All you holy men and women of God, pray for us.",
     footProject: "A project of",
     otherLang: "Español",
@@ -79,7 +101,25 @@ const COPY = {
     sources: "Fuentes",
     sourcesNote: "Esta vida sigue las fuentes nombradas abajo. Las fiestas siguen el calendario litúrgico de la Iglesia. Cuando una leyenda posterior va más allá de lo que esas fuentes pueden probar, la página lo dice.",
     more: "Seguir con otros santos",
+    related: "Santos relacionados",
     back: "Todos los santos",
+    quickFacts: "Datos principales",
+    born: "Nacimiento",
+    died: "Muerte",
+    canonized: "Canonización",
+    symbols: "Símbolos",
+    faq: "Preguntas y respuestas",
+    kids: "Para niños",
+    teach: "Enseñar a este santo",
+    reel: "Ver la historia del santo",
+    playReel: "Reproducir",
+    prayerSource: "Fuente",
+    copyPrayer: "Copiar la oración",
+    copiedPrayer: "Oración copiada",
+    printPrayer: "Imprimir",
+    scripture: "Sagrada Escritura",
+    catechism: "Catecismo de la Iglesia católica",
+    imageCredit: "Imagen",
     footLine: "Santos y santas de Dios, rueguen por nosotros.",
     footProject: "Un proyecto de",
     otherLang: "English",
@@ -103,21 +143,28 @@ function Shell({ lang, children }: { lang: Lang; otherHref?: string; children: R
   );
 }
 
-export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Saint }) {
+const FACT_LABELS = {
+  en: { feast: "Feast day", born: "Born", died: "Died", canonized: "Canonized", patron_of: "Patron of", symbols: "Symbols" },
+  es: { feast: "Fiesta", born: "Nacimiento", died: "Muerte", canonized: "Canonización", patron_of: "Patrocinio", symbols: "Símbolos" },
+} as const;
+
+export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: LoadedSaint | Saint }) {
   const t = COPY[lang];
   const other: Lang = lang === "en" ? "es" : "en";
   const c = saint[lang];
-  const ed = SAINT_EDITORIAL[saint.slug];
-  const copy = ed[lang];
+  const view = saintStoryView(saint, lang);
+  const copy = view.editorial[lang];
   const pageUrl = `${SITE}${saintPath(lang, saintSlug(saint, lang))}`;
   const shareText = c.quote ? `${c.quote} — ${c.name}` : `${c.name}. ${copy.hook}`;
-  const more = exploreSaints(saint, 3);
+  const more = view.showRelated ? view.related.slice(0, 3) : exploreSaints(saint, 3);
+  const quoteLabel = view.quoteLabel ?? (c.quote ? t.quote : t.share);
   let printableBlock: ReturnType<typeof publishedPrintableLinksForSaint> = null;
   try {
     printableBlock = publishedPrintableLinksForSaint(saint, lang, await getPublishedPrintables());
   } catch {
     printableBlock = null;
   }
+  const showTeach = Boolean(view.kids || printableBlock);
   return (
     <Shell lang={lang} otherHref={saintPath(other, saintSlug(saint, other))}>
       <section className="cst-hero cst-heroSaint">
@@ -126,23 +173,44 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Saint
           <p className="cst-back"><Link href={SAINT_PATHS[lang]}>{t.back}</Link></p>
           <p className="cst-kicker">{c.feast}</p>
           <h1 className="cst-heroName">{c.name}</h1>
+          {view.answer ? <p className="cst-answer" data-saint-section="answer">{view.answer}</p> : null}
           <p className="cst-heroTitle">{c.title}</p>
           <p className="cst-heroHook">{copy.hook}</p>
+          {view.image ? (
+            <figure className="cst-saintImage" data-saint-section="image">
+              <img src={view.image.src} alt={c.name} />
+              <figcaption>{t.imageCredit}: {view.image.credit}</figcaption>
+            </figure>
+          ) : null}
           <Link className="cst-heroLang" href={saintPath(other, saintSlug(saint, other))} hrefLang={other}>
             {t.otherLang}
           </Link>
         </div>
       </section>
 
-      <div className="cst-facts" role="list">
-        <div className="cst-fact" role="listitem"><span>{t.feast}</span><strong>{c.feast}</strong></div>
-        <div className="cst-fact" role="listitem"><span>{t.lived}</span><strong>{copy.lived}</strong></div>
-        <div className="cst-fact" role="listitem"><span>{t.patronage}</span><strong>{c.patronage}</strong></div>
-      </div>
+      {view.showQuickFacts ? (
+        <section className="cst-quickFacts" data-saint-section="quick-facts" aria-labelledby="saint-quick-facts">
+          <h2 id="saint-quick-facts">{t.quickFacts}</h2>
+          <dl>
+            {view.facts.map((fact) => (
+              <div key={fact.key}>
+                <dt>{FACT_LABELS[lang][fact.key]}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : (
+        <div className="cst-facts" role="list">
+          <div className="cst-fact" role="listitem"><span>{t.feast}</span><strong>{c.feast}</strong></div>
+          <div className="cst-fact" role="listitem"><span>{t.lived}</span><strong>{copy.lived}</strong></div>
+          <div className="cst-fact" role="listitem"><span>{t.patronage}</span><strong>{c.patronage}</strong></div>
+        </div>
+      )}
 
       <main className="cst-main">
         <figure className="cst-quoteCard">
-          <p className="cst-kicker">{c.quote ? t.quote : t.share}</p>
+          <p className="cst-kicker">{quoteLabel}</p>
           <blockquote>
             <p>{c.quote ?? copy.hook}</p>
           </blockquote>
@@ -182,40 +250,115 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Saint
           <p>{copy.whyToday}</p>
         </aside>
 
-        {printableBlock ? (
-          <section className="cst-printables" aria-labelledby="saint-printables-heading">
-            <h2 id="saint-printables-heading">{printableBlock.heading}</h2>
-            <p className="cst-printablesLead">{printableBlock.subline}</p>
-            <ul className="cst-printableGrid">
-              {printableBlock.links.map((item) => (
-                <li key={item.slug}>
-                  <Link href={item.href} className="cst-printableCard">
-                    <span className="cst-printableThumb">
-                      {item.previewUrl ? (
-                        <Image
-                          src={item.previewUrl}
-                          alt={item.alt}
-                          fill
-                          sizes="(max-width: 680px) 78px, 220px"
-                          loading="lazy"
-                        />
-                      ) : null}
-                    </span>
-                    <span className="cst-printableCopy">
-                      <span className="cst-printableLabel">{item.label}</span>
-                      <span className="cst-printableFree">{item.freeLabel}</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
+        {view.showScripture ? (
+          <section className="cst-block" data-saint-section="scripture">
+            <h2>{t.scripture}</h2>
+            <ul className="cst-sources">
+              {view.scripture.map((ref) => {
+                const label = lang === "es" ? ref.label_es : ref.label_en;
+                return <li key={label}>{ref.href ? <a href={ref.href} target="_blank" rel="noopener noreferrer">{label}</a> : label}</li>;
+              })}
             </ul>
           </section>
         ) : null}
 
-        <section className="cst-holyCard">
-          <p className="cst-holyOrnament" aria-hidden="true">✠</p>
-          <p className="cst-holyKicker">{t.prayer}</p>
-          <p className="cst-holyPrayer">{c.prayer}</p>
+        {view.showCatechism ? (
+          <section className="cst-block" data-saint-section="catechism">
+            <h2>{t.catechism}</h2>
+            <ul className="cst-sources">
+              {view.catechism.map((ref) => {
+                const label = lang === "es" ? ref.label_es : ref.label_en;
+                return <li key={label}>{ref.href ? <a href={ref.href} target="_blank" rel="noopener noreferrer">{label}</a> : label}</li>;
+              })}
+            </ul>
+          </section>
+        ) : null}
+
+        {view.showPrayerBlock ? (
+          <section className="cst-holyCard" data-saint-section="prayer-full">
+            <p className="cst-holyOrnament" aria-hidden="true">✠</p>
+            <p className="cst-holyKicker">{view.prayerType || t.prayer}</p>
+            <p className="cst-holyPrayer">{view.prayerText}</p>
+            {view.prayerSource ? <p className="cst-holySource">{t.prayerSource}: {view.prayerSource}</p> : null}
+            <SaintPrayerActions text={view.prayerText!} copyLabel={t.copyPrayer} copiedLabel={t.copiedPrayer} printLabel={t.printPrayer} />
+          </section>
+        ) : (
+          <section className="cst-holyCard">
+            <p className="cst-holyOrnament" aria-hidden="true">✠</p>
+            <p className="cst-holyKicker">{t.prayer}</p>
+            <p className="cst-holyPrayer">{c.prayer}</p>
+          </section>
+        )}
+
+        {showTeach ? (
+          <section className="cst-teach" data-saint-section="teach">
+            <h2>{t.teach}</h2>
+            {view.kids ? (
+              <div className="cst-kids" data-saint-section="kids">
+                <p className="cst-kicker">{t.kids}</p>
+                <p>{view.kids}</p>
+              </div>
+            ) : null}
+            {printableBlock ? (
+              <section className="cst-printables" aria-labelledby="saint-printables-heading">
+                <h2 id="saint-printables-heading">{printableBlock.heading}</h2>
+                <p className="cst-printablesLead">{printableBlock.subline}</p>
+                <ul className="cst-printableGrid">
+                  {printableBlock.links.map((item) => (
+                    <li key={item.slug}>
+                      <Link href={item.href} className="cst-printableCard">
+                        <span className="cst-printableThumb">
+                          {item.previewUrl ? (
+                            <Image
+                              src={item.previewUrl}
+                              alt={item.alt}
+                              fill
+                              sizes="(max-width: 680px) 78px, 220px"
+                              loading="lazy"
+                            />
+                          ) : null}
+                        </span>
+                        <span className="cst-printableCopy">
+                          <span className="cst-printableLabel">{item.label}</span>
+                          <span className="cst-printableFree">{item.freeLabel}</span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+          </section>
+        ) : null}
+
+        {view.showReel && view.reelId ? (
+          <section className="cst-block" data-saint-section="reel">
+            <h2>{t.reel}</h2>
+            <SaintReelEmbed videoId={view.reelId} title={c.name} playLabel={t.playReel} />
+          </section>
+        ) : null}
+
+        {view.showFaq ? (
+          <section className="cst-block cst-faq" data-saint-section="faq">
+            <h2>{t.faq}</h2>
+            {view.faq.map((item) => (
+              <article key={item.q} className="cst-faqItem">
+                <h3>{item.q}</h3>
+                <p>{item.a}</p>
+              </article>
+            ))}
+          </section>
+        ) : null}
+
+        <section className="cst-block">
+          <h2>{t.sources}</h2>
+          <p className="cst-note">{t.sourcesNote}</p>
+          <ul className="cst-sources">
+            {view.sources.map((s) => {
+              const name = lang === "es" ? s.name_es : s.name_en;
+              return <li key={`${name}-${s.url ?? ""}`}>{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{name}</a> : name}</li>;
+            })}
+          </ul>
         </section>
 
         <section className="cst-afterPrayer">
@@ -229,18 +372,8 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Saint
           <p className="cst-allOptions"><Link href={PATHS[lang]}>{t.allOptions}</Link></p>
         </section>
 
-        <section className="cst-block">
-          <h2>{t.sources}</h2>
-          <p className="cst-note">{t.sourcesNote}</p>
-          <ul className="cst-sources">
-            {saint.sources.map((s) => (
-              <li key={s.name}>{s.href ? <a href={s.href} target="_blank" rel="noopener noreferrer">{s.name}</a> : s.name}</li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="cst-moreWrap">
-          <h2>{t.more}</h2>
+        <section className="cst-moreWrap" data-saint-section={view.showRelated ? "related" : undefined}>
+          <h2>{view.showRelated ? t.related : t.more}</h2>
           <ul className="cst-grid cst-gridThree">
             {more.map((s) => (
               <li key={s.slug}><SaintCard lang={lang} saint={s} feastLabel={t.feast} /></li>
@@ -259,7 +392,7 @@ const CSS = `
   --hair:rgba(196,161,90,.22);--hair-soft:rgba(243,234,218,.08);
   --text:#F3EBDD;--muted:#C0B19A;--faint:#8C7D68;--tile:#D8CBB2;
   --parchment:#F4E8D0;--ink:#2A2118;--ink-soft:#5A4C3C;
-  --serif:var(--cst-serif),"Cormorant Garamond",Georgia,serif;--sans:var(--cst-ui),Inter,system-ui,sans-serif;
+  --serif:var(--cst-serif),"Cormorant Garamond",Georgia,serif;--sans:var(--lp-sans),"DM Sans",system-ui,sans-serif;
   min-height:100svh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);
   font-family:var(--sans);font-size:16px;-webkit-font-smoothing:antialiased;
 }
@@ -299,7 +432,17 @@ const CSS = `
 .cst-heroFeast{margin:0 0 10px;color:var(--gold);font-size:13px;letter-spacing:.18em;text-transform:uppercase;}
 .cst-heroName{margin:0 0 10px;font-family:var(--serif);font-weight:600;font-size:clamp(2.6rem,7vw,4.8rem);line-height:.96;letter-spacing:-.01em;}
 .cst-heroTitle{margin:0 0 16px;color:var(--gold-bright);font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.55rem);}
-.cst-heroHook{margin:0 0 26px;max-width:38rem;color:var(--muted);font-size:1.08rem;line-height:1.65;}
+.cst-heroHook{margin:0 0 26px;max-width:38rem;color:var(--muted);font-family:var(--sans);font-size:1.08rem;line-height:1.65;}
+.cst-answer{margin:0 0 14px;max-width:38rem;color:var(--gold-bright);font-family:var(--sans);font-size:1.05rem;line-height:1.55;}
+.cst-saintImage{margin:0 0 22px;max-width:220px;}
+.cst-saintImage img{display:block;width:100%;height:auto;border:1px solid var(--hair);background:#16110D;}
+.cst-saintImage figcaption{margin-top:8px;color:var(--faint);font-family:var(--sans);font-size:12.5px;line-height:1.4;}
+.cst-quickFacts{width:min(860px,calc(100% - 40px));margin:0 auto;padding:28px 0 8px;}
+.cst-quickFacts h2{margin:0 0 16px;font-family:var(--serif);font-weight:600;font-size:1.5rem;}
+.cst-quickFacts dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0;border:1px solid var(--hair);background:#16110D;}
+.cst-quickFacts dl div{padding:16px 18px;border-bottom:1px solid var(--hair);border-right:1px solid var(--hair);}
+.cst-quickFacts dt{margin:0 0 6px;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;}
+.cst-quickFacts dd{margin:0;font-family:var(--sans);font-size:1.02rem;line-height:1.4;color:var(--text);}
 .cst-heroCta,.cst-heroLang{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border:1px solid var(--gold);color:var(--gold-bright);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
 .cst-heroCta:hover,.cst-heroLang:hover{background:var(--gold);color:#17110A;}
 .cst-heroLang{margin-top:4px;}
@@ -343,9 +486,25 @@ const CSS = `
 .cst-beats{margin-top:48px;}
 .cst-beat{padding:26px 0;border-top:1px solid var(--hair);}
 .cst-beat h2{margin:0 0 10px;font-family:var(--serif);font-weight:600;font-size:1.7rem;}
-.cst-beat p{margin:0;color:var(--muted);font-size:16.5px;line-height:1.7;}
+.cst-beat p{margin:0;color:var(--muted);font-family:var(--sans);font-size:16.5px;line-height:1.7;}
 .cst-why{margin-top:12px;padding:24px 22px;border-left:2px solid var(--gold);background:rgba(196,161,90,.06);}
-.cst-why p:last-child{margin:0;color:var(--text);font-family:var(--serif);font-size:1.25rem;line-height:1.5;}
+.cst-why p:last-child{margin:0;color:var(--text);font-family:var(--sans);font-size:1.08rem;line-height:1.65;}
+.cst-teach{margin-top:40px;padding-top:28px;border-top:1px solid var(--hair);}
+.cst-teach h2{margin:0 0 12px;font-family:var(--serif);font-weight:600;font-size:1.7rem;}
+.cst-kids{margin:0 0 20px;}
+.cst-kids p:last-child{margin:0;color:var(--muted);font-family:var(--sans);font-size:16px;line-height:1.7;}
+.cst-faqItem{padding:18px 0;border-top:1px solid var(--hair);}
+.cst-faqItem h3{margin:0 0 8px;font-family:var(--serif);font-weight:600;font-size:1.25rem;}
+.cst-faqItem p{margin:0;color:var(--muted);font-family:var(--sans);font-size:16px;line-height:1.7;}
+.cst-holySource{margin:16px auto 0;max-width:32rem;color:var(--ink-soft);font-family:var(--sans);font-size:14px;}
+.cst-prayerActions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px;}
+.cst-holyCard .cst-shareBtn{border-color:#B8924A;color:#5A3E16;}
+.cst-holyCard .cst-shareBtn:hover{background:#C4A15A;color:#17110A;}
+.cst-reelFrame{position:relative;width:min(320px,100%);aspect-ratio:9/16;overflow:hidden;border:1px solid var(--hair);background:#16110D;}
+.cst-reelFrame iframe,.cst-reelFacade,.cst-reelFacade img{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.cst-reelFacade{padding:0;cursor:pointer;background:#16110D;}
+.cst-reelFacade img{object-fit:cover;}
+.cst-reelPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 16px;border:1px solid var(--gold);background:rgba(16,12,9,.78);color:var(--gold-bright);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
 .cst-printables{margin-top:40px;padding-top:28px;border-top:1px solid var(--hair);}
 .cst-printables h2{margin:0 0 8px;font-family:var(--serif);font-weight:600;font-size:1.7rem;line-height:1.2;}
 .cst-printablesLead{margin:0 0 20px;color:var(--muted);font-family:var(--sans);font-size:15px;line-height:1.55;}
@@ -404,6 +563,8 @@ const CSS = `
   .cst-heroCross{display:none;}
   .cst-facts{grid-template-columns:1fr;}
   .cst-fact{border-right:0;border-bottom:1px solid var(--hair);}
+  .cst-quickFacts dl{grid-template-columns:1fr;}
+  .cst-quickFacts dl div{border-right:0;}
   .cst-grid,.cst-gridThree{grid-template-columns:1fr;}
   .cst-quoteCard,.cst-holyCard{padding-left:18px;padding-right:18px;}
   .cst-printables h2{font-size:1.5rem;}

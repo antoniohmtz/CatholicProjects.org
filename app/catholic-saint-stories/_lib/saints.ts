@@ -1,8 +1,10 @@
 import type { Lang } from "./seo";
+import type { SaintStoryFields } from "./saintStorySchema";
 
 /* Catholic Saint Stories saint pages.
    Add a saint by appending one record: slug, titles, video links, a sourced bio, and the sources used.
-   Bios stay within what the listed Catholic sources actually say. */
+   Bios stay within what the listed Catholic sources actually say.
+   Optional upgrade fields may sit on the record or in saintStoryExtras.ts. */
 
 export type SaintVideo = { kind: "instagram" | "facebook"; href: string };
 export type SaintSource = { name: string; href?: string };
@@ -28,7 +30,7 @@ export type Saint = {
   sources: SaintSource[];
   en: SaintCopy;
   es: SaintCopy;
-};
+} & Omit<SaintStoryFields, "sources">;
 
 export const SAINT_PATHS = {
   en: "/catholic-saint-stories/saints",

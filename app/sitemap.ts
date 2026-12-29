@@ -12,6 +12,7 @@ import {
 import { RESOURCE_CATEGORIES } from "../lib/resources";
 import { SITE, PATHS } from "./catholic-saint-stories/_lib/seo";
 import { SAINTS, SAINT_PATHS, saintPath } from "./catholic-saint-stories/_lib/saints";
+import { CALENDAR_PATHS, calendarHasFeastData } from "./catholic-saint-stories/_lib/saintCalendar";
 
 export const revalidate = 60;
 
@@ -206,6 +207,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/catholic-saint-stories`, lastModified, changeFrequency: "weekly", priority: 0.8, alternates: { languages: indexLanguages } },
     { url: `${SITE}${SAINT_PATHS.en}`, lastModified, changeFrequency: "weekly", priority: 0.8, alternates: { languages: indexLanguages } },
     { url: `${SITE}${SAINT_PATHS.es}`, lastModified, changeFrequency: "weekly", priority: 0.8, alternates: { languages: indexLanguages } },
+    ...(calendarHasFeastData()
+      ? [
+          {
+            url: `${SITE}${CALENDAR_PATHS.en}`,
+            lastModified,
+            changeFrequency: "weekly" as const,
+            priority: 0.7,
+            alternates: { languages: { en: `${SITE}${CALENDAR_PATHS.en}`, es: `${SITE}${CALENDAR_PATHS.es}` } },
+          },
+          {
+            url: `${SITE}${CALENDAR_PATHS.es}`,
+            lastModified,
+            changeFrequency: "weekly" as const,
+            priority: 0.7,
+            alternates: { languages: { en: `${SITE}${CALENDAR_PATHS.en}`, es: `${SITE}${CALENDAR_PATHS.es}` } },
+          },
+        ]
+      : []),
     ...SAINTS.flatMap((saint) => {
       const languages = { en: `${SITE}${saintPath("en", saint.slug)}`, es: `${SITE}${saintPath("es", saint.slug)}` };
       return [

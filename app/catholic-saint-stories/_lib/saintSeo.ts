@@ -1,6 +1,15 @@
 import type { Metadata } from "next";
 import { BRAND, PARENT, PARENT_URL, SITE, type Lang } from "./seo";
 import { SAINT_PATHS, saintPath, saintSlug, type Saint } from "./saints";
+import { loadAllSaints, loadSaint, type LoadedSaint } from "./saintStoryLoader";
+import { saintDateModified, saintDatePublished } from "./saintStoryDates";
+import { saintFaqForLang } from "./saintStorySchema";
+import { saintPageTitle } from "./saintStoryView";
+import { CALENDAR_PATHS, calendarHasFeastData } from "./saintCalendar";
+
+function resolveSaint(saint: Saint): LoadedSaint | Saint {
+  return loadSaint(saint.slug) ?? saint;
+}
 
 export function buildSaintIndexMetadata(lang: Lang): Metadata {
   const title = lang === "en"
@@ -23,31 +32,58 @@ export function buildSaintIndexMetadata(lang: Lang): Metadata {
   };
 }
 
-export function buildSaintMetadata(lang: Lang, saint: Saint): Metadata {
-  const c = saint[lang];
-  const other: Lang = lang === "en" ? "es" : "en";
-  const title = c.seoTitle;
-  const description = c.seoDescription;
+export function buildSaintCalendarMetadata(lang: Lang): Metadata {
+  const title = lang === "en"
+    ? "Catholic feast days by month | Catholic Saint Stories"
+    : "Santoral por mes | Historias de los Santos";
+  const description = lang === "en"
+    ? "Catholic Saint Stories lives listed by feast month and day."
+    : "Las vidas de Historias de los Santos, ordenadas por mes y día de fiesta.";
+  const indexable = calendarHasFeastData();
   return {
     metadataBase: new URL(SITE),
     title: { absolute: title },
     description,
     alternates: {
-      canonical: saintPath(lang, saintSlug(saint, lang)),
+      canonical: CALENDAR_PATHS[lang],
+      languages: { en: CALENDAR_PATHS.en, es: CALENDAR_PATHS.es, "x-default": CALENDAR_PATHS.en },
+    },
+    openGraph: { type: "website", siteName: BRAND, url: CALENDAR_PATHS[lang], title, description, locale: lang === "en" ? "en_US" : "es_LA" },
+    twitter: { card: "summary", title, description },
+    robots: { index: indexable, follow: indexable },
+  };
+}
+
+export function buildSaintMetadata(lang: Lang, saint: Saint): Metadata {
+  const loaded = resolveSaint(saint);
+  const c = loaded[lang];
+  const other: Lang = lang === "en" ? "es" : "en";
+  const title = saintPageTitle(loaded, lang);
+  const description = c.seoDescription;
+  const image = loaded.image?.src
+    ? (loaded.image.src.startsWith("http") ? loaded.image.src : `${SITE}${loaded.image.src}`)
+    : undefined;
+  return {
+    metadataBase: new URL(SITE),
+    title: { absolute: title },
+    description,
+    alternates: {
+      canonical: saintPath(lang, saintSlug(loaded, lang)),
       languages: {
-        en: saintPath("en", saint.slug),
-        es: saintPath("es", saint.slug),
-        "x-default": saintPath("en", saint.slug),
+        en: saintPath("en", loaded.slug),
+        es: saintPath("es", loaded.slug),
+        "x-default": saintPath("en", loaded.slug),
       },
     },
     openGraph: {
       type: "article",
       siteName: BRAND,
-      url: saintPath(lang, saintSlug(saint, lang)),
+      url: saintPath(lang, saintSlug(loaded, lang)),
       title,
       description,
       locale: lang === "en" ? "en_US" : "es_LA",
       alternateLocale: [other === "en" ? "en_US" : "es_LA"],
+      ...(image ? { images: [{ url: image }] } : {}),
     },
     twitter: { card: "summary", title, description },
     robots: { index: true, follow: true },
@@ -56,6 +92,7 @@ export function buildSaintMetadata(lang: Lang, saint: Saint): Metadata {
 
 export function buildSaintIndexJsonLd(lang: Lang) {
   const url = `${SITE}${SAINT_PATHS[lang]}`;
+  const saints = loadAllSaints();
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -65,28 +102,21 @@ export function buildSaintIndexJsonLd(lang: Lang) {
         url,
         name: lang === "en" ? "Catholic Saint Stories" : "Historias de los Santos",
         description: lang === "en"
-          ? "Short Catholic saint videos for social media."
-          : "Videos cortos de los santos para redes sociales.",
+          ? "Short Catholic saint videos for social media, and a full index of saint lives."
+          : "Videos cortos de los santos para redes sociales, y un índice completo de sus vidas.",
         inLanguage: lang,
         isPartOf: { "@id": `${SITE}/#website` },
         publisher: { "@type": "Organization", name: PARENT, url: PARENT_URL },
       },
       {
         "@type": "ItemList",
-        itemListElement: [
-          { id: "f3Asd9aBMhE", en: "St. John Berchmans", es: "San Juan Berchmans" },
-          { id: "pohNCoMmal0", en: "St. Stanislaus Kostka", es: "San Estanislao de Kostka" },
-          { id: "5IcgeeDwpSs", en: "Saints Perpetua & Felicity", es: "Santas Perpetua y Felicidad" },
-          { id: "8HtfK_rAPTc", en: "St. Gabriel of Our Lady of Sorrows", es: "San Gabriel de la Dolorosa" },
-          { id: "ct-cVfDcT3Q", en: "St. Nunzio Sulprizio", es: "San Nunzio Sulprizio" },
-          { id: "8hsPKzz4ptk", en: "St. Rose of Viterbo", es: "Santa Rosa de Viterbo" },
-          { id: "f4M2yXgXuC8", en: "St. Roque González", es: "San Roque González" },
-          { id: "T_5SurPYGFo", en: "St. Fidelis of Sigmaringen", es: "San Fiel de Sigmaringa" },
-        ].map((video, i) => ({
+        name: lang === "en" ? "All saint stories" : "Todas las historias de santos",
+        numberOfItems: saints.length,
+        itemListElement: saints.map((saint, i) => ({
           "@type": "ListItem",
           position: i + 1,
-          url: `https://www.youtube.com/watch?v=${video.id}`,
-          name: lang === "es" ? video.es : video.en,
+          url: `${SITE}${saintPath(lang, saintSlug(saint, lang))}`,
+          name: saint[lang].name,
         })),
       },
     ],
@@ -94,30 +124,55 @@ export function buildSaintIndexJsonLd(lang: Lang) {
 }
 
 export function buildSaintJsonLd(lang: Lang, saint: Saint) {
-  const c = saint[lang];
-  const url = `${SITE}${saintPath(lang, saintSlug(saint, lang))}`;
+  const loaded = resolveSaint(saint);
+  const c = loaded[lang];
+  const url = `${SITE}${saintPath(lang, saintSlug(loaded, lang))}`;
+  const title = saintPageTitle(loaded, lang);
+  const image = loaded.image?.src
+    ? (loaded.image.src.startsWith("http") ? loaded.image.src : `${SITE}${loaded.image.src}`)
+    : undefined;
+  const faq = saintFaqForLang(loaded, lang);
+  const citations = ("storySources" in loaded ? loaded.storySources : []).map((source) => source.url ?? (lang === "es" ? source.name_es : source.name_en));
+  const graph: Record<string, unknown>[] = [
+    {
+      "@type": "Article",
+      "@id": url,
+      url,
+      headline: title,
+      description: c.seoDescription,
+      inLanguage: lang,
+      datePublished: saintDatePublished(loaded.slug, loaded.date_published),
+      dateModified: saintDateModified(loaded.date_modified),
+      ...(image ? { image } : {}),
+      about: { "@type": "Person", name: c.name },
+      author: { "@type": "Organization", name: PARENT, url: PARENT_URL },
+      publisher: { "@type": "Organization", name: PARENT, url: PARENT_URL },
+      citation: citations.length ? citations : loaded.sources.map((s) => s.href ?? s.name),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: PARENT, item: PARENT_URL },
+        { "@type": "ListItem", position: 2, name: lang === "en" ? "Saint Stories" : "Historias de santos", item: `${SITE}${SAINT_PATHS[lang]}` },
+        { "@type": "ListItem", position: 3, name: c.name, item: url },
+      ],
+    },
+  ];
+  if (faq.length) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      url,
+      inLanguage: lang,
+      mainEntity: faq.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    });
+  }
   return {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": url,
-        url,
-        headline: c.seoTitle,
-        description: c.seoDescription,
-        inLanguage: lang,
-        about: { "@type": "Person", name: c.name },
-        publisher: { "@type": "Organization", name: BRAND, url: `${SITE}${SAINT_PATHS.en}` },
-        citation: saint.sources.map((s) => s.href ?? s.name),
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: PARENT, item: PARENT_URL },
-          { "@type": "ListItem", position: 2, name: lang === "en" ? "Saint Stories" : "Historias de santos", item: `${SITE}${SAINT_PATHS[lang]}` },
-          { "@type": "ListItem", position: 3, name: c.name, item: url },
-        ],
-      },
-    ],
+    "@graph": graph,
   };
 }
