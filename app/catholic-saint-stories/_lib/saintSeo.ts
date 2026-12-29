@@ -24,9 +24,8 @@ export function buildSaintIndexMetadata(lang: Lang): Metadata {
       title,
       description,
       locale: lang === "en" ? "en_US" : "es_LA",
-      images: [{ url: `/images/saint-stories/og/hub-${lang}.jpg`, width: 1200, height: 630, alt: title }],
     },
-    twitter: { card: "summary_large_image", title, description, images: [`/images/saint-stories/og/hub-${lang}.jpg`] },
+    twitter: { card: "summary_large_image", title, description },
     robots: { index: true, follow: true },
   };
 }
@@ -56,18 +55,11 @@ export function buildSaintMetadata(lang: Lang, saint: Saint): Metadata {
       description,
       locale: lang === "en" ? "en_US" : "es_LA",
       alternateLocale: [other === "en" ? "en_US" : "es_LA"],
-      images: [{
-        url: `/images/saint-stories/og/${saint.slug}-${lang}.jpg`,
-        width: 1200,
-        height: 630,
-        alt: c.name,
-      }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [`/images/saint-stories/og/${saint.slug}-${lang}.jpg`],
     },
     robots: { index: true, follow: true },
   };
