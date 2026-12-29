@@ -47,9 +47,12 @@ export type SaintReel = {
 
 export type SaintImage = {
   src: string;
+  alt_en: string;
+  alt_es: string;
   credit: string;
-  kind?: string;
-  printable_slug?: string;
+  source_url: string;
+  license: string;
+  license_url: string;
 };
 
 export type SaintStorySource = {
@@ -165,10 +168,15 @@ export const SAINT_STORY_JSON_SCHEMA = {
     image: {
       type: "object",
       additionalProperties: false,
-      required: ["src", "credit"],
+      required: ["src", "alt_en", "alt_es", "credit", "source_url", "license", "license_url"],
       properties: {
         src: { type: "string", minLength: 1 },
+        alt_en: { type: "string", minLength: 1 },
+        alt_es: { type: "string", minLength: 1 },
         credit: { type: "string", minLength: 1 },
+        source_url: { type: "string", minLength: 1 },
+        license: { type: "string", minLength: 1 },
+        license_url: { type: "string", minLength: 1 },
       },
     },
     sources: {
@@ -395,10 +403,13 @@ export function parseSaintStoryFields(input: unknown, path = "fields"): SaintSto
     const image = raw.image as Record<string, unknown>;
     fields.image = {
       src: expectString(image.src, `${path}.image.src`),
+      alt_en: expectString(image.alt_en, `${path}.image.alt_en`),
+      alt_es: expectString(image.alt_es, `${path}.image.alt_es`),
       credit: expectString(image.credit, `${path}.image.credit`),
+      source_url: expectString(image.source_url, `${path}.image.source_url`),
+      license: expectString(image.license, `${path}.image.license`),
+      license_url: expectString(image.license_url, `${path}.image.license_url`),
     };
-    if (image.kind != null) fields.image.kind = expectString(image.kind, `${path}.image.kind`);
-    if (image.printable_slug != null) fields.image.printable_slug = expectString(image.printable_slug, `${path}.image.printable_slug`);
   }
 
   if (raw.sources != null) {

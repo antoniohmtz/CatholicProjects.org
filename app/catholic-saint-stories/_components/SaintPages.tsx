@@ -143,6 +143,18 @@ function Shell({ lang, children }: { lang: Lang; otherHref?: string; children: R
   );
 }
 
+function saintNameLines(name: string) {
+  const lower = name.toLowerCase();
+  for (const marker of [" of the ", " of ", " del ", " de "]) {
+    const index = lower.indexOf(marker);
+    if (index <= 0) continue;
+    const first = name.slice(0, index).trim();
+    const second = name.slice(index).trim();
+    if (first && second) return [first, second];
+  }
+  return [name];
+}
+
 const FACT_LABELS = {
   en: { feast: "Feast day", born: "Born", died: "Died", canonized: "Canonized", beatified: "Beatified", patron_of: "Patron of", symbols: "Symbols" },
   es: { feast: "Fiesta", born: "Nacimiento", died: "Muerte", canonized: "Canonización", beatified: "Beatificación", patron_of: "Patrocinio", symbols: "Símbolos" },
@@ -165,12 +177,10 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
   } catch {
     printableBlock = null;
   }
-  const printableImage = view.image?.printable_slug
-    ? printableBlock?.links.find((item) => item.slug === view.image?.printable_slug)?.previewUrl
-    : null;
-  const imageSrc = printableImage || view.image?.src || null;
   const showTeach = Boolean(view.kids || printableBlock);
   const feastKicker = view.facts.find((fact) => fact.key === "feast")?.value ?? c.feast;
+  const nameLines = saintNameLines(c.name);
+  const imageAlt = view.image ? (lang === "es" ? view.image.alt_es : view.image.alt_en) : "";
   return (
     <Shell lang={lang} otherHref={saintPath(other, saintSlug(saint, other))}>
       <section className="cst-hero cst-heroSaint">
@@ -178,14 +188,19 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
         <div className="cst-heroInner">
           <p className="cst-back"><Link href={SAINT_PATHS[lang]}>{t.back}</Link></p>
           <p className="cst-kicker">{feastKicker}</p>
-          <h1 className="cst-heroName">{c.name}</h1>
-          {view.answer ? <p className="cst-answer" data-saint-section="answer">{view.answer}</p> : null}
+          <h1 className="cst-heroName">
+            {nameLines.map((line) => <span key={line}>{line}</span>)}
+          </h1>
           <p className="cst-heroTitle">{c.title}</p>
           <p className="cst-heroHook">{copy.hook}</p>
-          {imageSrc && view.image ? (
+          {view.image ? (
             <figure className="cst-saintImage" data-saint-section="image">
-              <img src={imageSrc} alt={c.name} />
-              <figcaption>{view.image.credit}</figcaption>
+              <Image src={view.image.src} alt={imageAlt} width={720} height={900} sizes="(max-width: 680px) 88vw, 320px" />
+              <figcaption>
+                <a href={view.image.source_url} target="_blank" rel="noopener noreferrer">{view.image.credit}</a>
+                {". "}
+                <a href={view.image.license_url} target="_blank" rel="noopener noreferrer">{view.image.license}</a>
+              </figcaption>
             </figure>
           ) : null}
           <Link className="cst-heroLang" href={saintPath(other, saintSlug(saint, other))} hrefLang={other}>
@@ -243,6 +258,7 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
 
         <section className="cst-beats">
           <p className="cst-kicker">{t.life}</p>
+          {view.answer ? <p className="cst-answer" data-saint-section="answer">{view.answer}</p> : null}
           {copy.beats.map((beat) => (
             <article key={beat.heading} className="cst-beat">
               <h2>{beat.heading}</h2>
@@ -439,15 +455,19 @@ const CSS = `
 .cst-heroPanel p{margin:0 0 6px;color:var(--gold);font-size:12px;letter-spacing:.14em;text-transform:uppercase;}
 .cst-heroPanel strong{display:block;margin:0 0 16px;color:var(--text);font-family:var(--serif);font-size:1.35rem;font-weight:600;}
 .cst-heroPanel strong:last-child{margin-bottom:0;}
-.cst-heroSaint .cst-heroInner{width:min(860px,100%);}
+.cst-heroSaint{padding:64px 20px 56px;}
+.cst-heroSaint .cst-heroInner{width:min(720px,100%);}
+.cst-heroSaint .cst-heroCross{opacity:.16;}
 .cst-heroFeast{margin:0 0 10px;color:var(--gold);font-size:13px;letter-spacing:.18em;text-transform:uppercase;}
-.cst-heroName{margin:0 0 10px;font-family:var(--serif);font-weight:600;font-size:clamp(2.6rem,7vw,4.8rem);line-height:.96;letter-spacing:-.01em;}
-.cst-heroTitle{margin:0 0 16px;color:var(--gold-bright);font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.55rem);}
-.cst-heroHook{margin:0 0 26px;max-width:38rem;color:var(--muted);font-family:var(--sans);font-size:1.08rem;line-height:1.65;}
-.cst-answer{margin:0 0 14px;max-width:38rem;color:var(--gold-bright);font-family:var(--sans);font-size:1.05rem;line-height:1.55;}
-.cst-saintImage{margin:0 0 22px;max-width:min(420px,100%);}
-.cst-saintImage img{display:block;width:100%;height:auto;border:1px solid var(--hair);background:#16110D;}
-.cst-saintImage figcaption{margin-top:8px;color:var(--faint);font-family:var(--sans);font-size:12.5px;line-height:1.4;}
+.cst-heroName{margin:0 0 12px;font-family:var(--serif);font-weight:600;font-size:clamp(2.4rem,6.4vw,4.4rem);line-height:1.02;letter-spacing:-.01em;text-wrap:balance;}
+.cst-heroName span{display:block;}
+.cst-heroTitle{margin:0 0 10px;color:var(--gold-bright);font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,2.2vw,1.45rem);}
+.cst-heroHook{margin:0 0 22px;max-width:36rem;color:var(--muted);font-family:var(--sans);font-size:1.05rem;line-height:1.6;}
+.cst-answer{margin:0 0 22px;max-width:40rem;color:var(--text);font-family:var(--sans);font-size:1.05rem;line-height:1.65;}
+.cst-saintImage{margin:8px 0 22px;max-width:min(320px,100%);padding:14px;border:1px solid rgba(196,161,90,.38);background:#F4E8D0;}
+.cst-saintImage img{display:block;width:100%;height:auto;}
+.cst-saintImage figcaption{margin-top:10px;color:#5A4C3C;font-family:var(--sans);font-size:12.5px;line-height:1.45;}
+.cst-saintImage figcaption a{color:#5A4C3C;text-decoration:underline;text-underline-offset:2px;}
 .cst-quickFacts{width:min(860px,calc(100% - 40px));margin:0 auto;padding:28px 0 8px;}
 .cst-quickFacts h2{margin:0 0 16px;font-family:var(--serif);font-weight:600;font-size:1.5rem;}
 .cst-quickFacts dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0;border:1px solid var(--hair);background:#16110D;}
@@ -495,7 +515,7 @@ const CSS = `
 .cst-quoteCard blockquote p{margin:0;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.28;color:var(--gold-bright);}
 .cst-quoteCard figcaption{margin:0 0 22px;color:var(--muted);font-size:13px;letter-spacing:.12em;text-transform:uppercase;}
 .cst-share{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}
-.cst-shareBtn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 14px;border:1px solid var(--gold-dim);color:var(--gold-bright);font:inherit;font-size:13px;font-weight:700;background:none;cursor:pointer;}
+.cst-shareBtn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 14px;border:1px solid var(--gold-dim);color:var(--gold-bright);font:inherit;font-size:13px;font-weight:700;background:none;cursor:pointer;white-space:nowrap;}
 .cst-shareBtn:hover{background:var(--gold);color:#17110A;}
 .cst-beats{margin-top:48px;}
 .cst-beat{padding:26px 0;border-top:1px solid var(--hair);}

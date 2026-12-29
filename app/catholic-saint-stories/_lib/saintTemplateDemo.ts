@@ -64,7 +64,12 @@ export function saintTemplateDemoRecord(): Saint {
     ],
     image: {
       src: "/brand/catholicprojects-crucifix.png",
-      credit: "TEST IMAGE CREDIT — placeholder, not a saint portrait",
+      alt_en: "TEST IMAGE ALT EN",
+      alt_es: "TEST IMAGE ALT ES",
+      credit: "TEST ARTIST, Test Title, c. 1900",
+      source_url: "https://commons.wikimedia.org",
+      license: "public domain",
+      license_url: "https://creativecommons.org/publicdomain/mark/1.0/",
     },
     date_published: "2026-12-26T00:51:11.000Z",
     date_modified: "2026-12-26T04:40:09.000Z",

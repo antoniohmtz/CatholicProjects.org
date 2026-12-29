@@ -59,6 +59,13 @@ assert(guadalupeView.quoteLabel === "Words of Mary, from tradition", "Guadalupe 
 assert(saintStoryView(guadalupe, "es").quoteLabel === "Palabras de María, según la tradición", "Guadalupe Spanish quote label");
 assert(guadalupeView.reelCaption === "The account of the apparitions, as handed down by tradition", "Guadalupe reel caption");
 assert(!guadalupeView.showImage, "Guadalupe has no image");
+for (const saint of loadAllSaints()) {
+  assert(!saintStoryView(saint, "en").showImage, `${saint.slug} must stay on the no-image hero until a verified image arrives`);
+  assert(!saintStoryView(saint, "es").showImage, `${saint.slug} Spanish page must stay on the no-image hero`);
+}
+assert(loadSaint("margaret-mary-alacoque")?.es.name === "Santa Margarita María Alacoque", "Spanish name has no de");
+assert(loadSaint("damien-of-molokai")?.en.feast === "10 May", "Damien hub feast matches the US memorial");
+assert(loadSaint("damien-of-molokai")?.es.feast === "10 de mayo", "Damien Spanish feast matches the US memorial");
 
 const frassatiEn = saintStoryView(loadSaint("pier-giorgio-frassati")!, "en");
 const frassatiEs = saintStoryView(loadSaint("pier-giorgio-frassati")!, "es");

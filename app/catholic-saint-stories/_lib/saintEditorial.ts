@@ -120,7 +120,7 @@ export const SAINT_EDITORIAL: Record<string, SaintEditorial> = {
       lived: "1647–1690",
       hook: "La religiosa de la Visitación a quien se confió el amor del Sagrado Corazón.",
       beats: [
-        { heading: "Una vida entregada al Sagrado Corazón", body: "El Martirologio Romano recuerda a Santa Margarita María de Alacoque como virgen de la Visitación que, adornada con dones místicos, se dedicó de modo especial al Sacratísimo Corazón de Jesús. Murió en Paray-le-Monial. Su memoria es el 16 de octubre." },
+        { heading: "Una vida entregada al Sagrado Corazón", body: "El Martirologio Romano recuerda a Santa Margarita María Alacoque como virgen de la Visitación que, adornada con dones místicos, se dedicó de modo especial al Sacratísimo Corazón de Jesús. Murió en Paray-le-Monial. Su memoria es el 16 de octubre." },
         { heading: "Paray-le-Monial", body: "La Enciclopedia Católica recoge que nació el 22 de julio de 1647 y murió el 17 de octubre de 1690. Entró en la Visitación de Paray en 1671. Cristo le confió dar a conocer la devoción a su Sagrado Corazón, la Hora Santa y la Comunión el primer viernes de cada mes." },
         { heading: "Una obediencia más fuerte que la sospecha", body: "Al principio su comunidad la trató como visionaria. Su humildad y su caridad hacia quienes se le oponían prevalecieron. León XII la declaró Venerable, Pío IX la declaró Beata y Benedicto XV la canonizó en 1920." },
       ],
@@ -130,8 +130,8 @@ export const SAINT_EDITORIAL: Record<string, SaintEditorial> = {
   "damien-of-molokai": {
     categories: [],
     monogram: "D",
-    feastMonth: 4,
-    feastDay: 15,
+    feastMonth: 5,
+    feastDay: 10,
     search: ["damien", "damián", "damian", "molokai", "leprosy", "lepra", "hawaii", "hawai", "missionary", "misionero", "healing", "sanación", "sanacion"],
     en: {
       lived: "1840–1889",
@@ -139,7 +139,7 @@ export const SAINT_EDITORIAL: Record<string, SaintEditorial> = {
       beats: [
         { heading: "From Tremelo to Honolulu", body: "The Holy See records that Jozef Damien De Veuster was born in Belgium on 3 January 1840. He entered the Congregation of the Sacred Hearts, took the name Damien, and in 1863 received permission to take his sick brother’s place in the Hawaiian mission. He was ordained in 1864." },
         { heading: "Kalaupapa", body: "People with leprosy had been sent to Molokai. Four brothers volunteered. Damien was the first to leave, on 10 May 1873. At his own request and that of the people there, he remained." },
-        { heading: "A leper with the lepers", body: "He contracted leprosy and died on 15 April 1889, after sixteen years on the island. John Paul II beatified him in 1995. Benedict XVI canonized him in 2009, saying Damien became a leper with the lepers in the last four years of his life. His feast is 15 April." },
+        { heading: "A leper with the lepers", body: "He contracted leprosy and died on 15 April 1889, after sixteen years on the island. John Paul II beatified him in 1995. Benedict XVI canonized him in 2009, saying Damien became a leper with the lepers in the last four years of his life. In the United States his memorial is 10 May. April 15 is the date in the Roman Martyrology and the universal calendar." },
       ],
       whyToday: "Damien refused to serve the abandoned from a safe distance. His life still asks whether Christian charity stays when the work becomes costly.",
     },
@@ -149,7 +149,7 @@ export const SAINT_EDITORIAL: Record<string, SaintEditorial> = {
       beats: [
         { heading: "De Tremelo a Honolulu", body: "La Santa Sede recoge que Jozef Damien De Veuster nació en Bélgica el 3 de enero de 1840. Entró en la Congregación de los Sagrados Corazones, tomó el nombre de Damián y en 1863 obtuvo permiso para ocupar el lugar de su hermano enfermo en la misión de Hawái. Fue ordenado en 1864." },
         { heading: "Kalaupapa", body: "Las personas con lepra habían sido enviadas a Molokai. Cuatro hermanos se ofrecieron. Damián fue el primero en partir, el 10 de mayo de 1873. A petición suya y de las personas de allí, permaneció." },
-        { heading: "Leproso con los leprosos", body: "Contrajo la lepra y murió el 15 de abril de 1889, después de dieciséis años en la isla. Juan Pablo II lo beatificó en 1995. Benedicto XVI lo canonizó en 2009 y dijo que Damián se hizo leproso con los leprosos en los últimos cuatro años de su vida. Su fiesta es el 15 de abril." },
+        { heading: "Leproso con los leprosos", body: "Contrajo la lepra y murió el 15 de abril de 1889, después de dieciséis años en la isla. Juan Pablo II lo beatificó en 1995. Benedicto XVI lo canonizó en 2009 y dijo que Damián se hizo leproso con los leprosos en los últimos cuatro años de su vida. En Estados Unidos su memoria es el 10 de mayo. El 15 de abril es la fecha del Martirologio Romano y del calendario universal." },
       ],
       whyToday: "Damián se negó a servir a los abandonados desde una distancia segura. Su vida todavía pregunta si la caridad cristiana permanece cuando el trabajo se vuelve costoso.",
     },

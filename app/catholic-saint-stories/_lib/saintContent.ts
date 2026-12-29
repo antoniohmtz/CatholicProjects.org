@@ -93,21 +93,6 @@ function joinFacts(facts: Fact[]): SaintLocalizedText {
   return value;
 }
 
-function commonsSrc(url: string | undefined) {
-  if (!url) return null;
-  const marker = "/wiki/File:";
-  const index = url.indexOf(marker);
-  if (index === -1) return null;
-  const file = decodeURIComponent(url.slice(index + marker.length));
-  return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=900`;
-}
-
-function youtubeThumb(url: string | undefined) {
-  if (!url) return null;
-  const id = url.split("/shorts/")[1]?.split(/[?#]/)[0];
-  return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null;
-}
-
 function mapRefs(
   refs: ContentSaint["scripture_refs"],
 ): SaintRef[] | undefined {
@@ -201,26 +186,6 @@ export function saintContentExtras(): Record<string, SaintStoryFields> {
         if (source.url_es) mapped.url_es = source.url_es;
         return mapped;
       });
-    }
-
-    if (saint.image) {
-      let src: string | null = null;
-      let printableSlug: string | undefined;
-      if (saint.image.kind === "public_domain") src = commonsSrc(saint.image.url);
-      if (saint.image.kind === "reel_art") src = youtubeThumb(saint.image.url);
-      if (saint.image.kind === "printable_art") {
-        printableSlug = saint.printables?.find((slug) => slug.endsWith("-ref"));
-        if (printableSlug) {
-          src = `https://lxmmuwyhcbhdghziqgjr.supabase.co/storage/v1/object/public/printable-previews/${printableSlug}/${printableSlug}-en-color.png`;
-        }
-      }
-      if (src) {
-        const credit = saint.image.kind === "printable_art"
-          ? "CatholicProjects.org printable art"
-          : saint.image.source;
-        fields.image = { src, credit, kind: saint.image.kind };
-        if (printableSlug) fields.image.printable_slug = printableSlug;
-      }
     }
 
     extras[saint.slug_en] = fields;
