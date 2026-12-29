@@ -96,6 +96,30 @@ assert(!francisMeta.includes("with a halo, a"), "Francis EN meta must not chop t
 const francisMetaEs = printableSeoDescription(francis, "es");
 assert(isShippableSeoDescription(francisMetaEs), `Francis ES meta is not shippable: ${francisMetaEs}`);
 assert(francisMetaEs.includes("patrono de la ecología"), `Francis ES meta should mention ecology, got ${francisMetaEs}`);
+assert(!/Los niños |Children (pray|learn|color|fold)/.test(`${francisMeta} ${francisMetaEs}`), "Francis meta must not use activity filler");
+
+const francisRef = sheet({
+  slug: "st-francis-of-assisi-ref",
+  category: "saints",
+  resource_type: "reference",
+  title_en: "St. Francis of Assisi",
+  title_es: "San Francisco de Asís",
+  description_en:
+    "A Saint Sheet for Grades 5–6 about St. Francis of Assisi, patron of Italy and ecology, with his portrait in the brown Franciscan habit, holding a small bird beside a crucifix. Students learn how the son of a wealthy cloth merchant gave up his riches.",
+  description_es:
+    "Una hoja de santo para Grados 5–6 sobre San Francisco de Asís, patrono de Italia y de la ecología, con su retrato con el hábito franciscano marrón, sosteniendo un pajarito junto a un crucifijo. Los niños aprenden cómo el hijo de un rico comerciante de telas renunció a sus riquezas.",
+});
+assert(
+  printableSeoDescription(francisRef, "es") ===
+    "San Francisco de Asís, hoja de santo para Grados 5–6, patrono de Italia y de la ecología. Gratis para el catecismo y el hogar.",
+  `Francis ES ref meta should use the catechism-and-home closing, got ${printableSeoDescription(francisRef, "es")}`,
+);
+assert(
+  !/Los niños aprenden|Children learn|Children pray/.test(
+    `${printableSeoDescription(francisRef, "en")} ${printableSeoDescription(francisRef, "es")}`,
+  ),
+  "Francis ref meta must not use activity filler",
+);
 assert(
   getPrintableSeoContent(francis, "es").summary.includes("patrono de la ecología"),
   "Francis ES summary should follow the uploaded Spanish details",

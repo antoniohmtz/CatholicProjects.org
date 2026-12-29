@@ -335,22 +335,6 @@ function sheetTypePhrase(resource: ResourceRecord, lang: ResourceLang) {
   return "printable";
 }
 
-function activityPhrase(source: string, resource: ResourceRecord, lang: ResourceLang) {
-  const kind = librarySheetKind(resource);
-  if (lang === "es") {
-    if (/rezan?|rezar/i.test(source)) return "Los niños rezan con esta hoja.";
-    if (/colorean|colorear/i.test(source) || kind === "coloring") return "Los niños colorean esta hoja.";
-    if (/doblan|doblar/i.test(source) || kind === "storybook") return "Los niños doblan y colorean este librito.";
-    if (/aprenden/i.test(source) || kind === "reference") return "Los niños aprenden con esta hoja.";
-    return "";
-  }
-  if (/\bpray/i.test(source)) return "Children pray with this printable.";
-  if (/\bcolor/i.test(source) || kind === "coloring") return "Children color this sheet.";
-  if (/\bfold/i.test(source) || kind === "storybook") return "Children fold and color this book.";
-  if (/\blearn/i.test(source) || kind === "reference") return "Children learn from this sheet.";
-  return "";
-}
-
 function factSentenceOne(resource: ResourceRecord, lang: ResourceLang, source: string, withPatronage: boolean, withGrade: boolean) {
   const name = seoSheetName(resource, lang);
   const type = sheetTypePhrase(resource, lang);
@@ -371,23 +355,22 @@ function factSentenceOne(resource: ResourceRecord, lang: ResourceLang, source: s
 
 function factSentenceTwo(resource: ResourceRecord, lang: ResourceLang, source: string, variant: number) {
   const both = mentionsBothLanguages(source) || Boolean(resource.en_color_pdf_path && resource.es_color_pdf_path);
-  const activity = activityPhrase(source, resource, lang);
   if (lang === "es") {
-    if (variant === 0 && both) return "Imprimible católico gratis en español e inglés para el catecismo y el hogar.";
+    if (variant === 0) return "Gratis para el catecismo y el hogar.";
     if (variant === 1 && both) return "Gratis en español e inglés para el catecismo y el hogar.";
-    if (variant === 2) return "Imprimible católico gratis para el catecismo y el hogar.";
-    if (variant === 3 && activity) return activity;
-    if (variant === 4) return "Hoja católica gratis para el catecismo, la parroquia y el hogar.";
-    if (variant === 5 && both) return "Imprimible católico gratis en español e inglés para el catecismo, la parroquia y el hogar.";
-    return "Hoja católica gratis para el catecismo y el hogar.";
+    if (variant === 2) return "Hoja católica gratis para el catecismo y el hogar.";
+    if (variant === 3) return "Imprimible católico gratis para el catecismo y el hogar.";
+    if (variant === 4 && both) return "Imprimible católico gratis en español e inglés para el catecismo y el hogar.";
+    if (variant === 5) return "Hoja católica gratis para el catecismo, la parroquia y el hogar.";
+    return "Imprimible católico gratis en español e inglés para el catecismo, la parroquia y el hogar.";
   }
-  if (variant === 0 && both) return "Free Catholic printable in English and Spanish for catechism and home.";
-  if (variant === 1 && both) return "Free printable in English and Spanish for catechism class and home.";
-  if (variant === 2) return "Free Catholic printable for catechism class and home.";
-  if (variant === 3 && activity) return activity;
-  if (variant === 4) return "A free Catholic printable for catechism class, parish, and home.";
-  if (variant === 5 && both) return "Free Catholic printable in English and Spanish for catechism class and home.";
-  return "A free Catholic printable for catechism and home.";
+  if (variant === 0) return "Free for catechism and home.";
+  if (variant === 1) return "Free for catechism class and home.";
+  if (variant === 2 && both) return "Free Catholic printable in English and Spanish for catechism and home.";
+  if (variant === 3 && both) return "Free printable in English and Spanish for catechism class and home.";
+  if (variant === 4) return "Free Catholic printable for catechism class and home.";
+  if (variant === 5) return "A free Catholic printable for catechism and home.";
+  return "A free Catholic printable for catechism class, parish, and home.";
 }
 
 export function buildFactSeoDescription(resource: ResourceRecord, lang: ResourceLang, source: string) {
