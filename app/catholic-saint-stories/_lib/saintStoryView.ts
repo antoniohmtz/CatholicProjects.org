@@ -125,6 +125,7 @@ export function saintStoryView(saint: LoadedSaint | Saint, lang: Lang) {
     showImage: Boolean(saint.image?.src),
     showScripture: (saint.scripture_refs ?? []).length > 0,
     showCatechism: (saint.catechism_refs ?? []).length > 0,
+    showSources: sources.length > 0 || (saint.scripture_refs ?? []).length > 0 || (saint.catechism_refs ?? []).length > 0,
     editorial,
     copy,
   };
@@ -142,5 +143,6 @@ export function emptyOptionalMarkup(html: string) {
     hasImage: html.includes('data-saint-section="image"'),
     hasScripture: html.includes('data-saint-section="scripture"'),
     hasCatechism: html.includes('data-saint-section="catechism"'),
+    hasSources: html.includes('data-saint-section="sources"'),
   };
 }

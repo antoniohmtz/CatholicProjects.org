@@ -50,7 +50,6 @@ const COPY = {
     instagram: "Instagram",
     facebook: "Facebook",
     sources: "Sources",
-    sourcesNote: "This life follows the sources named below. Feast days follow the Church's liturgical calendar. Where a later legend goes beyond what those sources can prove, the page says so.",
     more: "Explore more saints",
     related: "Related saints",
     back: "← All saint stories",
@@ -70,6 +69,7 @@ const COPY = {
     printPrayer: "Print",
     scripture: "Sacred Scripture",
     catechism: "Catechism of the Catholic Church",
+    catechismShort: "Catechism",
     imageCredit: "Image",
     footLine: "All you holy men and women of God, pray for us.",
     footProject: "A project of",
@@ -101,7 +101,6 @@ const COPY = {
     instagram: "Instagram",
     facebook: "Facebook",
     sources: "Fuentes",
-    sourcesNote: "Esta vida sigue las fuentes nombradas abajo. Las fiestas siguen el calendario litúrgico de la Iglesia. Cuando una leyenda posterior va más allá de lo que esas fuentes pueden probar, la página lo dice.",
     more: "Seguir con otros santos",
     related: "Santos relacionados",
     back: "← Todas las historias de santos",
@@ -121,6 +120,7 @@ const COPY = {
     printPrayer: "Imprimir",
     scripture: "Sagrada Escritura",
     catechism: "Catecismo de la Iglesia católica",
+    catechismShort: "Catecismo",
     imageCredit: "Imagen",
     footLine: "Santos y santas de Dios, rueguen por nosotros.",
     footProject: "Un proyecto de",
@@ -437,17 +437,58 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
           </section>
         ) : null}
 
-        <section className="cst-block">
-          <h2>{t.sources}</h2>
-          <p className="cst-note">{t.sourcesNote}</p>
-          <ul className="cst-sources">
-            {view.sources.map((s) => {
-              const name = lang === "es" ? s.name_es : s.name_en;
-              return <li key={`${name}-${s.url ?? ""}`}>{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{name}</a> : name}</li>;
-            })}
-          </ul>
-          {saintOgPageCredit(saint.slug, lang) ? <p className="cst-note">{saintOgPageCredit(saint.slug, lang)}</p> : null}
-        </section>
+        {view.showSources ? (
+          <section className="cst-sourcesBlock" data-saint-section="sources">
+            <h2>{t.sources}</h2>
+            {view.sources.length ? (
+              <ul className="cst-sourceList">
+                {view.sources.map((s) => {
+                  const name = lang === "es" ? s.name_es : s.name_en;
+                  return (
+                    <li key={`${name}-${s.url ?? ""}`}>
+                      {s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{name}</a> : name}
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : null}
+            {view.showScripture ? (
+              <div className="cst-sourceGroup">
+                <h3>{t.scripture}</h3>
+                <ul className="cst-sourceList">
+                  {view.scripture.map((ref) => {
+                    const label = lang === "es" ? ref.label_es : ref.label_en;
+                    const href = lang === "es" ? ref.href_es ?? ref.href : ref.href;
+                    return (
+                      <li key={label}>
+                        {href ? <a href={href} target="_blank" rel="noopener noreferrer">{label}</a> : label}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ) : null}
+            {view.showCatechism ? (
+              <div className="cst-sourceGroup">
+                <h3>{t.catechismShort}</h3>
+                <ul className="cst-sourceList">
+                  {view.catechism.map((ref) => {
+                    const label = lang === "es" ? ref.label_es : ref.label_en;
+                    const href = lang === "es" ? ref.href_es ?? ref.href : ref.href;
+                    return (
+                      <li key={label}>
+                        {href ? <a href={href} target="_blank" rel="noopener noreferrer">{label}</a> : label}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ) : null}
+            {saintOgPageCredit(saint.slug, lang) ? <p className="cst-sourceCredit">{saintOgPageCredit(saint.slug, lang)}</p> : null}
+          </section>
+        ) : saintOgPageCredit(saint.slug, lang) ? (
+          <p className="cst-sourceCredit">{saintOgPageCredit(saint.slug, lang)}</p>
+        ) : null}
 
         <section className="cst-afterPrayer">
           <p className="cst-kicker">{t.afterPrayerEyebrow}</p>
@@ -636,6 +677,15 @@ const CSS = `
 .cst-note{color:var(--faint)!important;font-size:14px!important;}
 .cst-sources{margin:0;padding:0 0 0 18px;color:var(--muted);}
 .cst-sources a{color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px;}
+.cst-sourcesBlock{margin-top:48px;padding-top:28px;border-top:1px solid var(--hair-soft);}
+.cst-sourcesBlock h2{margin:0 0 12px;color:var(--faint);font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;}
+.cst-sourceGroup{margin-top:18px;}
+.cst-sourceGroup h3{margin:0 0 8px;color:var(--faint);font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.08em;}
+.cst-sourceList{margin:0;padding:0;list-style:none;color:var(--faint);font-family:var(--sans);font-size:13px;line-height:1.55;}
+.cst-sourceList li{margin:0 0 7px;overflow-wrap:anywhere;}
+.cst-sourceList a{color:var(--faint);text-decoration:none;}
+.cst-sourceList a:hover,.cst-sourceList a:focus-visible{color:var(--muted);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;}
+.cst-sourceCredit{margin:16px 0 0;color:var(--faint);font-family:var(--sans);font-size:12px;line-height:1.45;}
 .cst-afterPrayer{margin-top:36px;padding:28px 24px;border:1px solid var(--hair);background:linear-gradient(180deg,rgba(196,161,90,.1),rgba(26,20,15,.95));}
 .cst-afterPrayer h2{margin:0 0 12px;font-family:var(--serif);font-weight:600;font-size:1.7rem;}
 .cst-afterPrayer p{margin:0 0 16px;color:var(--muted);font-size:16px;line-height:1.7;}
@@ -673,6 +723,8 @@ const CSS = `
   .cst-grid,.cst-gridThree{grid-template-columns:1fr;}
   .cst-quoteCard,.cst-holyCard{padding-left:18px;padding-right:18px;}
   .cst-printables h2{font-size:1.5rem;}
+  .cst-sourcesBlock{margin-top:40px;padding-top:24px;}
+  .cst-sourceList{font-size:13.5px;}
   .cst-printableGrid{grid-template-columns:1fr;gap:12px;}
   .cst-printableCard{flex-direction:row;align-items:center;gap:14px;min-height:44px;}
   .cst-printableThumb{width:78px;flex:0 0 78px;}

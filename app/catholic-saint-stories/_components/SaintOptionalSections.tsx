@@ -48,6 +48,7 @@ export function SaintOptionalSections({ saint, lang }: { saint: LoadedSaint; lan
       ) : null}
       {view.showScripture ? <section data-saint-section="scripture">{view.scripture.length}</section> : null}
       {view.showCatechism ? <section data-saint-section="catechism">{view.catechism.length}</section> : null}
+      {view.showSources ? <section data-saint-section="sources">{view.sources.length}</section> : null}
     </div>
   );
 }

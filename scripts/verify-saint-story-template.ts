@@ -117,6 +117,11 @@ assert(threw, "loader must reject unknown fields");
 
 const francisHtml = renderToStaticMarkup(createElement(SaintOptionalSections, { saint: francis, lang: "en" }));
 assert(francisHtml.includes('data-saint-section="quick-facts"'), "live Francis now renders quick facts");
+assert(francisHtml.includes('data-saint-section="sources"'), "live Francis renders sources");
+assert(saintStoryView(francis, "en").showSources, "Francis English sources section is present");
+assert(saintStoryView(francis, "es").sources.some((source) => source.name_es.includes("San Francisco")), "Francis Spanish sources use Spanish names");
+assert(saintStoryView(loadSaint("therese-of-lisieux")!, "en").showSources, "Therese sources section is present");
+assert(!saintStoryView(loadSaint("therese-of-lisieux")!, "en").showImage, "Therese stays without an image");
 assert(francisHtml.includes("Go, Francis, and repair my Church in ruins.") || francis.quote_en === "Go, Francis, and repair my Church in ruins.", "Francis quote is present in data");
 
 assert(saintStoryView(francis, "en").title === "Saint Francis of Assisi | Feast Day: October 4", "Francis English title uses the feast template");
