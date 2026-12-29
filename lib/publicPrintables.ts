@@ -1,7 +1,6 @@
 import { BUNDLED_PRINTABLES, mergePublishedWithBundled } from "./bundledPrintables";
 import {
   RESOURCE_CATEGORIES,
-  RESOURCE_CATEGORY_LABELS,
   asResourceRecord,
   gradeRangeTag,
   isReferenceSheet,
@@ -27,19 +26,23 @@ import { loadPublishedResourceRows } from "./publishedResourceRows";
 import { SITE } from "./siteSeo";
 import { relatedPrintableSlugs, resolveRelatedPrintables } from "./storybooks";
 
-export const PRINTABLES_HUB_EN = "/printables";
-export const PRINTABLES_HUB_ES = "/es/imprimibles";
-
-/** Spanish URL segment for each library category. */
-export const CATEGORY_ES_SLUG: Record<ResourceCategory, string> = {
-  prayers: "oraciones",
-  mass: "la-misa",
-  sacraments: "sacramentos",
-  saints: "santos",
-  "advent-christmas": "adviento-navidad",
-  "lent-easter": "cuaresma-pascua",
-  "liturgical-year": "ano-liturgico",
-};
+export {
+  CATEGORY_ES_SLUG,
+  PRINTABLES_HUB_EN,
+  PRINTABLES_HUB_ES,
+  categoryLabel,
+  printableCategoryPath,
+  printableDetailPath,
+  printableHubPath,
+} from "./printablePaths";
+import {
+  CATEGORY_ES_SLUG,
+  PRINTABLES_HUB_EN,
+  PRINTABLES_HUB_ES,
+  categoryLabel,
+  printableCategoryPath,
+  printableDetailPath,
+} from "./printablePaths";
 
 const ES_SLUG_TO_CATEGORY = Object.fromEntries(
   (Object.entries(CATEGORY_ES_SLUG) as Array<[ResourceCategory, string]>).map(([category, slug]) => [
@@ -316,20 +319,6 @@ export function esCategorySlug(category: ResourceCategory) {
   return CATEGORY_ES_SLUG[category];
 }
 
-export function printableHubPath(lang: ResourceLang) {
-  return lang === "es" ? PRINTABLES_HUB_ES : PRINTABLES_HUB_EN;
-}
-
-export function printableCategoryPath(lang: ResourceLang, category: ResourceCategory) {
-  return lang === "es"
-    ? `${PRINTABLES_HUB_ES}/${CATEGORY_ES_SLUG[category]}`
-    : `${PRINTABLES_HUB_EN}/${category}`;
-}
-
-export function printableDetailPath(lang: ResourceLang, category: ResourceCategory, slug: string) {
-  return `${printableCategoryPath(lang, category)}/${encodeURIComponent(slug)}`;
-}
-
 export function printableLanguageAlternates(category: ResourceCategory, slug?: string) {
   const en = slug ? printableDetailPath("en", category, slug) : printableCategoryPath("en", category);
   const es = slug ? printableDetailPath("es", category, slug) : printableCategoryPath("es", category);
@@ -346,10 +335,6 @@ export function printableHubAlternates() {
 
 export function absoluteUrl(path: string) {
   return `${SITE}${path.startsWith("/") ? path : `/${path}`}`;
-}
-
-export function categoryLabel(category: ResourceCategory, lang: ResourceLang) {
-  return RESOURCE_CATEGORY_LABELS[category][lang];
 }
 
 function firstPreview(...paths: Array<string | null | undefined>) {

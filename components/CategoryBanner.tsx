@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import styles from "./categoryBanner.module.css";
 
 export type CategoryKind = "prayers" | "mass" | "sacraments" | "saints" | "advent" | "lent" | "year";
@@ -31,9 +34,36 @@ export default function CategoryBanner({
   lang?: "en" | "es";
   compact?: boolean;
 }) {
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || show) return;
+    if (!("IntersectionObserver" in window)) {
+      setShow(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShow(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "160px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [show]);
+
   return (
-    <span className={`${styles.banner} ${styles[kind]} ${compact ? styles.compact : ""}`}>
-      <img className={styles.medallion} src={MEDALLIONS[kind]} alt={MEDALLION_ALT[kind][lang]} width={512} height={512} loading="lazy" decoding="async" />
+    <span ref={ref} className={`${styles.banner} ${styles[kind]} ${compact ? styles.compact : ""}`}>
+      {show ? (
+        <img className={styles.medallion} src={MEDALLIONS[kind]} alt={MEDALLION_ALT[kind][lang]} width={512} height={512} decoding="async" />
+      ) : (
+        <span className={styles.medallion} aria-hidden="true" />
+      )}
     </span>
   );
 }

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { homePath, langFromPath, languageSwitchHref } from "../lib/languageRoutes";
-import { printableCategoryPath, printableHubPath } from "../lib/publicPrintables";
+import { printableCategoryPath, printableHubPath } from "../lib/printablePaths";
 import styles from "./siteFooter.module.css";
 
 const CROSS = "/brand/catholicprojects-crucifix.png";

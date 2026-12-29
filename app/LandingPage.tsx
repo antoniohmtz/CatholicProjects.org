@@ -16,16 +16,17 @@ import {
   type Lang,
 } from "./landingCopy";
 import { formatLongDate, getWeekInTheChurch, type WeekInTheChurch } from "../lib/liturgicalCalendar";
-import { SAINTS, saintCardFeastLabel, saintPath } from "./catholic-saint-stories/_lib/saints";
 import ReachStrip from "./catholic-saint-stories/_components/ReachStrip";
 import type { LandingPrintable } from "../lib/landingPrintables";
-import { printableCategoryPath, printableDetailPath, printableHubPath } from "../lib/publicPrintables";
+import { printableCategoryPath, printableDetailPath, printableHubPath } from "../lib/printablePaths";
 import type { ResourceCategory } from "../lib/resources";
-import { LIBRARY_NEEDS, firstSentence, type LibraryNeedId } from "../lib/printableKind";
+import { LIBRARY_NEEDS, type LibraryNeedId } from "../lib/libraryNeeds";
+import { firstQuotedSentence } from "../lib/sheetCopy";
 import ProtectedWorksheetPreview from "../components/printables/ProtectedWorksheetPreview";
 import StudioPreviewFrame from "../components/printables/StudioPreviewFrame";
 import { usePreviewOrientation } from "../components/printables/usePreviewOrientation";
 import type { PreviewOrientation } from "../lib/previewOrientation";
+import type { FeaturedSaintCard } from "../lib/featuredSaintCards";
 
 function discoverHref(item: LandingPrintable, lang: Lang) {
   return printableDetailPath(lang, item.category, item.slug);
@@ -102,7 +103,7 @@ function printableTitle(item: LandingPrintable, lang: Lang) {
 }
 
 function printableDescription(item: LandingPrintable, lang: Lang) {
-  const sentence = firstSentence(lang === "es" ? item.descriptionEs : item.descriptionEn);
+  const sentence = firstQuotedSentence(lang === "es" ? item.descriptionEs : item.descriptionEn);
   return sentence;
 }
 
@@ -725,7 +726,7 @@ export default function LandingPage({
   lang,
   populatedCategories,
   availableNeeds,
-  featuredSaintSlugs,
+  featuredSaints,
   heroOrientation = "pending",
 }: {
   printables: LandingPrintable[];
@@ -733,13 +734,12 @@ export default function LandingPage({
   lang: Lang;
   populatedCategories: ResourceCategory[];
   availableNeeds: LibraryNeedId[];
-  featuredSaintSlugs: string[];
+  featuredSaints: FeaturedSaintCard[];
   heroOrientation?: PreviewOrientation;
 }) {
   const [week, setWeek] = useState<WeekInTheChurch | null>(null);
   const [activeSheet, setActiveSheet] = useState(0);
   const t = LANDING_COPY[lang];
-  const featuredSaints = featuredSaintSlugs.map((slug) => SAINTS.find((saint) => saint.slug === slug)).filter(Boolean);
   const showcasePrintables =
     carouselPrintables && carouselPrintables.length > 0 ? carouselPrintables : printables.slice(0, 3);
   const familyHref = lang === "es" ? "/es#library" : "/#library";
@@ -1064,24 +1064,20 @@ export default function LandingPage({
               <Link href={t.saintsHref} className={styles.textLink}>{t.saintsAll}</Link>
             </div>
             <ul className={styles.saintGrid}>
-              {featuredSaints.map((saint) => {
-                if (!saint) return null;
-                const copy = saint[lang];
-                return (
+              {featuredSaints.map((saint) => (
                   <li key={saint.slug}>
-                    <Link href={saintPath(lang, saint.slug)} className={styles.saintCard}>
+                    <Link href={saint.href} className={styles.saintCard}>
                       <div className={styles.saintPlate}>
-                        <p className={styles.saintFeast}>{saintCardFeastLabel(saint, lang)}</p>
-                        <h3>{copy.name}</h3>
-                        <p className={styles.saintTitle}>{copy.title}</p>
+                        <p className={styles.saintFeast}>{saint.feastLabel}</p>
+                        <h3>{saint.name}</h3>
+                        <p className={styles.saintTitle}>{saint.title}</p>
                       </div>
-                      <p className={styles.saintHook}>{copy.summary}</p>
-                      <p className={styles.saintPatron}>{t.patronageLabel}: {copy.patronage}</p>
+                      <p className={styles.saintHook}>{saint.summary}</p>
+                      <p className={styles.saintPatron}>{t.patronageLabel}: {saint.patronage}</p>
                       <em>{t.saintRead}</em>
                     </Link>
                   </li>
-                );
-              })}
+              ))}
             </ul>
           </div>
         </section>

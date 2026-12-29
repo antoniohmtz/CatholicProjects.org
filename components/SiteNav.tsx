@@ -8,9 +8,9 @@ import type { ReactNode } from "react";
 import { getWeekInTheChurch } from "../lib/liturgicalCalendar";
 import { SEASON_LABEL, observanceLabel } from "../app/landingCopy";
 import { homePath, langFromPath, languageSwitchHref } from "../lib/languageRoutes";
-import { printableCategoryPath, printableHubPath } from "../lib/publicPrintables";
+import { printableCategoryPath, printableHubPath } from "../lib/printablePaths";
 import type { ResourceCategory } from "../lib/resources";
-import PortalAccount from "./PortalAccount";
+import DeferredPortalAccount from "./DeferredPortalAccount";
 
 /* -----------------------------------------------------------
    SiteNav — welcoming white header for every CatholicProjects page.
@@ -243,7 +243,7 @@ export default function SiteNav({ onHome }: SiteNavProps) {
             <span aria-hidden="true">|</span>
             <button type="button" className={lang === "es" ? "cpn-langOn" : "cpn-langBtn"} aria-pressed={lang === "es"} onClick={() => chooseLang("es")}>ES</button>
           </div>
-          <PortalAccount lang={lang} />
+          <DeferredPortalAccount lang={lang} />
           <Link className="cpn-cta" href={t.supportHref}>{t.support}</Link>
           <button className="cpn-burger" onClick={() => setOpen((v) => !v)} aria-label={open ? (lang === "es" ? "Cerrar menú" : "Close menu") : (lang === "es" ? "Abrir menú" : "Open menu")} aria-expanded={open}>
             <Icon>{open ? <path d="M18 6 6 18M6 6l12 12" /> : <path d="M4 8h16M4 16h16" />}</Icon>
@@ -285,7 +285,7 @@ export default function SiteNav({ onHome }: SiteNavProps) {
             <Link className="cpn-sheetRow" href={t.saintsHref} onClick={close}>{t.saints}</Link>
             <Link className="cpn-sheetRow" href={yearHref} onClick={close}>{t.year}</Link>
             <Link className="cpn-sheetRow" href={missionHref} onClick={close}>{t.mission}</Link>
-            <PortalAccount lang={lang} variant="sheet" onNavigate={close} />
+            <DeferredPortalAccount lang={lang} variant="sheet" onNavigate={close} />
             <Link className="cpn-sheetCta" href={t.supportHref} onClick={close}>{t.support}</Link>
           </div>
         )}

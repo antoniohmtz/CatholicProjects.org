@@ -2,11 +2,8 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import {
-  categoryLabel,
-  printableDetailPath,
-  printablePreviewUrls,
-} from "../../lib/publicPrintables";
+import { categoryLabel, printableDetailPath } from "../../lib/printablePaths";
+import { printablePreviewUrls } from "../../lib/printablePreviewUrls";
 import {
   displayResourceTitle,
   libraryCardDescription,
