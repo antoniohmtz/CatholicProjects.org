@@ -1575,12 +1575,9 @@
     font-size: 1.62rem;
   }
 
-  html[lang="en"] .storiesCopy > p {
-    line-height: 1.7;
-  }
-
-  html[lang="en"] .storiesCopy > p + p {
-    margin-top: 0.72em;
+  html[lang="en"] .storiesCopy > p.storiesPull {
+    margin-top: 2.05em;
+    margin-bottom: 1.15em;
   }
 }
 
