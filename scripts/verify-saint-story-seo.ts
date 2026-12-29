@@ -76,6 +76,11 @@ for (const lang of ["en", "es"] as const) {
 assert(titles.size === 40, `expected 40 unique titles, got ${titles.size}`);
 assert(descriptions.size === 40, `expected 40 unique descriptions, got ${descriptions.size}`);
 assert(saintPageTitle(saints.find((saint) => saint.slug === "francis-of-assisi")!, "en") === "Saint Francis of Assisi | Feast Day: October 4", "Francis EN title");
+assert(saints.find((saint) => saint.slug === "padre-pio")!.en.name === "Saint Pio of Pietrelcina", "Pio EN display name");
+assert(saints.find((saint) => saint.slug === "padre-pio")!.en.title === "Padre Pio, Capuchin priest", "Pio EN title line");
+assert(saints.find((saint) => saint.slug === "padre-pio")!.es.name === "San Pío de Pietrelcina", "Pio ES display name");
+assert(saints.find((saint) => saint.slug === "padre-pio")!.es.title === "Padre Pío, sacerdote capuchino", "Pio ES title line");
+assert(saintPageTitle(saints.find((saint) => saint.slug === "padre-pio")!, "en") === "Saint Pio of Pietrelcina (Padre Pio) | Feast Day: September 23", "Pio EN SEO title");
 assert(saintPageTitle(saints.find((saint) => saint.slug === "francis-of-assisi")!, "es") === "San Francisco de Asís | Fiesta: 4 de octubre", "Francis ES title");
 
 console.log("saint story SEO checks passed");

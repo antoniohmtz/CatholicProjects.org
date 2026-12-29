@@ -16,7 +16,7 @@ import { saintTemplateDemoRecord } from "../app/catholic-saint-stories/_lib/sain
 import { saintStoryView, emptyOptionalMarkup } from "../app/catholic-saint-stories/_lib/saintStoryView";
 import { SaintOptionalSections } from "../app/catholic-saint-stories/_components/SaintOptionalSections";
 import { buildSaintJsonLd } from "../app/catholic-saint-stories/_lib/saintSeo";
-import { calendarHasFeastData, saintsWithFeastDates } from "../app/catholic-saint-stories/_lib/saintCalendar";
+import { calendarHasFeastData, saintsWithFeastDates, upcomingSaints } from "../app/catholic-saint-stories/_lib/saintCalendar";
 import content from "../app/catholic-saint-stories/_lib/saintPagesContent.json";
 
 function assert(condition: unknown, message: string): asserts condition {
@@ -111,6 +111,14 @@ assert(feastOrder[1] === "sebastian", "hub list must follow the liturgical calen
 assert(feastOrder.at(-1) === "our-lady-of-guadalupe", "hub list must end with Our Lady of Guadalupe on December 12");
 assert(calendarHasFeastData(), "existing feast dates should fill the calendar");
 assert(saintsWithFeastDates().length === 20, "every current saint already has a feast date");
+assert(
+  upcomingSaints(3, new Date(2026, 11, 29)).map((saint) => saint.slug).join("|") === "mary-mother-of-god|sebastian|joseph",
+  "on December 29 the next feasts wrap to Mary, Sebastian, and Joseph",
+);
+assert(
+  upcomingSaints(3, new Date(2026, 0, 1)).map((saint) => saint.slug).join("|") === "mary-mother-of-god|sebastian|joseph",
+  "a feast today stays first among the upcoming saints",
+);
 
 let threw = false;
 try {
