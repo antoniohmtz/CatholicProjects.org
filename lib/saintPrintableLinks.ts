@@ -1,7 +1,7 @@
 import { getSaint, saintPath, saintSlug, type Saint } from "../app/catholic-saint-stories/_lib/saints";
 import { libraryTypeLabel } from "./printableKind";
 import { printableDetailPath } from "./publicPrintables";
-import type { ResourceLang, ResourceRecord } from "./resources";
+import { previewPublicUrl, type ResourceLang, type ResourceRecord } from "./resources";
 
 /**
  * Explicit story-slug → printable-stem table.
@@ -80,6 +80,9 @@ export type SaintPrintableLink = {
   href: string;
   label: string;
   kind: (typeof KIND_ORDER)[number];
+  previewUrl: string;
+  alt: string;
+  freeLabel: string;
 };
 
 export function saintPrintableHeading(lang: ResourceLang, entry: SaintPrintableMapEntry) {
@@ -91,8 +94,38 @@ export function saintPrintableHeading(lang: ResourceLang, entry: SaintPrintableM
   return "Printables for this saint";
 }
 
-export function saintStoryWatchLabel(lang: ResourceLang, entry: SaintPrintableMapEntry) {
-  return lang === "es" ? `Ver la historia de ${entry.watchName.es}` : `Watch the story of ${entry.watchName.en}`;
+export function saintPrintableSubline(lang: ResourceLang) {
+  return lang === "es" ? "Imprímelas para el catecismo o la casa." : "Print them for catechism class or home.";
+}
+
+export function saintPrintableFreeLabel(lang: ResourceLang) {
+  return lang === "es" ? "PDF gratis" : "Free PDF";
+}
+
+export function saintStoryReadLabel(lang: ResourceLang, entry: SaintPrintableMapEntry) {
+  return lang === "es" ? `Lee la historia de ${entry.watchName.es}` : `Read the story of ${entry.watchName.en}`;
+}
+
+export function saintPrintablePreviewPath(resource: ResourceRecord, lang: ResourceLang) {
+  const stored = lang === "es" ? resource.es_color_preview_path : resource.en_color_preview_path;
+  if (stored?.trim()) return stored.trim();
+  return `${resource.slug}/${resource.slug}-${lang}-color.png`;
+}
+
+export function saintPrintablePreviewAlt(
+  lang: ResourceLang,
+  entry: SaintPrintableMapEntry,
+  kind: (typeof KIND_ORDER)[number],
+) {
+  const name = entry.watchName[lang];
+  if (lang === "es") {
+    if (kind === "coloring") return `Vista previa de ${name} para colorear`;
+    if (kind === "storybook") return `Vista previa del librito de ${name}`;
+    return `Vista previa de ${name} para aprender`;
+  }
+  if (kind === "coloring") return `${name} coloring page preview`;
+  if (kind === "storybook") return `${name} Fold-and-Color Saint Book preview`;
+  return `${name} Learn About It preview`;
 }
 
 export function mapEntryForStorySlug(slug: string): SaintPrintableMapEntry | null {
@@ -135,7 +168,7 @@ export function publishedPrintableLinksForSaint(
   saint: Saint,
   lang: ResourceLang,
   published: ResourceRecord[],
-): { heading: string; links: SaintPrintableLink[] } | null {
+): { heading: string; subline: string; links: SaintPrintableLink[] } | null {
   const entry = mapEntryForStorySlug(saint.slug);
   if (!entry) return null;
   if (!getSaint(saint.slug)) return null;
@@ -151,10 +184,17 @@ export function publishedPrintableLinksForSaint(
       href: printableDetailPath(lang, "saints", slug),
       label: libraryTypeLabel(resource, lang),
       kind,
+      previewUrl: previewPublicUrl(saintPrintablePreviewPath(resource, lang)),
+      alt: saintPrintablePreviewAlt(lang, entry, kind),
+      freeLabel: saintPrintableFreeLabel(lang),
     });
   }
   if (!links.length) return null;
-  return { heading: saintPrintableHeading(lang, entry), links };
+  return {
+    heading: saintPrintableHeading(lang, entry),
+    subline: saintPrintableSubline(lang),
+    links,
+  };
 }
 
 export type SaintStoryBackLink = {
@@ -170,6 +210,6 @@ export function saintStoryBackLinkForPrintable(printableSlug: string, lang: Reso
   if (!saint) return null;
   return {
     href: saintPath(lang, saintSlug(saint, lang)),
-    label: saintStoryWatchLabel(lang, entry),
+    label: saintStoryReadLabel(lang, entry),
   };
 }

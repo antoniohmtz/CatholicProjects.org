@@ -6,8 +6,11 @@ import {
   mapEntryForStorySlug,
   publishedPrintableLinksForSaint,
   saintPrintableHeading,
+  saintPrintablePreviewAlt,
+  saintPrintablePreviewPath,
+  saintPrintableSubline,
   saintStoryBackLinkForPrintable,
-  saintStoryWatchLabel,
+  saintStoryReadLabel,
 } from "../lib/saintPrintableLinks";
 import type { ResourceRecord } from "../lib/resources";
 
@@ -85,9 +88,15 @@ assert(saintPrintableHeading("es", francis!) === "Hojas gratis de este santo", "
 assert(saintPrintableHeading("es", mapEntryForStorySlug("rita-of-cascia")!) === "Hojas gratis de esta santa", "ES heading for St. Rita");
 assert(saintPrintableHeading("es", fatima!) === "Hojas gratis de estos santos", "ES heading for plural saints");
 
-assert(saintStoryWatchLabel("en", francis!) === "Watch the story of St. Francis of Assisi", "EN watch label");
-assert(saintStoryWatchLabel("es", francis!) === "Ver la historia de San Francisco de Asís", "ES watch label");
-assert(saintStoryWatchLabel("es", mapEntryForStorySlug("rita-of-cascia")!) === "Ver la historia de Santa Rita de Casia", "ES Rita watch label");
+assert(saintStoryReadLabel("en", francis!) === "Read the story of St. Francis of Assisi", "EN read label");
+assert(saintStoryReadLabel("es", francis!) === "Lee la historia de San Francisco de Asís", "ES read label");
+assert(saintStoryReadLabel("es", mapEntryForStorySlug("rita-of-cascia")!) === "Lee la historia de Santa Rita de Casia", "ES Rita read label");
+assert(saintPrintableSubline("en") === "Print them for catechism class or home.", "EN printables subline");
+assert(saintPrintableSubline("es") === "Imprímelas para el catecismo o la casa.", "ES printables subline");
+assert(
+  saintPrintablePreviewAlt("en", francis!, "coloring") === "St. Francis of Assisi coloring page preview",
+  "EN coloring alt text",
+);
 
 const published = [
   sheet({ slug: "st-francis-of-assisi-ref", category: "saints", resource_type: "reference", title_en: "St. Francis of Assisi" }),
@@ -122,12 +131,35 @@ assert(francisLinks.links[0]?.label === "Learn About It", "EN reference label");
 assert(francisLinks.links[1]?.label === "Coloring Page", "EN coloring label");
 assert(francisLinks.links[2]?.label === "Fold-and-Color Saint Book", "EN storybook label");
 assert(francisLinks.links[0]?.href === "/printables/saints/st-francis-of-assisi-ref", "EN printable path");
+assert(francisLinks.links[0]?.freeLabel === "Free PDF", "EN free PDF line");
+assert(francisLinks.subline === "Print them for catechism class or home.", "EN block subline");
+assert(
+  saintPrintablePreviewPath(
+    sheet({ slug: "st-francis-of-assisi-ref", category: "saints", title_en: "St. Francis of Assisi" }),
+    "en",
+  ) === "sheet/en-color.png",
+  "preview path prefers the stored Supabase color preview",
+);
+assert(
+  saintPrintablePreviewPath(
+    sheet({
+      slug: "st-francis-of-assisi-coloring-wks",
+      category: "saints",
+      title_en: "St. Francis of Assisi Coloring Sheet",
+      en_color_preview_path: null,
+    }),
+    "en",
+  ) === "st-francis-of-assisi-coloring-wks/st-francis-of-assisi-coloring-wks-en-color.png",
+  "preview path falls back to the public bucket naming pattern",
+);
 
 const francisEs = publishedPrintableLinksForSaint(francisSaint, "es", published);
 assert(francisEs?.links[0]?.label === "Para aprender", "ES reference label");
 assert(francisEs?.links[1]?.label === "Para colorear", "ES coloring label");
 assert(francisEs?.links[2]?.label === "Librito para doblar y colorear", "ES storybook label");
 assert(francisEs?.links[0]?.href === "/es/imprimibles/santos/st-francis-of-assisi-ref", "ES printable path");
+assert(francisEs?.links[0]?.freeLabel === "PDF gratis", "ES free PDF line");
+assert(francisEs?.subline === "Imprímelas para el catecismo o la casa.", "ES block subline");
 assert(
   !francisEs?.links.some((item) => item.slug.includes("francisco-and-jacinta")),
   "Francis story page must not link Fátima sheets",
@@ -139,9 +171,9 @@ assert(ritaLinks === null, "draft Rita sheets must stay unpublished");
 const backEn = saintStoryBackLinkForPrintable("st-francis-of-assisi-ref", "en");
 const backEs = saintStoryBackLinkForPrintable("st-francis-of-assisi-coloring-wks", "es");
 assert(backEn?.href === "/catholic-saint-stories/saints/francis-of-assisi", "EN back-link path");
-assert(backEn?.label === "Watch the story of St. Francis of Assisi", "EN back-link label");
+assert(backEn?.label === "Read the story of St. Francis of Assisi", "EN back-link label");
 assert(backEs?.href === "/catholic-saint-stories/santos/san-francisco-de-asis", "ES back-link path");
-assert(backEs?.label === "Ver la historia de San Francisco de Asís", "ES back-link label");
+assert(backEs?.label === "Lee la historia de San Francisco de Asís", "ES back-link label");
 assert(saintStoryBackLinkForPrintable("st-juan-diego-ref", "en") === null, "no back-link without a story page");
 assert(saintStoryBackLinkForPrintable("sts-francisco-and-jacinta-marto-ref", "en") === null, "Fátima printables have no story page yet");
 assert(
