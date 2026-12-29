@@ -55,7 +55,7 @@ assert(copy.story.en[0].text === source.en[0].text, "English story text should s
 assert(copy.story.es[2].text === source.es[2].text, "Spanish story text should stay verbatim");
 assert(copy.story.sources.en === source.sources.en, "English sources should stay verbatim");
 assert(copy.story.en[0].heading.includes("Merchant’s"), "English story should keep the curly apostrophe");
-assert(copy.story.es[2].text.includes("«Francisco"), "Spanish story should keep the guillemets");
+assert(copy.story.es[2].text.includes("«Ve, Francisco"), "Spanish story should keep the guillemets");
 
 assert(
   relatedPrintableSlugs("st-francis-of-assisi-storybook-wks").join(",") ===
