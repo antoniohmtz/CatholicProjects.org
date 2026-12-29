@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { createPortal } from "react-dom";
 import { useCallback, useEffect, useMemo, useRef, useState, type TouchEvent } from "react";
 import SiteNav from "../components/SiteNav";
 import SiteFooter from "../components/SiteFooter";
@@ -401,6 +402,214 @@ function HeroPrintableStack({
   );
 }
 
+const STORIES_REEL_POSTER = "/media/saint-stories/st-tarcisius-poster.jpg";
+const STORIES_REEL_WEBM = "/media/saint-stories/st-tarcisius-loop.webm";
+const STORIES_REEL_MP4 = "/media/saint-stories/st-tarcisius-loop.mp4";
+const STORIES_STORY_EN = "/media/saint-stories/st-tarcisius-story.mp4";
+const STORIES_STORY_ES = "/media/saint-stories/st-tarcisius-story_es.mp4";
+
+function storyFocusable(root: HTMLElement) {
+  return Array.from(
+    root.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), [href], video[controls], [tabindex]:not([tabindex="-1"])',
+    ),
+  ).filter((node) => node.tabIndex !== -1 && !node.hasAttribute("disabled"));
+}
+
+function StoriesReel({ lang }: { lang: Lang }) {
+  const t = LANDING_COPY[lang];
+  const mediaRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const watchRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const storyRef = useRef<HTMLVideoElement>(null);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const [storyOpen, setStoryOpen] = useState(false);
+  const storySrc = lang === "es" ? STORIES_STORY_ES : STORIES_STORY_EN;
+
+  const closeStory = useCallback(() => {
+    const story = storyRef.current;
+    if (story) {
+      story.pause();
+      story.removeAttribute("src");
+      story.load();
+    }
+    setStoryOpen(false);
+  }, []);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduceMotion(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    const root = mediaRef.current;
+    if (!video || !root) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+
+    if (reduceMotion || storyOpen) {
+      video.pause();
+      video.removeAttribute("autoplay");
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          void video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { rootMargin: "160px 0px", threshold: 0.15 },
+    );
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, [reduceMotion, storyOpen]);
+
+  useEffect(() => {
+    if (!storyOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const previousPadding = document.body.style.paddingRight;
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.overflow = "hidden";
+    if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`;
+
+    const story = storyRef.current;
+    if (story) {
+      story.muted = false;
+      story.defaultMuted = false;
+      void story.play().catch(() => {});
+    }
+
+    closeRef.current?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeStory();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+      const nodes = storyFocusable(dialog);
+      if (!nodes.length) {
+        event.preventDefault();
+        return;
+      }
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      document.body.style.paddingRight = previousPadding;
+      watchRef.current?.focus();
+    };
+  }, [storyOpen, closeStory]);
+
+  return (
+    <figure ref={mediaRef} className={styles.storiesMedia}>
+      <div className={styles.storiesReelFrame}>
+        {reduceMotion ? (
+          <Image
+            src={STORIES_REEL_POSTER}
+            alt={t.storiesReelLabel}
+            width={720}
+            height={1280}
+            sizes="(max-width: 620px) 66vw, (max-width: 980px) 340px, (max-width: 1023px) 360px, 472px"
+          />
+        ) : (
+          <video
+            ref={videoRef}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={STORIES_REEL_POSTER}
+            aria-label={t.storiesReelLabel}
+            disablePictureInPicture
+          >
+            <source src={STORIES_REEL_WEBM} type="video/webm" />
+            <source src={STORIES_REEL_MP4} type="video/mp4" />
+          </video>
+        )}
+      </div>
+      <figcaption className={styles.storiesReelMeta}>
+        <span className={styles.storiesReelCaption}>{t.storiesReelCaption}</span>
+        <button
+          ref={watchRef}
+          type="button"
+          className={styles.storiesWatch}
+          onClick={() => setStoryOpen(true)}
+        >
+          <svg className={styles.storiesWatchGlyph} viewBox="0 0 12 12" aria-hidden="true">
+            <path d="M3.1 1.7v8.6L10.4 6 3.1 1.7z" />
+          </svg>
+          {t.storiesWatch}
+        </button>
+      </figcaption>
+      {storyOpen
+        ? createPortal(
+            <div className={styles.storyLightbox}>
+              <div className={styles.storyLightboxBackdrop} onClick={closeStory} />
+              <div
+                ref={dialogRef}
+                className={styles.storyLightboxDialog}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="saint-story-title"
+              >
+                <h2 id="saint-story-title" className={styles.storyLightboxTitle}>
+                  {t.storiesStoryTitle}
+                </h2>
+                <button
+                  ref={closeRef}
+                  type="button"
+                  className={styles.storyLightboxClose}
+                  onClick={closeStory}
+                >
+                  {t.storiesWatchClose}
+                </button>
+                <video
+                  ref={storyRef}
+                  className={styles.storyLightboxVideo}
+                  src={storySrc}
+                  controls
+                  playsInline
+                  preload="none"
+                  poster={STORIES_REEL_POSTER}
+                  aria-label={t.storiesStoryTitle}
+                />
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
+    </figure>
+  );
+}
+
 function dateBadge(isoDate: string, lang: Lang) {
   const date = new Date(`${isoDate}T12:00:00`);
   const month = date.toLocaleString(lang === "es" ? "es-US" : "en-US", { month: "short" }).replace(".", "").toUpperCase();
@@ -722,16 +931,17 @@ export default function LandingPage({
 
         <section className={styles.stories} id="saint-stories" aria-labelledby="saint-stories-title">
           <div className={styles.storiesInner}>
-            <aside className={styles.storiesBrandCard}>
-              <p className={styles.storiesBrandTitle}>Catholic Saint Stories</p>
-              <p className={styles.storiesBrandSub}>by CatholicProjects.org</p>
-            </aside>
+            <div className={styles.storiesMediaCol}>
+              <StoriesReel lang={lang} />
+            </div>
             <div className={styles.storiesCopy}>
               <p className={styles.eyebrow}>{t.storiesEyebrow}</p>
               <h2 id="saint-stories-title">{t.storiesTitle}</h2>
               {t.storiesBody.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
+              <p className={styles.storiesPull}>{t.storiesPull}</p>
+              <p className={styles.storiesClose}>{t.storiesClose}</p>
               <ReachStrip lang={lang} compact />
               <div className={styles.storiesActions}>
                 <Link href={t.storiesHref} className={styles.storiesPrimary}>{t.storiesCta}</Link>
