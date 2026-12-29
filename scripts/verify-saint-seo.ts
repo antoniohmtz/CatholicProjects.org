@@ -199,7 +199,7 @@ assert(
   `unexpected Fátima EN storybook title: ${fatimaStoryEn.seoTitle}`,
 );
 assert(
-  fatimaStoryEn.h1 === "The Story of Sts. Francisco and Jacinta Marto Fold-and-Color Saint Book",
+  fatimaStoryEn.h1 === "Sts. Francisco and Jacinta Marto Fold-and-Color Saint Book",
   `unexpected Fátima EN storybook H1: ${fatimaStoryEn.h1}`,
 );
 
@@ -214,10 +214,37 @@ assert(
   "Assisi ES coloring H1 should stay unchanged",
 );
 assert(
+  getPrintableSeoContent(francisColoring, "es").seoTitle ===
+    "San Francisco de Asís para colorear: dibujo gratis (PDF) | CatholicProjects.org",
+  "Assisi ES coloring title should stay unchanged",
+);
+assert(
+  getPrintableSeoContent(francisStory, "es").h1 === "Librito para doblar y colorear: San Francisco de Asís",
+  "Assisi ES storybook H1 should stay unchanged",
+);
+assert(
   getPrintableSeoContent(francisStory, "es").seoTitle ===
     "San Francisco de Asís para colorear: minilibro gratis (PDF) | CatholicProjects.org",
   "Assisi ES storybook title should stay unchanged",
 );
+assert(
+  getPrintableSeoContent(francisStory, "en").h1 === "St. Francis of Assisi Fold-and-Color Saint Book",
+  `Assisi EN storybook H1 should drop The Story of, got ${getPrintableSeoContent(francisStory, "en").h1}`,
+);
+assert(
+  getPrintableSeoContent(anthonyStory, "en").h1 === "St. Anthony of Padua Fold-and-Color Saint Book",
+  `Anthony EN storybook H1 should drop The Story of, got ${getPrintableSeoContent(anthonyStory, "en").h1}`,
+);
+
+for (const [slug, titleEn, expected] of [
+  ["st-augustine-storybook-wks", "The Story of St. Augustine Mini-Storybook", "St. Augustine Fold-and-Color Saint Book"],
+  ["st-john-bosco-storybook-wks", "The Story of St. John Bosco", "St. John Bosco Fold-and-Color Saint Book"],
+  ["st-juan-diego-storybook-wks", "The Story of St. Juan Diego", "St. Juan Diego Fold-and-Color Saint Book"],
+] as const) {
+  const record = sheet({ slug, category: "saints", title_en: titleEn });
+  const h1 = getPrintableSeoContent(record, "en").h1;
+  assert(h1 === expected, `unexpected ${slug} EN H1: ${h1}`);
+}
 
 assert(
   displayResourceTitle(anthonyStory, "es") === "Librito para doblar y colorear: San Antonio de Padua",

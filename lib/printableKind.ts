@@ -86,6 +86,9 @@ export function displayResourceTitle(resource: ResourceRecord, lang: ResourceLan
         "The Story of $1 Fold-and-Color Saint Book",
       );
     }
+    if (lang === "en" && /^The Story of .+\bBook$/i.test(title)) {
+      title = title.replace(/^The Story of /i, "");
+    }
     if (lang === "es") {
       const saint = spanishSaintName(resource);
       title = saint ? `Librito para doblar y colorear: ${saint}` : `Librito para doblar y colorear: ${title}`;
