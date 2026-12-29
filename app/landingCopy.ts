@@ -107,8 +107,13 @@ export const LANDING_COPY = {
     patronageLabel: "Patronage",
     storiesEyebrow: "Projects by CatholicProjects.org",
     storiesTitle: "Bringing the saints to the feeds where young people live.",
-    storiesBody:
-      "Most young people live on social media, where almost nothing points them back to God. We share short, faithful saint films in English and Spanish right in their feeds—so the true story of an ordinary person who converted or gave everything for Christ can inspire the youth and move them to walk back into their local parish. We can all be saints.",
+    storiesBody: [
+      "Catholic Saint Stories exists for one reason: to help young people come back to the Faith through the lives of the saints.",
+      "Most young people spend hours a day on social media, and almost nothing in their feed points them to God. So we go where they already are. We make short saint stories in English and Spanish for Instagram, Facebook, YouTube, and TikTok.",
+      "Each video tells the true story of a saint. Some were ordinary kids, some were sinners who converted, and some gave everything for Christ. One story in the right feed at the right moment can stir a young heart and lead someone back to Mass and their local parish.",
+      "The saints were real people, and they show us that holiness is possible for everyone. We can all be saints.",
+      "Help us evangelize through the digital world.",
+    ],
     storiesCta: "Explore Saint Stories →",
     storiesSupport: "Support the Mission",
     projectsEyebrow: "Two works",
@@ -280,8 +285,13 @@ export const LANDING_COPY = {
     patronageLabel: "Patrocinio",
     storiesEyebrow: "Proyectos de CatholicProjects.org",
     storiesTitle: "Llevando a los santos a las redes donde viven los jóvenes.",
-    storiesBody:
-      "La mayoría de los jóvenes pasan el día en las redes sociales, donde casi nada los acerca a Dios. Compartimos videos cortos y fieles de los santos en inglés y español directamente en sus redes, para que la historia real de una persona común que se convirtió o lo dio todo por Cristo inspire a la juventud y la motive a volver a su parroquia. Todos podemos ser santos.",
+    storiesBody: [
+      "Catholic Saint Stories existe por una sola razón: ayudar a los jóvenes a volver a la fe a través de la vida de los santos.",
+      "La mayoría de los jóvenes pasan horas al día en las redes sociales, y casi nada de lo que ven los acerca a Dios. Por eso vamos a donde ya están. Hacemos historias cortas de santos en español e inglés para Instagram, Facebook, YouTube y TikTok.",
+      "Cada video cuenta la historia real de un santo. Algunos fueron niños comunes, otros fueron pecadores que se convirtieron, y otros lo dieron todo por Cristo. Una sola historia, en el momento justo, puede tocar el corazón de un joven y llevarlo de vuelta a Misa y a su parroquia.",
+      "Los santos fueron personas reales, y nos muestran que la santidad es posible para todos. Todos podemos ser santos.",
+      "Ayúdanos a evangelizar en el mundo digital.",
+    ],
     storiesCta: "Explorar historias de los santos →",
     storiesSupport: "Apoyar la misión",
     projectsEyebrow: "Dos obras",
