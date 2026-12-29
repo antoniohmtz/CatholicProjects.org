@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import ProtectedWorksheetPreview from "./ProtectedWorksheetPreview";
 import StudioPreviewFrame from "./StudioPreviewFrame";
 import { usePreviewOrientation } from "./usePreviewOrientation";
+import type { PreviewOrientation } from "../../lib/previewOrientation";
 import styles from "./printables.module.css";
 
 type Props = {
@@ -17,6 +18,7 @@ type Props = {
   lang?: "en" | "es";
   priority?: boolean;
   size?: "hero" | "card";
+  initialOrientation?: PreviewOrientation;
 };
 
 export default function PrintablePreviewToggle({
@@ -29,13 +31,14 @@ export default function PrintablePreviewToggle({
   lang = "en",
   priority = false,
   size = "hero",
+  initialOrientation = "pending",
 }: Props) {
   const canFlip = Boolean(colorSrc && bwSrc && colorSrc !== bwSrc);
   const restSrc = colorSrc || bwSrc;
   const [pinned, setPinned] = useState<"color" | "bw" | null>(null);
   const [hovering, setHovering] = useState(false);
   const [canHover, setCanHover] = useState(false);
-  const colorOrient = usePreviewOrientation(colorSrc);
+  const colorOrient = usePreviewOrientation(colorSrc, priority ? initialOrientation : "pending");
   const bwOrient = usePreviewOrientation(bwSrc);
 
   useEffect(() => {

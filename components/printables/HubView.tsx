@@ -23,6 +23,7 @@ import {
 } from "../../lib/resources";
 import { LibraryCategoryGrid, LibraryHubGrid } from "./LibraryBrowser";
 import { isLibraryNeedId, sheetMatchesNeed } from "../../lib/printableKind";
+import type { PreviewOrientation } from "../../lib/previewOrientation";
 import { PrintableBreadcrumbs, PrintableLangSwitch } from "./PrintableChrome";
 import styles from "./printables.module.css";
 
@@ -56,9 +57,10 @@ type HubProps = {
   printables: ResourceRecord[];
   populatedCategories: ResourceCategory[];
   need?: string;
+  lcpOrientation?: PreviewOrientation;
 };
 
-export function PrintablesHubView({ lang, printables, populatedCategories, need }: HubProps) {
+export function PrintablesHubView({ lang, printables, populatedCategories, need, lcpOrientation = "pending" }: HubProps) {
   const t = UI[lang];
   const activeNeed = isLibraryNeedId(need) ? need : null;
   const featured = activeNeed ? printables.filter((item) => sheetMatchesNeed(item, activeNeed)) : printables;
@@ -96,7 +98,7 @@ export function PrintablesHubView({ lang, printables, populatedCategories, need 
         </ul>
 
         {featured.length ? (
-          <LibraryHubGrid lang={lang} printables={featured} openLabel={t.open} />
+          <LibraryHubGrid lang={lang} printables={featured} openLabel={t.open} lcpOrientation={lcpOrientation} />
         ) : (
           <div className={styles.comingSoon}>
             <strong>{t.comingTitle}</strong>
@@ -118,9 +120,10 @@ type CategoryProps = {
   category: ResourceCategory;
   printables: ResourceRecord[];
   populatedCategories: ResourceCategory[];
+  lcpOrientation?: PreviewOrientation;
 };
 
-export function PrintablesCategoryView({ lang, category, printables, populatedCategories }: CategoryProps) {
+export function PrintablesCategoryView({ lang, category, printables, populatedCategories, lcpOrientation = "pending" }: CategoryProps) {
   const t = UI[lang];
   const editorial = getCategoryEditorial(category, lang);
   const label = categoryLabel(category, lang);
@@ -178,6 +181,7 @@ export function PrintablesCategoryView({ lang, category, printables, populatedCa
               bwLabel={editorial.bwLabel}
               toggleLabel={editorial.toggleLabel}
               openPrintable={editorial.openPrintable}
+              lcpOrientation={lcpOrientation}
             />
           </section>
         ) : (

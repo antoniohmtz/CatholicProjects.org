@@ -1,30 +1,36 @@
-import { Analytics } from '@vercel/analytics/next';
 import { headers } from 'next/headers';
 import { Cormorant_Garamond, DM_Sans, Inter } from 'next/font/google';
 import { Suspense } from 'react';
+import DeferredAnalytics from '../components/DeferredAnalytics';
+import DeferredSiteTracker from '../components/DeferredSiteTracker';
 import RouteProgress from '../components/RouteProgress';
-import SiteTracker from '../components/SiteTracker';
 import './globals.css';
 
 const cormorant = Cormorant_Garamond({
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   weight: ['500', '600', '700'],
   style: ['normal', 'italic'],
   display: 'swap',
+  adjustFontFallback: true,
+  preload: true,
   variable: '--font-cormorant',
 });
 
 const dmSans = DM_Sans({
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   display: 'swap',
+  adjustFontFallback: true,
+  preload: true,
   variable: '--font-dm-sans',
 });
 
 const inter = Inter({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['400', '500', '600', '700'],
+  subsets: ['latin'],
+  weight: ['400', '600', '700'],
   display: 'swap',
+  adjustFontFallback: true,
+  preload: false,
   variable: '--font-inter',
 });
 
@@ -48,8 +54,8 @@ export default function RootLayout({ children }) {
           <RouteProgress />
         </Suspense>
         {children}
-        <SiteTracker />
-        <Analytics />
+        <DeferredSiteTracker />
+        <DeferredAnalytics />
       </body>
     </html>
   );

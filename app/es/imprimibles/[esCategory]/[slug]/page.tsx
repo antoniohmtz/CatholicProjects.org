@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import DiscoverView from "../../../../../components/printables/DiscoverView";
+import LcpImagePreload from "../../../../../components/LcpImagePreload";
 import {
   buildPrintableDetailJsonLd,
   buildPrintableDetailMetadata,
@@ -17,6 +18,7 @@ import {
 } from "../../../../../lib/publicPrintables";
 import { galleryPageCount, loadPrintablePreviewGallery } from "../../../../../lib/printablePreviewGallery";
 import { getStorybookStory } from "../../../../../lib/storybooks";
+import { previewOrientationFromSrc } from "../../../../../lib/previewOrientation.server";
 
 export const revalidate = 60;
 
@@ -69,9 +71,11 @@ export default async function EsPrintableDiscoverPage({ params }: { params: Para
     extraPageCount: previewViews.filter((view) => view.page > 1).length,
   });
   const jsonLd = buildPrintableDetailJsonLd("es", resource);
+  const previewOrientation = await previewOrientationFromSrc(previewViews[0]?.src || "");
 
   return (
     <>
+      <LcpImagePreload src={previewViews[0]?.src || ""} sizes="(max-width: 900px) 92vw, 540px" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />
       <DiscoverView
         lang="es"
@@ -81,6 +85,7 @@ export default async function EsPrintableDiscoverPage({ params }: { params: Para
         story={getStorybookStory(resource.slug)}
         content={content}
         previewViews={previewViews}
+        previewOrientation={previewOrientation}
       />
     </>
   );

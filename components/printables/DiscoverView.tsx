@@ -12,6 +12,7 @@ import {
   type PrintableSeoContent,
 } from "../../lib/publicPrintables";
 import type { PrintablePreviewView } from "../../lib/printablePreviewGallery";
+import type { PreviewOrientation } from "../../lib/previewOrientation";
 import { displayResourceTitle } from "../../lib/printableKind";
 import { type ResourceLang, type ResourceRecord } from "../../lib/resources";
 import { homePath } from "../../lib/languageRoutes";
@@ -50,6 +51,7 @@ type Props = {
   story?: StorybookStoryData | null;
   content: PrintableSeoContent;
   previewViews: PrintablePreviewView[];
+  previewOrientation?: PreviewOrientation;
 };
 
 function RelatedPrintableList({
@@ -111,6 +113,7 @@ export default function DiscoverView({
   story = null,
   content,
   previewViews,
+  previewOrientation = "pending",
 }: Props) {
   const t = UI[lang];
   const title = displayResourceTitle(resource, lang);
@@ -138,7 +141,7 @@ export default function DiscoverView({
 
         <section className={styles.hero}>
           <div className={styles.previewCol}>
-            <PrintablePreviewGallery title={title} views={previewViews} lang={lang} priority />
+            <PrintablePreviewGallery title={title} views={previewViews} lang={lang} priority initialOrientation={previewOrientation} />
             <p className={styles.previewNote}>{t.previewNote}</p>
           </div>
 

@@ -15,6 +15,7 @@ import {
   type LibrarySheetKind,
 } from "../../lib/printableKind";
 import { resourceDescription, type ResourceLang, type ResourceRecord } from "../../lib/resources";
+import type { PreviewOrientation } from "../../lib/previewOrientation";
 import PrintableCardArt from "./PrintableCardArt";
 import PrintablePreviewToggle from "./PrintablePreviewToggle";
 import styles from "./printables.module.css";
@@ -31,9 +32,10 @@ type HubProps = {
   lang: ResourceLang;
   printables: ResourceRecord[];
   openLabel: string;
+  lcpOrientation?: PreviewOrientation;
 };
 
-export function LibraryHubGrid({ lang, printables, openLabel }: HubProps) {
+export function LibraryHubGrid({ lang, printables, openLabel, lcpOrientation = "pending" }: HubProps) {
   const [kind, setKind] = useState<"all" | LibrarySheetKind>("all");
   const visible = useMemo(
     () => (kind === "all" ? printables : printables.filter((item) => librarySheetKind(item) === kind)),
@@ -54,7 +56,14 @@ export function LibraryHubGrid({ lang, printables, openLabel }: HubProps) {
               <li key={item.slug}>
                 <Link href={printableDetailPath(lang, item.category, item.slug)} className={styles.card} data-track={`sheet:${item.slug}`}>
                   {preview.color ? (
-                    <PrintableCardArt src={preview.color} alt={alt} lang={lang} priority={index < 2} />
+                    <PrintableCardArt
+                      src={preview.color}
+                      alt={alt}
+                      lang={lang}
+                      priority={index === 0}
+                      initialOrientation={index === 0 ? lcpOrientation : "pending"}
+                      sizes="(max-width: 640px) 92vw, (max-width: 900px) 46vw, 320px"
+                    />
                   ) : (
                     <div className={styles.cardArt}>
                       <span className={styles.previewFallback}>{title}</span>
@@ -86,6 +95,7 @@ type CategoryProps = {
   bwLabel: string;
   toggleLabel: string;
   openPrintable: string;
+  lcpOrientation?: PreviewOrientation;
 };
 
 export function LibraryCategoryGrid({
@@ -95,6 +105,7 @@ export function LibraryCategoryGrid({
   bwLabel,
   toggleLabel,
   openPrintable,
+  lcpOrientation = "pending",
 }: CategoryProps) {
   const [kind, setKind] = useState<"all" | LibrarySheetKind>("all");
   const visible = useMemo(
@@ -121,7 +132,8 @@ export function LibraryCategoryGrid({
                 toggleLabel={toggleLabel}
                 lang={lang}
                 size="card"
-                priority={index < 2}
+                priority={index === 0}
+                initialOrientation={index === 0 ? lcpOrientation : "pending"}
               />
               <div className={styles.worksheetCopy}>
                 <p className={styles.cardType}>{libraryTypeLabel(item, lang)}</p>

@@ -33,7 +33,7 @@ export default function CategoryBanner({
 }) {
   return (
     <span className={`${styles.banner} ${styles[kind]} ${compact ? styles.compact : ""}`}>
-      <img className={styles.medallion} src={MEDALLIONS[kind]} alt={MEDALLION_ALT[kind][lang]} width={512} height={512} />
+      <img className={styles.medallion} src={MEDALLIONS[kind]} alt={MEDALLION_ALT[kind][lang]} width={512} height={512} loading="lazy" decoding="async" />
     </span>
   );
 }

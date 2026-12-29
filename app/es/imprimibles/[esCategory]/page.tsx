@@ -13,7 +13,8 @@ import {
   getPublishedPrintablesByCategory,
 } from "../../../../lib/publicPrintables";
 import { RESOURCE_CATEGORIES } from "../../../../lib/resources";
-import { CATEGORY_ES_SLUG } from "../../../../lib/publicPrintables";
+import { CATEGORY_ES_SLUG, printablePreviewUrls } from "../../../../lib/publicPrintables";
+import { previewOrientationFromSrc } from "../../../../lib/previewOrientation.server";
 
 export const revalidate = 60;
 
@@ -43,6 +44,8 @@ export default async function EsPrintablesCategoryPage({ params }: { params: Par
   ]);
   const populatedCategories = categoriesWithPrintables(all);
   const jsonLd = buildPrintablesCategoryJsonLd("es", category, printables);
+  const lcpSrc = printables[0] ? printablePreviewUrls(printables[0], "es").color : "";
+  const lcpOrientation = await previewOrientationFromSrc(lcpSrc);
 
   return (
     <>
@@ -52,6 +55,7 @@ export default async function EsPrintablesCategoryPage({ params }: { params: Par
         category={category}
         printables={printables}
         populatedCategories={populatedCategories}
+        lcpOrientation={lcpOrientation}
       />
     </>
   );
