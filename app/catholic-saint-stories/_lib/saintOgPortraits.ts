@@ -1,0 +1,48 @@
+/**
+ * Bundled saint-story share portraits.
+ * Leave a slug out to keep the text-only card.
+ * Files live in public/og-art and are already cropped to the figure.
+ */
+export type SaintOgPortrait = {
+  file: string;
+  credit: string;
+  pageCredit?: { en: string; es: string };
+};
+
+export const SAINT_OG_PORTRAITS: Record<string, SaintOgPortrait> = {
+  sebastian: {
+    file: "sebastian.jpg",
+    credit: "Camelia.boban, CC BY-SA",
+    pageCredit: {
+      en: "Camelia.boban, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Mosaico_di_San_Sebastiano.JPG)",
+      es: "Camelia.boban, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), vía Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Mosaico_di_San_Sebastiano.JPG)",
+    },
+  },
+  "vincent-de-paul": { file: "vincent-de-paul.jpg", credit: "Anonymous, c. 1660" },
+  "margaret-mary-alacoque": {
+    file: "margaret-mary-alacoque.jpg",
+    credit: "Sheila1988, CC BY-SA",
+    pageCredit: {
+      en: "Sheila1988, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Margaret_Mary_Alacoque_window,_Clonmel.jpg)",
+      es: "Sheila1988, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), vía Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Margaret_Mary_Alacoque_window,_Clonmel.jpg)",
+    },
+  },
+  "damien-of-molokai": { file: "damien-of-molokai.jpg", credit: "Henry Lyman Chase, 1878" },
+  "fulton-sheen": { file: "fulton-sheen.jpg", credit: "Fred Palumbo, 1952" },
+  "mary-mother-of-god": { file: "mary-mother-of-god.jpg", credit: "Sassoferrato, 17th century" },
+  joseph: { file: "joseph.jpg", credit: "Guido Reni, 1620s" },
+  genesius: { file: "genesius.jpg", credit: "Cristoforo Moretti, 15th century" },
+  "pier-giorgio-frassati": { file: "pier-giorgio-frassati.jpg", credit: "Unknown photographer, before 1925" },
+  "anthony-of-padua": { file: "anthony-of-padua.jpg", credit: "Francisco de Zurbarán, 1627-1630" },
+  "maximilian-kolbe": { file: "maximilian-kolbe.jpg", credit: "Unknown photographer, 1936" },
+  "our-lady-of-guadalupe": { file: "our-lady-of-guadalupe.jpg", credit: "Unknown artist, 1531" },
+  "jude-thaddeus": { file: "jude-thaddeus.jpg", credit: "Anthony van Dyck, c. 1619-1621" },
+  "michael-the-archangel": { file: "michael-the-archangel.jpg", credit: "Guido Reni, c. 1630-1635" },
+  "francis-of-assisi": { file: "francis-of-assisi.jpg", credit: "Guido Reni, 1622" },
+  "rita-of-cascia": { file: "rita-of-cascia.jpg", credit: "Unknown Portuguese painter, 16th century" },
+  "john-paul-ii": { file: "john-paul-ii.jpg", credit: "White House Photographic Office, 1987" },
+};
+
+export function saintOgPageCredit(slug: string, lang: "en" | "es") {
+  return SAINT_OG_PORTRAITS[slug]?.pageCredit?.[lang] ?? "";
+}

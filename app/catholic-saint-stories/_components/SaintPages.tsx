@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { SAINT_PATHS, saintPath, saintSlug, type Saint } from "../_lib/saints";
 import { PATHS, SITE, type Lang } from "../_lib/seo";
 import { exploreSaints } from "../_lib/saintEditorial";
+import { saintOgPageCredit } from "../_lib/saintOgPortraits";
 import { publishedPrintableLinksForSaint } from "../../../lib/saintPrintableLinks";
 import { getPublishedPrintables } from "../../../lib/publicPrintables";
 import { saintStoryView } from "../_lib/saintStoryView";
@@ -136,9 +137,9 @@ function Shell({ lang, children }: { lang: Lang; otherHref?: string; children: R
       <SiteNav variant="site" />
       {children}
       <footer className="cst-foot">
-        <img className="cst-footLogo" src={CP_LOGO} alt="CatholicProjects.org" />
+        <Image className="cst-footLogo" src={CP_LOGO} alt="CatholicProjects.org" width={217} height={72} />
         <p className="cst-footLine">{t.footLine}</p>
-        <p className="cst-footMeta">{t.footProject} <a href="https://catholicprojects.org">CatholicProjects.org</a> · <a href={`mailto:${CONTACT}`}>{CONTACT}</a></p>
+        <p className="cst-footMeta">{t.footProject} <a href="https://www.catholicprojects.org/">CatholicProjects.org</a> · <a href={`mailto:${CONTACT}`}>{CONTACT}</a></p>
       </footer>
     </div>
   );
@@ -224,7 +225,7 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
   return (
     <Shell lang={lang} otherHref={saintPath(other, saintSlug(saint, other))}>
       <section className={`cst-hero cst-heroSaint${view.image ? " cst-heroSaintArt" : ""}`}>
-        {view.image ? null : <img className="cst-heroCross" src={CP_CROSS} alt="" />}
+        {view.image ? null : <Image className="cst-heroCross" src={CP_CROSS} alt="" width={280} height={280} />}
         <div className={`cst-heroInner${view.image ? " cst-heroSplitArt" : ""}`}>
           <div className="cst-heroCopy">
             <p className="cst-back"><Link href={SAINT_PATHS[lang]}>{t.back}</Link></p>
@@ -445,6 +446,7 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
               return <li key={`${name}-${s.url ?? ""}`}>{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{name}</a> : name}</li>;
             })}
           </ul>
+          {saintOgPageCredit(saint.slug, lang) ? <p className="cst-note">{saintOgPageCredit(saint.slug, lang)}</p> : null}
         </section>
 
         <section className="cst-afterPrayer">
@@ -478,7 +480,7 @@ const CSS = `
   --hair:rgba(196,161,90,.22);--hair-soft:rgba(243,234,218,.08);
   --text:#F3EBDD;--muted:#C0B19A;--faint:#8C7D68;--tile:#D8CBB2;
   --parchment:#F4E8D0;--ink:#2A2118;--ink-soft:#5A4C3C;
-  --serif:var(--cst-serif),"Cormorant Garamond",Georgia,serif;--sans:var(--lp-sans),"DM Sans",system-ui,sans-serif;
+  --serif:var(--cst-serif),var(--font-cormorant),"Cormorant Garamond",Georgia,serif;--sans:var(--lp-sans),var(--font-dm-sans),"DM Sans",system-ui,sans-serif;
   min-height:100svh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);
   font-family:var(--sans);font-size:16px;-webkit-font-smoothing:antialiased;
 }

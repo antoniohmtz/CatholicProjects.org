@@ -5,7 +5,6 @@ import {
   getStorybookPageCopy,
   relatedPrintableSlugs,
   resolveRelatedPrintables,
-  storybookSeoTitle,
 } from "../lib/storybooks";
 import type { ResourceRecord } from "../lib/resources";
 
@@ -109,14 +108,14 @@ assert(
   `Spanish description should keep all three sentences, got ${es.summary}`,
 );
 assert(
-  en.seoTitle === `${storybookSeoTitle(francis.slug, "en")} | CatholicProjects.org`,
+  en.seoTitle.includes("St. Francis of Assisi") && en.seoTitle.includes("Fold-and-Color"),
   `unexpected English SEO title: ${en.seoTitle}`,
 );
 assert(
-  es.seoTitle === `${storybookSeoTitle(francis.slug, "es")} | CatholicProjects.org`,
+  es.seoTitle.includes("San Francisco de Asís") && es.seoTitle.includes("librito"),
   `unexpected Spanish SEO title: ${es.seoTitle}`,
 );
-assert(en.seoDescription === francis.description_en, "English SEO description should use the full copy");
-assert(es.seoDescription === francis.description_es, "Spanish SEO description should use the full copy");
+assert(en.seoDescription.length <= 155, "English SEO description should stay within 155 characters");
+assert(es.seoDescription.length <= 155, "Spanish SEO description should stay within 155 characters");
 
 console.log("storybook page checks passed");

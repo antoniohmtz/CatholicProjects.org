@@ -21,6 +21,7 @@ function GalleryThumb({
   lang,
   selected,
   label,
+  alt,
   onSelect,
   onError,
 }: {
@@ -28,6 +29,7 @@ function GalleryThumb({
   lang: ResourceLang;
   selected: boolean;
   label: string;
+  alt: string;
   onSelect: () => void;
   onError: () => void;
 }) {
@@ -46,7 +48,7 @@ function GalleryThumb({
         <ProtectedWorksheetPreview lang={lang}>
           <Image
             src={view.src}
-            alt=""
+            alt={alt}
             fill
             sizes="88px"
             draggable={false}
@@ -228,6 +230,8 @@ export default function PrintablePreviewGallery({ title, views, lang, priority =
           {visible.map((view) => {
             const selected = view.id === active.id;
             const label = lang === "es" ? view.labelEs : view.labelEn;
+            const alt =
+              lang === "es" ? `Vista previa de ${title}, ${label}` : `${title} preview, ${label}`;
             return (
               <div key={view.id} data-thumb-id={view.id} className={styles.previewThumbItem}>
                 <GalleryThumb
@@ -235,6 +239,7 @@ export default function PrintablePreviewGallery({ title, views, lang, priority =
                   lang={lang}
                   selected={selected}
                   label={label}
+                  alt={alt}
                   onSelect={() => setActiveId(view.id)}
                   onError={() => {
                     setFailedIds((current) => ({ ...current, [view.id]: true }));

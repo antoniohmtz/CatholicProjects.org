@@ -24,7 +24,7 @@
     radial-gradient(rgba(90, 70, 40, 0.035) 0.6px, transparent 0.7px) 0 0 / 3px 3px,
     #faf9f6;
   color: #1a1410;
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
 }
 
 .stage {
@@ -92,12 +92,12 @@
     radial-gradient(rgba(90, 70, 40, 0.035) 0.6px, transparent 0.7px) 0 0 / 3px 3px,
     #faf9f6;
   color: #1a1410;
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
 }
 
 .gate p {
   margin: 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: 22px;
 }
 

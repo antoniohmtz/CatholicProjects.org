@@ -61,7 +61,7 @@ const CSS = `
   border-radius:999px;
   background:rgba(26,20,16,.88);
   color:#FAF8F4;
-  font-family:var(--lp-sans),"DM Sans",system-ui,sans-serif;
+  font-family:var(--lp-sans),var(--font-dm-sans), "DM Sans",system-ui,sans-serif;
   font-size:11px;
   font-weight:600;
   letter-spacing:.02em;
@@ -93,7 +93,7 @@ const CSS = `
 .cst-reachValue{
   display:block;
   color:#1F1B18;
-  font-family:var(--cst-serif),"Cormorant Garamond",Georgia,serif;
+  font-family:var(--cst-serif),var(--font-cormorant), "Cormorant Garamond",Georgia,serif;
   font-size:clamp(1.35rem,2vw,1.6rem);
   font-weight:600;
   letter-spacing:-.02em;
@@ -104,7 +104,7 @@ const CSS = `
   display:block;
   margin:5px 0 0;
   color:#5F5348;
-  font-family:var(--lp-sans),"DM Sans",system-ui,sans-serif;
+  font-family:var(--lp-sans),var(--font-dm-sans), "DM Sans",system-ui,sans-serif;
   font-size:12.5px;
   line-height:1.4;
 }
@@ -115,7 +115,7 @@ const CSS = `
   gap:0;
   margin:14px 0 0;
   color:#8A7D70;
-  font-family:var(--lp-sans),"DM Sans",system-ui,sans-serif;
+  font-family:var(--lp-sans),var(--font-dm-sans), "DM Sans",system-ui,sans-serif;
   font-size:12.5px;
   line-height:1.5;
 }

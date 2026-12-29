@@ -119,10 +119,23 @@ const francisHtml = renderToStaticMarkup(createElement(SaintOptionalSections, { 
 assert(francisHtml.includes('data-saint-section="quick-facts"'), "live Francis now renders quick facts");
 assert(francisHtml.includes("Go, Francis, and repair my Church in ruins.") || francis.quote_en === "Go, Francis, and repair my Church in ruins.", "Francis quote is present in data");
 
+assert(saintStoryView(francis, "en").title === "Saint Francis of Assisi | Feast Day: October 4", "Francis English title uses the feast template");
+assert(saintStoryView(francis, "es").title === "San Francisco de Asís | Fiesta: 4 de octubre", "Francis Spanish title uses the feast template");
+
 const francisLd = buildSaintJsonLd("en", francis);
 const francisGraph = francisLd["@graph"] as Array<Record<string, unknown>>;
-assert(francisGraph.some((node) => node["@type"] === "Article"), "Article schema required");
+const francisArticle = francisGraph.find((node) => node["@type"] === "Article");
+assert(francisArticle, "Article schema required");
+assert(francisArticle.headline === "Saint Francis of Assisi | Feast Day: October 4", "Article headline matches the page title");
+assert(francisArticle.mainEntityOfPage === "https://www.catholicprojects.org/catholic-saint-stories/saints/francis-of-assisi", "Article mainEntityOfPage is the canonical URL");
+assert(typeof francisArticle.image === "string" && String(francisArticle.image).includes("/saints/art/francis-of-assisi.jpg"), "Francis Article includes the licensed image");
+assert(francisGraph.some((node) => node["@type"] === "BreadcrumbList"), "BreadcrumbList required");
 assert(francisGraph.some((node) => node["@type"] === "FAQPage"), "FAQPage appears when FAQ exists");
+for (const slug of ["carlo-acutis", "padre-pio", "therese-of-lisieux"]) {
+  const graph = buildSaintJsonLd("en", loadSaint(slug)!)["@graph"] as Array<Record<string, unknown>>;
+  const article = graph.find((node) => node["@type"] === "Article");
+  assert(article && !("image" in article), `${slug} Article must omit image`);
+}
 
 const demo = loadSaintRecord(saintTemplateDemoRecord(), {
   sources: [{ name_en: "TEST SOURCE NAME EN", name_es: "TEST SOURCE NAME ES", url: "https://www.catholicprojects.org" }],

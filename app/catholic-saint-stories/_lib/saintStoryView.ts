@@ -9,15 +9,41 @@ import {
   saintKidsSummary,
   saintPrayerText,
   saintQuoteLabel,
-  saintTitleOverride,
   saintImageCredit,
   saintImageObjectPosition,
   visibleQuickFacts,
   youtubeIdFromUrl,
 } from "./saintStorySchema";
 
+const EN_MONTHS: Record<string, string> = {
+  January: "January",
+  February: "February",
+  March: "March",
+  April: "April",
+  May: "May",
+  June: "June",
+  July: "July",
+  August: "August",
+  September: "September",
+  October: "October",
+  November: "November",
+  December: "December",
+};
+
+/** Document title: "Saint Francis of Assisi | Feast Day: October 4". */
+export function formatSaintSeoTitle(title: string, lang: Lang) {
+  const value = title.trim();
+  if (lang === "es") {
+    return value.replace(/\|\s*(Fiesta|Memoria|Solemnidad)\s+(\d{1,2}\s+de\s+\S+)\s*$/i, "| $1: $2");
+  }
+  return value.replace(
+    /\|\s*(Feast Day|Feast|Memorial|Solemnity)\s+(\d{1,2})\s+([A-Za-z]+)\s*$/i,
+    (_match, rank: string, day: string, month: string) => `| ${rank}: ${EN_MONTHS[month] ?? month} ${day}`,
+  );
+}
+
 export function saintPageTitle(saint: Saint, lang: Lang) {
-  return saintTitleOverride(saint, lang) ?? saint[lang].seoTitle;
+  return formatSaintSeoTitle(saint[lang].seoTitle, lang);
 }
 
 function editorialFor(saint: Saint, lang: Lang): SaintEditorial {

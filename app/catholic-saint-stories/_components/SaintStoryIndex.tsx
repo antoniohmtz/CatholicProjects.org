@@ -66,7 +66,7 @@ export function SaintStoryIndex({ lang, month }: { lang: Lang; month?: number })
               <Link href={saintPath(lang, saintSlug(saint, lang))} className={image ? "ss-storyRow" : undefined}>
                 {image ? (
                   <span className="ss-storyThumb">
-                    <img src={image.src} alt={imageAlt} style={{ objectFit: image.object_fit ?? "cover", objectPosition: saintImageObjectPosition(image) }} />
+                    <img src={image.src} alt={imageAlt} width={48} height={62} loading="lazy" decoding="async" style={{ objectFit: image.object_fit ?? "cover", objectPosition: saintImageObjectPosition(image) }} />
                   </span>
                 ) : (
                   <span className="ss-storyThumb ss-storyThumbEmpty" aria-hidden="true">{saint[lang].name.slice(0, 1)}</span>

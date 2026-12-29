@@ -96,7 +96,7 @@ export function SaintCard({ lang, saint, feastLabel }: { lang: Lang; saint: Sain
         <span className="cst-feastBadge">{c.feast}</span>
         {image ? (
           <span className="cst-cardThumb">
-            <Image src={image.src} alt={imageAlt} fill sizes="72px" style={{ objectFit: "cover", objectPosition: image.object_position ?? "50% 20%" }} />
+            <Image src={image.src} alt={imageAlt} fill sizes="72px" loading="lazy" style={{ objectFit: "cover", objectPosition: image.object_position ?? "50% 20%" }} />
           </span>
         ) : (
           <span className="cst-mono" aria-hidden="true">{ed?.monogram ?? c.name.slice(0, 1)}</span>

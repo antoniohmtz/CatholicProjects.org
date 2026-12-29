@@ -181,10 +181,10 @@ export default function SaintStoriesPage({ lang = "en", index }: { lang?: Lang; 
                         >
                           <img
                             src={video.cover}
-                            alt=""
+                            alt={title}
                             width={1080}
                             height={1920}
-                            loading="eager"
+                            loading="lazy"
                             decoding="async"
                             onError={(event) => {
                               const img = event.currentTarget;
@@ -243,8 +243,8 @@ const CSS = `
   --line:#E6DFD5;
   --crimson:#6E1926;
   --crimson-deep:#5A1420;
-  --serif:var(--cst-serif),"Cormorant Garamond",Georgia,serif;
-  --sans:var(--lp-sans),"DM Sans",system-ui,sans-serif;
+  --serif:var(--cst-serif),var(--font-cormorant), "Cormorant Garamond",Georgia,serif;
+  --sans:var(--lp-sans),var(--font-dm-sans), "DM Sans",system-ui,sans-serif;
   min-height:100svh;
   display:flex;
   flex-direction:column;

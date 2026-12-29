@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { PORTAL_LIBRARY_LAUNCHED } from "../lib/portal";
 import {
   absoluteUrl,
   getPublishedPrintables,
@@ -10,107 +9,66 @@ import {
   printableLanguageAlternates,
 } from "../lib/publicPrintables";
 import { RESOURCE_CATEGORIES } from "../lib/resources";
+import { latestSitemapDate, sitemapDate, SITEMAP_DATES } from "../lib/sitemapDates";
 import { SITE, PATHS } from "./catholic-saint-stories/_lib/seo";
 import { SAINTS, SAINT_PATHS, saintPath } from "./catholic-saint-stories/_lib/saints";
 import { CALENDAR_PATHS, calendarHasFeastData } from "./catholic-saint-stories/_lib/saintCalendar";
 
 export const revalidate = 60;
 
-function printableLastModified(
-  item: { updated_at: string | null; created_at: string | null },
-  fallback: Date,
-) {
-  for (const value of [item.updated_at, item.created_at]) {
-    if (!value) continue;
-    const date = new Date(value);
-    if (!Number.isNaN(date.getTime())) return date;
-  }
-  return fallback;
+function printableLastModified(item: { updated_at: string | null; created_at: string | null }) {
+  return sitemapDate(item.updated_at || item.created_at, SITEMAP_DATES.printablesHub);
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const lastModified = new Date();
   const supportLanguages = { en: `${SITE}${PATHS.en}`, es: `${SITE}${PATHS.es}` };
   const indexLanguages = { en: `${SITE}${SAINT_PATHS.en}`, es: `${SITE}${SAINT_PATHS.es}` };
+  const homeModified = sitemapDate(null, SITEMAP_DATES.home);
+  const privacyModified = sitemapDate(null, SITEMAP_DATES.privacy);
+  const storiesModified = sitemapDate(null, SITEMAP_DATES.saintStories);
+  const supportModified = sitemapDate(null, SITEMAP_DATES.saintSupport);
+
   const entries: MetadataRoute.Sitemap = [
     {
       url: `${SITE}/`,
-      lastModified,
+      lastModified: homeModified,
       changeFrequency: "weekly",
       priority: 1,
       alternates: { languages: { en: `${SITE}/`, es: `${SITE}/es`, "x-default": `${SITE}/` } },
     },
     {
       url: `${SITE}/es`,
-      lastModified,
+      lastModified: homeModified,
       changeFrequency: "weekly",
       priority: 1,
       alternates: { languages: { en: `${SITE}/`, es: `${SITE}/es`, "x-default": `${SITE}/` } },
     },
     {
       url: `${SITE}/privacy`,
-      lastModified,
+      lastModified: privacyModified,
       changeFrequency: "yearly",
       priority: 0.3,
       alternates: { languages: { en: `${SITE}/privacy`, es: `${SITE}/es/privacidad`, "x-default": `${SITE}/privacy` } },
     },
     {
       url: `${SITE}/es/privacidad`,
-      lastModified,
+      lastModified: privacyModified,
       changeFrequency: "yearly",
       priority: 0.3,
       alternates: { languages: { en: `${SITE}/privacy`, es: `${SITE}/es/privacidad`, "x-default": `${SITE}/privacy` } },
     },
   ];
 
-  if (PORTAL_LIBRARY_LAUNCHED) {
-    entries.push(
-      {
-        url: `${SITE}/resources`,
-        lastModified,
-        changeFrequency: "weekly",
-        priority: 0.9,
-        alternates: { languages: { en: `${SITE}/resources`, es: `${SITE}/resources`, "x-default": `${SITE}/resources` } },
-      },
-      {
-        url: `${SITE}/resources/st-augustine-mini-stand-up-saint`,
-        lastModified,
-        changeFrequency: "monthly",
-        priority: 0.8,
-        alternates: {
-          languages: {
-            en: `${SITE}/resources/st-augustine-mini-stand-up-saint`,
-            es: `${SITE}/resources/st-augustine-mini-stand-up-saint`,
-            "x-default": `${SITE}/resources/st-augustine-mini-stand-up-saint`,
-          },
-        },
-      },
-      ...[
-        "/resources/st-joseph-worksheet",
-        "/resources/mary-mother-of-god-worksheet",
-        "/resources/our-lady-of-guadalupe-worksheet",
-      ].map((path) => ({
-        url: `${SITE}${path}`,
-        lastModified,
-        changeFrequency: "monthly" as const,
-        priority: 0.8,
-        alternates: {
-          languages: {
-            en: `${SITE}${path}`,
-            es: `${SITE}${path}`,
-            "x-default": `${SITE}${path}`,
-          },
-        },
-      })),
-    );
-  }
-
   const printables = await getPublishedPrintables();
+  const hubModified = latestSitemapDate(
+    printables.map((item) => item.updated_at || item.created_at),
+    SITEMAP_DATES.printablesHub,
+  );
   const hubAlts = printableHubAlternates();
   entries.push(
     {
       url: absoluteUrl(printableHubPath("en")),
-      lastModified,
+      lastModified: hubModified,
       changeFrequency: "weekly",
       priority: 0.95,
       alternates: {
@@ -123,7 +81,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: absoluteUrl(printableHubPath("es")),
-      lastModified,
+      lastModified: hubModified,
       changeFrequency: "weekly",
       priority: 0.95,
       alternates: {
@@ -138,10 +96,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const category of RESOURCE_CATEGORIES) {
     const alts = printableLanguageAlternates(category);
+    const categoryModified = latestSitemapDate(
+      printables.filter((item) => item.category === category).map((item) => item.updated_at || item.created_at),
+      SITEMAP_DATES.printablesHub,
+    );
     entries.push(
       {
         url: absoluteUrl(printableCategoryPath("en", category)),
-        lastModified,
+        lastModified: categoryModified,
         changeFrequency: "weekly",
         priority: 0.9,
         alternates: {
@@ -154,7 +116,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       },
       {
         url: absoluteUrl(printableCategoryPath("es", category)),
-        lastModified,
+        lastModified: categoryModified,
         changeFrequency: "weekly",
         priority: 0.9,
         alternates: {
@@ -170,7 +132,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const item of printables) {
     const alts = printableLanguageAlternates(item.category, item.slug);
-    const printableModified = printableLastModified(item, lastModified);
+    const printableModified = printableLastModified(item);
     entries.push(
       {
         url: absoluteUrl(printableDetailPath("en", item.category, item.slug)),
@@ -202,23 +164,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   entries.push(
-    { url: `${SITE}${PATHS.en}`, lastModified, changeFrequency: "weekly", priority: 0.9, alternates: { languages: supportLanguages } },
-    { url: `${SITE}${PATHS.es}`, lastModified, changeFrequency: "weekly", priority: 0.9, alternates: { languages: supportLanguages } },
-    { url: `${SITE}/catholic-saint-stories`, lastModified, changeFrequency: "weekly", priority: 0.8, alternates: { languages: indexLanguages } },
-    { url: `${SITE}${SAINT_PATHS.en}`, lastModified, changeFrequency: "weekly", priority: 0.8, alternates: { languages: indexLanguages } },
-    { url: `${SITE}${SAINT_PATHS.es}`, lastModified, changeFrequency: "weekly", priority: 0.8, alternates: { languages: indexLanguages } },
+    { url: `${SITE}${PATHS.en}`, lastModified: supportModified, changeFrequency: "weekly", priority: 0.9, alternates: { languages: supportLanguages } },
+    { url: `${SITE}${PATHS.es}`, lastModified: supportModified, changeFrequency: "weekly", priority: 0.9, alternates: { languages: supportLanguages } },
+    { url: `${SITE}${SAINT_PATHS.en}`, lastModified: storiesModified, changeFrequency: "weekly", priority: 0.8, alternates: { languages: indexLanguages } },
+    { url: `${SITE}${SAINT_PATHS.es}`, lastModified: storiesModified, changeFrequency: "weekly", priority: 0.8, alternates: { languages: indexLanguages } },
     ...(calendarHasFeastData()
       ? [
           {
             url: `${SITE}${CALENDAR_PATHS.en}`,
-            lastModified,
+            lastModified: storiesModified,
             changeFrequency: "weekly" as const,
             priority: 0.7,
             alternates: { languages: { en: `${SITE}${CALENDAR_PATHS.en}`, es: `${SITE}${CALENDAR_PATHS.es}` } },
           },
           {
             url: `${SITE}${CALENDAR_PATHS.es}`,
-            lastModified,
+            lastModified: storiesModified,
             changeFrequency: "weekly" as const,
             priority: 0.7,
             alternates: { languages: { en: `${SITE}${CALENDAR_PATHS.en}`, es: `${SITE}${CALENDAR_PATHS.es}` } },
@@ -228,8 +189,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...SAINTS.flatMap((saint) => {
       const languages = { en: `${SITE}${saintPath("en", saint.slug)}`, es: `${SITE}${saintPath("es", saint.slug)}` };
       return [
-        { url: languages.en, lastModified, changeFrequency: "monthly" as const, priority: 0.7, alternates: { languages } },
-        { url: languages.es, lastModified, changeFrequency: "monthly" as const, priority: 0.7, alternates: { languages } },
+        { url: languages.en, lastModified: storiesModified, changeFrequency: "monthly" as const, priority: 0.7, alternates: { languages } },
+        { url: languages.es, lastModified: storiesModified, changeFrequency: "monthly" as const, priority: 0.7, alternates: { languages } },
       ];
     }),
   );

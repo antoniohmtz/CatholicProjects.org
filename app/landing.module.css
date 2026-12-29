@@ -15,7 +15,7 @@
   overflow-x: clip;
   background: #ffffff;
   color: var(--ink);
-  font-family: var(--lp-sans), "DM Sans", system-ui, sans-serif;
+  font-family: var(--lp-sans), var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
 }
 
 .page *,
@@ -92,7 +92,7 @@
 .showcaseTitle,
 .missionSide h3,
 .patronBox h3 {
-  font-family: var(--lp-serif), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--lp-serif), var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -248,6 +248,48 @@
   color: #1a1a1a;
 }
 
+.sheetHit,
+.sheetHitStretch {
+  display: block;
+  width: 100%;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.sheetHit *,
+.sheetHitStretch * {
+  cursor: pointer;
+}
+
+.sheetHit {
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.sheetHit:hover {
+  transform: translateY(-2px);
+}
+
+.sheetHit:focus-visible {
+  outline: 2px solid #6e1926;
+  outline-offset: 4px;
+}
+
+.sheetHitStretch {
+  position: static;
+}
+
+.sheetHitStretch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.sheetHitStretch:focus-visible {
+  outline: none;
+}
+
 .studioSheet {
   width: 100%;
 }
@@ -341,6 +383,8 @@
 }
 
 .previewToggle {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   padding: 3px;
   border: 1px solid #e0d6c6;
@@ -386,8 +430,23 @@
 @media (prefers-reduced-motion: reduce) {
   .sheetLayer,
   .previewPill,
-  .previewPillOn {
+  .previewPillOn,
+  .sheetHit,
+  .libraryCardInteractive,
+  .libraryFeatureInteractive,
+  .saintCard,
+  .storiesReelFrame,
+  .categoryCard {
     transition: none;
+  }
+
+  .sheetHit:hover,
+  .libraryCardInteractive:hover,
+  .libraryFeatureInteractive:hover,
+  .saintCard:hover,
+  .storiesReelFrame:hover,
+  .categoryCard:hover {
+    transform: none;
   }
 }
 .sheetCross { margin: 8px 0 0; text-align: center; color: #5a4630; font-size: 18px; }
@@ -826,6 +885,11 @@
   transform: translateY(-2px);
 }
 
+.categoryCard:focus-visible {
+  outline: 2px solid #6e1926;
+  outline-offset: 3px;
+}
+
 .library { background: #ffffff; scroll-margin-top: 96px; border-bottom: 1px solid #e8e2d8; }
 .gallery { background: #faf8f5; scroll-margin-top: 96px; border-bottom: 1px solid #e8e2d8; }
 
@@ -905,6 +969,23 @@
   box-shadow: 0 22px 40px -28px rgba(26, 20, 16, 0.32);
 }
 
+.libraryFeatureInteractive {
+  position: relative;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.libraryFeatureInteractive:hover {
+  border-color: #d8cbb8;
+  box-shadow: 0 24px 40px -26px rgba(26, 20, 16, 0.38);
+  transform: translateY(-2px);
+}
+
+.libraryFeatureInteractive:has(.sheetHitStretch:focus-visible) {
+  outline: 2px solid #6e1926;
+  outline-offset: 3px;
+}
+
 .libraryFeatureArt {
   padding: 18px 18px 16px;
   background: linear-gradient(180deg, #f8f4ed 0%, #f1ebe1 100%);
@@ -943,7 +1024,7 @@
   text-transform: uppercase;
 }
 
-.page a.libraryFeatureCta {
+.libraryFeatureCta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -956,7 +1037,7 @@
   font-weight: 700;
 }
 
-.page a.libraryFeatureCta:hover { background: #2a241c; }
+.libraryFeatureInteractive:hover .libraryFeatureCta { background: #2a241c; }
 
 .libraryMore {
   margin: 14px 0 0 !important;
@@ -973,6 +1054,23 @@
   border: 1px solid #e4dccf;
   background: #ffffff;
   box-shadow: 0 16px 28px -24px rgba(26, 20, 16, 0.34);
+}
+
+.libraryCardInteractive {
+  position: relative;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.libraryCardInteractive:hover {
+  border-color: #d8cbb8;
+  box-shadow: 0 20px 32px -22px rgba(26, 20, 16, 0.4);
+  transform: translateY(-2px);
+}
+
+.libraryCardInteractive:has(.sheetHitStretch:focus-visible) {
+  outline: 2px solid #6e1926;
+  outline-offset: 3px;
 }
 
 .libraryGridTwo .libraryCard {
@@ -1001,7 +1099,21 @@
 .libraryCard:hover,
 .saintCard:hover { border-color: #d8cbb8; }
 
-.page a.libraryCardCta {
+.saintCard {
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.saintCard:hover {
+  box-shadow: 0 20px 32px -22px rgba(26, 20, 16, 0.4);
+  transform: translateY(-2px);
+}
+
+.saintCard:focus-visible {
+  outline: 2px solid #6e1926;
+  outline-offset: 3px;
+}
+
+.libraryCardCta {
   margin-top: auto;
   padding-top: 14px;
   font-style: normal;
@@ -1011,7 +1123,7 @@
   letter-spacing: 0.04em;
 }
 
-.page a.libraryCardCta:hover { text-decoration: underline; text-underline-offset: 3px; }
+.libraryCardInteractive:hover .libraryCardCta { text-decoration: underline; text-underline-offset: 3px; }
 
 
 .page a.showcaseCta { color: #ffffff; }
@@ -1108,6 +1220,7 @@
 
 .storiesReelFrame {
   position: relative;
+  display: block;
   width: 100%;
   max-width: 472px;
   aspect-ratio: 9 / 16;
@@ -1120,6 +1233,24 @@
   box-shadow:
     0 16px 32px -22px rgba(92, 64, 36, 0.28),
     0 4px 12px -8px rgba(122, 88, 48, 0.16);
+  cursor: pointer;
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.storiesReelFrame:hover {
+  border-color: rgba(110, 25, 38, 0.45);
+  box-shadow:
+    0 20px 36px -20px rgba(92, 64, 36, 0.34),
+    0 6px 14px -8px rgba(122, 88, 48, 0.2);
+  transform: translateY(-2px);
+}
+
+.storiesReelFrame:focus-visible {
+  outline: 2px solid #6e1926;
+  outline-offset: 4px;
 }
 
 .storiesReelFrame video,
@@ -1146,7 +1277,7 @@
   margin: 0;
   max-width: 100%;
   color: #5f5348;
-  font-family: var(--lp-sans), "DM Sans", system-ui, sans-serif;
+  font-family: var(--lp-sans), var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -1163,7 +1294,7 @@
   border: 0;
   background: none;
   color: #6e1926;
-  font-family: var(--lp-sans), "DM Sans", system-ui, sans-serif;
+  font-family: var(--lp-sans), var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -1225,7 +1356,7 @@
 .storiesCopy h2 {
   margin: 10px 0 16px;
   color: var(--charcoal);
-  font-family: var(--lp-serif), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--lp-serif), var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: clamp(2rem, 3.4vw, 2.85rem);
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -1248,7 +1379,7 @@
   margin: 1.05em 0 0.15em;
   max-width: 36rem;
   color: #6e1926;
-  font-family: var(--lp-serif), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--lp-serif), var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: 1.75rem;
   font-style: italic;
   font-weight: 500;
@@ -1396,7 +1527,7 @@
 .plaqueWord {
   margin: 0;
   color: #1a1410;
-  font-family: var(--lp-serif), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--lp-serif), var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: 1.85rem;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -1649,7 +1780,7 @@
   .saintGrid,
   .categoryGrid { grid-template-columns: 1fr; }
   .libraryFeature { padding: 18px; }
-  .page a.libraryFeatureCta { width: 100%; }
+  .libraryFeatureCta { width: 100%; }
   .libraryInner, .galleryInner, .projectsInner, .storiesInner, .missionInner, .weekInner, .footerInner, .footerPrayer, .footerBase, .directionGrid, .directionKicker, .heroInner, .categoriesInner, .antonioInner, .needTodayInner {
     padding-left: 18px;
     padding-right: 18px;
@@ -1753,7 +1884,7 @@
   border: 0;
   background: none;
   color: #f3eadc;
-  font-family: var(--lp-sans), "DM Sans", system-ui, sans-serif;
+  font-family: var(--lp-sans), var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.14em;
