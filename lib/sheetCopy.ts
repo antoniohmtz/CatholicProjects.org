@@ -88,6 +88,10 @@ export const SHEET_DESCRIPTIONS: Record<string, SheetCopy> = {
     en: "A coloring page of St. Augustine with his crozier, miter, and flaming heart. Great for catechism class and home.",
     es: "Un dibujo de San Agustín con su báculo, mitra y corazón en llamas. Ideal para el catecismo y el hogar.",
   },
+  "st-francis-of-assisi-storybook-wks": {
+    en: "The story of St. Francis, the rich merchant’s son who gave up everything to follow Jesus. Print one sheet, color it, and fold it into a little book. Great for his feast on October 4, catechism class, or home.",
+    es: "La historia de San Francisco, el hijo de un rico mercader que lo dejó todo para seguir a Jesús. Imprime una hoja, coloréala y dóblala para hacer un librito. Ideal para su fiesta el 4 de octubre, el catecismo o la casa.",
+  },
   "st-francis-of-assisi-ref": {
     en: "Who St. Francis of Assisi was, and why he loved every creature. Great for Grades 5–6 catechism classes.",
     es: "Quién fue San Francisco de Asís y por qué amaba a cada criatura. Ideal para clases de catecismo de 5.º y 6.º.",

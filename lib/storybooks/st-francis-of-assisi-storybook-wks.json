@@ -1,0 +1,96 @@
+{
+  "en": [
+    {
+      "heading": "1. The Merchant’s Son",
+      "refs": [],
+      "text": "Francis was born in Assisi, Italy, around 1181, the son of a wealthy cloth merchant. He loved fine clothes and music, and he dreamed of becoming a knight. After war, prison, and illness, God began to change his heart."
+    },
+    {
+      "heading": "2. A Kiss for a Leper",
+      "refs": [],
+      "text": "Francis used to be afraid of people with leprosy. One day he met a poor leper on the road outside Assisi. He got down from his horse, gave the man money, and kissed him. From then on, he began to see Christ in the poor."
+    },
+    {
+      "heading": "3. The San Damiano Cross",
+      "refs": [],
+      "text": "Francis went to pray in the small, crumbling chapel of San Damiano. As he prayed before the crucifix, Christ spoke to him: “Francis, go and repair my house, which, as you see, is falling into ruin.”"
+    },
+    {
+      "heading": "4. Choosing Gospel Poverty",
+      "refs": [],
+      "text": "Francis gave everything back to his father, even his fine clothes, to follow Jesus in joyful poverty. Soon other men joined him to live the Gospel. In 1209, Pope Innocent III approved their new brotherhood."
+    },
+    {
+      "heading": "5. The First Nativity Scene",
+      "refs": [],
+      "text": "Francis loved all of God’s creation, calling the sun, moon, and animals his brothers and sisters. At Greccio on Christmas in 1223, he set up the first living Nativity scene so everyone could see how humbly Jesus was born."
+    },
+    {
+      "heading": "6. A Song of Praise",
+      "refs": [],
+      "text": "In 1224, Francis received the same wounds Jesus had on the Cross. Later he wrote a song praising God for all creation. He died in 1226. His feast is October 4. He is the patron saint of animals and ecology, and he prays for us!"
+    }
+  ],
+  "es": [
+    {
+      "heading": "1. El hijo del mercader",
+      "refs": [],
+      "text": "Francisco nació en Asís, Italia, hacia 1181, y era hijo de un rico mercader de telas. Le gustaban la ropa fina y la música, y soñaba con ser caballero. Después de la guerra, la prisión y la enfermedad, Dios comenzó a cambiar su corazón."
+    },
+    {
+      "heading": "2. Un beso a un leproso",
+      "refs": [],
+      "text": "Antes, Francisco sentía miedo de los leprosos. Un día encontró a un pobre leproso en el camino, a las afueras de Asís. Bajó del caballo, le dio una limosna y lo besó. Desde entonces, comenzó a ver a Cristo en los pobres."
+    },
+    {
+      "heading": "3. El crucifijo de San Damián",
+      "refs": [],
+      "text": "Francisco fue a rezar a la pequeña capilla en ruinas de San Damián. Mientras rezaba ante el crucifijo, Cristo le habló: «Francisco, ve y repara mi casa, que, como ves, se está cayendo»."
+    },
+    {
+      "heading": "4. La pobreza del Evangelio",
+      "refs": [],
+      "text": "Francisco le devolvió todo a su padre, hasta su ropa fina, para seguir a Jesús en la pobreza. Pronto otros hombres se unieron a él para vivir el Evangelio. En 1209, el Papa Inocencio III aprobó su nueva fraternidad."
+    },
+    {
+      "heading": "5. El primer nacimiento",
+      "refs": [],
+      "text": "Francisco amaba toda la creación de Dios, y llamaba hermanos y hermanas al sol, a la luna y a los animales. En Greccio, en la Navidad de 1223, preparó el primer nacimiento viviente para que todos vieran con qué humildad nació Jesús."
+    },
+    {
+      "heading": "6. Un canto de alabanza",
+      "refs": [],
+      "text": "En 1224, Francisco recibió las mismas llagas que Jesús tuvo en la cruz. Después escribió un canto para alabar a Dios por toda la creación. Murió en 1226. Su fiesta es el 4 de octubre. Es el patrono de los animales y la ecología, ¡y ruega por nosotros!"
+    }
+  ],
+  "back": {
+    "en": {
+      "quote": "“Praised be You, my Lord, with all Your creatures.”",
+      "quote_lines": [
+        "“Praised be You, my Lord,",
+        "with all Your creatures.”"
+      ],
+      "quote_attribution": "St. Francis of Assisi, Canticle of the Creatures",
+      "prayer": "St. Francis of Assisi, pray for us.",
+      "my_prayer_title": "My Prayer",
+      "my_prayer_prompt": "St. Francis, pray for me and for:",
+      "credit": "CatholicProjects.org • Free for Parish & Classroom Use"
+    },
+    "es": {
+      "quote": "«Alabado seas, mi Señor, con todas tus criaturas».",
+      "quote_lines": [
+        "«Alabado seas, mi Señor,",
+        "con todas tus criaturas»."
+      ],
+      "quote_attribution": "San Francisco de Asís, Cántico de las criaturas",
+      "prayer": "San Francisco, ruega por nosotros.",
+      "my_prayer_title": "Mi oración",
+      "my_prayer_prompt": "San Francisco, ruega por mí y por:",
+      "credit": "CatholicProjects.org • Gratis para uso parroquial y en el aula"
+    }
+  },
+  "sources": {
+    "en": "Sources: St. Bonaventure, Legenda Maior • Thomas of Celano\nRoman Martyrology, Oct. 4 • Canticle of the Creatures",
+    "es": "Fuentes: San Buenaventura, Leyenda mayor • Tomás de Celano\nMartirologio Romano, 4 de octubre • Cántico de las criaturas"
+  }
+}

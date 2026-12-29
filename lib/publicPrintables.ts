@@ -24,6 +24,7 @@ import {
 import { catalogSheetDescription } from "./sheetCopy";
 import { loadPublishedResourceRows } from "./publishedResourceRows";
 import { SITE } from "./siteSeo";
+import { relatedPrintableSlugs, resolveRelatedPrintables, storybookSeoTitle } from "./storybooks";
 
 export const PRINTABLES_HUB_EN = "/printables";
 export const PRINTABLES_HUB_ES = "/es/imprimibles";
@@ -392,6 +393,8 @@ function genericSummary(resource: ResourceRecord, lang: ResourceLang) {
 }
 
 function genericSeoTitle(resource: ResourceRecord, lang: ResourceLang) {
+  const custom = storybookSeoTitle(resource.slug, lang);
+  if (custom) return custom;
   const title = displayResourceTitle(resource, lang);
   const kind = librarySheetKind(resource);
   if (lang === "es") {
@@ -515,6 +518,14 @@ export async function getPublishedPrintable(slug: string): Promise<ResourceRecor
 export async function getRelatedPrintables(resource: ResourceRecord, limit = 4): Promise<ResourceRecord[]> {
   const all = await getPublishedPrintablesByCategory(resource.category);
   return all.filter((item) => item.slug !== resource.slug).slice(0, limit);
+}
+
+/** Curated related sheets for a slug. Only published rows are returned, in list order. */
+export async function getCuratedRelatedPrintables(slug: string): Promise<ResourceRecord[]> {
+  const slugs = relatedPrintableSlugs(slug);
+  if (!slugs.length) return [];
+  const published = await getPublishedPrintables();
+  return resolveRelatedPrintables(slugs, published);
 }
 
 export function categoriesWithPrintables(printables: ResourceRecord[]): ResourceCategory[] {

@@ -7,6 +7,7 @@ import {
 } from "../../../../lib/printablePageSeo";
 import {
   bundledPrintableParams,
+  getCuratedRelatedPrintables,
   getPublishedPrintable,
   getPublishedPrintables,
   getRelatedPrintables,
@@ -14,6 +15,7 @@ import {
 } from "../../../../lib/publicPrintables";
 import { getPrintableSeoContent } from "../../../../lib/publicPrintables";
 import { galleryPageCount, loadPrintablePreviewGallery } from "../../../../lib/printablePreviewGallery";
+import { getStorybookStory } from "../../../../lib/storybooks";
 
 export const revalidate = 60;
 
@@ -53,6 +55,8 @@ export default async function PrintableDiscoverPage({ params }: { params: Params
   if (!resource || resource.category !== params.category) notFound();
 
   const related = await getRelatedPrintables(resource, 4);
+  const curatedRelated = await getCuratedRelatedPrintables(resource.slug);
+  const curatedSlugs = new Set(curatedRelated.map((item) => item.slug));
   const previewViews = await loadPrintablePreviewGallery(resource, "en");
   const content = getPrintableSeoContent(resource, "en", {
     pageCount: galleryPageCount(previewViews),
@@ -63,7 +67,15 @@ export default async function PrintableDiscoverPage({ params }: { params: Params
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />
-      <DiscoverView lang="en" resource={resource} related={related} content={content} previewViews={previewViews} />
+      <DiscoverView
+        lang="en"
+        resource={resource}
+        related={related.filter((item) => !curatedSlugs.has(item.slug))}
+        curatedRelated={curatedRelated}
+        story={getStorybookStory(resource.slug)}
+        content={content}
+        previewViews={previewViews}
+      />
     </>
   );
 }
