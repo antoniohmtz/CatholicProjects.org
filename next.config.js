@@ -21,6 +21,33 @@ const nextConfig = {
     config.resolve.alias.encoding = false;
     return config;
   },
+  async redirects() {
+    return [
+      { source: "/resources", destination: "/printables", permanent: true },
+      {
+        source: "/resources/st-augustine-mini-stand-up-saint",
+        destination: "/printables/saints/st-augustine-coloring-wks",
+        permanent: true,
+      },
+      { source: "/resources/st-joseph-worksheet", destination: "/printables/saints", permanent: true },
+      { source: "/resources/mary-mother-of-god-worksheet", destination: "/printables/saints", permanent: true },
+      { source: "/resources/our-lady-of-guadalupe-worksheet", destination: "/printables/saints", permanent: true },
+      { source: "/catholic-saint-stories", destination: "/catholic-saint-stories/saints", permanent: true },
+      { source: "/about-us", destination: "/#mission", permanent: true },
+      {
+        source: "/",
+        has: [{ type: "host", value: "app.catholicprojects.org" }],
+        destination: "https://www.catholicprojects.org/",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "app.catholicprojects.org" }],
+        destination: "https://www.catholicprojects.org/:path*",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 module.exports = nextConfig;

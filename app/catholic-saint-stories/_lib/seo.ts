@@ -234,7 +234,12 @@ export function buildJsonLd(lang: Lang) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: PARENT, item: PARENT_URL },
-          { "@type": "ListItem", position: 2, name: BRAND, item: `${SITE}${PATHS.en}` },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: BRAND,
+            item: lang === "es" ? `${SITE}/catholic-saint-stories/santos` : `${SITE}/catholic-saint-stories/saints`,
+          },
           { "@type": "ListItem", position: 3, name: s.breadcrumb, item: url },
         ],
       },

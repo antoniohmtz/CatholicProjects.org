@@ -831,7 +831,7 @@ const CSS = `
   --cp-ivory:${T.ivory};--cp-cream:${T.cream};--cp-line:${T.line};--cp-gold-line:${T.goldLine};
   position:relative;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;overflow-x:clip;
   color:var(--cp-ink);background:linear-gradient(180deg,#FFFDF9 0%,#FCF8F0 100%);
-  font-family:var(--cp-ui),Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;-webkit-font-smoothing:antialiased;
+  font-family:var(--cp-ui),var(--font-inter),Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;-webkit-font-smoothing:antialiased;
 }
 .cp,.cp *,.cp *::before,.cp *::after{box-sizing:border-box;}
 .cp :where(button){font-family:inherit;color:inherit;}

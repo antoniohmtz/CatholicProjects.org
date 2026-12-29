@@ -87,7 +87,8 @@ assert(
     "The story of St. Tarcisius, the boy who died protecting the Eucharist. Great for altar servers and First Communion classes.",
   "detail summary should use the two-sentence Tarcisius copy",
 );
-assert(storyContent.seoDescription === storyContent.summary, "SEO description should use the two-sentence copy");
+assert(storyContent.seoDescription.length <= 155, "SEO description should stay within 155 characters");
+assert(/[.!?]"?$/.test(storyContent.seoDescription), "SEO description should end on a complete sentence");
 assert(storyContent.tags[0] === "Grades 5–6", `expected Grades 5–6, got ${storyContent.tags[0]}`);
 assert(
   storyContent.h1 === "St. Tarcisius Fold-and-Color Saint Book",
@@ -103,7 +104,8 @@ assert(
 
 const storyEs = getPrintableSeoContent(storybook, "es");
 assert(storyEs.h1.includes("Librito para doblar y colorear"), `Spanish storybook H1 should use the visitor label, got ${storyEs.h1}`);
-assert(storyEs.seoTitle.includes("San Tarsicio para colorear: minilibro gratis (PDF)"), `unexpected Spanish SEO title: ${storyEs.seoTitle}`);
+assert(storyEs.seoTitle.includes("San Tarsicio"), `unexpected Spanish SEO title: ${storyEs.seoTitle}`);
+assert(storyEs.seoTitle.includes("librito"), `Spanish storybook SEO title should mention the little book: ${storyEs.seoTitle}`);
 assert(
   storyEs.classroom ===
     "Imprime por una sola cara al 100%. Dobla uno antes como ejemplo. Deja que los niños lo coloreen, lo doblen y luego cuenten la historia a un compañero.",
@@ -125,7 +127,8 @@ assert(
   refContent.classroom === "Read it together, talk about it, and send it home in the folder.",
   "reference classroom copy should match the specified English text",
 );
-assert(refContent.seoTitle.includes("Learn About It"), "reference SEO title should use the visitor label");
+assert(refContent.seoTitle.includes("Fact Sheet"), "reference SEO title should use fact sheet wording");
+assert(!refContent.seoTitle.includes("Learn About It"), "reference SEO title should not use the visitor label");
 assert(refContent.tags[0] === "Grades 5–8", `Spanish-prefixed grade should normalize, got ${refContent.tags[0]}`);
 
 const esRef = getPrintableSeoContent(reference, "es");

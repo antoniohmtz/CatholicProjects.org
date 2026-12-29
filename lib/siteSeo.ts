@@ -40,6 +40,7 @@ function pageMetadata({
   imageAlt,
   imageWidth,
   imageHeight,
+  locale = "en_US",
 }: {
   title: string;
   description: string;
@@ -49,6 +50,7 @@ function pageMetadata({
   imageAlt: string;
   imageWidth: number;
   imageHeight: number;
+  locale?: "en_US" | "es_LA";
 }): Metadata {
   return {
     metadataBase: new URL(SITE),
@@ -66,8 +68,8 @@ function pageMetadata({
       url: path,
       title,
       description,
-      locale: "en_US",
-      alternateLocale: ["es_LA"],
+      locale,
+      alternateLocale: [locale === "en_US" ? "es_LA" : "en_US"],
       images: [{ url: image, width: imageWidth, height: imageHeight, alt: imageAlt }],
     },
     twitter: {
@@ -108,6 +110,7 @@ export const homeEsMetadata = pageMetadata({
   imageAlt: "CatholicProjects.org — materiales católicos gratuitos e historias de santos",
   imageWidth: 1200,
   imageHeight: 630,
+  locale: "es_LA",
 });
 
 export const resourcesMetadata = pageMetadata({

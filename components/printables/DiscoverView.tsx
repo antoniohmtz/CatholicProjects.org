@@ -78,7 +78,17 @@ function RelatedPrintableList({
             <li key={item.slug}>
               <Link href={printableDetailPath(lang, item.category, item.slug)} className={styles.relatedCard}>
                 <span className={styles.relatedThumb}>
-                  {relatedPreview ? <RelatedPreviewThumb src={relatedPreview} lang={lang} /> : null}
+                  {relatedPreview ? (
+                    <RelatedPreviewThumb
+                      src={relatedPreview}
+                      lang={lang}
+                      alt={
+                        lang === "es"
+                          ? `Vista previa de ${relatedTitle}`
+                          : `${relatedTitle} preview`
+                      }
+                    />
+                  ) : null}
                 </span>
                 <span className={styles.relatedCopy}>
                   <strong>{relatedTitle}</strong>

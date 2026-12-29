@@ -37,7 +37,7 @@
 .title {
   margin: 0 0 10px;
   color: #1a1410;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: clamp(1.7rem, 2.4vw, 2.15rem);
   font-weight: 600;
   line-height: 1.15;

@@ -2,7 +2,7 @@
   background: #1c1416;
   color: #faf8f5;
   border-top: 3px solid #6e1926;
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
 }
 
 .footer *,
@@ -45,7 +45,7 @@
 
 .word {
   color: #faf8f5;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: 1.55rem;
   font-weight: 600;
   letter-spacing: -0.02em;

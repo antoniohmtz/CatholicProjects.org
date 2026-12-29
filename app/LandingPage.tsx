@@ -426,6 +426,7 @@ function StoriesReel({ lang }: { lang: Lang }) {
   const storyRef = useRef<HTMLVideoElement>(null);
   const [reduceMotion, setReduceMotion] = useState(false);
   const [storyOpen, setStoryOpen] = useState(false);
+  const [reelNear, setReelNear] = useState(false);
   const storySrc = lang === "es" ? STORIES_STORY_ES : STORIES_STORY_EN;
 
   const closeStory = useCallback(() => {
@@ -447,9 +448,22 @@ function StoriesReel({ lang }: { lang: Lang }) {
   }, []);
 
   useEffect(() => {
+    const root = mediaRef.current;
+    if (!root) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) setReelNear(true);
+      },
+      { rootMargin: "200px 0px", threshold: 0.01 },
+    );
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     const video = videoRef.current;
     const root = mediaRef.current;
-    if (!video || !root) return;
+    if (!video || !root || !reelNear) return;
 
     video.muted = true;
     video.defaultMuted = true;
@@ -472,7 +486,7 @@ function StoriesReel({ lang }: { lang: Lang }) {
     );
     observer.observe(root);
     return () => observer.disconnect();
-  }, [reduceMotion, storyOpen]);
+  }, [reelNear, reduceMotion, storyOpen]);
 
   useEffect(() => {
     if (!storyOpen) return;
@@ -530,7 +544,7 @@ function StoriesReel({ lang }: { lang: Lang }) {
   return (
     <figure ref={mediaRef} className={styles.storiesMedia}>
       <div className={styles.storiesReelFrame}>
-        {reduceMotion ? (
+        {reduceMotion || !reelNear ? (
           <Image
             src={STORIES_REEL_POSTER}
             alt={t.storiesReelLabel}
@@ -541,11 +555,10 @@ function StoriesReel({ lang }: { lang: Lang }) {
         ) : (
           <video
             ref={videoRef}
-            autoPlay
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="none"
             poster={STORIES_REEL_POSTER}
             aria-label={t.storiesReelLabel}
             disablePictureInPicture

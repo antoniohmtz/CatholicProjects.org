@@ -103,7 +103,7 @@ export function printableIncludedItems(
   const items = filledSlots(resource).map((slot) => SLOT_LABELS[slot][lang]);
   const pages = printablePageCount(resource, options);
   const storybook = printableLooksLikeStorybook(resource);
-  const folding = printableHasFoldingGuide(resource) || (options.extraPageCount || 0) > 0 || pages > 1;
+  const folding = storybook && (printableHasFoldingGuide(resource) || pages > 1);
 
   if (storybook) {
     items.unshift(

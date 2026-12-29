@@ -79,19 +79,27 @@ export function displayResourceTitle(resource: ResourceRecord, lang: ResourceLan
   let title = visitorFacingTitleText(raw, lang);
   const kind = librarySheetKind(resource);
 
+  if (resource.slug === "nativity-storybook-wks") {
+    return lang === "es" ? "Librito de la Navidad para colorear" : "Nativity Mini Book for Kids";
+  }
+
   if (kind === "storybook") {
-    if (lang === "en" && !/fold-and-color saint book/i.test(title)) {
-      title = `${title.replace(/\s+Fold-and-Color Saint Book$/i, "")} Fold-and-Color Saint Book`.replace(
-        /^The Story of (.+) Fold-and-Color Saint Book$/i,
-        "The Story of $1 Fold-and-Color Saint Book",
-      );
-    }
-    if (lang === "en" && /^The Story of .+\bBook$/i.test(title)) {
-      title = title.replace(/^The Story of /i, "");
-    }
-    if (lang === "es") {
-      const saint = spanishSaintName(resource);
-      title = saint ? `Librito para doblar y colorear: ${saint}` : `Librito para doblar y colorear: ${title}`;
+    if (resource.category === "saints") {
+      if (lang === "en" && !/fold-and-color saint book/i.test(title)) {
+        title = `${title.replace(/\s+Fold-and-Color Saint Book$/i, "")} Fold-and-Color Saint Book`.replace(
+          /^The Story of (.+) Fold-and-Color Saint Book$/i,
+          "The Story of $1 Fold-and-Color Saint Book",
+        );
+      }
+      if (lang === "en" && /^The Story of .+\bBook$/i.test(title)) {
+        title = title.replace(/^The Story of /i, "");
+      }
+      if (lang === "es") {
+        const saint = spanishSaintName(resource);
+        title = saint ? `Librito para doblar y colorear: ${saint}` : `Librito para doblar y colorear: ${title}`;
+      }
+    } else if (lang === "es") {
+      title = title.replace(/^Librito para doblar y colorear:\s*/i, "").trim() || title;
     }
   }
 

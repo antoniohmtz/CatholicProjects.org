@@ -54,7 +54,7 @@ export default function NotFound() {
           style={{
             margin: "22px 0 10px",
             color: "#9E7328",
-            fontFamily: '"DM Sans", system-ui, sans-serif',
+            fontFamily: 'var(--font-dm-sans), "DM Sans", system-ui, sans-serif',
             fontSize: 12,
             fontWeight: 700,
             letterSpacing: "0.16em",
@@ -66,7 +66,7 @@ export default function NotFound() {
         <h1
           style={{
             margin: "0 0 16px",
-            fontFamily: '"Cormorant Garamond", Georgia, serif',
+            fontFamily: 'var(--font-cormorant), "Cormorant Garamond", Georgia, serif',
             fontSize: "clamp(2.2rem, 5vw, 3.4rem)",
             fontWeight: 600,
             letterSpacing: "-0.02em",
@@ -79,7 +79,7 @@ export default function NotFound() {
             margin: "0 auto 28px",
             maxWidth: 520,
             color: "#5F5348",
-            fontFamily: '"DM Sans", system-ui, sans-serif',
+            fontFamily: 'var(--font-dm-sans), "DM Sans", system-ui, sans-serif',
             fontSize: 17,
             lineHeight: 1.7,
           }}
@@ -97,7 +97,7 @@ export default function NotFound() {
               background: "#6E1926",
               color: "#FFFFFF",
               textDecoration: "none",
-              fontFamily: '"DM Sans", system-ui, sans-serif',
+              fontFamily: 'var(--font-dm-sans), "DM Sans", system-ui, sans-serif',
               fontWeight: 700,
             }}
           >
@@ -113,7 +113,7 @@ export default function NotFound() {
               border: "1px solid #6E1926",
               color: "#6E1926",
               textDecoration: "none",
-              fontFamily: '"DM Sans", system-ui, sans-serif',
+              fontFamily: 'var(--font-dm-sans), "DM Sans", system-ui, sans-serif',
               fontWeight: 700,
             }}
           >
