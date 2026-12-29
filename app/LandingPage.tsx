@@ -152,6 +152,11 @@ function printablePreviews(item: LandingPrintable, lang: Lang) {
   };
 }
 
+function stopCardNavigation(event: { preventDefault: () => void; stopPropagation: () => void }) {
+  event.preventDefault();
+  event.stopPropagation();
+}
+
 function PrintableSheet({
   lang,
   title,
@@ -159,6 +164,8 @@ function PrintableSheet({
   bwSrc,
   priority = false,
   size = "card",
+  href,
+  stretch = false,
 }: {
   lang: Lang;
   title: string;
@@ -166,6 +173,8 @@ function PrintableSheet({
   bwSrc: string;
   priority?: boolean;
   size?: "hero" | "card" | "feature";
+  href?: string;
+  stretch?: boolean;
 }) {
   const t = LANDING_COPY[lang];
   const canFlip = Boolean(colorSrc && bwSrc && colorSrc !== bwSrc);
@@ -200,60 +209,78 @@ function PrintableSheet({
       : bwOrient.orientation;
   const colorAlt = title;
   const bwAlt = `${title} · ${t.previewBw}`;
+  const frame = (
+    <StudioPreviewFrame
+      orientation={orientation}
+      variant={size === "hero" ? "hero" : "card"}
+      className={styles.studioSheet}
+    >
+      <div
+        className={styles.studioFill}
+        onMouseEnter={() => setHovering(true)}
+        onMouseLeave={() => setHovering(false)}
+      >
+        {restSrc ? (
+          <ProtectedWorksheetPreview lang={lang}>
+            {colorSrc ? (
+              <Image
+                src={colorSrc}
+                alt={showBw ? "" : colorAlt}
+                fill
+                sizes={size === "hero" ? "(max-width: 980px) 88vw, 400px" : "(max-width: 767px) 90vw, 420px"}
+                draggable={false}
+                className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerHidden : styles.sheetLayerVisible}`}
+                priority={priority}
+                ref={colorOrient.setImageNode}
+                onLoad={colorOrient.onLoad}
+              />
+            ) : null}
+            {bwSrc ? (
+              <Image
+                src={bwSrc}
+                alt={showBw ? bwAlt : ""}
+                fill
+                sizes={size === "hero" ? "(max-width: 980px) 88vw, 400px" : "(max-width: 767px) 90vw, 420px"}
+                draggable={false}
+                className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerVisible : styles.sheetLayerHidden}`}
+                priority={priority}
+                ref={bwOrient.setImageNode}
+                onLoad={bwOrient.onLoad}
+              />
+            ) : null}
+          </ProtectedWorksheetPreview>
+        ) : (
+          <span className={styles.previewFallback}>{title}</span>
+        )}
+      </div>
+    </StudioPreviewFrame>
+  );
 
   return (
     <div className={`${styles.sheetBlock} ${styles[`sheetBlock_${size}`] ?? ""}`}>
-      <StudioPreviewFrame
-        orientation={orientation}
-        variant={size === "hero" ? "hero" : "card"}
-        className={styles.studioSheet}
-      >
-        <div
-          className={styles.studioFill}
+      {href ? (
+        <Link
+          href={href}
+          className={stretch ? styles.sheetHitStretch : styles.sheetHit}
+          aria-label={title}
           onMouseEnter={() => setHovering(true)}
           onMouseLeave={() => setHovering(false)}
         >
-          {restSrc ? (
-            <ProtectedWorksheetPreview lang={lang}>
-              {colorSrc ? (
-                <Image
-                  src={colorSrc}
-                  alt={showBw ? "" : colorAlt}
-                  fill
-                  sizes={size === "hero" ? "(max-width: 980px) 88vw, 400px" : "(max-width: 767px) 90vw, 420px"}
-                  draggable={false}
-                  className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerHidden : styles.sheetLayerVisible}`}
-                  priority={priority}
-                  ref={colorOrient.setImageNode}
-                  onLoad={colorOrient.onLoad}
-                />
-              ) : null}
-              {bwSrc ? (
-                <Image
-                  src={bwSrc}
-                  alt={showBw ? bwAlt : ""}
-                  fill
-                  sizes={size === "hero" ? "(max-width: 980px) 88vw, 400px" : "(max-width: 767px) 90vw, 420px"}
-                  draggable={false}
-                  className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerVisible : styles.sheetLayerHidden}`}
-                  priority={priority}
-                  ref={bwOrient.setImageNode}
-                  onLoad={bwOrient.onLoad}
-                />
-              ) : null}
-            </ProtectedWorksheetPreview>
-          ) : (
-            <span className={styles.previewFallback}>{title}</span>
-          )}
-        </div>
-      </StudioPreviewFrame>
+          {frame}
+        </Link>
+      ) : (
+        frame
+      )}
       {canFlip ? (
         <div className={styles.previewToggle} role="group" aria-label={t.previewToggle}>
           <button
             type="button"
             className={active === "color" ? styles.previewPillOn : styles.previewPill}
             aria-pressed={active === "color"}
-            onClick={() => setPinned("color")}
+            onClick={(event) => {
+              stopCardNavigation(event);
+              setPinned("color");
+            }}
           >
             {t.previewColor}
           </button>
@@ -261,7 +288,10 @@ function PrintableSheet({
             type="button"
             className={active === "bw" ? styles.previewPillOn : styles.previewPill}
             aria-pressed={active === "bw"}
-            onClick={() => setPinned("bw")}
+            onClick={(event) => {
+              stopCardNavigation(event);
+              setPinned("bw");
+            }}
           >
             {t.previewBw}
           </button>
@@ -275,9 +305,11 @@ function PrintableSheet({
 function PrintablePreview({
   lang,
   printable,
+  href,
 }: {
   lang: Lang;
   printable: LandingPrintable | null;
+  href?: string;
 }) {
   const t = LANDING_COPY[lang];
   const title = printable ? printableTitle(printable, lang) : t.libraryPreviewSoon;
@@ -291,6 +323,7 @@ function PrintablePreview({
       bwSrc={previews.bw}
       priority
       size="hero"
+      href={href}
     />
   );
 }
@@ -319,6 +352,7 @@ function HeroPrintableStack({
     [],
   );
   const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
   const showNav = count > 1;
 
   const goTo = useCallback(
@@ -342,9 +376,12 @@ function HeroPrintableStack({
     const dx = touch.clientX - start.x;
     const dy = touch.clientY - start.y;
     if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    swiped.current = true;
     if (dx < 0) goTo(activeIndex + 1);
     else goTo(activeIndex - 1);
   };
+
+  const featuredHref = featured ? discoverHref(featured, lang) : undefined;
 
   return (
     <div className={styles.paperStack} data-count={count}>
@@ -363,8 +400,16 @@ function HeroPrintableStack({
             <span aria-hidden="true">‹</span>
           </button>
         ) : null}
-        <div className={styles.letterSheet}>
-          <PrintablePreview lang={lang} printable={featured} />
+        <div
+          className={styles.letterSheet}
+          onClickCapture={(event) => {
+            if (!swiped.current) return;
+            event.preventDefault();
+            event.stopPropagation();
+            swiped.current = false;
+          }}
+        >
+          <PrintablePreview lang={lang} printable={featured} href={featuredHref} />
         </div>
         {showNav ? (
           <button
@@ -421,6 +466,8 @@ function StoriesReel({ lang }: { lang: Lang }) {
   const mediaRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const watchRef = useRef<HTMLButtonElement>(null);
+  const reelButtonRef = useRef<HTMLButtonElement>(null);
+  const storyOpenerRef = useRef<HTMLElement | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const storyRef = useRef<HTMLVideoElement>(null);
@@ -537,17 +584,28 @@ function StoriesReel({ lang }: { lang: Lang }) {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = previousOverflow;
       document.body.style.paddingRight = previousPadding;
-      watchRef.current?.focus();
+      (storyOpenerRef.current ?? watchRef.current)?.focus();
     };
   }, [storyOpen, closeStory]);
 
+  const openStory = (opener: HTMLElement | null) => {
+    storyOpenerRef.current = opener;
+    setStoryOpen(true);
+  };
+
   return (
     <figure ref={mediaRef} className={styles.storiesMedia}>
-      <div className={styles.storiesReelFrame}>
+      <button
+        ref={reelButtonRef}
+        type="button"
+        className={styles.storiesReelFrame}
+        aria-label={t.storiesWatch}
+        onClick={() => openStory(reelButtonRef.current)}
+      >
         {reduceMotion || !reelNear ? (
           <Image
             src={STORIES_REEL_POSTER}
-            alt={t.storiesReelLabel}
+            alt=""
             width={720}
             height={1280}
             sizes="(max-width: 620px) 66vw, (max-width: 980px) 340px, (max-width: 1023px) 360px, 472px"
@@ -560,21 +618,21 @@ function StoriesReel({ lang }: { lang: Lang }) {
             playsInline
             preload="none"
             poster={STORIES_REEL_POSTER}
-            aria-label={t.storiesReelLabel}
+            aria-hidden="true"
             disablePictureInPicture
           >
             <source src={STORIES_REEL_WEBM} type="video/webm" />
             <source src={STORIES_REEL_MP4} type="video/mp4" />
           </video>
         )}
-      </div>
+      </button>
       <figcaption className={styles.storiesReelMeta}>
         <span className={styles.storiesReelCaption}>{t.storiesReelCaption}</span>
         <button
           ref={watchRef}
           type="button"
           className={styles.storiesWatch}
-          onClick={() => setStoryOpen(true)}
+          onClick={() => openStory(watchRef.current)}
         >
           <svg className={styles.storiesWatchGlyph} viewBox="0 0 12 12" aria-hidden="true">
             <path d="M3.1 1.7v8.6L10.4 6 3.1 1.7z" />
@@ -880,7 +938,7 @@ export default function LandingPage({
             {printables.length === 0 ? (
               <p className={styles.libraryEmpty}>{t.libraryEmpty}</p>
             ) : printables.length === 1 ? (
-              <article className={styles.libraryFeature}>
+              <article className={`${styles.libraryFeature} ${styles.libraryFeatureInteractive}`}>
                 <div className={styles.libraryFeatureArt}>
                   <PrintableSheet
                     lang={lang}
@@ -888,21 +946,19 @@ export default function LandingPage({
                     colorSrc={printablePreviews(printables[0], lang).color}
                     bwSrc={printablePreviews(printables[0], lang).bw}
                     size="feature"
+                    href={discoverHref(printables[0], lang)}
+                    stretch
                   />
                 </div>
                 <div className={styles.libraryFeatureCopy}>
                   <p className={styles.libraryBadge}>{printableKindLabel(printables[0], lang)}</p>
-                  <h3>
-                    <Link href={discoverHref(printables[0], lang)}>
-                      {printableTitle(printables[0], lang)}
-                    </Link>
-                  </h3>
+                  <h3>{printableTitle(printables[0], lang)}</h3>
                   {printableDescription(printables[0], lang) ? (
                     <p>{printableDescription(printables[0], lang)}</p>
                   ) : null}
-                  <Link href={discoverHref(printables[0], lang)} className={styles.libraryFeatureCta}>
+                  <span className={styles.libraryFeatureCta}>
                     {t.libraryFree}
-                  </Link>
+                  </span>
                   <p className={styles.libraryMore}>{t.libraryMoreSoon}</p>
                 </div>
               </article>
@@ -915,7 +971,7 @@ export default function LandingPage({
                   const previews = printablePreviews(item, lang);
                   return (
                     <li key={item.slug}>
-                      <article className={styles.libraryCard}>
+                      <article className={`${styles.libraryCard} ${styles.libraryCardInteractive}`}>
                         <div className={styles.libraryArt}>
                           <PrintableSheet
                             lang={lang}
@@ -923,16 +979,16 @@ export default function LandingPage({
                             colorSrc={previews.color}
                             bwSrc={previews.bw}
                             size="card"
+                            href={discoverHref(item, lang)}
+                            stretch
                           />
                         </div>
                         <p className={styles.libraryBadge}>{printableKindLabel(item, lang)}</p>
-                        <h3>
-                          <Link href={discoverHref(item, lang)}>{printableTitle(item, lang)}</Link>
-                        </h3>
+                        <h3>{printableTitle(item, lang)}</h3>
                         {printableDescription(item, lang) ? <span>{printableDescription(item, lang)}</span> : null}
-                        <Link href={discoverHref(item, lang)} className={styles.libraryCardCta}>
+                        <span className={styles.libraryCardCta}>
                           {t.libraryFree} →
-                        </Link>
+                        </span>
                       </article>
                     </li>
                   );
