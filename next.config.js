@@ -22,9 +22,11 @@ const nextConfig = {
       ],
       "/catholic-saint-stories/saints/[slug]/opengraph-image": [
         "./app/catholic-saint-stories/_lib/fonts/**",
+        "./public/og-art/**",
       ],
       "/catholic-saint-stories/santos/[slug]/opengraph-image": [
         "./app/catholic-saint-stories/_lib/fonts/**",
+        "./public/og-art/**",
       ],
     },
   },

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { SAINT_PATHS, saintPath, saintSlug, type Saint } from "../_lib/saints";
 import { PATHS, SITE, type Lang } from "../_lib/seo";
 import { SAINT_EDITORIAL, exploreSaints } from "../_lib/saintEditorial";
+import { saintOgPageCredit } from "../_lib/saintOgPortraits";
 import { publishedPrintableLinksForSaint } from "../../../lib/saintPrintableLinks";
 import { getPublishedPrintables } from "../../../lib/publicPrintables";
 import { ShareBar } from "./ShareBar";
@@ -237,6 +238,7 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Saint
               <li key={s.name}>{s.href ? <a href={s.href} target="_blank" rel="noopener noreferrer">{s.name}</a> : s.name}</li>
             ))}
           </ul>
+          {saintOgPageCredit(saint.slug, lang) ? <p className="cst-note">{saintOgPageCredit(saint.slug, lang)}</p> : null}
         </section>
 
         <section className="cst-moreWrap">

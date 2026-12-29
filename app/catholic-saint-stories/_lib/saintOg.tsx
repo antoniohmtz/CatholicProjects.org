@@ -34,24 +34,19 @@ async function loadFonts() {
 function feastLine(lang: Lang, feast: string) {
   const value = feast.trim();
   if (!value) return "";
-  return lang === "es" ? `Fiesta ${value}` : `Feast day ${value}`;
+  if (lang === "es") return `Fiesta: ${value}`;
+  const match = value.match(/^(\d+)\s+([A-Za-z]+)$/);
+  return match ? `Feast: ${match[2]} ${match[1]}` : `Feast: ${value}`;
 }
 
 async function portraitSrc(slug: string) {
   const portrait = SAINT_OG_PORTRAITS[slug];
-  if (!portrait?.url) return null;
-  try {
-    const response = await fetch(portrait.url);
-    if (!response.ok) return null;
-    const bytes = Buffer.from(await response.arrayBuffer());
-    const type = response.headers.get("content-type") || "image/jpeg";
-    return {
-      src: `data:${type};base64,${bytes.toString("base64")}`,
-      credit: portrait.credit.trim(),
-    };
-  } catch {
-    return null;
-  }
+  if (!portrait?.file) return null;
+  const bytes = await readFile(path.join(process.cwd(), "public/og-art", portrait.file));
+  return {
+    src: `data:image/jpeg;base64,${bytes.toString("base64")}`,
+    credit: portrait.credit.trim(),
+  };
 }
 
 function Frame({ children }: { children: ReactNode }) {
