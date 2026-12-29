@@ -729,7 +729,9 @@ export default function LandingPage({
             <div className={styles.storiesCopy}>
               <p className={styles.eyebrow}>{t.storiesEyebrow}</p>
               <h2 id="saint-stories-title">{t.storiesTitle}</h2>
-              <p>{t.storiesBody}</p>
+              {t.storiesBody.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
               <ReachStrip lang={lang} compact />
               <div className={styles.storiesActions}>
                 <Link href={t.storiesHref} className={styles.storiesPrimary}>{t.storiesCta}</Link>

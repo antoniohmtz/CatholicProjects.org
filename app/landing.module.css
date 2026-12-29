@@ -1181,6 +1181,10 @@
   line-height: 1.7;
 }
 
+.storiesCopy > p + p {
+  margin-top: 0.95em;
+}
+
 .storiesCopy .cst-reachCompact {
   max-width: 36rem;
 }
