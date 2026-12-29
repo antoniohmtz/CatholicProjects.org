@@ -35,7 +35,7 @@ export function indexInsideQuote(text: string, index: number) {
 function isAbbreviationPeriod(text: string, index: number) {
   if (text[index] !== ".") return false;
   const before = text.slice(0, index + 1);
-  return /\b(?:St|Sta|Ste|Mr|Mrs|Ms|Dr|Fr|Sr|Jr|Mt|Rev|cf|etc)\.$/i.test(before.trim());
+  return /\b(?:Sts|St|Sta|Ste|Mr|Mrs|Ms|Dr|Fr|Sr|Jr|Mt|Rev|cf|etc)\.$/i.test(before.trim());
 }
 
 export function splitQuotedSentences(text: string) {

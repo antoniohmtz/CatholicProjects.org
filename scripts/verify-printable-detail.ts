@@ -87,8 +87,10 @@ assert(
   "detail summary should use the uploaded Tarcisius description",
 );
 assert(storyContent.seoDescription.length <= 155, "SEO description should stay within 155 characters");
+assert(storyContent.seoDescription.length >= 120, "SEO description should stay at least 120 characters");
+assert(storyContent.seoDescription.endsWith("."), `SEO description should end with a period, got ${storyContent.seoDescription}`);
 assert(
-  storyContent.seoDescription.startsWith("A one-sheet foldable 8-page mini-storybook"),
+  /Tarcisius|mini-storybook|saint book/i.test(storyContent.seoDescription),
   `SEO description should follow the uploaded copy, got ${storyContent.seoDescription}`,
 );
 assert(storyContent.tags[0] === "Grades 5–6", `expected Grades 5–6, got ${storyContent.tags[0]}`);

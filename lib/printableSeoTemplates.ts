@@ -1,6 +1,11 @@
-import { librarySheetKind, saintNameFromRecord, spanishSaintName } from "./printableKind";
+import {
+  librarySheetKind,
+  saintNameFromRecord,
+  spanishSaintName,
+} from "./printableKind";
 import { catalogSheetDescription, quotesBalanced, splitQuotedSentences } from "./sheetCopy";
 import {
+  cleanGradeRange,
   resourceTitle,
   storedResourceDescription,
   type ResourceLang,
@@ -9,7 +14,7 @@ import {
 
 export const SEO_TITLE_SUFFIX = " | CatholicProjects.org";
 export const SEO_TITLE_MAX = 60;
-export const SEO_DESCRIPTION_MIN = 140;
+export const SEO_DESCRIPTION_MIN = 120;
 export const SEO_DESCRIPTION_MAX = 155;
 
 const TOPIC_NAMES: Record<string, { en: string; es: string }> = {
@@ -206,68 +211,239 @@ function descriptionFallback(resource: ResourceRecord, lang: ResourceLang) {
   return DESCRIPTION_FALLBACKS[key][lang];
 }
 
-function lastUnbalancedQuoteIndex(text: string) {
-  let straightOpen = -1;
-  let curlyOpen = -1;
-  let guillemetOpen = -1;
-  for (let index = 0; index < text.length; index += 1) {
-    const char = text[index];
-    if (char === '"') straightOpen = straightOpen === -1 ? index : -1;
-    else if (char === "“") curlyOpen = index;
-    else if (char === "”") curlyOpen = -1;
-    else if (char === "«") guillemetOpen = index;
-    else if (char === "»") guillemetOpen = -1;
-  }
-  return Math.max(straightOpen, curlyOpen, guillemetOpen);
+function isCompleteSentence(sentence: string) {
+  const value = sentence.trim();
+  return Boolean(value) && /[.!?]["'”’»]?$/.test(value) && quotesBalanced(value);
 }
 
-function cutAtWordBoundary(text: string, max: number) {
+function completeSentenceCount(text: string) {
+  return splitSeoSentences(text).filter(isCompleteSentence).length;
+}
+
+export function isShippableSeoDescription(text: string) {
   const value = text.trim();
-  if (!value) return "";
-  if (value.length <= max && quotesBalanced(value)) return value;
+  if (value.length < SEO_DESCRIPTION_MIN || value.length > SEO_DESCRIPTION_MAX) return false;
+  if (!value.endsWith(".")) return false;
+  if (!quotesBalanced(value)) return false;
+  const sentences = splitSeoSentences(value);
+  if (sentences.length < 1 || sentences.length > 2) return false;
+  return sentences.every(isCompleteSentence);
+}
 
-  let cut = value.length <= max ? value : value.slice(0, max);
-  if (value.length > max) {
-    const lastSpace = cut.lastIndexOf(" ");
-    if (lastSpace > 0) cut = cut.slice(0, lastSpace);
-  }
-  cut = cut.trim().replace(/[.,;:]+$/, "").trim();
-
-  while (cut && !quotesBalanced(cut)) {
-    const openAt = lastUnbalancedQuoteIndex(cut);
-    if (openAt <= 0) {
-      cut = cut.replace(/["“”«»]/g, "").trim();
-      break;
+export function takeCompleteSeoSentences(text: string, max = SEO_DESCRIPTION_MAX, min = SEO_DESCRIPTION_MIN) {
+  const sentences = splitSeoSentences(text).filter(isCompleteSentence);
+  let built = "";
+  for (const sentence of sentences) {
+    if (built && completeSentenceCount(built) >= 2) break;
+    const next = built ? `${built} ${sentence}` : sentence;
+    if (next.length > max) break;
+    built = next;
+    if (built.length >= min && built.endsWith(".") && quotesBalanced(built) && completeSentenceCount(built) <= 2) {
+      return built;
     }
-    cut = cut.slice(0, openAt).trim().replace(/[.,;:]+$/, "").trim();
-    const lastSpace = cut.lastIndexOf(" ");
-    if (lastSpace > 0 && cut.length === openAt) cut = cut.slice(0, lastSpace).trim();
+  }
+  return built.length >= min && built.length <= max && built.endsWith(".") && quotesBalanced(built) ? built : "";
+}
+
+function detailsBlob(resource: ResourceRecord, lang: ResourceLang) {
+  return [
+    resourceTitle(resource, lang),
+    resource.title_en,
+    resource.title_es || "",
+    storedResourceDescription(resource, lang),
+    resource.description_en || "",
+    resource.description_es || "",
+    resource.grade_range || "",
+  ].join(" ");
+}
+
+function seoSheetName(resource: ResourceRecord, lang: ResourceLang) {
+  if (resource.category === "saints") {
+    if (lang === "es") {
+      const spanish = spanishSaintName(resource);
+      if (spanish) return spanish;
+    }
+    const fromRecord = saintNameFromRecord(resource, lang);
+    if (fromRecord) return fromRecord;
+  }
+  return printableSeoName(resource, lang);
+}
+
+function seoGradeLabel(resource: ResourceRecord, lang: ResourceLang, source: string) {
+  const fromField = cleanGradeRange(resource.grade_range);
+  const fromText = source.match(/\b(?:Grades?|Grados?)\s+([K0-9]+(?:\s*[–-]\s*[K0-9]+)?)/i)?.[1]?.replace(/\s+/g, "") || "";
+  const grade = fromField || fromText;
+  if (!grade) return "";
+  return lang === "es" ? `Grados ${grade}` : `Grades ${grade}`;
+}
+
+function extractPatronage(source: string, lang: ResourceLang) {
+  const value = source.replace(/\s+/g, " ");
+  if (lang === "es") {
+    const match = value.match(
+      /\b((?:santa?\s+)?patron[oa]\s+de\s+.+?)(?=\s+y\s+(?:la oración|el retrato)|, con |\.|$)/i,
+    );
+    return cleanPatronage(match?.[1] || "");
+  }
+  const match = value.match(
+    /\b((?:patron(?:ess)?(?:\s+saint)?)\s+of\s+.+?)(?=\s+and the prayer|, with |\.|$)/i,
+  );
+  return cleanPatronage(match?.[1] || "");
+}
+
+function cleanPatronage(value: string) {
+  return value
+    .replace(/\s+/g, " ")
+    .replace(/,\s*(?:remembered|cuya fiesta|whose feast|a quien).*$/i, "")
+    .replace(/[,\s]+$/g, "")
+    .trim();
+}
+
+function mentionsBothLanguages(source: string) {
+  return /English and Spanish|inglés y español|español e inglés/i.test(source);
+}
+
+function sheetTypePhrase(resource: ResourceRecord, lang: ResourceLang) {
+  const kind = librarySheetKind(resource);
+  const name = seoSheetName(resource, lang);
+  const feminine = /^(Santa|Sts\.\s+)?Santa\b/i.test(name) || /^Santa\b/i.test(name);
+  if (lang === "es") {
+    if (kind === "coloring") return "hoja para colorear";
+    if (kind === "reference") {
+      if (resource.category === "saints") return feminine ? "hoja de santa" : "hoja de santo";
+      return "hoja de referencia";
+    }
+    if (kind === "storybook") return /librito/i.test(name) ? "" : "librito para doblar y colorear";
+    if (kind === "prayer") return "hoja de oración";
+    if (/spinner|wheel|rueda/i.test(`${resource.slug} ${resource.title_en} ${resource.title_es || ""}`)) {
+      return "manualidad";
+    }
+    if (/craft|wreath|corona|nacimiento|manualidad/i.test(`${resource.slug} ${resource.title_en} ${resource.title_es || ""}`)) {
+      return "manualidad";
+    }
+    return "hoja católica";
+  }
+  if (kind === "coloring") return "coloring sheet";
+  if (kind === "reference") return resource.category === "saints" ? "saint sheet" : "reference sheet";
+  if (kind === "storybook") {
+    if (/mini book|saint book/i.test(name)) return "";
+    return resource.category === "saints" ? "fold-and-color saint book" : "mini book";
+  }
+  if (kind === "prayer") return /prayer|oration|oración/i.test(name) ? "worksheet" : "prayer worksheet";
+  if (/spinner|wheel/i.test(`${resource.slug} ${resource.title_en}`)) return "craft";
+  if (/craft|wreath|nativity|stand-up/i.test(`${resource.slug} ${resource.title_en}`)) return "craft";
+  return "printable";
+}
+
+function activityPhrase(source: string, resource: ResourceRecord, lang: ResourceLang) {
+  const kind = librarySheetKind(resource);
+  if (lang === "es") {
+    if (/rezan?|rezar/i.test(source)) return "Los niños rezan con esta hoja.";
+    if (/colorean|colorear/i.test(source) || kind === "coloring") return "Los niños colorean esta hoja.";
+    if (/doblan|doblar/i.test(source) || kind === "storybook") return "Los niños doblan y colorean este librito.";
+    if (/aprenden/i.test(source) || kind === "reference") return "Los niños aprenden con esta hoja.";
+    return "";
+  }
+  if (/\bpray/i.test(source)) return "Children pray with this printable.";
+  if (/\bcolor/i.test(source) || kind === "coloring") return "Children color this sheet.";
+  if (/\bfold/i.test(source) || kind === "storybook") return "Children fold and color this book.";
+  if (/\blearn/i.test(source) || kind === "reference") return "Children learn from this sheet.";
+  return "";
+}
+
+function factSentenceOne(resource: ResourceRecord, lang: ResourceLang, source: string, withPatronage: boolean, withGrade: boolean) {
+  const name = seoSheetName(resource, lang);
+  const type = sheetTypePhrase(resource, lang);
+  const typeAlreadyInName = type && name.toLowerCase().includes(type.toLowerCase());
+  const grade = withGrade ? seoGradeLabel(resource, lang, source) : "";
+  const patronage = withPatronage ? extractPatronage(source, lang) : "";
+  if (lang === "es") {
+    const head = type && !typeAlreadyInName ? `${name}, ${type}` : name;
+    const gradeBit = grade ? ` para ${grade}` : "";
+    const patronBit = patronage ? `, ${patronage}` : "";
+    return `${head}${gradeBit}${patronBit}.`;
+  }
+  const typeBit = type && !typeAlreadyInName ? ` ${type}` : "";
+  const gradeBit = grade ? ` for ${grade}` : "";
+  const patronBit = patronage ? `, ${patronage}` : "";
+  return `${name}${typeBit}${gradeBit}${patronBit}.`;
+}
+
+function factSentenceTwo(resource: ResourceRecord, lang: ResourceLang, source: string, variant: number) {
+  const both = mentionsBothLanguages(source) || Boolean(resource.en_color_pdf_path && resource.es_color_pdf_path);
+  const activity = activityPhrase(source, resource, lang);
+  if (lang === "es") {
+    if (variant === 0 && both) return "Imprimible católico gratis en español e inglés para el catecismo y el hogar.";
+    if (variant === 1 && both) return "Gratis en español e inglés para el catecismo y el hogar.";
+    if (variant === 2) return "Imprimible católico gratis para el catecismo y el hogar.";
+    if (variant === 3 && activity) return activity;
+    if (variant === 4) return "Hoja católica gratis para el catecismo, la parroquia y el hogar.";
+    if (variant === 5 && both) return "Imprimible católico gratis en español e inglés para el catecismo, la parroquia y el hogar.";
+    return "Hoja católica gratis para el catecismo y el hogar.";
+  }
+  if (variant === 0 && both) return "Free Catholic printable in English and Spanish for catechism and home.";
+  if (variant === 1 && both) return "Free printable in English and Spanish for catechism class and home.";
+  if (variant === 2) return "Free Catholic printable for catechism class and home.";
+  if (variant === 3 && activity) return activity;
+  if (variant === 4) return "A free Catholic printable for catechism class, parish, and home.";
+  if (variant === 5 && both) return "Free Catholic printable in English and Spanish for catechism class and home.";
+  return "A free Catholic printable for catechism and home.";
+}
+
+export function buildFactSeoDescription(resource: ResourceRecord, lang: ResourceLang, source: string) {
+  const patronage = extractPatronage(source, lang);
+  const candidates: string[] = [];
+  for (const withPatronage of patronage ? [true, false] : [false]) {
+    for (const withGrade of [true, false]) {
+      const first = factSentenceOne(resource, lang, source, withPatronage, withGrade);
+      candidates.push(first);
+      for (let variant = 0; variant <= 6; variant += 1) {
+        candidates.push(`${first} ${factSentenceTwo(resource, lang, source, variant)}`);
+      }
+    }
   }
 
-  if (cut.length > max) return cutAtWordBoundary(cut, max);
-  return cut;
+  const ranked = candidates
+    .map((candidate) => candidate.replace(/\s+/g, " ").trim())
+    .filter(isShippableSeoDescription)
+    .sort((a, b) => {
+      const aPatron = patronage && a.toLowerCase().includes(patronage.toLowerCase()) ? 1 : 0;
+      const bPatron = patronage && b.toLowerCase().includes(patronage.toLowerCase()) ? 1 : 0;
+      if (aPatron !== bPatron) return bPatron - aPatron;
+      const grade = seoGradeLabel(resource, lang, source);
+      const aGrade = grade && a.includes(grade) ? 1 : 0;
+      const bGrade = grade && b.includes(grade) ? 1 : 0;
+      if (aGrade !== bGrade) return bGrade - aGrade;
+      return a.length - b.length;
+    });
+  if (ranked[0]) return ranked[0];
+
+  const first = factSentenceOne(resource, lang, source, Boolean(patronage), true);
+  const pads =
+    lang === "es"
+      ? [
+          "Imprimible católico gratis en español e inglés para el catecismo, la parroquia y el hogar.",
+          "Imprimible católico gratis en español e inglés para catequistas, parroquias y familias.",
+        ]
+      : [
+          "Free Catholic printable in English and Spanish for catechism class and family use at home.",
+          "Free Catholic printable in English and Spanish for catechists, parishes, and families at home.",
+        ];
+  for (const pad of pads) {
+    const next = `${first} ${pad}`.replace(/\s+/g, " ").trim();
+    if (isShippableSeoDescription(next)) return next;
+  }
+  return "";
 }
 
 export function truncateSeoDescription(text: string, max = SEO_DESCRIPTION_MAX) {
-  const value = text.trim();
-  if (!value) return "";
-  if (value.length <= max && quotesBalanced(value)) return value;
-
-  let built = "";
-  for (const sentence of splitSeoSentences(value)) {
-    const next = built ? `${built} ${sentence}` : sentence;
-    if (next.length > max) break;
-    if (!quotesBalanced(next)) break;
-    built = next;
-  }
-  if (built) return built;
-  return cutAtWordBoundary(value, max);
+  return takeCompleteSeoSentences(text, max, 1) || "";
 }
 
 export function fitSeoDescription(source: string, fallback: string) {
-  const fromSource = truncateSeoDescription(source);
+  const fromSource = takeCompleteSeoSentences(source);
   if (fromSource) return fromSource;
-  return truncateSeoDescription(fallback) || fallback.trim();
+  return takeCompleteSeoSentences(fallback) || "";
 }
 
 export function printableSeoDescription(resource: ResourceRecord, lang: ResourceLang) {
@@ -275,7 +451,13 @@ export function printableSeoDescription(resource: ResourceRecord, lang: Resource
     storedResourceDescription(resource, lang) ||
     catalogSheetDescription(resource.slug, lang) ||
     "";
-  return fitSeoDescription(source, descriptionFallback(resource, lang));
+  const fromUploaded = takeCompleteSeoSentences(source);
+  if (fromUploaded) return fromUploaded;
+  const fromFacts = buildFactSeoDescription(resource, lang, source || detailsBlob(resource, lang));
+  if (fromFacts) return fromFacts;
+  const fallbackFacts = buildFactSeoDescription(resource, lang, detailsBlob(resource, lang));
+  if (fallbackFacts) return fallbackFacts;
+  return takeCompleteSeoSentences(descriptionFallback(resource, lang));
 }
 
 export function printablePreviewAlt(
