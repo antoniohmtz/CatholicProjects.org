@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "node scripts/copy-pdf-worker.mjs && next dev",
     "build": "node scripts/copy-pdf-worker.mjs && next build",
+    "postbuild": "node scripts/indexnow-postbuild.mjs",
     "start": "next start",
     "postinstall": "node scripts/copy-pdf-worker.mjs"
   },

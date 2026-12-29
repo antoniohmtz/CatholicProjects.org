@@ -41,6 +41,25 @@ import {
 import { getSupabaseBrowser } from "../../../lib/supabaseBrowser";
 import { usePortalUser } from "../../../lib/usePortalUser";
 import { useSiteLang } from "../../../lib/useSiteLang";
+
+function pingPublishedPrintable(slug: string, category: string) {
+  void (async () => {
+    try {
+      const supabase = getSupabaseBrowser();
+      const session = supabase ? (await supabase.auth.getSession()).data.session : null;
+      await fetch("/api/portal/admin/indexnow", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
+        },
+        body: JSON.stringify({ slug, category }),
+      });
+    } catch {
+      // IndexNow must never block or fail an admin save.
+    }
+  })();
+}
 import BusyLabel from "../../../components/BusyLabel";
 import {
   isCoverFilename,
@@ -945,6 +964,7 @@ export default function AdminLibrary({ embedded = false }: { embedded?: boolean 
         ? await supabase.from("resources").update(row).eq("id", editing.id)
         : await supabase.from("resources").upsert(row, { onConflict: "slug" });
       if (saved.error) throw saved.error;
+      if (status === "published") pingPublishedPrintable(slug, form.category);
       setNotice(editing ? t.updated : status === "published" ? t.published : t.saved);
       resetForm();
       await loadResources();
@@ -968,6 +988,7 @@ export default function AdminLibrary({ embedded = false }: { embedded?: boolean 
       setRowBusy(null);
       return;
     }
+    if (status === "published") pingPublishedPrintable(resource.slug, resource.category);
     await loadResources();
     setRowBusy(null);
   }

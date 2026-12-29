@@ -22,6 +22,7 @@ import RelatedPreviewThumb from "./RelatedPreviewThumb";
 import { PrintableBreadcrumbs, PrintableLangSwitch } from "./PrintableChrome";
 import StorybookStory from "./StorybookStory";
 import type { StorybookStoryData } from "../../lib/storybooks";
+import { saintStoryBackLinkForPrintable } from "../../lib/saintPrintableLinks";
 import styles from "./printables.module.css";
 
 const UI = {
@@ -107,6 +108,7 @@ export default function DiscoverView({
   const esHref = printableDetailPath("es", resource.category, resource.slug);
   const categoryHref = printableCategoryPath(lang, resource.category);
   const returnPath = printableDetailPath(lang, resource.category, resource.slug);
+  const storyBackLink = saintStoryBackLinkForPrintable(resource.slug, lang);
 
   return (
     <div className={styles.page}>
@@ -142,6 +144,11 @@ export default function DiscoverView({
             ) : null}
             <h1>{content.h1}</h1>
             <p className={styles.summary}>{content.summary}</p>
+            {storyBackLink ? (
+              <p className={styles.storyBack}>
+                <Link href={storyBackLink.href}>{storyBackLink.label}</Link>
+              </p>
+            ) : null}
             {content.packageNote ? <p className={styles.packageNote}>{content.packageNote}</p> : null}
             <DiscoverDownloadCta lang={lang} resource={resource} returnPath={returnPath} />
             <SheetShareButton lang={lang} title={content.h1} url={absoluteUrl(returnPath)} />
