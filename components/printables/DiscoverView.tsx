@@ -20,6 +20,8 @@ import SheetShareButton from "./SheetShareButton";
 import PrintablePreviewGallery from "./PrintablePreviewGallery";
 import RelatedPreviewThumb from "./RelatedPreviewThumb";
 import { PrintableBreadcrumbs, PrintableLangSwitch } from "./PrintableChrome";
+import StorybookStory from "./StorybookStory";
+import type { StorybookStoryData } from "../../lib/storybooks";
 import styles from "./printables.module.css";
 
 const UI = {
@@ -28,12 +30,14 @@ const UI = {
     printables: "Free Catholic Worksheets",
     open: "View printable",
     previewNote: "Clean, print-ready PDF available free with an account.",
+    relatedPrintables: "Related printables",
   },
   es: {
     home: "Inicio",
     printables: "Hojas gratis para catecismo",
     open: "Ver hoja",
     previewNote: "PDF limpio y listo para imprimir, gratis con tu cuenta.",
+    relatedPrintables: "Imprimibles relacionados",
   },
 } as const;
 
@@ -41,11 +45,62 @@ type Props = {
   lang: ResourceLang;
   resource: ResourceRecord;
   related: ResourceRecord[];
+  curatedRelated?: ResourceRecord[];
+  story?: StorybookStoryData | null;
   content: PrintableSeoContent;
   previewViews: PrintablePreviewView[];
 };
 
-export default function DiscoverView({ lang, resource, related, content, previewViews }: Props) {
+function RelatedPrintableList({
+  lang,
+  items,
+  heading,
+  headingId,
+  openLabel,
+}: {
+  lang: ResourceLang;
+  items: ResourceRecord[];
+  heading: string;
+  headingId: string;
+  openLabel: string;
+}) {
+  if (!items.length) return null;
+  return (
+    <section className={styles.section} aria-labelledby={headingId}>
+      <h2 id={headingId}>{heading}</h2>
+      <ul className={styles.relatedGrid}>
+        {items.map((item) => {
+          const relatedTitle = displayResourceTitle(item, lang);
+          const relatedPreview = printablePreviewUrls(item, lang).color;
+          const relatedContent = getPrintableSeoContent(item, lang);
+          return (
+            <li key={item.slug}>
+              <Link href={printableDetailPath(lang, item.category, item.slug)} className={styles.relatedCard}>
+                <span className={styles.relatedThumb}>
+                  {relatedPreview ? <RelatedPreviewThumb src={relatedPreview} lang={lang} /> : null}
+                </span>
+                <span className={styles.relatedCopy}>
+                  <strong>{relatedTitle}</strong>
+                  <span>{relatedContent.tags[0] || openLabel}</span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+export default function DiscoverView({
+  lang,
+  resource,
+  related,
+  curatedRelated = [],
+  story = null,
+  content,
+  previewViews,
+}: Props) {
   const t = UI[lang];
   const title = displayResourceTitle(resource, lang);
   const enHref = printableDetailPath("en", resource.category, resource.slug);
@@ -100,6 +155,8 @@ export default function DiscoverView({ lang, resource, related, content, preview
           </section>
         ) : null}
 
+        {story ? <StorybookStory lang={lang} story={story} /> : null}
+
         <section className={styles.section} aria-labelledby="classroom-heading">
           <h2 id="classroom-heading">{content.classroomHeading}</h2>
           <p>{content.classroom}</p>
@@ -114,34 +171,21 @@ export default function DiscoverView({ lang, resource, related, content, preview
           </ul>
         </section>
 
-        {related.length ? (
-          <section className={styles.section} aria-labelledby="related-heading">
-            <h2 id="related-heading">{content.relatedHeading}</h2>
-            <ul className={styles.relatedGrid}>
-              {related.map((item) => {
-                const relatedTitle = displayResourceTitle(item, lang);
-                const relatedPreview = printablePreviewUrls(item, lang).color;
-                const relatedContent = getPrintableSeoContent(item, lang);
-                return (
-                  <li key={item.slug}>
-                    <Link
-                      href={printableDetailPath(lang, item.category, item.slug)}
-                      className={styles.relatedCard}
-                    >
-                      <span className={styles.relatedThumb}>
-                        {relatedPreview ? <RelatedPreviewThumb src={relatedPreview} lang={lang} /> : null}
-                      </span>
-                      <span className={styles.relatedCopy}>
-                        <strong>{relatedTitle}</strong>
-                        <span>{relatedContent.tags[0] || t.open}</span>
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        ) : null}
+        <RelatedPrintableList
+          lang={lang}
+          items={curatedRelated}
+          heading={t.relatedPrintables}
+          headingId="related-printables-heading"
+          openLabel={t.open}
+        />
+
+        <RelatedPrintableList
+          lang={lang}
+          items={related}
+          heading={content.relatedHeading}
+          headingId="related-heading"
+          openLabel={t.open}
+        />
       </main>
       <SiteFooter />
     </div>
