@@ -5,6 +5,8 @@
 export type SaintLocalizedText = {
   en: string;
   es: string;
+  note_en?: string;
+  note_es?: string;
 };
 
 export type SaintQuickFacts = {
@@ -12,6 +14,7 @@ export type SaintQuickFacts = {
   born?: SaintLocalizedText;
   died?: SaintLocalizedText;
   canonized?: SaintLocalizedText;
+  beatified?: SaintLocalizedText;
   patron_of?: SaintLocalizedText;
   symbols?: SaintLocalizedText;
 };
@@ -21,6 +24,8 @@ export type SaintPrayerBlock = {
   text_en: string;
   text_es: string;
   source: string;
+  title_en?: string;
+  title_es?: string;
 };
 
 export type SaintFaqItem = {
@@ -33,29 +38,44 @@ export type SaintFaqItem = {
 export type SaintReel = {
   url: string;
   status: string;
+  url_en?: string | null;
+  url_es?: string | null;
+  status_es?: string;
+  caption_en?: string;
+  caption_es?: string;
 };
 
 export type SaintImage = {
   src: string;
   credit: string;
+  kind?: string;
+  printable_slug?: string;
 };
 
 export type SaintStorySource = {
   name_en: string;
   name_es: string;
   url?: string;
+  url_es?: string;
+  key?: string;
 };
 
 export type SaintRef = {
   label_en: string;
   label_es: string;
   href?: string;
+  href_es?: string;
+  why_en?: string;
+  why_es?: string;
 };
 
 /** Optional upgrade fields. Every key may be omitted. */
 export type SaintStoryFields = {
   quote_label_en?: string;
   quote_label_es?: string;
+  quote_en?: string;
+  quote_es?: string;
+  quote_speaker?: string;
   answer_en?: string;
   answer_es?: string;
   quick_facts?: SaintQuickFacts;
@@ -85,6 +105,9 @@ export const SAINT_STORY_JSON_SCHEMA = {
   properties: {
     quote_label_en: { type: "string", minLength: 1 },
     quote_label_es: { type: "string", minLength: 1 },
+    quote_en: { type: "string", minLength: 1 },
+    quote_es: { type: "string", minLength: 1 },
+    quote_speaker: { type: "string", minLength: 1 },
     answer_en: { type: "string", minLength: 1 },
     answer_es: { type: "string", minLength: 1 },
     quick_facts: {
@@ -189,7 +212,7 @@ export const SAINT_STORY_JSON_SCHEMA = {
   },
 } as const;
 
-export const QUICK_FACT_KEYS = ["feast", "born", "died", "canonized", "patron_of", "symbols"] as const;
+export const QUICK_FACT_KEYS = ["feast", "born", "died", "canonized", "beatified", "patron_of", "symbols"] as const;
 export type QuickFactKey = (typeof QUICK_FACT_KEYS)[number];
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}(?:[Tt ][\d:.+-Z]+)?$/;
@@ -216,10 +239,13 @@ function expectString(value: unknown, path: string) {
 function expectLocalized(value: unknown, path: string): SaintLocalizedText {
   if (!value || typeof value !== "object") fail(path, "must be an object with en and es");
   const record = value as Record<string, unknown>;
-  return {
+  const localized: SaintLocalizedText = {
     en: expectString(record.en, `${path}.en`),
     es: expectString(record.es, `${path}.es`),
   };
+  if (record.note_en != null) localized.note_en = expectString(record.note_en, `${path}.note_en`);
+  if (record.note_es != null) localized.note_es = expectString(record.note_es, `${path}.note_es`);
+  return localized;
 }
 
 function expectOptionalLocalized(value: unknown, path: string): SaintLocalizedText | undefined {
@@ -235,6 +261,9 @@ function expectRef(value: unknown, path: string): SaintRef {
     label_es: expectString(record.label_es, `${path}.label_es`),
   };
   if (record.href != null) ref.href = expectString(record.href, `${path}.href`);
+  if (record.href_es != null) ref.href_es = expectString(record.href_es, `${path}.href_es`);
+  if (record.why_en != null) ref.why_en = expectString(record.why_en, `${path}.why_en`);
+  if (record.why_es != null) ref.why_es = expectString(record.why_es, `${path}.why_es`);
   return ref;
 }
 
@@ -257,6 +286,9 @@ export function parseSaintStoryFields(input: unknown, path = "fields"): SaintSto
 
   if (raw.quote_label_en != null) fields.quote_label_en = expectString(raw.quote_label_en, `${path}.quote_label_en`);
   if (raw.quote_label_es != null) fields.quote_label_es = expectString(raw.quote_label_es, `${path}.quote_label_es`);
+  if (raw.quote_en != null) fields.quote_en = expectString(raw.quote_en, `${path}.quote_en`);
+  if (raw.quote_es != null) fields.quote_es = expectString(raw.quote_es, `${path}.quote_es`);
+  if (raw.quote_speaker != null) fields.quote_speaker = expectString(raw.quote_speaker, `${path}.quote_speaker`);
   if (raw.answer_en != null) fields.answer_en = expectString(raw.answer_en, `${path}.answer_en`);
   if (raw.answer_es != null) fields.answer_es = expectString(raw.answer_es, `${path}.answer_es`);
   if (raw.kids_summary_en != null) fields.kids_summary_en = expectString(raw.kids_summary_en, `${path}.kids_summary_en`);
@@ -300,6 +332,8 @@ export function parseSaintStoryFields(input: unknown, path = "fields"): SaintSto
       text_es: expectString(prayer.text_es, `${path}.prayer.text_es`),
       source: expectString(prayer.source, `${path}.prayer.source`),
     };
+    if (prayer.title_en != null) fields.prayer.title_en = expectString(prayer.title_en, `${path}.prayer.title_en`);
+    if (prayer.title_es != null) fields.prayer.title_es = expectString(prayer.title_es, `${path}.prayer.title_es`);
   }
 
   if (raw.faq != null) {
@@ -320,10 +354,20 @@ export function parseSaintStoryFields(input: unknown, path = "fields"): SaintSto
   if (raw.reel != null) {
     if (typeof raw.reel !== "object" || Array.isArray(raw.reel)) fail(`${path}.reel`, "must be an object");
     const reel = raw.reel as Record<string, unknown>;
-    fields.reel = {
-      url: expectString(reel.url, `${path}.reel.url`),
+    const reelFields: SaintReel = {
+      url: isNonEmptyString(reel.url) ? reel.url.trim() : "",
       status: expectString(reel.status, `${path}.reel.status`),
     };
+    if (reel.url_en === null) reelFields.url_en = null;
+    else if (reel.url_en != null) reelFields.url_en = expectString(reel.url_en, `${path}.reel.url_en`);
+    if (reel.url_es === null) reelFields.url_es = null;
+    else if (reel.url_es != null) reelFields.url_es = expectString(reel.url_es, `${path}.reel.url_es`);
+    if (reel.status_es != null) reelFields.status_es = expectString(reel.status_es, `${path}.reel.status_es`);
+    if (reel.caption_en != null) reelFields.caption_en = expectString(reel.caption_en, `${path}.reel.caption_en`);
+    if (reel.caption_es != null) reelFields.caption_es = expectString(reel.caption_es, `${path}.reel.caption_es`);
+    if (!reelFields.url && !reelFields.url_en && !reelFields.url_es) fail(`${path}.reel.url`, "must be a non-empty string");
+    if (!reelFields.url) reelFields.url = (reelFields.url_en || reelFields.url_es || "") as string;
+    fields.reel = reelFields;
   }
 
   if (raw.related_saints != null) {
@@ -353,6 +397,8 @@ export function parseSaintStoryFields(input: unknown, path = "fields"): SaintSto
       src: expectString(image.src, `${path}.image.src`),
       credit: expectString(image.credit, `${path}.image.credit`),
     };
+    if (image.kind != null) fields.image.kind = expectString(image.kind, `${path}.image.kind`);
+    if (image.printable_slug != null) fields.image.printable_slug = expectString(image.printable_slug, `${path}.image.printable_slug`);
   }
 
   if (raw.sources != null) {
@@ -365,6 +411,8 @@ export function parseSaintStoryFields(input: unknown, path = "fields"): SaintSto
         name_es: expectString(row.name_es, `${path}.sources[${index}].name_es`),
       };
       if (row.url != null) source.url = expectString(row.url, `${path}.sources[${index}].url`);
+      if (row.url_es != null) source.url_es = expectString(row.url_es, `${path}.sources[${index}].url_es`);
+      if (row.key != null) source.key = expectString(row.key, `${path}.sources[${index}].key`);
       return source;
     });
     if (sources.length) fields.sources = sources;
@@ -411,8 +459,21 @@ export function saintPrayerText(fields: FieldSource, lang: "en" | "es"): string 
   return isNonEmptyString(text) ? text.trim() : null;
 }
 
+export function reelForLang(reel: SaintReel | undefined, lang: "en" | "es") {
+  if (!reel) return null;
+  const status = lang === "es" ? (reel.status_es ?? reel.status) : reel.status;
+  const url = lang === "es"
+    ? (reel.url_es === undefined ? reel.url : reel.url_es)
+    : (reel.url_en === undefined ? reel.url : reel.url_en);
+  if (status !== "ok" || !isNonEmptyString(url)) return null;
+  return {
+    url,
+    caption: lang === "es" ? reel.caption_es ?? null : reel.caption_en ?? null,
+  };
+}
+
 export function reelIsEmbeddable(reel: SaintReel | undefined): reel is SaintReel {
-  return Boolean(reel && reel.status === "ok" && isNonEmptyString(reel.url));
+  return Boolean(reelForLang(reel, "en") || reelForLang(reel, "es"));
 }
 
 export function youtubeIdFromUrl(url: string): string | null {
@@ -438,6 +499,7 @@ export function visibleQuickFacts(facts: SaintQuickFacts | undefined, lang: "en"
   if (!facts) return [];
   return QUICK_FACT_KEYS.flatMap((key) => {
     const value = localizedText(facts[key], lang);
-    return value ? [{ key, value }] : [];
+    const note = lang === "es" ? facts[key]?.note_es : facts[key]?.note_en;
+    return value ? [{ key, value, note: isNonEmptyString(note) ? note.trim() : null }] : [];
   });
 }

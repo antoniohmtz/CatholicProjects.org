@@ -69,6 +69,7 @@ export function loadSaintRecord(saint: Saint, extras: SaintStoryFields = SAINT_S
     ...saint,
     ...restFields,
     storySources: upgradedSources?.length ? upgradedSources : normalizeLegacySources(saint.sources),
+    related_saints: restFields.related_saints ?? saint.related,
   };
 }
 

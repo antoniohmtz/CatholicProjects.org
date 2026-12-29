@@ -144,8 +144,8 @@ function Shell({ lang, children }: { lang: Lang; otherHref?: string; children: R
 }
 
 const FACT_LABELS = {
-  en: { feast: "Feast day", born: "Born", died: "Died", canonized: "Canonized", patron_of: "Patron of", symbols: "Symbols" },
-  es: { feast: "Fiesta", born: "Nacimiento", died: "Muerte", canonized: "Canonización", patron_of: "Patrocinio", symbols: "Símbolos" },
+  en: { feast: "Feast day", born: "Born", died: "Died", canonized: "Canonized", beatified: "Beatified", patron_of: "Patron of", symbols: "Symbols" },
+  es: { feast: "Fiesta", born: "Nacimiento", died: "Muerte", canonized: "Canonización", beatified: "Beatificación", patron_of: "Patrocinio", symbols: "Símbolos" },
 } as const;
 
 export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: LoadedSaint | Saint }) {
@@ -155,7 +155,8 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
   const view = saintStoryView(saint, lang);
   const copy = view.editorial[lang];
   const pageUrl = `${SITE}${saintPath(lang, saintSlug(saint, lang))}`;
-  const shareText = c.quote ? `${c.quote} — ${c.name}` : `${c.name}. ${copy.hook}`;
+  const quoteText = view.quoteText ?? c.quote;
+  const shareText = quoteText ? `${quoteText} — ${view.quoteLabel ?? c.name}` : `${c.name}. ${copy.hook}`;
   const more = view.showRelated ? view.related.slice(0, 3) : exploreSaints(saint, 3);
   const quoteLabel = view.quoteLabel ?? (c.quote ? t.quote : t.share);
   let printableBlock: ReturnType<typeof publishedPrintableLinksForSaint> = null;
@@ -164,22 +165,27 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
   } catch {
     printableBlock = null;
   }
+  const printableImage = view.image?.printable_slug
+    ? printableBlock?.links.find((item) => item.slug === view.image?.printable_slug)?.previewUrl
+    : null;
+  const imageSrc = printableImage || view.image?.src || null;
   const showTeach = Boolean(view.kids || printableBlock);
+  const feastKicker = view.facts.find((fact) => fact.key === "feast")?.value ?? c.feast;
   return (
     <Shell lang={lang} otherHref={saintPath(other, saintSlug(saint, other))}>
       <section className="cst-hero cst-heroSaint">
         <img className="cst-heroCross" src={CP_CROSS} alt="" />
         <div className="cst-heroInner">
           <p className="cst-back"><Link href={SAINT_PATHS[lang]}>{t.back}</Link></p>
-          <p className="cst-kicker">{c.feast}</p>
+          <p className="cst-kicker">{feastKicker}</p>
           <h1 className="cst-heroName">{c.name}</h1>
           {view.answer ? <p className="cst-answer" data-saint-section="answer">{view.answer}</p> : null}
           <p className="cst-heroTitle">{c.title}</p>
           <p className="cst-heroHook">{copy.hook}</p>
-          {view.image ? (
+          {imageSrc && view.image ? (
             <figure className="cst-saintImage" data-saint-section="image">
-              <img src={view.image.src} alt={c.name} />
-              <figcaption>{t.imageCredit}: {view.image.credit}</figcaption>
+              <img src={imageSrc} alt={c.name} />
+              <figcaption>{view.image.credit}</figcaption>
             </figure>
           ) : null}
           <Link className="cst-heroLang" href={saintPath(other, saintSlug(saint, other))} hrefLang={other}>
@@ -195,7 +201,7 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
             {view.facts.map((fact) => (
               <div key={fact.key}>
                 <dt>{FACT_LABELS[lang][fact.key]}</dt>
-                <dd>{fact.value}</dd>
+                <dd>{fact.value}{fact.note ? <span className="cst-factNote">{fact.note}</span> : null}</dd>
               </div>
             ))}
           </dl>
@@ -212,9 +218,9 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
         <figure className="cst-quoteCard">
           <p className="cst-kicker">{quoteLabel}</p>
           <blockquote>
-            <p>{c.quote ?? copy.hook}</p>
+            <p>{quoteText ?? copy.hook}</p>
           </blockquote>
-          <figcaption>{c.name}</figcaption>
+          <figcaption>{view.quoteSpeaker ?? c.name}</figcaption>
           <ShareBar
             url={pageUrl}
             text={shareText}
@@ -256,7 +262,9 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
             <ul className="cst-sources">
               {view.scripture.map((ref) => {
                 const label = lang === "es" ? ref.label_es : ref.label_en;
-                return <li key={label}>{ref.href ? <a href={ref.href} target="_blank" rel="noopener noreferrer">{label}</a> : label}</li>;
+                const href = lang === "es" ? ref.href_es ?? ref.href : ref.href;
+                const why = lang === "es" ? ref.why_es : ref.why_en;
+                return <li key={label}>{href ? <a href={href} target="_blank" rel="noopener noreferrer">{label}</a> : label}{why ? <span className="cst-refWhy"> {why}</span> : null}</li>;
               })}
             </ul>
           </section>
@@ -268,7 +276,9 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
             <ul className="cst-sources">
               {view.catechism.map((ref) => {
                 const label = lang === "es" ? ref.label_es : ref.label_en;
-                return <li key={label}>{ref.href ? <a href={ref.href} target="_blank" rel="noopener noreferrer">{label}</a> : label}</li>;
+                const href = lang === "es" ? ref.href_es ?? ref.href : ref.href;
+                const why = lang === "es" ? ref.why_es : ref.why_en;
+                return <li key={label}>{href ? <a href={href} target="_blank" rel="noopener noreferrer">{label}</a> : label}{why ? <span className="cst-refWhy"> {why}</span> : null}</li>;
               })}
             </ul>
           </section>
@@ -277,7 +287,7 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
         {view.showPrayerBlock ? (
           <section className="cst-holyCard" data-saint-section="prayer-full">
             <p className="cst-holyOrnament" aria-hidden="true">✠</p>
-            <p className="cst-holyKicker">{view.prayerType || t.prayer}</p>
+            <p className="cst-holyKicker">{view.prayerTitle || t.prayer}</p>
             <p className="cst-holyPrayer">{view.prayerText}</p>
             {view.prayerSource ? <p className="cst-holySource">{t.prayerSource}: {view.prayerSource}</p> : null}
             <SaintPrayerActions text={view.prayerText!} copyLabel={t.copyPrayer} copiedLabel={t.copiedPrayer} printLabel={t.printPrayer} />
@@ -335,6 +345,7 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
           <section className="cst-block" data-saint-section="reel">
             <h2>{t.reel}</h2>
             <SaintReelEmbed videoId={view.reelId} title={c.name} playLabel={t.playReel} />
+            {view.reelCaption ? <p className="cst-reelCaption" data-saint-section="reel-caption">{view.reelCaption}</p> : null}
           </section>
         ) : null}
 
@@ -434,7 +445,7 @@ const CSS = `
 .cst-heroTitle{margin:0 0 16px;color:var(--gold-bright);font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.55rem);}
 .cst-heroHook{margin:0 0 26px;max-width:38rem;color:var(--muted);font-family:var(--sans);font-size:1.08rem;line-height:1.65;}
 .cst-answer{margin:0 0 14px;max-width:38rem;color:var(--gold-bright);font-family:var(--sans);font-size:1.05rem;line-height:1.55;}
-.cst-saintImage{margin:0 0 22px;max-width:220px;}
+.cst-saintImage{margin:0 0 22px;max-width:min(420px,100%);}
 .cst-saintImage img{display:block;width:100%;height:auto;border:1px solid var(--hair);background:#16110D;}
 .cst-saintImage figcaption{margin-top:8px;color:var(--faint);font-family:var(--sans);font-size:12.5px;line-height:1.4;}
 .cst-quickFacts{width:min(860px,calc(100% - 40px));margin:0 auto;padding:28px 0 8px;}
@@ -443,6 +454,9 @@ const CSS = `
 .cst-quickFacts dl div{padding:16px 18px;border-bottom:1px solid var(--hair);border-right:1px solid var(--hair);}
 .cst-quickFacts dt{margin:0 0 6px;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;}
 .cst-quickFacts dd{margin:0;font-family:var(--sans);font-size:1.02rem;line-height:1.4;color:var(--text);}
+.cst-factNote{display:block;margin-top:6px;color:var(--muted);font-size:13.5px;line-height:1.45;}
+.cst-refWhy{color:var(--faint);}
+.cst-reelCaption{margin:12px 0 0;max-width:320px;color:var(--muted);font-family:var(--sans);font-size:14.5px;line-height:1.5;}
 .cst-heroCta,.cst-heroLang{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border:1px solid var(--gold);color:var(--gold-bright);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
 .cst-heroCta:hover,.cst-heroLang:hover{background:var(--gold);color:#17110A;}
 .cst-heroLang{margin-top:4px;}
@@ -522,7 +536,7 @@ const CSS = `
   border:1px solid #B8924A;box-shadow:inset 0 0 0 6px var(--parchment), inset 0 0 0 7px #B8924A;}
 .cst-holyOrnament{margin:0 0 10px;color:#8A6A32;font-size:22px;letter-spacing:.2em;}
 .cst-holyKicker{margin:0 0 14px;color:#8A6A32;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;}
-.cst-holyPrayer{margin:0 auto;max-width:32rem;font-family:var(--serif);font-style:italic;font-size:1.4rem;line-height:1.45;color:var(--ink);text-wrap:balance;}
+.cst-holyPrayer{margin:0 auto;max-width:36rem;font-family:var(--sans);font-style:normal;font-size:1.05rem;line-height:1.65;color:var(--ink);white-space:pre-line;text-align:left;}
 .cst-holyPray{margin:0;font-family:var(--serif);font-size:1.15rem;color:var(--ink-soft);}
 .cst-block{margin-top:40px;}
 .cst-block h2,.cst-moreWrap h2{margin:0 0 12px;font-family:var(--serif);font-weight:600;font-size:1.7rem;}

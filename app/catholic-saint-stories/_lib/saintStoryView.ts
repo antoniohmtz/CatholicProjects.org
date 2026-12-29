@@ -3,7 +3,7 @@ import type { Saint } from "./saints";
 import { SAINT_EDITORIAL, type SaintEditorial } from "./saintEditorial";
 import { loadSaint, saintSourcesForPage, type LoadedSaint } from "./saintStoryLoader";
 import {
-  reelIsEmbeddable,
+  reelForLang,
   saintAnswer,
   saintFaqForLang,
   saintKidsSummary,
@@ -50,7 +50,14 @@ export function saintStoryView(saint: LoadedSaint | Saint, lang: Lang) {
   const facts = visibleQuickFacts(saint.quick_facts, lang);
   const prayerText = saintPrayerText(saint, lang);
   const kids = saintKidsSummary(saint, lang);
-  const reelId = saint.reel && reelIsEmbeddable(saint.reel) ? youtubeIdFromUrl(saint.reel.url) : null;
+  const reel = reelForLang(saint.reel, lang);
+  const reelId = reel ? youtubeIdFromUrl(reel.url) : null;
+  const quoteText = lang === "es" ? saint.quote_es : saint.quote_en;
+  const prayerTitle = lang === "es" ? saint.prayer?.title_es : saint.prayer?.title_en;
+  const sources = saintSourcesForPage(saint);
+  const prayerSource = saint.prayer?.source
+    ? sources.find((source) => source.key === saint.prayer?.source)
+    : undefined;
   const related = (saint.related_saints ?? [])
     .map((slug) => loadSaint(slug))
     .filter((item): item is LoadedSaint => Boolean(item) && item.slug !== saint.slug);
@@ -59,19 +66,26 @@ export function saintStoryView(saint: LoadedSaint | Saint, lang: Lang) {
     title: saintPageTitle(saint, lang),
     answer: saintAnswer(saint, lang),
     quoteLabel: saintQuoteLabel(saint, lang),
+    quoteText: quoteText?.trim() || null,
+    quoteSpeaker: saint.quote_speaker ?? null,
     facts,
     prayerText,
     prayerType: saint.prayer?.type ?? null,
-    prayerSource: saint.prayer?.source ?? null,
+    prayerTitle: prayerTitle ?? null,
+    prayerSource: prayerSource ? (lang === "es" ? prayerSource.name_es : prayerSource.name_en) : null,
     faq,
     kids,
     reelId,
+    reelCaption: reel?.caption ?? null,
     related,
     printablesOverride: saint.printables ?? [],
     scripture: saint.scripture_refs ?? [],
     catechism: saint.catechism_refs ?? [],
     image: saint.image?.src ? saint.image : null,
-    sources: saintSourcesForPage(saint),
+    sources: sources.map((source) => ({
+      ...source,
+      url: lang === "es" ? source.url_es ?? source.url : source.url,
+    })),
     showQuickFacts: facts.length > 0,
     showFaq: faq.length > 0,
     showKids: Boolean(kids),

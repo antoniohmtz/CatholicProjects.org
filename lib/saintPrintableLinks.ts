@@ -163,12 +163,47 @@ function publishedBySlug(published: ResourceRecord[]) {
   return new Map(published.filter((item) => item.status === "published").map((item) => [item.slug, item]));
 }
 
+function linksForSlugs(
+  slugs: string[],
+  lang: ResourceLang,
+  published: ResourceRecord[],
+  entry: SaintPrintableMapEntry | null,
+): SaintPrintableLink[] {
+  const bySlug = publishedBySlug(published);
+  const links: SaintPrintableLink[] = [];
+  for (const slug of slugs) {
+    const resource = bySlug.get(slug);
+    if (!resource || resource.category !== "saints") continue;
+    const kind = printableKindForMappedSlug(slug) ?? "reference";
+    links.push({
+      slug,
+      href: printableDetailPath(lang, "saints", slug),
+      label: libraryTypeLabel(resource, lang),
+      kind,
+      previewUrl: previewPublicUrl(saintPrintablePreviewPath(resource, lang)),
+      alt: entry ? saintPrintablePreviewAlt(lang, entry, kind) : resource.title_en,
+      freeLabel: saintPrintableFreeLabel(lang),
+    });
+  }
+  return links;
+}
+
 /** Live published sheets for a story saint, in Learn About It / Coloring / Storybook order. */
 export function publishedPrintableLinksForSaint(
   saint: Saint,
   lang: ResourceLang,
   published: ResourceRecord[],
 ): { heading: string; subline: string; links: SaintPrintableLink[] } | null {
+  if (saint.printables?.length) {
+    const entry = mapEntryForStorySlug(saint.slug) ?? mapEntryForPrintableSlug(saint.printables[0]);
+    const links = linksForSlugs(saint.printables, lang, published, entry);
+    if (!links.length) return null;
+    return {
+      heading: entry ? saintPrintableHeading(lang, entry) : lang === "es" ? "Hojas gratis de este santo" : "Printables for this saint",
+      subline: saintPrintableSubline(lang),
+      links,
+    };
+  }
   const entry = mapEntryForStorySlug(saint.slug);
   if (!entry) return null;
   if (!getSaint(saint.slug)) return null;
