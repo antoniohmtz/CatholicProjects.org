@@ -8,6 +8,7 @@ import { publishedPrintableLinksForSaint } from "../../../lib/saintPrintableLink
 import { getPublishedPrintables } from "../../../lib/publicPrintables";
 import { saintStoryView } from "../_lib/saintStoryView";
 import type { LoadedSaint } from "../_lib/saintStoryLoader";
+import type { SaintImage } from "../_lib/saintStorySchema";
 import { ShareBar } from "./ShareBar";
 import { SaintCard } from "./SaintDirectory";
 import { SaintReelEmbed } from "./SaintReelEmbed";
@@ -143,6 +144,44 @@ function Shell({ lang, children }: { lang: Lang; otherHref?: string; children: R
   );
 }
 
+function SaintImageCredit({ image, lang, credit }: { image: SaintImage; lang: Lang; credit: string }) {
+  const cc = /CC BY-SA/i.test(image.license);
+  if (!cc) {
+    return (
+      <a href={image.source_url} target="_blank" rel="noopener noreferrer">
+        {credit}
+      </a>
+    );
+  }
+  const text = credit.replace(/\s*\(https?:\/\/[^)]+\)/g, "");
+  const licenseAt = text.indexOf(image.license);
+  if (licenseAt < 0) {
+    return (
+      <a href={image.source_url} target="_blank" rel="noopener noreferrer">
+        {text}
+      </a>
+    );
+  }
+  const before = text.slice(0, licenseAt);
+  const after = text.slice(licenseAt + image.license.length);
+  const commons = after.match(/^(.*?)(Wikimedia Commons)(.*)$/);
+  return (
+    <>
+      {before}
+      <a href={image.license_url} target="_blank" rel="noopener noreferrer">{image.license}</a>
+      {commons ? (
+        <>
+          {commons[1]}
+          <a href={image.source_url} target="_blank" rel="noopener noreferrer">{commons[2]}</a>
+          {commons[3]}
+        </>
+      ) : (
+        after
+      )}
+    </>
+  );
+}
+
 function saintNameLines(name: string) {
   const lower = name.toLowerCase();
   for (const marker of [" of the ", " of ", " del ", " de "]) {
@@ -181,31 +220,51 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
   const feastKicker = view.facts.find((fact) => fact.key === "feast")?.value ?? c.feast;
   const nameLines = saintNameLines(c.name);
   const imageAlt = view.image ? (lang === "es" ? view.image.alt_es : view.image.alt_en) : "";
+  const imageCredit = view.imageCredit ?? view.image?.credit ?? "";
   return (
     <Shell lang={lang} otherHref={saintPath(other, saintSlug(saint, other))}>
-      <section className="cst-hero cst-heroSaint">
-        <img className="cst-heroCross" src={CP_CROSS} alt="" />
-        <div className="cst-heroInner">
-          <p className="cst-back"><Link href={SAINT_PATHS[lang]}>{t.back}</Link></p>
-          <p className="cst-kicker">{feastKicker}</p>
-          <h1 className="cst-heroName">
-            {nameLines.map((line) => <span key={line}>{line}</span>)}
-          </h1>
-          <p className="cst-heroTitle">{c.title}</p>
-          <p className="cst-heroHook">{copy.hook}</p>
+      <section className={`cst-hero cst-heroSaint${view.image ? " cst-heroSaintArt" : ""}`}>
+        {view.image ? null : <img className="cst-heroCross" src={CP_CROSS} alt="" />}
+        <div className={`cst-heroInner${view.image ? " cst-heroSplitArt" : ""}`}>
+          <div className="cst-heroCopy">
+            <p className="cst-back"><Link href={SAINT_PATHS[lang]}>{t.back}</Link></p>
+            <p className="cst-kicker">{feastKicker}</p>
+            <h1 className="cst-heroName">
+              {nameLines.map((line) => <span key={line}>{line}</span>)}
+            </h1>
+            <p className="cst-heroTitle">{c.title}</p>
+            <p className="cst-heroHook">{copy.hook}</p>
+            <Link className="cst-heroLang" href={saintPath(other, saintSlug(saint, other))} hrefLang={other}>
+              {t.otherLang}
+            </Link>
+          </div>
           {view.image ? (
-            <figure className="cst-saintImage" data-saint-section="image">
-              <Image src={view.image.src} alt={imageAlt} width={720} height={900} sizes="(max-width: 680px) 88vw, 320px" />
+            <figure
+              className="cst-saintImage"
+              data-saint-section="image"
+              style={view.image.aspect_ratio === "1 / 2" ? { width: "min(250px, 100%)" } : undefined}
+            >
+              <div
+                className="cst-saintFrame"
+                style={{ aspectRatio: view.image.aspect_ratio ?? "3 / 4" }}
+              >
+                <Image
+                  src={view.image.src}
+                  alt={imageAlt}
+                  fill
+                  sizes="(max-width: 900px) 78vw, 360px"
+                  style={{
+                    objectFit: view.image.object_fit ?? "cover",
+                    objectPosition: view.imageObjectPosition,
+                  }}
+                  priority
+                />
+              </div>
               <figcaption>
-                <a href={view.image.source_url} target="_blank" rel="noopener noreferrer">{view.image.credit}</a>
-                {". "}
-                <a href={view.image.license_url} target="_blank" rel="noopener noreferrer">{view.image.license}</a>
+                <SaintImageCredit image={view.image} lang={lang} credit={imageCredit} />
               </figcaption>
             </figure>
           ) : null}
-          <Link className="cst-heroLang" href={saintPath(other, saintSlug(saint, other))} hrefLang={other}>
-            {t.otherLang}
-          </Link>
         </div>
       </section>
 
@@ -458,16 +517,22 @@ const CSS = `
 .cst-heroSaint{padding:64px 20px 56px;}
 .cst-heroSaint .cst-heroInner{width:min(720px,100%);}
 .cst-heroSaint .cst-heroCross{opacity:.16;}
+.cst-heroSaintArt .cst-heroInner{width:min(1080px,100%);}
+.cst-heroSplitArt{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(240px,.78fr);gap:40px;align-items:center;}
+.cst-heroCopy{min-width:0;}
 .cst-heroFeast{margin:0 0 10px;color:var(--gold);font-size:13px;letter-spacing:.18em;text-transform:uppercase;}
 .cst-heroName{margin:0 0 12px;font-family:var(--serif);font-weight:600;font-size:clamp(2.4rem,6.4vw,4.4rem);line-height:1.02;letter-spacing:-.01em;text-wrap:balance;}
 .cst-heroName span{display:block;}
 .cst-heroTitle{margin:0 0 10px;color:var(--gold-bright);font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,2.2vw,1.45rem);}
 .cst-heroHook{margin:0 0 22px;max-width:36rem;color:var(--muted);font-family:var(--sans);font-size:1.05rem;line-height:1.6;}
 .cst-answer{margin:0 0 22px;max-width:40rem;color:var(--text);font-family:var(--sans);font-size:1.05rem;line-height:1.65;}
-.cst-saintImage{margin:8px 0 22px;max-width:min(320px,100%);padding:14px;border:1px solid rgba(196,161,90,.38);background:#F4E8D0;}
-.cst-saintImage img{display:block;width:100%;height:auto;}
-.cst-saintImage figcaption{margin-top:10px;color:#5A4C3C;font-family:var(--sans);font-size:12.5px;line-height:1.45;}
-.cst-saintImage figcaption a{color:#5A4C3C;text-decoration:underline;text-underline-offset:2px;}
+.cst-saintImage{margin:0;width:min(360px,100%);justify-self:end;}
+.cst-saintFrame{position:relative;width:100%;aspect-ratio:3/4;max-height:500px;overflow:hidden;border:1px solid rgba(196,161,90,.48);background:#1A140F;}
+.cst-saintFrame img{object-fit:cover;}
+.cst-saintImage figcaption{margin-top:10px;color:var(--faint);font-family:var(--sans);font-size:12px;line-height:1.45;text-wrap:pretty;}
+.cst-saintImage figcaption a{color:var(--muted);text-decoration:underline;text-underline-offset:2px;}
+.cst-cardThumb{position:relative;display:block;width:72px;height:96px;overflow:hidden;border:1px solid var(--gold-dim);background:#1A140F;flex:0 0 72px;}
+.cst-cardThumb img{object-fit:cover;}
 .cst-quickFacts{width:min(860px,calc(100% - 40px));margin:0 auto;padding:28px 0 8px;}
 .cst-quickFacts h2{margin:0 0 16px;font-family:var(--serif);font-weight:600;font-size:1.5rem;}
 .cst-quickFacts dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0;border:1px solid var(--hair);background:#16110D;}
@@ -504,7 +569,7 @@ const CSS = `
 .cst-card:hover{border-color:var(--gold-dim);}
 .cst-cardTop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px;}
 .cst-feastBadge{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;}
-.cst-mono{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid var(--gold-dim);color:var(--gold-bright);font-family:var(--serif);font-size:1.35rem;}
+.cst-mono{display:inline-flex;align-items:center;justify-content:center;width:72px;height:96px;border:1px solid var(--gold-dim);color:var(--gold-bright);font-family:var(--serif);font-size:1.55rem;}
 .cst-cardName{font-family:var(--serif);font-weight:600;font-size:1.55rem;line-height:1.12;}
 .cst-cardTitle{margin-top:6px;color:var(--gold-bright);font-family:var(--serif);font-style:italic;font-size:1.02rem;}
 .cst-patronPill{margin-top:14px;color:var(--faint);font-size:12.5px;line-height:1.45;}
@@ -587,7 +652,8 @@ const CSS = `
 .cst-footMeta a{color:var(--muted);}
 @media (max-width:900px){
   .cst-grid,.cst-gridThree{grid-template-columns:repeat(2,1fr);}
-  .cst-heroSplit{grid-template-columns:1fr;gap:22px;}
+  .cst-heroSplit,.cst-heroSplitArt{grid-template-columns:1fr;gap:22px;}
+  .cst-saintImage{justify-self:start;width:min(320px,100%);}
   .cst-heroCross{opacity:.1;width:min(220px,42vw);}
 }
 @media (max-width:680px){
@@ -595,6 +661,7 @@ const CSS = `
   .cst-markLogo{height:30px;}
   .cst-hero{padding:48px 20px 40px;}
   .cst-heroCross{display:none;}
+  .cst-saintImage{width:min(280px,100%);}
   .cst-facts{grid-template-columns:1fr;}
   .cst-fact{border-right:0;border-bottom:1px solid var(--hair);}
   .cst-quickFacts dl{grid-template-columns:1fr;}

@@ -1,4 +1,6 @@
 import { createElement } from "react";
+import { existsSync, statSync } from "fs";
+import { join } from "path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { SAINTS } from "../app/catholic-saint-stories/_lib/saints";
 import {
@@ -58,11 +60,28 @@ const guadalupeView = saintStoryView(guadalupe, "en");
 assert(guadalupeView.quoteLabel === "Words of Mary, from tradition", "Guadalupe quote label");
 assert(saintStoryView(guadalupe, "es").quoteLabel === "Palabras de María, según la tradición", "Guadalupe Spanish quote label");
 assert(guadalupeView.reelCaption === "The account of the apparitions, as handed down by tradition", "Guadalupe reel caption");
-assert(!guadalupeView.showImage, "Guadalupe has no image");
+const noImage = new Set(["carlo-acutis", "padre-pio", "therese-of-lisieux"]);
 for (const saint of loadAllSaints()) {
-  assert(!saintStoryView(saint, "en").showImage, `${saint.slug} must stay on the no-image hero until a verified image arrives`);
-  assert(!saintStoryView(saint, "es").showImage, `${saint.slug} Spanish page must stay on the no-image hero`);
+  const en = saintStoryView(saint, "en");
+  const es = saintStoryView(saint, "es");
+  if (noImage.has(saint.slug)) {
+    assert(!en.showImage, `${saint.slug} must stay on the no-image hero`);
+    assert(!es.showImage, `${saint.slug} Spanish page must stay on the no-image hero`);
+    continue;
+  }
+  assert(en.showImage && saint.image, `${saint.slug} must use the approved self-hosted image`);
+  assert(saint.image!.src === `/saints/art/${saint.slug}.jpg`, `${saint.slug} image must be self-hosted`);
+  assert(!saint.image!.src.includes("wikimedia"), `${saint.slug} must not hotlink Wikimedia`);
+  const file = join(process.cwd(), "public", saint.image!.src);
+  assert(existsSync(file), `${saint.slug} image file is missing`);
+  assert(statSync(file).size <= 360 * 1024, `${saint.slug} image must stay near 350KB`);
+  assert(en.imageCredit === saint.image!.credit_en, `${saint.slug} English credit must match the approved line`);
+  assert(es.imageCredit === saint.image!.credit_es, `${saint.slug} Spanish credit must match the approved line`);
 }
+assert(loadSaint("margaret-mary-alacoque")?.image?.credit_en?.includes("Sheila1988"), "Margaret Mary credit names the photographer");
+assert(loadSaint("margaret-mary-alacoque")?.image?.credit_en?.includes("CC BY-SA 4.0"), "Margaret Mary credit names the license");
+assert(loadSaint("sebastian")?.image?.credit_es?.includes("Camelia.boban"), "Sebastian Spanish credit names the photographer");
+assert(loadSaint("sebastian")?.image?.license_url === "https://creativecommons.org/licenses/by-sa/3.0", "Sebastian license URL");
 assert(loadSaint("margaret-mary-alacoque")?.es.name === "Santa Margarita María Alacoque", "Spanish name has no de");
 assert(loadSaint("damien-of-molokai")?.en.feast === "10 May", "Damien hub feast matches the US memorial");
 assert(loadSaint("damien-of-molokai")?.es.feast === "10 de mayo", "Damien Spanish feast matches the US memorial");
@@ -72,6 +91,10 @@ const frassatiEs = saintStoryView(loadSaint("pier-giorgio-frassati")!, "es");
 assert(!frassatiEn.showReel, "English Frassati page must not fall back to the Spanish reel");
 assert(frassatiEs.showReel, "Spanish Frassati page may show the Spanish reel");
 assert(!saintStoryView(loadSaint("therese-of-lisieux")!, "en").showImage, "Therese has no image");
+assert(!saintStoryView(loadSaint("carlo-acutis")!, "en").showImage, "Carlo has no image");
+assert(!saintStoryView(loadSaint("padre-pio")!, "en").showImage, "Padre Pio has no image");
+assert(saintStoryView(loadSaint("francis-of-assisi")!, "en").showImage, "Francis uses the approved Reni image");
+assert(Boolean(guadalupeView.showImage), "Guadalupe uses the approved tilma image");
 
 assert(reelForLang(loadSaint("sebastian")!.reel, "en") === null, "flagged Sebastian English reel stays unembedded");
 assert(reelForLang(loadSaint("rita-of-cascia")!.reel, "en") === null, "flagged Rita English reel stays unembedded");

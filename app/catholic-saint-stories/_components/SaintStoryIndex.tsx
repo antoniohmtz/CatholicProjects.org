@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SAINT_EDITORIAL } from "../_lib/saintEditorial";
 import { saintsSortedByName } from "../_lib/saintStoryLoader";
+import { saintImageObjectPosition } from "../_lib/saintStorySchema";
 import { saintPath, saintSlug } from "../_lib/saints";
 import { MONTH_NAMES, calendarHasFeastData, CALENDAR_PATHS } from "../_lib/saintCalendar";
 import type { Lang } from "../_lib/seo";
@@ -57,14 +58,27 @@ export function SaintStoryIndex({ lang, month }: { lang: Lang; month?: number })
         </p>
       ) : null}
       <ol className="ss-storyList">
-        {saints.map((saint) => (
-          <li key={saint.slug}>
-            <Link href={saintPath(lang, saintSlug(saint, lang))}>
-              <span className="ss-storyName">{saint[lang].name}</span>
-              <span className="ss-storyFeast">{t.feast}: {saint[lang].feast}</span>
-            </Link>
-          </li>
-        ))}
+        {saints.map((saint) => {
+          const image = saint.image?.src ? saint.image : null;
+          const imageAlt = image ? (lang === "es" ? image.alt_es : image.alt_en) : "";
+          return (
+            <li key={saint.slug}>
+              <Link href={saintPath(lang, saintSlug(saint, lang))} className={image ? "ss-storyRow" : undefined}>
+                {image ? (
+                  <span className="ss-storyThumb">
+                    <img src={image.src} alt={imageAlt} style={{ objectFit: image.object_fit ?? "cover", objectPosition: saintImageObjectPosition(image) }} />
+                  </span>
+                ) : (
+                  <span className="ss-storyThumb ss-storyThumbEmpty" aria-hidden="true">{saint[lang].name.slice(0, 1)}</span>
+                )}
+                <span className="ss-storyCopy">
+                  <span className="ss-storyName">{saint[lang].name}</span>
+                  <span className="ss-storyFeast">{t.feast}: {saint[lang].feast}</span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
       </ol>
     </section>
   );

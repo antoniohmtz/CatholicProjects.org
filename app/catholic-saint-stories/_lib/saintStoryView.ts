@@ -10,6 +10,8 @@ import {
   saintPrayerText,
   saintQuoteLabel,
   saintTitleOverride,
+  saintImageCredit,
+  saintImageObjectPosition,
   visibleQuickFacts,
   youtubeIdFromUrl,
 } from "./saintStorySchema";
@@ -82,6 +84,8 @@ export function saintStoryView(saint: LoadedSaint | Saint, lang: Lang) {
     scripture: saint.scripture_refs ?? [],
     catechism: saint.catechism_refs ?? [],
     image: saint.image?.src ? saint.image : null,
+    imageCredit: saintImageCredit(saint.image, lang),
+    imageObjectPosition: saintImageObjectPosition(saint.image),
     sources: sources.map((source) => ({
       ...source,
       url: lang === "es" ? source.url_es ?? source.url : source.url,

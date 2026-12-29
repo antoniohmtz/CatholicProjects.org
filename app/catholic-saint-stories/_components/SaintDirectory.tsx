@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { SAINTS, saintPath, saintSlug, type Saint } from "../_lib/saints";
@@ -87,11 +88,19 @@ export function SaintDirectory({
 export function SaintCard({ lang, saint, feastLabel }: { lang: Lang; saint: Saint; feastLabel: string }) {
   const c = saint[lang];
   const ed = SAINT_EDITORIAL[saint.slug];
+  const image = saint.image?.src ? saint.image : null;
+  const imageAlt = image ? (lang === "es" ? image.alt_es : image.alt_en) : "";
   return (
     <Link className="cst-card" href={saintPath(lang, saintSlug(saint, lang))}>
       <span className="cst-cardTop">
         <span className="cst-feastBadge">{c.feast}</span>
-        <span className="cst-mono" aria-hidden="true">{ed?.monogram ?? c.name.slice(0, 1)}</span>
+        {image ? (
+          <span className="cst-cardThumb">
+            <Image src={image.src} alt={imageAlt} fill sizes="72px" style={{ objectFit: "cover", objectPosition: image.object_position ?? "50% 20%" }} />
+          </span>
+        ) : (
+          <span className="cst-mono" aria-hidden="true">{ed?.monogram ?? c.name.slice(0, 1)}</span>
+        )}
       </span>
       <span className="cst-cardName">{c.name}</span>
       <span className="cst-cardTitle">{c.title}</span>

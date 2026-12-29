@@ -50,9 +50,15 @@ export type SaintImage = {
   alt_en: string;
   alt_es: string;
   credit: string;
+  credit_en?: string;
+  credit_es?: string;
   source_url: string;
   license: string;
   license_url: string;
+  focal_point?: string;
+  object_position?: string;
+  object_fit?: "cover" | "contain";
+  aspect_ratio?: string;
 };
 
 export type SaintStorySource = {
@@ -174,9 +180,15 @@ export const SAINT_STORY_JSON_SCHEMA = {
         alt_en: { type: "string", minLength: 1 },
         alt_es: { type: "string", minLength: 1 },
         credit: { type: "string", minLength: 1 },
+        credit_en: { type: "string", minLength: 1 },
+        credit_es: { type: "string", minLength: 1 },
         source_url: { type: "string", minLength: 1 },
         license: { type: "string", minLength: 1 },
         license_url: { type: "string", minLength: 1 },
+        focal_point: { type: "string", minLength: 1 },
+        object_position: { type: "string", minLength: 1 },
+        object_fit: { type: "string", enum: ["cover", "contain"] },
+        aspect_ratio: { type: "string", minLength: 1 },
       },
     },
     sources: {
@@ -410,6 +422,16 @@ export function parseSaintStoryFields(input: unknown, path = "fields"): SaintSto
       license: expectString(image.license, `${path}.image.license`),
       license_url: expectString(image.license_url, `${path}.image.license_url`),
     };
+    if (image.credit_en != null) fields.image.credit_en = expectString(image.credit_en, `${path}.image.credit_en`);
+    if (image.credit_es != null) fields.image.credit_es = expectString(image.credit_es, `${path}.image.credit_es`);
+    if (image.focal_point != null) fields.image.focal_point = expectString(image.focal_point, `${path}.image.focal_point`);
+    if (image.object_position != null) fields.image.object_position = expectString(image.object_position, `${path}.image.object_position`);
+    if (image.object_fit != null) {
+      const fit = expectString(image.object_fit, `${path}.image.object_fit`);
+      if (fit !== "cover" && fit !== "contain") fail(`${path}.image.object_fit`, "must be cover or contain");
+      fields.image.object_fit = fit;
+    }
+    if (image.aspect_ratio != null) fields.image.aspect_ratio = expectString(image.aspect_ratio, `${path}.image.aspect_ratio`);
   }
 
   if (raw.sources != null) {
@@ -462,6 +484,21 @@ export function saintFaqForLang(fields: FieldSource, lang: "en" | "es") {
       a: lang === "es" ? item.a_es : item.a_en,
     }))
     .filter((item) => isNonEmptyString(item.q) && isNonEmptyString(item.a));
+}
+
+export function saintImageCredit(image: SaintImage | undefined, lang: "en" | "es"): string | null {
+  if (!image) return null;
+  const localized = lang === "es" ? image.credit_es : image.credit_en;
+  if (isNonEmptyString(localized)) return localized.trim();
+  return isNonEmptyString(image.credit) ? image.credit.trim() : null;
+}
+
+export function saintImageObjectPosition(image: SaintImage | undefined): string {
+  if (isNonEmptyString(image?.object_position)) return image.object_position.trim();
+  const focal = image?.focal_point ?? "";
+  const match = focal.match(/(\d+(?:\.\d+)?)%\s*x,\s*(\d+(?:\.\d+)?)%\s*y/i);
+  if (match) return `${match[1]}% ${match[2]}%`;
+  return "50% 20%";
 }
 
 export function saintPrayerText(fields: FieldSource, lang: "en" | "es"): string | null {

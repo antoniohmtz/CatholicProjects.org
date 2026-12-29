@@ -302,7 +302,11 @@ const CSS = `
 .ss-indexLead a{color:var(--crimson);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(110,25,38,.25);}
 .ss-monthFilter{display:flex;flex-wrap:wrap;gap:8px 12px;margin:0 0 16px;}
 .ss-storyList{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;}
-.ss-storyList a{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;}
+.ss-storyList a{display:flex;flex-direction:row;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;}
+.ss-storyThumb{position:relative;display:block;width:48px;height:62px;flex:0 0 48px;overflow:hidden;border:1px solid #D8CBB2;background:#F4EFE6;}
+.ss-storyThumb img{display:block;width:100%;height:100%;object-fit:cover;}
+.ss-storyThumbEmpty{display:flex;align-items:center;justify-content:center;color:#8A7D70;font-family:var(--serif);font-size:1.15rem;}
+.ss-storyCopy{display:flex;flex-direction:column;gap:2px;min-width:0;}
 .ss-storyName{color:var(--ink);font-weight:600;font-size:15px;}
 .ss-storyFeast{color:var(--muted);font-size:13px;}
 .ss-storyList a:hover .ss-storyName{color:var(--crimson);}

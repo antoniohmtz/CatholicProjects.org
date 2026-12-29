@@ -19,7 +19,7 @@ export function SaintOptionalSections({ saint, lang }: { saint: LoadedSaint; lan
       {view.showImage && view.image ? (
         <figure data-saint-section="image">
           <img src={view.image.src} alt="" />
-          <figcaption>{view.image.credit}</figcaption>
+          <figcaption>{view.imageCredit ?? view.image.credit}</figcaption>
         </figure>
       ) : null}
       {view.showPrayerBlock ? (

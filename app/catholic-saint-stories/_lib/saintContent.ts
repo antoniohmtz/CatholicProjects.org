@@ -1,5 +1,7 @@
 import content from "./saintPagesContent.json";
-import type { SaintStoryFields, SaintLocalizedText, SaintRef, SaintStorySource } from "./saintStorySchema";
+import images from "./saintImages.json";
+import type { SaintStoryFields, SaintLocalizedText, SaintRef, SaintStorySource, SaintImage } from "./saintStorySchema";
+import { saintImageObjectPosition } from "./saintStorySchema";
 
 type Fact = {
   en: string;
@@ -91,6 +93,59 @@ function joinFacts(facts: Fact[]): SaintLocalizedText {
   if (notesEn.length) value.note_en = notesEn.join(" ");
   if (notesEs.length) value.note_es = notesEs.join(" ");
   return value;
+}
+
+type ImageRecord = {
+  slug: string;
+  status: string;
+  alt_en?: string;
+  alt_es?: string;
+  file_page_url?: string;
+  license?: string;
+  license_url?: string;
+  focal_point?: string;
+  credit_en?: string | null;
+  credit_es?: string | null;
+};
+
+/** Thérèse stays on the no-image hero while provenance is rechecked. */
+const IMAGE_HOLD = new Set(["therese-of-lisieux", "francis-of-assisi-fallback"]);
+
+/** Focal points after the stored files were cropped for the hero. */
+const CROPPED_OBJECT_POSITION: Record<string, string> = {
+  "francis-of-assisi": "24% 27%",
+  "anthony-of-padua": "62% 22%",
+  genesius: "49% 24%",
+};
+
+function approvedImage(slug: string): SaintImage | undefined {
+  if (IMAGE_HOLD.has(slug)) return undefined;
+  const record = (images as ImageRecord[]).find((item) => item.slug === slug);
+  if (!record || record.status !== "found") return undefined;
+  if (!record.alt_en || !record.alt_es || !record.file_page_url || !record.license || !record.license_url) return undefined;
+  if (!record.credit_en || !record.credit_es) return undefined;
+  const image: SaintImage = {
+    src: `/saints/art/${slug}.jpg`,
+    alt_en: record.alt_en,
+    alt_es: record.alt_es,
+    credit: record.credit_en,
+    credit_en: record.credit_en,
+    credit_es: record.credit_es,
+    source_url: record.file_page_url,
+    license: record.license,
+    license_url: record.license_url,
+  };
+  if (record.focal_point) image.focal_point = record.focal_point;
+  image.object_position = CROPPED_OBJECT_POSITION[slug] ?? saintImageObjectPosition(image);
+  if (slug === "our-lady-of-guadalupe") {
+    image.object_fit = "contain";
+    image.aspect_ratio = "2 / 3";
+  }
+  if (slug === "genesius") {
+    image.object_fit = "contain";
+    image.aspect_ratio = "1 / 2";
+  }
+  return image;
 }
 
 function mapRefs(
@@ -187,6 +242,9 @@ export function saintContentExtras(): Record<string, SaintStoryFields> {
         return mapped;
       });
     }
+
+    const image = approvedImage(saint.slug_en);
+    if (image) fields.image = image;
 
     extras[saint.slug_en] = fields;
   }
