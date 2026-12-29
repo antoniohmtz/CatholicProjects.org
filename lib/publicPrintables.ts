@@ -404,7 +404,10 @@ function genericSeoTitle(resource: ResourceRecord, lang: ResourceLang) {
     if (kind === "reference") return `${name}: hoja católica gratis (PDF)`;
     return `${title}: hoja católica gratis (PDF)`;
   }
-  if (kind === "storybook") return `Free ${title} (Color & B&W PDF)`;
+  if (kind === "storybook") {
+    const natural = title.replace(/^The Story of /i, "").trim();
+    return `Free ${natural} (Color & B&W PDF)`;
+  }
   if (kind === "reference") return `Free ${title} Catholic Learn About It Sheet (Color & B&W PDF)`;
   if (kind === "coloring") return `Free ${title} (Color & B&W PDF)`;
   return `Free ${title} Printable Worksheet (Color & B&W PDF)`;
