@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { getSaint, type Saint } from "./saints";
+import { saintNameLayout } from "./saintOgName";
 import type { Lang } from "./seo";
 
 export const SAINT_OG_SIZE = { width: 1200, height: 630 };
@@ -57,11 +58,6 @@ async function loadFonts() {
   ];
 }
 
-function saintNameSize(name: string) {
-  if (name.length > 32) return 40;
-  if (name.length > 22) return 46;
-  return 52;
-}
 
 function kicker() {
   return "Catholic Saint Stories";
@@ -111,6 +107,9 @@ export async function renderSaintOgCard(lang: Lang, slug: string, name: string) 
   const artFile = ART_FILES[slug];
   const artSrc = artFile ? await dataUrl(artFile) : "";
   const hasArt = Boolean(artSrc);
+  const nameFont = fonts.find((font) => font.name === "DM Sans" && font.weight === 600)?.data;
+  if (!nameFont) throw new Error("DM Sans semibold is required for saint share images");
+  const nameLayout = saintNameLayout(nameFont, name, hasArt ? 456 : 1040);
   return new ImageResponse(
     (
       <div
@@ -148,15 +147,19 @@ export async function renderSaintOgCard(lang: Lang, slug: string, name: string) 
           </div>
           <div
             style={{
+              display: "flex",
+              flexDirection: "column",
               fontFamily: "DM Sans",
-              fontSize: saintNameSize(name),
+              fontSize: nameLayout.fontSize,
               fontWeight: 600,
               letterSpacing: "-0.02em",
               lineHeight: 1.12,
               color: "#1a1410",
             }}
           >
-            {name}
+            {nameLayout.lines.map((line) => (
+              <div key={line}>{line}</div>
+            ))}
           </div>
           <div
             style={{
