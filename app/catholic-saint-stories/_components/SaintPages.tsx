@@ -183,6 +183,11 @@ function SaintImageCredit({ image, lang, credit }: { image: SaintImage; lang: La
   );
 }
 
+function catechismInlineLabel(label: string, index: number) {
+  if (index === 0) return label;
+  return label.replace(/^(CCC|CIC)\s+/i, "");
+}
+
 function saintNameLines(name: string) {
   const lower = name.toLowerCase();
   for (const marker of [" of the ", " of ", " del ", " de "]) {
@@ -455,33 +460,35 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
             {view.showScripture ? (
               <div className="cst-sourceGroup">
                 <h3>{t.scripture}</h3>
-                <ul className="cst-sourceList">
-                  {view.scripture.map((ref) => {
+                <p className="cst-sourceRefs">
+                  {view.scripture.map((ref, index) => {
                     const label = lang === "es" ? ref.label_es : ref.label_en;
                     const href = lang === "es" ? ref.href_es ?? ref.href : ref.href;
                     return (
-                      <li key={label}>
+                      <span key={label}>
+                        {index > 0 ? <span className="cst-sourceDot" aria-hidden="true"> · </span> : null}
                         {href ? <a href={href} target="_blank" rel="noopener noreferrer">{label}</a> : label}
-                      </li>
+                      </span>
                     );
                   })}
-                </ul>
+                </p>
               </div>
             ) : null}
             {view.showCatechism ? (
               <div className="cst-sourceGroup">
                 <h3>{t.catechismShort}</h3>
-                <ul className="cst-sourceList">
-                  {view.catechism.map((ref) => {
-                    const label = lang === "es" ? ref.label_es : ref.label_en;
+                <p className="cst-sourceRefs">
+                  {view.catechism.map((ref, index) => {
+                    const label = catechismInlineLabel(lang === "es" ? ref.label_es : ref.label_en, index);
                     const href = lang === "es" ? ref.href_es ?? ref.href : ref.href;
                     return (
-                      <li key={label}>
+                      <span key={`${label}-${index}`}>
+                        {index > 0 ? <span className="cst-sourceDot" aria-hidden="true"> · </span> : null}
                         {href ? <a href={href} target="_blank" rel="noopener noreferrer">{label}</a> : label}
-                      </li>
+                      </span>
                     );
                   })}
-                </ul>
+                </p>
               </div>
             ) : null}
             {saintOgPageCredit(saint.slug, lang) ? <p className="cst-sourceCredit">{saintOgPageCredit(saint.slug, lang)}</p> : null}
@@ -677,14 +684,18 @@ const CSS = `
 .cst-note{color:var(--faint)!important;font-size:14px!important;}
 .cst-sources{margin:0;padding:0 0 0 18px;color:var(--muted);}
 .cst-sources a{color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px;}
-.cst-sourcesBlock{margin-top:48px;padding-top:28px;border-top:1px solid var(--hair-soft);}
-.cst-sourcesBlock h2{margin:0 0 12px;color:var(--faint);font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;}
-.cst-sourceGroup{margin-top:18px;}
-.cst-sourceGroup h3{margin:0 0 8px;color:var(--faint);font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.08em;}
-.cst-sourceList{margin:0;padding:0;list-style:none;color:var(--faint);font-family:var(--sans);font-size:13px;line-height:1.55;}
-.cst-sourceList li{margin:0 0 7px;overflow-wrap:anywhere;}
-.cst-sourceList a{color:var(--faint);text-decoration:none;}
-.cst-sourceList a:hover,.cst-sourceList a:focus-visible{color:var(--muted);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;}
+.cst-sourcesBlock{width:100%;max-width:100%;margin-top:64px;padding-top:32px;border-top:1px solid var(--hair);}
+.cst-sourcesBlock h2,.cst-sourceGroup h3{margin:0 0 12px;color:var(--faint);font-family:var(--sans);font-weight:600;letter-spacing:.14em;text-transform:uppercase;}
+.cst-sourcesBlock h2{font-size:12px;}
+.cst-sourceGroup{margin-top:22px;}
+.cst-sourceGroup h3{margin-bottom:8px;font-size:11px;}
+.cst-sourceList{margin:0;padding:0;list-style:none;color:var(--muted);font-family:var(--sans);font-size:13.5px;line-height:1.55;}
+.cst-sourceList li{margin:0;overflow-wrap:anywhere;}
+.cst-sourceList a,.cst-sourceRefs a{color:var(--muted);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(196,161,90,.42);}
+.cst-sourceList a:hover,.cst-sourceRefs a:hover{color:var(--gold-bright);text-decoration-color:var(--gold);}
+.cst-sourceList a:focus-visible,.cst-sourceRefs a:focus-visible{color:var(--gold-bright);text-decoration-color:var(--gold);outline:2px solid var(--gold);outline-offset:3px;}
+.cst-sourceRefs{margin:0;color:var(--muted);font-family:var(--sans);font-size:13.5px;line-height:1.7;}
+.cst-sourceDot{color:var(--faint);}
 .cst-sourceCredit{margin:16px 0 0;color:var(--faint);font-family:var(--sans);font-size:12px;line-height:1.45;}
 .cst-afterPrayer{margin-top:36px;padding:28px 24px;border:1px solid var(--hair);background:linear-gradient(180deg,rgba(196,161,90,.1),rgba(26,20,15,.95));}
 .cst-afterPrayer h2{margin:0 0 12px;font-family:var(--serif);font-weight:600;font-size:1.7rem;}
@@ -723,8 +734,10 @@ const CSS = `
   .cst-grid,.cst-gridThree{grid-template-columns:1fr;}
   .cst-quoteCard,.cst-holyCard{padding-left:18px;padding-right:18px;}
   .cst-printables h2{font-size:1.5rem;}
-  .cst-sourcesBlock{margin-top:40px;padding-top:24px;}
-  .cst-sourceList{font-size:13.5px;}
+  .cst-sourcesBlock{margin-top:52px;padding-top:28px;}
+  .cst-sourceList a,.cst-sourceList li,.cst-sourceRefs a{display:inline-flex;align-items:center;min-height:44px;}
+  .cst-sourceList li{display:flex;}
+  .cst-sourceRefs{line-height:1.4;}
   .cst-printableGrid{grid-template-columns:1fr;gap:12px;}
   .cst-printableCard{flex-direction:row;align-items:center;gap:14px;min-height:44px;}
   .cst-printableThumb{width:78px;flex:0 0 78px;}

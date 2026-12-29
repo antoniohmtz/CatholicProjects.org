@@ -120,6 +120,8 @@ assert(francisHtml.includes('data-saint-section="quick-facts"'), "live Francis n
 assert(francisHtml.includes('data-saint-section="sources"'), "live Francis renders sources");
 assert(saintStoryView(francis, "en").showSources, "Francis English sources section is present");
 assert(saintStoryView(francis, "es").sources.some((source) => source.name_es.includes("San Francisco")), "Francis Spanish sources use Spanish names");
+assert(saintStoryView(francis, "en").sources.some((source) => source.name_en.includes("(in Latin)")), "Francis English Inter sanctos keeps the Latin note from the data");
+assert(!saintStoryView(francis, "es").sources.some((source) => /latín|latin/i.test(source.name_es)), "Francis Spanish Inter sanctos does not invent a language note");
 assert(saintStoryView(loadSaint("therese-of-lisieux")!, "en").showSources, "Therese sources section is present");
 assert(!saintStoryView(loadSaint("therese-of-lisieux")!, "en").showImage, "Therese stays without an image");
 assert(francisHtml.includes("Go, Francis, and repair my Church in ruins.") || francis.quote_en === "Go, Francis, and repair my Church in ruins.", "Francis quote is present in data");
