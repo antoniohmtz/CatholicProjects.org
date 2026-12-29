@@ -174,10 +174,12 @@ export default function DiscoverView({
 
         {story ? <StorybookStory lang={lang} story={story} /> : null}
 
-        <section className={styles.section} aria-labelledby="classroom-heading">
-          <h2 id="classroom-heading">{content.classroomHeading}</h2>
-          <p>{content.classroom}</p>
-        </section>
+        {content.classroom ? (
+          <section className={styles.section} aria-labelledby="classroom-heading">
+            <h2 id="classroom-heading">{content.classroomHeading}</h2>
+            <p>{content.classroom}</p>
+          </section>
+        ) : null}
 
         <section className={styles.section} aria-labelledby="included-heading">
           <h2 id="included-heading">{content.includedHeading}</h2>

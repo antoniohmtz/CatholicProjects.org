@@ -453,14 +453,12 @@ export function getPrintableSeoContent(
           ? lang === "es"
             ? `${title} · Para aprender`
             : `${title} · Learn About It`
-          : lang === "es"
-            ? `Hoja de Trabajo: ${title}`
-            : `${title} Printable Worksheet`,
+          : title,
     summary: genericSummary(resource, lang),
     seoTitle: genericSeoTitle(resource, lang),
     seoDescription: genericSeoDescription(resource, lang),
     prayerText: null,
-    classroom: classroomCopyForSheet(resource, lang) || genericClassroom(lang),
+    classroom: classroomCopyForSheet(resource, lang) || (kind === "other" ? "" : genericClassroom(lang)),
     tags,
     included,
     relatedHeading:

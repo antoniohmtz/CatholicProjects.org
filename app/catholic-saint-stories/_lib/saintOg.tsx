@@ -26,12 +26,13 @@ const ART_FILES: Record<string, string> = {
   "michael-the-archangel": "michael-the-archangel.jpg",
   "francis-of-assisi": "francis-of-assisi.jpg",
   "rita-of-cascia": "rita-of-cascia.jpg",
+  "juan-diego": "juan-diego.jpg",
 };
 
 const HUB_ART = ["francis-of-assisi", "rita-of-cascia", "joseph"] as const;
 
 function artPath(file: string) {
-  return path.join(process.cwd(), "public/images/saint-stories/og-art", file);
+  return path.join(process.cwd(), "public/images/saint-stories/og-art/figures", file);
 }
 
 function fontPath(file: string) {
@@ -59,6 +60,8 @@ function kicker() {
 }
 
 function ArtPanel({ src, width }: { src: string; width: number }) {
+  const innerWidth = width - 88;
+  const innerHeight = 542;
   return (
     <div
       style={{
@@ -68,25 +71,36 @@ function ArtPanel({ src, width }: { src: string; width: number }) {
         alignItems: "center",
         justifyContent: "center",
         background: "#faf9f6",
-        padding: 36,
+        padding: 44,
       }}
     >
-      {/* Contain keeps the whole figure, including the head, with padding. */}
-      <img
-        src={src}
-        alt=""
-        width={width - 72}
-        height={558}
-        style={{ objectFit: "contain", width: width - 72, height: 558 }}
-      />
+      <div
+        style={{
+          width: innerWidth,
+          height: innerHeight,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          border: "1px solid #e4d8c4",
+          background: "#faf9f6",
+          padding: 18,
+        }}
+      >
+        <img
+          src={src}
+          alt=""
+          width={innerWidth - 36}
+          height={innerHeight - 36}
+          style={{ objectFit: "contain", width: innerWidth - 36, height: innerHeight - 36 }}
+        />
+      </div>
     </div>
   );
 }
 
-export async function renderSaintOgImage(lang: Lang, saint: Saint) {
+export async function renderSaintOgCard(lang: Lang, slug: string, name: string) {
   const fonts = await loadFonts();
-  const name = saint[lang].name;
-  const artFile = ART_FILES[saint.slug];
+  const artFile = ART_FILES[slug];
   const artSrc = artFile ? await dataUrl(artFile) : "";
   const hasArt = Boolean(artSrc);
   return new ImageResponse(
@@ -153,6 +167,10 @@ export async function renderSaintOgImage(lang: Lang, saint: Saint) {
   );
 }
 
+export async function renderSaintOgImage(lang: Lang, saint: Saint) {
+  return renderSaintOgCard(lang, saint.slug, saint[lang].name);
+}
+
 export async function renderSaintHubOgImage(lang: Lang) {
   const fonts = await loadFonts();
   const panels = [];
@@ -182,18 +200,31 @@ export async function renderSaintHubOgImage(lang: Lang) {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                padding: 24,
+                padding: 28,
                 background: "#faf9f6",
               }}
             >
               {panel.src ? (
-                <img
-                  src={panel.src}
-                  alt=""
-                  width={352}
-                  height={452}
-                  style={{ objectFit: "contain", width: 352, height: 452 }}
-                />
+                <div
+                  style={{
+                    width: 344,
+                    height: 444,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    border: "1px solid #e4d8c4",
+                    background: "#faf9f6",
+                    padding: 16,
+                  }}
+                >
+                  <img
+                    src={panel.src}
+                    alt=""
+                    width={312}
+                    height={412}
+                    style={{ objectFit: "contain", width: 312, height: 412 }}
+                  />
+                </div>
               ) : null}
             </div>
           ))}

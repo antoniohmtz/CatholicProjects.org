@@ -54,6 +54,10 @@ const DESCRIPTION_FALLBACKS: Record<string, { en: string; es: string }> = {
 };
 
 export function printableSeoName(resource: ResourceRecord, lang: ResourceLang) {
+  const kind = librarySheetKind(resource);
+  if (kind === "other" && resource.slug !== "lent-words-wks") {
+    return resourceTitle(resource, lang).trim();
+  }
   const topic = TOPIC_NAMES[resource.slug];
   if (topic) return topic[lang];
   if (resource.category === "saints") {
@@ -122,9 +126,10 @@ function titleCandidates(resource: ResourceRecord, lang: ResourceLang) {
       ];
     }
     return [
-      `${name}: hoja católica para niños – gratis`,
+      `${name} – hoja católica gratis`,
       `${name}: hoja católica gratis`,
-      `${name}: hoja gratis`,
+      `${name} – hoja gratis`,
+      name,
     ];
   }
 
@@ -171,9 +176,9 @@ function titleCandidates(resource: ResourceRecord, lang: ResourceLang) {
     ];
   }
   return [
-    `${name} Worksheet – Free Catholic Printable`,
     `${name} – Free Catholic Printable`,
-    `${name} Printable`,
+    `${name} – Free Printable`,
+    name,
   ];
 }
 

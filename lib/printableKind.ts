@@ -1,7 +1,5 @@
-import { printableLooksLikeStorybook } from "./packageContents";
 import { catalogSheetDescription, twoSentenceDescription } from "./sheetCopy";
 import {
-  isReferenceSheet,
   resourceTitle,
   type ResourceLang,
   type ResourceRecord,
@@ -22,17 +20,22 @@ export const LIBRARY_NEEDS: Array<{ id: LibraryNeedId; en: string; es: string }>
 const STORYBOOK_TITLE_SUFFIX_EN = /\s+Printable Worksheet\s*$/i;
 const STORYBOOK_TITLE_PREFIX_ES = /^(?:Hoja de Trabajo|Hoja de trabajo)\s*:\s*/i;
 
-export function printableLooksLikeColoring(resource: ResourceRecord) {
-  const blob = `${resource.slug} ${resource.title_en} ${resource.title_es ?? ""} ${resource.description_en ?? ""} ${resource.description_es ?? ""}`.toLowerCase();
-  return /coloring|colouring|colorear|para colorear/.test(blob);
+function slugOf(resource: ResourceRecord) {
+  return resource.slug.trim().toLowerCase();
 }
 
+/** Sheet kind comes from the slug suffix, never from category plus resource_type or description words. */
 export function librarySheetKind(resource: ResourceRecord): LibrarySheetKind {
-  if (printableLooksLikeStorybook(resource)) return "storybook";
-  if (isReferenceSheet(resource)) return "reference";
-  if (printableLooksLikeColoring(resource)) return "coloring";
+  const slug = slugOf(resource);
+  if (slug.endsWith("-storybook-wks")) return "storybook";
+  if (slug.endsWith("-coloring-wks")) return "coloring";
+  if (slug.endsWith("-ref")) return "reference";
   if (resource.category === "prayers") return "prayer";
   return "other";
+}
+
+export function printableLooksLikeColoring(resource: ResourceRecord) {
+  return librarySheetKind(resource) === "coloring";
 }
 
 export function libraryTypeLabel(resource: ResourceRecord, lang: ResourceLang) {
@@ -81,6 +84,10 @@ export function displayResourceTitle(resource: ResourceRecord, lang: ResourceLan
 
   if (resource.slug === "nativity-storybook-wks") {
     return lang === "es" ? "Librito de la Navidad para colorear" : "Nativity Mini Book for Kids";
+  }
+
+  if (kind === "other") {
+    return resourceTitle(resource, lang).trim();
   }
 
   if (kind === "storybook") {
