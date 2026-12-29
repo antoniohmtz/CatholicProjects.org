@@ -1,5 +1,6 @@
 import { PATHS } from "../app/catholic-saint-stories/_lib/seo";
 import { getSaint, SAINT_PATHS, saintPath } from "../app/catholic-saint-stories/_lib/saints";
+import { CALENDAR_PATHS } from "../app/catholic-saint-stories/_lib/saintCalendar";
 import {
   categoryFromEsSlug,
   isResourceCategorySlug,
@@ -17,6 +18,7 @@ export function homePath(lang: SiteLang) {
 export function isSpanishPath(pathname: string) {
   return (
     pathname.includes("/santos") ||
+    pathname.includes("/calendario") ||
     pathname.includes("/apoyo") ||
     pathname === "/es" ||
     pathname.startsWith("/es/")
@@ -43,6 +45,7 @@ export function languageSwitchHref(pathname: string, next: SiteLang): string {
   }
   if (path === PATHS.en || path === PATHS.es) return PATHS[next];
   if (path === SAINT_PATHS.en || path === SAINT_PATHS.es) return SAINT_PATHS[next];
+  if (path === CALENDAR_PATHS.en || path === CALENDAR_PATHS.es) return CALENDAR_PATHS[next];
 
   const saintMatch = path.match(/^\/catholic-saint-stories\/(saints|santos)\/([^/]+)$/);
   if (saintMatch) {

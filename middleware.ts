@@ -11,6 +11,7 @@ import {
 function isSpanishPath(pathname: string) {
   return (
     pathname.includes("/santos") ||
+    pathname.includes("/calendario") ||
     pathname.includes("/apoyo") ||
     pathname === "/es" ||
     pathname.startsWith("/es/")

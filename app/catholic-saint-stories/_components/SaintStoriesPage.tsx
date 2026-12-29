@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { PATHS, SOCIAL, type Lang } from "../_lib/seo";
 import { SAINT_VIDEOS as VIDEOS } from "../_lib/videos";
@@ -77,7 +77,7 @@ function PlayIcon() {
 
 type VideoFilter = "all" | Lang;
 
-export default function SaintStoriesPage({ lang = "en" }: { lang?: Lang }) {
+export default function SaintStoriesPage({ lang = "en", index }: { lang?: Lang; index?: ReactNode }) {
   const t = COPY[lang];
   const [playing, setPlaying] = useState<string | null>(null);
   const [filter, setFilter] = useState<VideoFilter>("all");
@@ -138,6 +138,8 @@ export default function SaintStoriesPage({ lang = "en" }: { lang?: Lang }) {
             <ReachStrip lang={lang} />
           </header>
 
+          {index}
+
           <section className="ss-watch" aria-label={t.h1}>
             <div className="ss-filters" role="group" aria-label={t.filterLabel}>
               {filters.map((item, index) => (
@@ -179,11 +181,17 @@ export default function SaintStoriesPage({ lang = "en" }: { lang?: Lang }) {
                         >
                           <img
                             src={video.cover}
-                            alt=""
+                            alt={title}
                             width={1080}
                             height={1920}
                             loading="lazy"
                             decoding="async"
+                            onError={(event) => {
+                              const img = event.currentTarget;
+                              if (img.dataset.fallback === "1") return;
+                              img.dataset.fallback = "1";
+                              img.src = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
+                            }}
                           />
                           <LangBadge videoLang={video.lang} />
                           <PlayIcon />
@@ -295,6 +303,19 @@ const CSS = `
 }
 .ss-follow a:hover{border-bottom-color:var(--crimson);}
 
+.ss-index{margin:0 0 28px;padding:0 0 24px;border-bottom:1px solid var(--line);}
+.ss-indexLead{margin:0 0 12px;color:var(--body);font-size:15px;line-height:1.55;}
+.ss-indexLead a{color:var(--crimson);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(110,25,38,.25);}
+.ss-monthFilter{display:flex;flex-wrap:wrap;gap:8px 12px;margin:0 0 16px;}
+.ss-storyList{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;}
+.ss-storyList a{display:flex;flex-direction:row;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;}
+.ss-storyThumb{position:relative;display:block;width:48px;height:62px;flex:0 0 48px;overflow:hidden;border:1px solid #D8CBB2;background:#F4EFE6;}
+.ss-storyThumb img{display:block;width:100%;height:100%;object-fit:cover;}
+.ss-storyThumbEmpty{display:flex;align-items:center;justify-content:center;color:#8A7D70;font-family:var(--serif);font-size:1.15rem;}
+.ss-storyCopy{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.ss-storyName{color:var(--ink);font-weight:600;font-size:15px;}
+.ss-storyFeast{color:var(--muted);font-size:13px;}
+.ss-storyList a:hover .ss-storyName{color:var(--crimson);}
 .ss-watch{margin:0;}
 .ss-filters{
   display:flex;
@@ -466,6 +487,7 @@ const CSS = `
   .ss-videos{grid-template-columns:repeat(3,minmax(0,1fr));}
 }
 @media (max-width:720px){
+  .ss-storyList{grid-template-columns:1fr;}
   .ss-videos{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;}
   .ss-more{grid-template-columns:1fr;}
   .ss-playIcon{width:46px;height:46px;}

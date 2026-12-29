@@ -1,8 +1,10 @@
 import type { Lang } from "./seo";
+import type { SaintStoryFields } from "./saintStorySchema";
 
 /* Catholic Saint Stories saint pages.
    Add a saint by appending one record: slug, titles, video links, a sourced bio, and the sources used.
-   Bios stay within what the listed Catholic sources actually say. */
+   Bios stay within what the listed Catholic sources actually say.
+   Optional upgrade fields may sit on the record or in saintStoryExtras.ts. */
 
 export type SaintVideo = { kind: "instagram" | "facebook"; href: string };
 export type SaintSource = { name: string; href?: string };
@@ -28,7 +30,7 @@ export type Saint = {
   sources: SaintSource[];
   en: SaintCopy;
   es: SaintCopy;
-};
+} & Omit<SaintStoryFields, "sources">;
 
 export const SAINT_PATHS = {
   en: "/catholic-saint-stories/saints",
@@ -193,12 +195,12 @@ export const SAINTS: Saint[] = [
     en: {
       name: "Saint Damien of Molokai",
       title: "Priest of the Sacred Hearts, missionary to the lepers",
-      feast: "15 April",
+      feast: "10 May",
       patronage: "People with leprosy, and missionaries",
       summary: "A Belgian priest who went to Molokai and remained with the people quarantined there with leprosy.",
       prayer: "Saint Damien of Molokai, servant of the abandoned, pray for us.",
-      seoTitle: "Saint Damien of Molokai, Missionary to the Lepers | Feast 15 April",
-      seoDescription: "Saint Damien de Veuster went to Molokai in 1873 and remained with people quarantined with leprosy. Feast day 15 April. A short life from Holy See sources.",
+      seoTitle: "Saint Damien of Molokai, Missionary to the Lepers | Memorial 10 May",
+      seoDescription: "Saint Damien de Veuster went to Molokai in 1873 and remained with people quarantined with leprosy. Memorial 10 May in the United States. A short life from Holy See sources.",
       bio: [
         "The Holy See's biography records that Jozef Damien De Veuster was born at Tremelo, Belgium, on 3 January 1840. He entered the Congregation of the Sacred Hearts of Jesus and Mary in 1859 and took the name Damien. In 1863 his brother, who was to leave for the Hawaiian Islands, fell ill, and Damien received permission to take his place. He landed in Honolulu on 19 March 1864 and was ordained a priest on 21 May.",
         "The Hawaiian government had ordered that people with leprosy be sent to Molokai. Bishop Louis Maigret did not want to send anyone under obedience, because the assignment could mean death. Four brothers volunteered. Damien was the first to leave, on 10 May 1873, for Kalaupapa. At his own request and that of the people there, he remained on Molokai.",
@@ -209,12 +211,12 @@ export const SAINTS: Saint[] = [
     es: {
       name: "San Damián de Molokai",
       title: "Sacerdote de los Sagrados Corazones, misionero de los leprosos",
-      feast: "15 de abril",
+      feast: "10 de mayo",
       patronage: "Las personas con lepra y los misioneros",
       summary: "Sacerdote belga que fue a Molokai y permaneció con las personas allí recluidas por la lepra.",
       prayer: "San Damián de Molokai, servidor de los abandonados, ruega por nosotros.",
-      seoTitle: "San Damián de Molokai, misionero de los leprosos | Fiesta 15 de abril",
-      seoDescription: "San Damián de Veuster fue a Molokai en 1873 y permaneció con las personas recluidas por la lepra. Fiesta el 15 de abril. Una vida breve desde fuentes de la Santa Sede.",
+      seoTitle: "San Damián de Molokai, misionero de los leprosos | Memoria 10 de mayo",
+      seoDescription: "San Damián de Veuster fue a Molokai en 1873 y permaneció con las personas recluidas por la lepra. Memoria el 10 de mayo en Estados Unidos. Una vida breve desde fuentes de la Santa Sede.",
       bio: [
         "La biografía de la Santa Sede recoge que Jozef Damien De Veuster nació en Tremelo, Bélgica, el 3 de enero de 1840. Entró en la Congregación de los Sagrados Corazones de Jesús y de María en 1859 y tomó el nombre de Damián. En 1863 su hermano, que debía partir hacia las islas Hawái, enfermó, y Damián obtuvo permiso para ocupar su lugar. Llegó a Honolulu el 19 de marzo de 1864 y fue ordenado sacerdote el 21 de mayo.",
         "El gobierno hawaiano había ordenado enviar a Molokai a las personas con lepra. El obispo Louis Maigret no quiso enviar a nadie por obediencia, porque aquel encargo podía significar la muerte. Cuatro hermanos se ofrecieron. Damián fue el primero en partir, el 10 de mayo de 1873, hacia Kalaupapa. A petición suya y de las personas de allí, permaneció en Molokai.",
@@ -787,11 +789,11 @@ export const SAINTS: Saint[] = [
       summary: "The poor man of Assisi who rebuilt the Church by the Gospel, founded the Friars Minor, and died in 1226.",
       bio: [
         "The Catholic Encyclopedia records that Francis was born at Assisi in 1181 or 1182, the son of the merchant Pietro Bernardone, and died there on 3 October 1226. In youth he loved pleasure and display. After captivity in Perugia and a failed military venture, he began to seek God in prayer.",
-        "While praying before the crucifix in the ruined chapel of Saint Damian, he heard the words: \"Go, Francis, and repair my house, which as you see is falling into ruin.\" He later understood that call as a mission to the Church. In 1208, hearing the Gospel of the sending of the disciples, he took poverty as his rule of life and began to preach penance.",
+        "While praying before the crucifix in the ruined chapel of Saint Damian, he heard Christ speaking from the San Damiano crucifix: \"Go, Francis, and repair my Church in ruins.\" He later understood that call as a mission to the Church. In 1208, hearing the Gospel of the sending of the disciples, he took poverty as his rule of life and began to preach penance.",
         "Pope Innocent III gave verbal approval to his way of life. Francis founded the Friars Minor, received Saint Clare at the Porziuncola, and later formed the Brothers and Sisters of Penance. The Encyclopedia notes that the legend of his birth in a stable dates only from the fifteenth century.",
         "He died at the Porziuncola on 3 October 1226. His feast is 4 October.",
       ],
-      quote: "Go, Francis, and repair my house, which as you see is falling into ruin.",
+      quote: "Go, Francis, and repair my Church in ruins.",
       prayer: "Saint Francis of Assisi, pray for us.",
       seoTitle: "Saint Francis of Assisi | Feast Day 4 October",
       seoDescription: "Saint Francis of Assisi founded the Friars Minor and died in 1226. Feast day 4 October. A short life from the Catholic Encyclopedia.",
@@ -804,11 +806,11 @@ export const SAINTS: Saint[] = [
       summary: "El pobre de Asís que reparó la Iglesia por el Evangelio, fundó a los Frailes Menores y murió en 1226.",
       bio: [
         "La Enciclopedia Católica recoge que Francisco nació en Asís en 1181 o 1182, hijo del mercader Pietro Bernardone, y murió allí el 3 de octubre de 1226. En su juventud amó el placer y el lucimiento. Después del cautiverio en Perugia y de un intento militar fallido, comenzó a buscar a Dios en la oración.",
-        "Mientras rezaba ante el crucifijo de la capilla en ruinas de San Damián, oyó estas palabras: \"Ve, Francisco, y repara mi casa, que como ves se está cayendo.\" Más tarde entendió esa llamada como una misión hacia la Iglesia. En 1208, al oír el Evangelio del envío de los discípulos, tomó la pobreza como regla de vida y comenzó a predicar la penitencia.",
+        "Mientras rezaba ante el crucifijo de la capilla en ruinas de San Damián, oyó a Cristo hablar desde el crucifijo de San Damián: «Ve, Francisco, y repara mi Iglesia en ruinas». Más tarde entendió esa llamada como una misión hacia la Iglesia. En 1208, al oír el Evangelio del envío de los discípulos, tomó la pobreza como regla de vida y comenzó a predicar la penitencia.",
         "El Papa Inocencio III aprobó de viva voz su forma de vida. Francisco fundó a los Frailes Menores, recibió a Santa Clara en la Porciúncula y más tarde formó a los Hermanos y Hermanas de la Penitencia. La Enciclopedia señala que la leyenda de su nacimiento en un establo data solo del siglo XV.",
         "Murió en la Porciúncula el 3 de octubre de 1226. Su fiesta es el 4 de octubre.",
       ],
-      quote: "Ve, Francisco, y repara mi casa, que como ves se está cayendo.",
+      quote: "Ve, Francisco, y repara mi Iglesia en ruinas.",
       prayer: "San Francisco de Asís, ruega por nosotros.",
       seoTitle: "San Francisco de Asís | Fiesta 4 de octubre",
       seoDescription: "San Francisco de Asís fundó a los Frailes Menores y murió en 1226. Fiesta el 4 de octubre. Una vida breve desde la Enciclopedia Católica.",

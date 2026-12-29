@@ -180,7 +180,7 @@ export const LANDING_COPY = {
     footerCopy: "CatholicProjects. All rights reserved.",
     footerNote:
       "CatholicProjects is an independent Catholic project and does not claim parish, diocesan, or ecclesial endorsement unless specifically stated.",
-    saintsHref: "/catholic-saint-stories",
+    saintsHref: "/catholic-saint-stories/saints",
     storiesHref: "/catholic-saint-stories",
     supportHref: "/catholic-saint-stories/support",
     familyHref: "/#library",

@@ -1035,7 +1035,7 @@ export default function LandingPage({
                 <p className={styles.eyebrow}>{t.saintsEyebrow}</p>
                 <h2>{t.saintsTitle}</h2>
               </div>
-              <Link href={t.storiesHref} className={styles.textLink}>{t.saintsAll}</Link>
+              <Link href={t.saintsHref} className={styles.textLink}>{t.saintsAll}</Link>
             </div>
             <ul className={styles.saintGrid}>
               {featuredSaints.map((saint) => {
