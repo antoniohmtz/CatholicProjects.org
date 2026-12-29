@@ -1085,9 +1085,9 @@
   margin: 0 auto;
   padding: 88px 28px 84px;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 48px;
-  align-items: center;
+  grid-template-columns: minmax(280px, 0.88fr) minmax(0, 1.12fr);
+  gap: 52px;
+  align-items: stretch;
 }
 
 .storiesBrandCard {
@@ -1095,8 +1095,11 @@
   display: grid;
   place-items: center;
   align-content: center;
-  min-height: 280px;
-  padding: 48px 32px;
+  align-self: stretch;
+  width: 100%;
+  min-height: 100%;
+  height: 100%;
+  padding: 56px 36px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 20px;
@@ -1477,6 +1480,13 @@
   .weekGrid,
   .missionInner,
   .directionGrid { grid-template-columns: 1fr; }
+  .storiesBrandCard {
+    width: 100%;
+    height: auto;
+    min-height: 280px;
+    max-height: 320px;
+    padding: 48px 32px;
+  }
   .categoryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .libraryGrid, .saintGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .libraryGrid[data-count="2"],
@@ -1517,7 +1527,11 @@
   .directionKicker { padding-top: 48px; }
   .directionGrid { padding-bottom: 48px; }
   .storiesInner { padding-top: 48px; padding-bottom: 48px; gap: 22px; }
-  .storiesBrandCard { min-height: 220px; padding: 40px 22px; }
+  .storiesBrandCard {
+    min-height: 220px;
+    max-height: 240px;
+    padding: 40px 22px;
+  }
   .storiesCopy h2 { font-size: 1.85rem; }
   .goldBtn, .heroPrimary, .heroSecondary, .storiesPrimary { width: 100%; }
   .projectCard .goldBtn {
