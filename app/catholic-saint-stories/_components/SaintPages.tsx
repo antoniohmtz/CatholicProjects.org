@@ -278,43 +278,35 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
         </div>
       )}
 
-      <section className="cst-printables cst-printablesNear" data-saint-section="worksheets" aria-labelledby="saint-printables-heading">
-        <h2 id="saint-printables-heading">{saintPrintableHeading(lang)}</h2>
-        {printableBlock ? (
-          <>
-            <p className="cst-printablesLead">{printableBlock.subline}</p>
-            <ul className="cst-printableGrid">
-              {printableBlock.links.map((item) => (
-                <li key={item.slug}>
-                  <Link href={item.href} className="cst-printableCard">
-                    <span className="cst-printableThumb">
-                      {item.previewUrl ? (
-                        <Image
-                          src={item.previewUrl}
-                          alt={item.alt}
-                          fill
-                          sizes="(max-width: 680px) 78px, 220px"
-                          loading="lazy"
-                        />
-                      ) : null}
-                    </span>
-                    <span className="cst-printableCopy">
-                      <span className="cst-printableLabel">{item.label}</span>
-                      <span className="cst-printableFree">{item.freeLabel}</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </>
-        ) : (
-          <p className="cst-printablesLead">
-            <Link href={printableHubPath(lang)}>
-              {lang === "es" ? "Ver hojas gratis para el catecismo." : "See free Catholic worksheets for catechism."}
-            </Link>
-          </p>
-        )}
-      </section>
+      {printableBlock ? (
+        <section className="cst-printables cst-printablesNear" data-saint-section="worksheets" aria-labelledby="saint-printables-heading">
+          <h2 id="saint-printables-heading">{saintPrintableHeading(lang)}</h2>
+          <p className="cst-printablesLead">{printableBlock.subline}</p>
+          <ul className="cst-printableGrid">
+            {printableBlock.links.map((item) => (
+              <li key={item.slug}>
+                <Link href={item.href} className="cst-printableCard">
+                  <span className="cst-printableThumb">
+                    {item.previewUrl ? (
+                      <Image
+                        src={item.previewUrl}
+                        alt={item.alt}
+                        fill
+                        sizes="(max-width: 680px) 78px, 220px"
+                        loading="lazy"
+                      />
+                    ) : null}
+                  </span>
+                  <span className="cst-printableCopy">
+                    <span className="cst-printableLabel">{item.label}</span>
+                    <span className="cst-printableFree">{item.freeLabel}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <main className="cst-main">
         <figure className="cst-quoteCard">
@@ -434,6 +426,14 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
         ) : saintOgPageCredit(saint.slug, lang) ? (
           <p className="cst-sourceCredit">{saintOgPageCredit(saint.slug, lang)}</p>
         ) : null}
+
+        {printableBlock ? null : (
+          <p className="cst-quietWorksheets">
+            <Link href={printableHubPath(lang)}>
+              {lang === "es" ? "Hojas gratis para el catecismo" : "Free Catholic worksheets for catechism class"}
+            </Link>
+          </p>
+        )}
 
         <section className="cst-moreWrap" data-saint-section={view.showRelated ? "related" : undefined}>
           <h2>{view.showRelated ? t.related : t.more}</h2>
@@ -637,6 +637,8 @@ const CSS = `
 .cst-giveBtnGold{background:linear-gradient(135deg,#E4C98A,#C4A15A 55%,#A8823C);color:#17110A;border-color:transparent;}
 .cst-allOptions{margin:14px 0 0!important;}
 .cst-allOptions a,.cst-all a{color:var(--gold-bright);font-weight:700;}
+.cst-quietWorksheets{margin:36px 0 0;font-size:15px;line-height:1.5;}
+.cst-quietWorksheets a{color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px;}
 .cst-moreWrap{margin-top:48px;}
 .cst-all{margin:18px 0 0;}
 .cst-back{margin:0 0 22px;}
