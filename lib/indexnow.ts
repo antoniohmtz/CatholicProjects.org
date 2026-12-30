@@ -67,6 +67,7 @@ function esCategorySegment(category: string) {
     mass: "la-misa",
     sacraments: "sacramentos",
     saints: "santos",
+    "bible-stories": "historias-biblicas",
     "advent-christmas": "adviento-navidad",
     "lent-easter": "cuaresma-pascua",
     "liturgical-year": "ano-liturgico",

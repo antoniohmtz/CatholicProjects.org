@@ -79,6 +79,12 @@ const CATEGORIES = [
     text: "catSaintsText",
   },
   {
+    kind: "bible" as const,
+    category: "bible-stories" as const,
+    title: "catBibleTitle",
+    text: "catBibleText",
+  },
+  {
     kind: "advent" as const,
     category: "advent-christmas" as const,
     title: "catAdventTitle",
@@ -124,6 +130,7 @@ function showcaseSwitchLabel(item: LandingPrintable, lang: Lang) {
   if (item.category === "prayers") return t.showcaseCatPrayers;
   if (item.category === "sacraments") return t.showcaseCatSacraments;
   if (item.category === "saints") return t.showcaseCatSaints;
+  if (item.category === "bible-stories") return t.showcaseCatBible;
   if (item.category === "mass") return t.showcaseCatMass;
   if (item.category === "advent-christmas") return t.showcaseCatAdvent;
   if (item.category === "lent-easter") return t.showcaseCatLent;
