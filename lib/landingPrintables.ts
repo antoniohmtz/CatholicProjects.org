@@ -1,6 +1,6 @@
 import {
   RESOURCE_CATEGORY_LABELS,
-  previewPublicUrl,
+  resourcePreviewUrl,
   resourceDescription,
   type ResourceCategory,
   type ResourceLang,
@@ -31,9 +31,9 @@ export type LandingPrintable = {
   featured?: boolean;
 };
 
-function firstPreviewUrl(paths: Array<string | null | undefined>) {
+function firstPreviewUrl(resource: ResourceRecord, paths: Array<string | null | undefined>) {
   for (const path of paths) {
-    const url = previewPublicUrl(path);
+    const url = resourcePreviewUrl(resource, path);
     if (url) return url;
   }
   return "";
@@ -55,7 +55,7 @@ export function landingCoverUrl(resource: ResourceRecord, lang: ResourceLang) {
           resource.es_bw_preview_path,
         ];
 
-  return firstPreviewUrl(paths);
+  return firstPreviewUrl(resource, paths);
 }
 
 export function toLandingPrintable(resource: ResourceRecord): LandingPrintable {
@@ -71,10 +71,10 @@ export function toLandingPrintable(resource: ResourceRecord): LandingPrintable {
     titleEs: displayResourceTitle(resource, "es"),
     descriptionEn: resourceDescription(resource, "en"),
     descriptionEs: resourceDescription(resource, "es"),
-    preview_en_color_path: previewPublicUrl(resource.en_color_preview_path),
-    preview_en_bw_path: previewPublicUrl(resource.en_bw_preview_path),
-    preview_es_color_path: previewPublicUrl(resource.es_color_preview_path),
-    preview_es_bw_path: previewPublicUrl(resource.es_bw_preview_path),
+    preview_en_color_path: resourcePreviewUrl(resource, resource.en_color_preview_path),
+    preview_en_bw_path: resourcePreviewUrl(resource, resource.en_bw_preview_path),
+    preview_es_color_path: resourcePreviewUrl(resource, resource.es_color_preview_path),
+    preview_es_bw_path: resourcePreviewUrl(resource, resource.es_bw_preview_path),
     coverEn: landingCoverUrl(resource, "en"),
     coverEs: landingCoverUrl(resource, "es"),
   };
@@ -83,10 +83,10 @@ export function toLandingPrintable(resource: ResourceRecord): LandingPrintable {
 export function withLandingPreviewUrls(item: LandingPrintable): LandingPrintable {
   return {
     ...item,
-    preview_en_color_path: previewPublicUrl(item.preview_en_color_path) || item.preview_en_color_path,
-    preview_en_bw_path: previewPublicUrl(item.preview_en_bw_path) || item.preview_en_bw_path,
-    preview_es_color_path: previewPublicUrl(item.preview_es_color_path) || item.preview_es_color_path,
-    preview_es_bw_path: previewPublicUrl(item.preview_es_bw_path) || item.preview_es_bw_path,
+    preview_en_color_path: resourcePreviewUrl({ updated_at: null, created_at: null }, item.preview_en_color_path) || item.preview_en_color_path,
+    preview_en_bw_path: resourcePreviewUrl({ updated_at: null, created_at: null }, item.preview_en_bw_path) || item.preview_en_bw_path,
+    preview_es_color_path: resourcePreviewUrl({ updated_at: null, created_at: null }, item.preview_es_color_path) || item.preview_es_color_path,
+    preview_es_bw_path: resourcePreviewUrl({ updated_at: null, created_at: null }, item.preview_es_bw_path) || item.preview_es_bw_path,
   };
 }
 
