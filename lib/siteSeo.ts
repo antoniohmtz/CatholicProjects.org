@@ -97,7 +97,7 @@ export const homeMetadata = pageMetadata({
   imageHeight: 630,
 });
 
-export const HOME_TITLE_ES = "Hojas católicas para catecismo e imprimir | CatholicProjects.org";
+export const HOME_TITLE_ES = "Hojas de catecismo gratis para imprimir | CatholicProjects.org";
 export const HOME_DESCRIPTION_ES =
   "Hojas católicas para catecismo e imprimir, con vidas breves de los santos. Páginas en español e inglés para catequistas y familias.";
 

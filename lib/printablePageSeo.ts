@@ -34,7 +34,7 @@ const educationalAudience = [
 export function buildPrintablesHubMetadata(lang: ResourceLang): Metadata {
   const title =
     lang === "es"
-      ? "Hojas católicas para imprimir y catecismo | CatholicProjects.org"
+      ? "Hojas católicas gratis para imprimir | CatholicProjects.org"
       : "Free Printable Catholic Worksheets for Catechism Class | CatholicProjects.org";
   const description =
     lang === "es"

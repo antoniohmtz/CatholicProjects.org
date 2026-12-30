@@ -33,8 +33,8 @@ const CATEGORY_SEO_TITLES: Record<ResourceCategory, { en: string; es: string }> 
     es: "Hojas de Catequesis de Oraciones Católicas Gratis (PDF)",
   },
   mass: {
-    en: "Free Printable Parts of the Mass Worksheets for Kids",
-    es: "Partes de la Misa para niños: hojas para imprimir",
+    en: "Catholic Mass Worksheets for Catechism Class",
+    es: "Hojas de la Santa Misa para catecismo",
   },
   sacraments: {
     en: "Free First Communion and Confirmation Worksheets",
@@ -68,8 +68,8 @@ const CATEGORY_SEO_DESCRIPTIONS: Record<ResourceCategory, { en: string; es: stri
     es: "Hojas de oraciones católicas gratis para catecismo. A color y para colorear, en inglés y español.",
   },
   mass: {
-    en: "Free printable Parts of the Mass worksheets for kids. Responses, vessels, and vestments for catechism class. English and Spanish.",
-    es: "Partes de la Misa para niños, hojas para imprimir. Respuestas, vasos sagrados y ornamentos para el catecismo. Español e inglés.",
+    en: "Catholic Mass worksheets for catechism class. Pages for the parts of the Mass will appear here as they are added. English and Spanish.",
+    es: "Hojas de la Santa Misa para catecismo. Las páginas sobre las partes de la Misa aparecerán aquí cuando se publiquen. Español e inglés.",
   },
   sacraments: {
     en: "Free First Communion and Confirmation worksheets for catechism class, with First Reconciliation prep. English and Spanish printables.",
@@ -428,8 +428,8 @@ const H1: Record<ResourceCategory, { en: string; es: string }> = {
     es: "Hojas de Catequesis de Oraciones Católicas",
   },
   mass: {
-    en: "Parts of the Mass Worksheets for Kids",
-    es: "Partes de la Misa para niños",
+    en: "Catholic Mass Worksheets",
+    es: "Hojas de la Santa Misa",
   },
   sacraments: {
     en: "First Communion and Confirmation Worksheets",
@@ -463,8 +463,8 @@ const LEDE: Record<ResourceCategory, { en: string; es: string }> = {
     es: "Hojas de oraciones gratis para catecismo, escuela católica y el hogar. Cada paquete incluye versión a color y página para colorear, en inglés y español.",
   },
   mass: {
-    en: "Printable pages to help children follow Holy Mass with reverence: parts of the Mass, responses, vessels, and vestments, for CCD and First Communion prep.",
-    es: "Páginas para ayudar a los niños a seguir la Santa Misa con reverencia: partes de la Misa, respuestas, vasos sagrados y ornamentos, para catequesis y preparación a la Primera Comunión.",
+    en: "A place for catechists to find Mass pages for class and home. Worksheets for this topic will appear here as they are published.",
+    es: "Un lugar para que los catequistas encuentren hojas de la Misa para la clase y el hogar. Las hojas de este tema aparecerán aquí cuando se publiquen.",
   },
   sacraments: {
     en: "Clear worksheets for teaching the Sacraments in Religious Education, including First Reconciliation, First Communion, and Confirmation preparation.",

@@ -53,6 +53,8 @@ const december = new Date("2026-12-30T20:00:00.000Z");
 assert(losAngelesYearMonth(december).month === 12, "December 30 UTC evening is still December in Los Angeles");
 assert(currentFeastMonth(december) === 12, "current feast month uses America/Los_Angeles");
 assert(saintsForFeastMonth(12).some((row) => row.saint.slug === "juan-diego"), "December includes Juan Diego");
+assert(saintsForFeastMonth(1).some((row) => row.saint.slug === "mary-mother-of-god"), "January includes Mary, Mother of God");
+assert(saintsForFeastMonth(1).length <= 8, "January month block stays within the display cap");
 
 assert(LENT_2027_DATES.ashWednesday.iso === "2027-02-10", "Ash Wednesday 2027");
 assert(LENT_2027_DATES.easter.iso === "2027-03-28", "Easter 2027");

@@ -20,7 +20,15 @@ export default async function Page({ searchParams }: { searchParams?: { month?: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildSaintIndexJsonLd("es")) }} />
       <SaintStoriesPage
         lang="es"
-        monthSaints={<MonthSaintsBlock lang="es" monthLabel={monthSaints.monthLabel} saints={monthSaints.saints} variant="hub" />}
+        monthSaints={
+          <MonthSaintsBlock
+            lang="es"
+            monthLabel={monthSaints.monthLabel}
+            saints={monthSaints.saints}
+            calendarHref={monthSaints.calendarHref}
+            variant="hub"
+          />
+        }
         index={<SaintStoryIndex lang="es" month={selected} query={query} />}
       />
     </>

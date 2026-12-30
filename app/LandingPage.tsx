@@ -750,7 +750,7 @@ export default function LandingPage({
   populatedCategories: ResourceCategory[];
   availableNeeds: LibraryNeedId[];
   featuredSaints: FeaturedSaintCard[];
-  monthSaints: { monthLabel: string; saints: MonthSaintItem[] };
+  monthSaints: { monthLabel: string; saints: MonthSaintItem[]; calendarHref: string };
   heroOrientation?: PreviewOrientation;
 }) {
   const [week, setWeek] = useState<WeekInTheChurch | null>(null);
@@ -1075,7 +1075,12 @@ export default function LandingPage({
         </section>
 
         <div className={styles.monthSaintsWrap}>
-          <MonthSaintsBlock lang={lang} monthLabel={monthSaints.monthLabel} saints={monthSaints.saints} />
+          <MonthSaintsBlock
+            lang={lang}
+            monthLabel={monthSaints.monthLabel}
+            saints={monthSaints.saints}
+            calendarHref={monthSaints.calendarHref}
+          />
         </div>
 
         <section className={styles.gallery} id="saints">

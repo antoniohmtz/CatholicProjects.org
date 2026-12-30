@@ -96,7 +96,7 @@ export const COLORING_COLLECTION_COPY = {
     h1: "Free Catholic Coloring Pages",
     lede: "Free Catholic coloring pages for catechists and parents. Children can color a saint, a prayer, or a feast while they listen to the story, then take the page home.",
     intro:
-      "These pages are for Wednesday CCD, Catholic school, and the kitchen table. A coloring page gives a child something quiet to do with his hands while the class hears who the saint was, what the prayer means, or why the Church keeps a feast. Print the Color Version to show, then hand out the Coloring Page.",
+      "These pages are for CCD and catechism class, Catholic school, and the kitchen table. A coloring page gives a child something quiet to do with his hands while the class hears who the saint was, what the prayer means, or why the Church keeps a feast. Print the Color Version to show, then hand out the Coloring Page.",
     howTitle: "How to use these pages in class",
     how: [
       "Tell one short story or read the prayer aloud before the crayons come out, so the picture has a name and a meaning.",

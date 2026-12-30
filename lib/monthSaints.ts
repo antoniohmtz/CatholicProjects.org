@@ -1,5 +1,7 @@
-import { saintsWithFeastDates, MONTH_NAMES } from "../app/catholic-saint-stories/_lib/saintCalendar";
+import { saintsWithFeastDates, MONTH_NAMES, CALENDAR_PATHS } from "../app/catholic-saint-stories/_lib/saintCalendar";
+import { SAINT_EDITORIAL } from "../app/catholic-saint-stories/_lib/saintEditorial";
 import { saintCardFeastLabel, saintPath, saintSlug } from "../app/catholic-saint-stories/_lib/saints";
+import { saintImageObjectPosition } from "../app/catholic-saint-stories/_lib/saintStorySchema";
 import { publishedPrintableLinksForSaint } from "./saintPrintableLinks";
 import type { ResourceLang, ResourceRecord } from "./resources";
 
@@ -16,8 +18,15 @@ export type MonthSaintItem = {
   name: string;
   feastLabel: string;
   day: number;
+  imageSrc: string;
+  imageAlt: string;
+  imageFit: "cover" | "contain";
+  imagePosition: string;
+  monogram: string;
   printables: MonthSaintPrintable[];
 };
+
+export const MONTH_SAINTS_LIMIT = 8;
 
 export function losAngelesYearMonth(now: Date = new Date()) {
   const parts = new Intl.DateTimeFormat("en-US", {
@@ -49,20 +58,31 @@ export function monthSaintItems(
   lang: ResourceLang,
   published: ResourceRecord[],
   now: Date = new Date(),
-): { month: number; monthLabel: string; saints: MonthSaintItem[] } {
+): { month: number; monthLabel: string; saints: MonthSaintItem[]; calendarHref: string } {
   const month = currentFeastMonth(now);
-  const saints = saintsForFeastMonth(month).map((row) => {
-    const block = publishedPrintableLinksForSaint(row.saint, lang, published);
-    return {
-      slug: row.saint.slug,
-      href: saintPath(lang, saintSlug(row.saint, lang)),
-      name: row.saint[lang].name,
-      feastLabel: saintCardFeastLabel(row.saint, lang),
-      day: row.day,
-      printables: (block?.links ?? []).map((link) => ({ href: link.href, label: link.label })),
-    };
-  });
-  return { month, monthLabel: monthName(lang, month), saints };
+  const saints = saintsForFeastMonth(month)
+    .slice(0, MONTH_SAINTS_LIMIT)
+    .map((row) => {
+      const block = publishedPrintableLinksForSaint(row.saint, lang, published);
+      const image = row.saint.image?.src ? row.saint.image : null;
+      const name = row.saint[lang].name;
+      return {
+        slug: row.saint.slug,
+        href: saintPath(lang, saintSlug(row.saint, lang)),
+        name,
+        feastLabel: saintCardFeastLabel(row.saint, lang),
+        day: row.day,
+        imageSrc: image?.src ?? "",
+        imageAlt: image ? (lang === "es" ? image.alt_es : image.alt_en) : "",
+        imageFit: image?.object_fit === "contain" ? ("contain" as const) : ("cover" as const),
+        imagePosition: saintImageObjectPosition(image ?? undefined),
+        monogram:
+          SAINT_EDITORIAL[row.saint.slug]?.monogram ??
+          name.replace(/^(Saint|San|Santa|Holy|Blessed|Beato|Nuestra Señora de|Our Lady of)\s+/i, "").slice(0, 1),
+        printables: (block?.links ?? []).map((link) => ({ href: link.href, label: link.label })),
+      };
+    });
+  return { month, monthLabel: monthName(lang, month), saints, calendarHref: CALENDAR_PATHS[lang] };
 }
 
 export function saintPrintableLinksForCalendar(
