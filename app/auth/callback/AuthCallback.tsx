@@ -2,10 +2,12 @@
 
 import Image from "next/image";
 import { FormEvent, useEffect, useState } from "react";
+import { takeWeeklyEmailOptIn } from "../../../lib/pendingDownload";
 import { PORTAL_HOME, safeNextPath, takePortalNext } from "../../../lib/portal";
 import { writePortalAccessCookie } from "../../../lib/portalAuth";
 import { getSupabaseBrowser } from "../../../lib/supabaseBrowser";
 import { useSiteLang } from "../../../lib/useSiteLang";
+import { saveWeeklyEmailOptIn } from "../../../lib/weeklyEmail";
 
 function readCallbackNext() {
   const params = new URLSearchParams(window.location.search);
@@ -95,7 +97,13 @@ export default function AuthCallback() {
       }
       redirected = true;
       writePortalAccessCookie(session.access_token ?? null);
-      window.location.replace(next);
+      const optIn = takeWeeklyEmailOptIn();
+      const finish = () => window.location.replace(next);
+      if (optIn !== null) {
+        void saveWeeklyEmailOptIn(optIn).finally(finish);
+        return;
+      }
+      finish();
     };
 
     const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {

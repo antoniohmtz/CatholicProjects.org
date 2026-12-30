@@ -12,7 +12,17 @@ import { getSupabaseServer, getSupabaseService } from "../../../lib/supabaseServ
 
 export const dynamic = "force-dynamic";
 
-const TYPES = new Set(["page_view", "click"]);
+const TYPES = new Set([
+  "page_view",
+  "click",
+  "preview_view",
+  "download_click",
+  "auth_prompt_shown",
+  "auth_method_selected",
+  "signup_complete",
+  "pdf_download_complete",
+]);
+const LABELED = new Set(["click", "download_click", "auth_method_selected"]);
 const LANGS = new Set(["en", "es"]);
 
 type SiteEventInsert = {
@@ -49,11 +59,11 @@ export async function POST(request: Request) {
   const payload = body && typeof body === "object" ? (body as Record<string, unknown>) : {};
   const eventType = typeof payload.event_type === "string" ? payload.event_type : "";
   const path = cleanTrackPath(payload.path);
-  const label = eventType === "click" ? cleanTrackLabel(payload.label) : null;
+  const label = cleanTrackLabel(payload.label);
   const referrerHost = cleanReferrerHost(payload.referrer_host);
   const lang = typeof payload.lang === "string" && LANGS.has(payload.lang) ? payload.lang : null;
 
-  if (!TYPES.has(eventType) || !path || isAdminPath(path) || (eventType === "click" && !label)) {
+  if (!TYPES.has(eventType) || !path || isAdminPath(path) || (LABELED.has(eventType) && !label)) {
     return ok(false, "ignored");
   }
 

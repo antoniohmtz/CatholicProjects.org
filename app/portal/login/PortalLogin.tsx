@@ -9,12 +9,16 @@ import {
   rememberPortalNext,
   safeNextPath,
 } from "../../../lib/portal";
+import { isGoogleAuthEnabled } from "../../../lib/googleAuth";
 import { isValidEmail, normalizeEmail } from "../../../lib/parishForms";
+import { rememberWeeklyEmailOptIn } from "../../../lib/pendingDownload";
 import { writePortalAccessCookie } from "../../../lib/portalAuth";
 import { getSupabaseBrowser } from "../../../lib/supabaseBrowser";
+import { saveWeeklyEmailOptIn } from "../../../lib/weeklyEmail";
 import { languageSwitchHref } from "../../../lib/languageRoutes";
 import { useSiteLang, type Lang } from "../../../lib/useSiteLang";
 import BusyLabel from "../../../components/BusyLabel";
+import GoogleMark from "../../../components/GoogleMark";
 import styles from "./portalLogin.module.css";
 
 const CROSS = "/brand/catholicprojects-crucifix.png";
@@ -41,6 +45,11 @@ const COPY = {
     signIn: "Sign in",
     create: "Create free account",
     google: "Continue with Google",
+    magic: "Email me a sign-in link",
+    magicSent: "Check your email for the sign-in link.",
+    passwordToggle: "Use a password instead",
+    linkToggle: "Use a sign-in link instead",
+    optIn: "Send me a weekly note on the Church year. Optional.",
     or: "or",
     working: "Please wait…",
     confirm: "Check your email to confirm your free account.",
@@ -74,6 +83,11 @@ const COPY = {
     signIn: "Iniciar sesión",
     create: "Crear cuenta gratis",
     google: "Continuar con Google",
+    magic: "Envíenme un enlace para entrar",
+    magicSent: "Revisa tu correo para el enlace de acceso.",
+    passwordToggle: "Usar una contraseña",
+    linkToggle: "Usar un enlace de acceso",
+    optIn: "Envíenme una nota semanal sobre el año de la Iglesia. Opcional.",
     or: "o",
     working: "Espera un momento…",
     confirm: "Revisa tu correo para confirmar tu cuenta gratuita.",
@@ -90,25 +104,17 @@ const COPY = {
 
 type Tab = "signin" | "create";
 
-function GoogleMark() {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-      <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z" />
-      <path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1C3.4 21.3 7.4 24 12 24z" />
-      <path fill="#FBBC05" d="M5.4 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.6.4-2.4V6.5H1.4C.5 8.2 0 10.1 0 12s.5 3.8 1.4 5.5l4-3.1z" />
-      <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.4 0 3.4 2.7 1.4 6.5l4 3.1C6.3 6.8 8.9 4.8 12 4.8z" />
-    </svg>
-  );
-}
-
 export default function PortalLogin() {
   const lang = useSiteLang();
   const t = COPY[lang];
+  const googleEnabled = isGoogleAuthEnabled();
   const [tab, setTab] = useState<Tab>("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [resetMode, setResetMode] = useState(false);
+  const [usePassword, setUsePassword] = useState(false);
+  const [optIn, setOptIn] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -157,6 +163,7 @@ export default function PortalLogin() {
     setBusy(true);
     const next = safeNextPath(new URLSearchParams(window.location.search).get("next"), PORTAL_HOME);
     rememberPortalNext(next);
+    rememberWeeklyEmailOptIn(optIn);
     const { error: oauthError } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: { redirectTo: portalCallbackUrl(next) },
@@ -186,7 +193,25 @@ export default function PortalLogin() {
 
     setBusy(true);
     rememberPortalNext(nextPath);
+    rememberWeeklyEmailOptIn(optIn);
     try {
+      if (!usePassword && !resetMode) {
+        const { error: otpError } = await supabase.auth.signInWithOtp({
+          email: address,
+          options: {
+            emailRedirectTo: redirectTo || portalCallbackUrl(nextPath),
+            shouldCreateUser: true,
+            data: { weekly_liturgical_email: optIn },
+          },
+        });
+        if (otpError) {
+          setError(otpError.message || t.generic);
+          return;
+        }
+        setNotice(t.magicSent);
+        return;
+      }
+
       if (resetMode) {
         rememberPortalNext(nextPath);
         const { error: resetError } = await supabase.auth.resetPasswordForEmail(address, {
@@ -217,6 +242,7 @@ export default function PortalLogin() {
         setNotice(t.signedIn);
         const session = (await supabase.auth.getSession()).data.session;
         writePortalAccessCookie(session?.access_token ?? null);
+        if (optIn) await saveWeeklyEmailOptIn(true);
         window.location.replace(nextPath);
         return;
       }
@@ -226,6 +252,7 @@ export default function PortalLogin() {
         password,
         options: {
           emailRedirectTo: redirectTo || portalCallbackUrl(nextPath),
+          data: { weekly_liturgical_email: optIn },
         },
       });
 
@@ -237,6 +264,7 @@ export default function PortalLogin() {
 
       if (data.session) {
         writePortalAccessCookie(data.session.access_token);
+        await saveWeeklyEmailOptIn(optIn);
         setNotice(t.signedIn);
         window.location.replace(nextPath);
         return;
@@ -318,6 +346,13 @@ export default function PortalLogin() {
           </h1>
           <p className={styles.subtitle}>{t.subtitle}</p>
 
+          {tab === "create" && !resetMode ? (
+            <label className={styles.optIn}>
+              <input type="checkbox" checked={optIn} onChange={(event) => setOptIn(event.target.checked)} />
+              <span>{t.optIn}</span>
+            </label>
+          ) : null}
+
           <form className={styles.form} onSubmit={onSubmit} aria-busy={busy}>
             <label className={styles.field}>
               <span>{t.email}</span>
@@ -332,7 +367,7 @@ export default function PortalLogin() {
               />
             </label>
 
-            {!resetMode ? (
+            {usePassword && !resetMode ? (
               <label className={styles.field}>
                 <span>{t.password}</span>
                 <span className={styles.passwordWrap}>
@@ -358,7 +393,7 @@ export default function PortalLogin() {
               </label>
             ) : null}
 
-            {tab === "signin" && !resetMode ? (
+            {tab === "signin" && usePassword && !resetMode ? (
               <button
                 type="button"
                 className={styles.forgot}
@@ -373,8 +408,30 @@ export default function PortalLogin() {
             ) : null}
 
             <button type="submit" className={styles.submit} disabled={busy} aria-busy={busy}>
-              {busy ? <BusyLabel label={t.working} /> : resetMode ? t.sendReset : tab === "create" ? t.create : t.signIn}
+              {busy
+                ? <BusyLabel label={t.working} />
+                : resetMode
+                  ? t.sendReset
+                  : usePassword
+                    ? tab === "create"
+                      ? t.create
+                      : t.signIn
+                    : t.magic}
             </button>
+
+            {!resetMode ? (
+              <button
+                type="button"
+                className={styles.forgot}
+                onClick={() => {
+                  setUsePassword((value) => !value);
+                  setError("");
+                  setNotice("");
+                }}
+              >
+                {usePassword ? t.linkToggle : t.passwordToggle}
+              </button>
+            ) : null}
 
             {resetMode ? (
               <button
@@ -391,7 +448,7 @@ export default function PortalLogin() {
             ) : null}
           </form>
 
-          {!resetMode ? (
+          {!resetMode && googleEnabled ? (
             <>
               <p className={styles.or}>
                 <span>{t.or}</span>

@@ -1,4 +1,12 @@
-export type SiteEventType = "page_view" | "click";
+export type SiteEventType =
+  | "page_view"
+  | "click"
+  | "preview_view"
+  | "download_click"
+  | "auth_prompt_shown"
+  | "auth_method_selected"
+  | "signup_complete"
+  | "pdf_download_complete";
 
 export type SiteTrackPayload = {
   event_type: SiteEventType;

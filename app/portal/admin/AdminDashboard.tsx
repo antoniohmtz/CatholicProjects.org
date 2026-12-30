@@ -59,6 +59,14 @@ const COPY = {
     topClicks: "Top clicks",
     topSources: "Top traffic sources",
     trackingNote: "Visit counts will appear after the site_events table is created in Supabase.",
+    funnelTitle: "Download sign-up steps",
+    funnelNote: "Anonymous counts only. No names or emails.",
+    previewViews: "Preview views",
+    downloadClicks: "Download clicks",
+    authPrompts: "Sign-up panels",
+    authMethods: "Sign-in methods chosen",
+    funnelSignups: "Accounts finished",
+    pdfDownloads: "PDFs saved",
     joining: "Who's joining",
     popular: "Top downloaded worksheets",
     audience: "Who's using the site",
@@ -134,6 +142,14 @@ const COPY = {
     topClicks: "Clics principales",
     topSources: "Fuentes de tráfico",
     trackingNote: "Los conteos de visitas aparecerán cuando se cree la tabla site_events en Supabase.",
+    funnelTitle: "Pasos para descargar",
+    funnelNote: "Solo conteos anónimos. Sin nombres ni correos.",
+    previewViews: "Vistas previas",
+    downloadClicks: "Clics de descarga",
+    authPrompts: "Paneles de cuenta",
+    authMethods: "Métodos de acceso elegidos",
+    funnelSignups: "Cuentas terminadas",
+    pdfDownloads: "PDF guardados",
     joining: "Quién se está uniendo",
     popular: "Hojas más descargadas",
     audience: "Quién usa el sitio",
@@ -203,6 +219,12 @@ const EMPTY_OVERVIEW: AdminOverview = {
   audience: { language: [], title: [], parishes: [], states: [] },
   recentSignups: [],
   traffic: { available: false, d7: EMPTY_TRAFFIC, d30: EMPTY_TRAFFIC, all: EMPTY_TRAFFIC },
+  funnel: {
+    available: false,
+    d7: { previewViews: 0, downloadClicks: 0, authPrompts: 0, authMethods: 0, signups: 0, pdfDownloads: 0 },
+    d30: { previewViews: 0, downloadClicks: 0, authPrompts: 0, authMethods: 0, signups: 0, pdfDownloads: 0 },
+    all: { previewViews: 0, downloadClicks: 0, authPrompts: 0, authMethods: 0, signups: 0, pdfDownloads: 0 },
+  },
   availability: {},
 };
 
@@ -437,6 +459,7 @@ export default function AdminDashboard() {
   }
 
   const traffic = overview?.traffic?.[period] || EMPTY_TRAFFIC;
+  const funnel = overview?.funnel?.[period] || EMPTY_OVERVIEW.funnel.d30;
 
   return (
     <div className={styles.page}>
@@ -513,6 +536,39 @@ export default function AdminDashboard() {
                 <p>{t.prints}</p>
                 <strong>{traffic.downloads}</strong>
               </article>
+            </section>
+
+            <section className={styles.panel}>
+              <div className={styles.sectionHead}>
+                <h2>{t.funnelTitle}</h2>
+              </div>
+              <p className={styles.noteLine}>{t.funnelNote}</p>
+              <div className={styles.metrics}>
+                <article className={styles.metric}>
+                  <p>{t.previewViews}</p>
+                  <strong>{funnel.previewViews}</strong>
+                </article>
+                <article className={styles.metric}>
+                  <p>{t.downloadClicks}</p>
+                  <strong>{funnel.downloadClicks}</strong>
+                </article>
+                <article className={styles.metric}>
+                  <p>{t.authPrompts}</p>
+                  <strong>{funnel.authPrompts}</strong>
+                </article>
+                <article className={styles.metric}>
+                  <p>{t.authMethods}</p>
+                  <strong>{funnel.authMethods}</strong>
+                </article>
+                <article className={styles.metric}>
+                  <p>{t.funnelSignups}</p>
+                  <strong>{funnel.signups}</strong>
+                </article>
+                <article className={styles.metric}>
+                  <p>{t.pdfDownloads}</p>
+                  <strong>{funnel.pdfDownloads}</strong>
+                </article>
+              </div>
             </section>
 
             <section className={styles.panel}>

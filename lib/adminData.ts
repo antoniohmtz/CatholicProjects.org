@@ -35,6 +35,15 @@ export type TrafficPeriod = {
   sources: CountBucket[];
 };
 
+export type FunnelPeriod = {
+  previewViews: number;
+  downloadClicks: number;
+  authPrompts: number;
+  authMethods: number;
+  signups: number;
+  pdfDownloads: number;
+};
+
 export type AdminOverview = {
   users: {
     total: number;
@@ -63,6 +72,12 @@ export type AdminOverview = {
     d7: TrafficPeriod;
     d30: TrafficPeriod;
     all: TrafficPeriod;
+  };
+  funnel: {
+    available: boolean;
+    d7: FunnelPeriod;
+    d30: FunnelPeriod;
+    all: FunnelPeriod;
   };
   availability: Record<string, boolean>;
 };
@@ -219,6 +234,30 @@ function topNamed(rows: AdminRow[], field: string, limit = 6) {
 
 function emptyTraffic(): TrafficPeriod {
   return { pageViews: 0, clicks: 0, downloads: 0, pages: [], clickLabels: [], sources: [] };
+}
+
+function emptyFunnel(): FunnelPeriod {
+  return {
+    previewViews: 0,
+    downloadClicks: 0,
+    authPrompts: 0,
+    authMethods: 0,
+    signups: 0,
+    pdfDownloads: 0,
+  };
+}
+
+function summarizeFunnel(events: AdminRow[], since: number | null): FunnelPeriod {
+  const windowEvents = events.filter((row) => inWindow(row, since));
+  const count = (type: string) => windowEvents.filter((row) => asText(row.event_type) === type).length;
+  return {
+    previewViews: count("preview_view"),
+    downloadClicks: count("download_click"),
+    authPrompts: count("auth_prompt_shown"),
+    authMethods: count("auth_method_selected"),
+    signups: count("signup_complete"),
+    pdfDownloads: count("pdf_download_complete"),
+  };
 }
 
 function inWindow(row: AdminRow, since: number | null) {
@@ -403,6 +442,12 @@ export async function loadAdminOverview(service: SupabaseClient): Promise<AdminO
       d7: events.available ? summarizeTraffic(events.rows, downloadRows, daysAgo(7)) : { ...emptyTraffic(), downloads: downloadRows.filter((row) => inWindow(row, daysAgo(7))).length },
       d30: events.available ? summarizeTraffic(events.rows, downloadRows, daysAgo(30)) : { ...emptyTraffic(), downloads: downloadRows.filter((row) => inWindow(row, daysAgo(30))).length },
       all: events.available ? summarizeTraffic(events.rows, downloadRows, null) : { ...emptyTraffic(), downloads: downloadRows.length },
+    },
+    funnel: {
+      available: events.available,
+      d7: events.available ? summarizeFunnel(events.rows, daysAgo(7)) : emptyFunnel(),
+      d30: events.available ? summarizeFunnel(events.rows, daysAgo(30)) : emptyFunnel(),
+      all: events.available ? summarizeFunnel(events.rows, null) : emptyFunnel(),
     },
     availability: {
       profiles: profiles.available,
