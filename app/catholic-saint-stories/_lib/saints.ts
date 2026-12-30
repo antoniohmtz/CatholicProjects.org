@@ -1276,7 +1276,7 @@ export const SAINTS: Saint[] = [
       seoDescription: "Our Lady of Fatima appeared to three shepherd children in 1917. Her optional memorial is May 13.",
       bio: [
         "In 1917 the three shepherd children of Fatima saw, heard, and remembered. Lucia, the surviving witness, wrote the account when the Bishop of Leiria ordered her to do so. The message of Fatima is a call to conversion and penance, with its focus on the Gospel. Mary asked the children to pray the Rosary.",
-        "On October 13, 1930, the Bishop of Leiria declared the visions worthy of belief and permitted the cult of Our Lady of Fatima. This is a private revelation. It does not add to the deposit of faith. John Paul II beatified Francisco and Jacinta at Fatima on May 13, 2000, and Francis canonized them on May 13, 2017. Sister Lucia died in 2005.",
+        "On October 13, 1930, the Bishop of Leiria declared the visions worthy of belief and permitted public devotion to Our Lady of Fatima. This is a private revelation. It does not add to the deposit of faith. John Paul II beatified Francisco and Jacinta at Fatima on May 13, 2000, and Francis canonized them on May 13, 2017. Sister Lucia died in 2005.",
         "Catholics honor Mary as Mother of God. They do not adore her. Her intercession points to Christ. On the U.S. liturgical calendar, Our Lady of Fatima is an optional memorial on May 13."
       ],
     },
@@ -1291,7 +1291,7 @@ export const SAINTS: Saint[] = [
       seoDescription: "Nuestra Señora de Fátima se apareció a tres pastorcitos en 1917. Su memoria libre es el 13 de mayo.",
       bio: [
         "En 1917 los tres pastorcitos de Fátima vieron, oyeron y recordaron. Lucía, la testigo que sobrevivió, puso el relato por escrito cuando se lo ordenó el obispo de Leiría. El mensaje de Fátima es una llamada a la conversión y a la penitencia, con el centro en el Evangelio. María pidió a los niños que rezaran el Rosario.",
-        "El 13 de octubre de 1930, el obispo de Leiría declaró dignas de crédito las visiones y permitió el culto de Nuestra Señora de Fátima. Es una revelación privada. No añade nada al depósito de la fe. Juan Pablo II beatificó a Francisco y Jacinta en Fátima el 13 de mayo de 2000, y Francisco los canonizó el 13 de mayo de 2017. La hermana Lucía murió en 2005.",
+        "El 13 de octubre de 1930, el obispo de Leiría declaró dignas de crédito las visiones y autorizó la devoción pública a Nuestra Señora de Fátima. Es una revelación privada. No añade nada al depósito de la fe. Juan Pablo II beatificó a Francisco y Jacinta en Fátima el 13 de mayo de 2000, y Francisco los canonizó el 13 de mayo de 2017. La hermana Lucía murió en 2005.",
         "Los católicos honran a María como Madre de Dios. No la adoran. Su intercesión señala a Cristo. En el calendario litúrgico de Estados Unidos, Nuestra Señora de Fátima es memoria libre el 13 de mayo."
       ],
     },
@@ -1956,7 +1956,7 @@ export const SAINTS: Saint[] = [
       summary: "The Blessed Virgin Mary, who appeared to Bernadette Soubirous at Lourdes in 1858 and named herself the Immaculate Conception.",
       bio: [
         "On February 11, 1858, the Blessed Virgin Mary appeared to Bernadette Soubirous at the grotto of Massabielle near Lourdes. There were eighteen apparitions, from February 11 to July 16. On March 25 the Lady said, \"I am the Immaculate Conception.\"",
-        "On January 18, 1862, Bishop Bertrand-Sévère Laurence of Tarbes judged that the Immaculate Mary, Mother of God, had truly appeared to Bernadette, and he authorized her cult in the diocese. The feast became worldwide in 1907.",
+        "On January 18, 1862, Bishop Bertrand-Sévère Laurence of Tarbes judged that the Immaculate Mary, Mother of God, had truly appeared to Bernadette, and he permitted public devotion to Our Lady of Lourdes in the diocese. The feast became worldwide in 1907.",
         "The Lourdes apparitions are a private revelation. They do not add to the deposit of faith. Catholics honor Mary as Mother of God and ask her prayers. They do not adore her. Her intercession always points to Christ. Her optional memorial is February 11."
       ],
       quote: "I am the Immaculate Conception.",
@@ -1972,7 +1972,7 @@ export const SAINTS: Saint[] = [
       summary: "La Bienaventurada Virgen María, que se apareció a Bernardita Soubirous en Lourdes en 1858 y se nombró la Inmaculada Concepción.",
       bio: [
         "El 11 de febrero de 1858, la Bienaventurada Virgen María se apareció a Bernardita Soubirous en la gruta de Massabielle, cerca de Lourdes. Hubo dieciocho apariciones, del 11 de febrero al 16 de julio. El 25 de marzo la Señora dijo: \"Yo soy la Inmaculada Concepción.\"",
-        "El 18 de enero de 1862, el obispo Bertrand-Sévère Laurence, de Tarbes, juzgó que María Inmaculada, Madre de Dios, se había aparecido verdaderamente a Bernardita, y autorizó su culto en la diócesis. La fiesta se extendió a toda la Iglesia en 1907.",
+        "El 18 de enero de 1862, el obispo Bertrand-Sévère Laurence, de Tarbes, juzgó que María Inmaculada, Madre de Dios, se había aparecido verdaderamente a Bernardita, y autorizó la devoción pública a Nuestra Señora de Lourdes en la diócesis. La fiesta se extendió a toda la Iglesia en 1907.",
         "Las apariciones de Lourdes son una revelación privada. No añaden nada al depósito de la fe. Los católicos honran a María como Madre de Dios y piden su intercesión. No la adoran. Su intercesión señala siempre a Cristo. Su memoria libre es el 11 de febrero."
       ],
       quote: "Yo soy la Inmaculada Concepción.",
