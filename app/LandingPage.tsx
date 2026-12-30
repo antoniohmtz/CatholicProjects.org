@@ -496,7 +496,7 @@ const SAINT_STORIES_CARD_CSS = `
 
 .cssCard_frame {
   position: absolute;
-  inset: 4%;
+  inset: 16px;
   z-index: -1;
   border: 1px solid rgba(201, 164, 92, 0.38);
   transition: border-color 220ms ease;
@@ -555,6 +555,32 @@ const SAINT_STORIES_CARD_CSS = `
 @media (prefers-reduced-motion: reduce) {
   .cssCard_frame,
   .cssCard_handle { transition: none; }
+}
+
+@media (min-width: 981px) {
+  .cssSection.cssSection {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 56px;
+    align-items: stretch;
+  }
+
+  .cssSection_media.cssSection_media {
+    align-self: stretch;
+    width: 100%;
+    max-width: none;
+  }
+
+  .cssSection_copy.cssSection_copy,
+  .cssSection_copy.cssSection_copy > p {
+    max-width: none;
+  }
+
+  .cssSection .cssCard {
+    height: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+  }
 }
 `;
 
@@ -911,11 +937,11 @@ export default function LandingPage({
         </section>
 
         <section className={styles.stories} id="saint-stories" aria-labelledby="saint-stories-title">
-          <div className={styles.storiesInner}>
-            <div className={styles.storiesMediaCol}>
+          <div className={`${styles.storiesInner} cssSection`}>
+            <div className={`${styles.storiesMediaCol} cssSection_media`}>
               <SaintStoriesCard lang={lang} />
             </div>
-            <div className={styles.storiesCopy}>
+            <div className={`${styles.storiesCopy} cssSection_copy`}>
               <p className={styles.eyebrow}>{t.storiesEyebrow}</p>
               <h2 id="saint-stories-title">{t.storiesTitle}</h2>
               {t.storiesBody.map((paragraph) => (
