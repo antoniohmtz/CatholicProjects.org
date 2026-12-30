@@ -1,6 +1,6 @@
 import {
   RESOURCE_CATEGORY_LABELS,
-  previewPublicUrl,
+  resourcePreviewUrl,
   resourceDescription,
   type ResourceCategory,
   type ResourceLang,
@@ -29,9 +29,9 @@ export type LandingPrintable = {
   coverEs: string;
 };
 
-function firstPreviewUrl(paths: Array<string | null | undefined>) {
+function firstPreviewUrl(resource: ResourceRecord, paths: Array<string | null | undefined>) {
   for (const path of paths) {
-    const url = previewPublicUrl(path);
+    const url = resourcePreviewUrl(resource, path);
     if (url) return url;
   }
   return "";
@@ -53,7 +53,7 @@ export function landingCoverUrl(resource: ResourceRecord, lang: ResourceLang) {
           resource.es_bw_preview_path,
         ];
 
-  return firstPreviewUrl(paths);
+  return firstPreviewUrl(resource, paths);
 }
 
 export function toLandingPrintable(resource: ResourceRecord): LandingPrintable {
@@ -69,10 +69,10 @@ export function toLandingPrintable(resource: ResourceRecord): LandingPrintable {
     titleEs: displayResourceTitle(resource, "es"),
     descriptionEn: resourceDescription(resource, "en"),
     descriptionEs: resourceDescription(resource, "es"),
-    preview_en_color_path: previewPublicUrl(resource.en_color_preview_path),
-    preview_en_bw_path: previewPublicUrl(resource.en_bw_preview_path),
-    preview_es_color_path: previewPublicUrl(resource.es_color_preview_path),
-    preview_es_bw_path: previewPublicUrl(resource.es_bw_preview_path),
+    preview_en_color_path: resourcePreviewUrl(resource, resource.en_color_preview_path),
+    preview_en_bw_path: resourcePreviewUrl(resource, resource.en_bw_preview_path),
+    preview_es_color_path: resourcePreviewUrl(resource, resource.es_color_preview_path),
+    preview_es_bw_path: resourcePreviewUrl(resource, resource.es_bw_preview_path),
     coverEn: landingCoverUrl(resource, "en"),
     coverEs: landingCoverUrl(resource, "es"),
   };
@@ -81,10 +81,10 @@ export function toLandingPrintable(resource: ResourceRecord): LandingPrintable {
 export function withLandingPreviewUrls(item: LandingPrintable): LandingPrintable {
   return {
     ...item,
-    preview_en_color_path: previewPublicUrl(item.preview_en_color_path) || item.preview_en_color_path,
-    preview_en_bw_path: previewPublicUrl(item.preview_en_bw_path) || item.preview_en_bw_path,
-    preview_es_color_path: previewPublicUrl(item.preview_es_color_path) || item.preview_es_color_path,
-    preview_es_bw_path: previewPublicUrl(item.preview_es_bw_path) || item.preview_es_bw_path,
+    preview_en_color_path: resourcePreviewUrl({ updated_at: null, created_at: null }, item.preview_en_color_path) || item.preview_en_color_path,
+    preview_en_bw_path: resourcePreviewUrl({ updated_at: null, created_at: null }, item.preview_en_bw_path) || item.preview_en_bw_path,
+    preview_es_color_path: resourcePreviewUrl({ updated_at: null, created_at: null }, item.preview_es_color_path) || item.preview_es_color_path,
+    preview_es_bw_path: resourcePreviewUrl({ updated_at: null, created_at: null }, item.preview_es_bw_path) || item.preview_es_bw_path,
   };
 }
 
@@ -93,9 +93,15 @@ export async function getLandingPrintables(limit = 6): Promise<LandingPrintable[
   return selectLandingShowcasePrintables(published, limit).map(toLandingPrintable);
 }
 
+const LANDING_CAROUSEL_LEAD_SLUG = "jonah-cootie-catcher-wks";
+
 export async function getLandingCarouselPrintables(): Promise<LandingPrintable[]> {
   const published = await getPublishedPrintables();
-  return selectLandingCarouselPrintables(published).map(toLandingPrintable);
+  const slides = selectLandingCarouselPrintables(published);
+  const lead = slides.find((item) => item.slug === LANDING_CAROUSEL_LEAD_SLUG)
+    ?? published.find((item) => item.slug === LANDING_CAROUSEL_LEAD_SLUG && item.status === "published");
+  if (!lead) return slides.map(toLandingPrintable);
+  return [lead, ...slides.filter((item) => item.slug !== lead.slug)].map(toLandingPrintable);
 }
 
 export function mapLandingPrintablePreviews(item: LandingPrintable): LandingPrintable {
