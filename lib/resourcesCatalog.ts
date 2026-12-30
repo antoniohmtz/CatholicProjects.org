@@ -128,8 +128,8 @@ export const CATALOG: CatalogItem[] = [
     grades: ["k2", "g35", "g68"],
     time: { en: "Pick one life", es: "Elige una vida" },
     title: {
-      en: "Catholic Saint Stories library",
-      es: "Biblioteca de Catholic Saint Stories",
+      en: "Lives of the Saints",
+      es: "Vidas de los santos",
     },
     summary: {
       en: "Short lives of the saints, in English and Spanish, shared so their witness can lead someone back to the parish.",

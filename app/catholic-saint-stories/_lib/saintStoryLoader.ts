@@ -1,4 +1,5 @@
 import { SAINTS, type Saint, type SaintSource } from "./saints";
+import { SAINT_EDITORIAL } from "./saintEditorial";
 import { SAINT_STORY_EXTRAS } from "./saintStoryExtras";
 import {
   parseSaintStoryFields,
@@ -93,6 +94,19 @@ export function loadAllSaints(): LoadedSaint[] {
 
 export function saintsSortedByName(lang: "en" | "es"): LoadedSaint[] {
   return [...loadAllSaints()].sort((a, b) => a[lang].name.localeCompare(b[lang].name, lang === "es" ? "es" : "en"));
+}
+
+/** Hub order: liturgical feast date from January to December, then English name. Same order in both languages. */
+export function saintsSortedByFeast(): LoadedSaint[] {
+  return [...loadAllSaints()].sort((a, b) => {
+    const aMonth = SAINT_EDITORIAL[a.slug]?.feastMonth ?? 99;
+    const bMonth = SAINT_EDITORIAL[b.slug]?.feastMonth ?? 99;
+    if (aMonth !== bMonth) return aMonth - bMonth;
+    const aDay = SAINT_EDITORIAL[a.slug]?.feastDay ?? 99;
+    const bDay = SAINT_EDITORIAL[b.slug]?.feastDay ?? 99;
+    if (aDay !== bDay) return aDay - bDay;
+    return a.en.name.localeCompare(b.en.name, "en");
+  });
 }
 
 export function loadSaint(slug: string): LoadedSaint | undefined {

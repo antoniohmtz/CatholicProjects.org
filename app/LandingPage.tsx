@@ -51,12 +51,6 @@ const SOCIAL = [
   { name: "TikTok", href: "https://www.tiktok.com/@catholicsaintstories2" },
 ];
 
-const FEATURED_SAINTS = [
-  "carlo-acutis",
-  "joseph",
-  "therese-of-lisieux",
-] as const;
-
 const CATEGORIES = [
   {
     kind: "prayers" as const,
@@ -703,17 +697,19 @@ export default function LandingPage({
   lang,
   populatedCategories,
   availableNeeds,
+  featuredSaintSlugs,
 }: {
   printables: LandingPrintable[];
   carouselPrintables?: LandingPrintable[];
   lang: Lang;
   populatedCategories: ResourceCategory[];
   availableNeeds: LibraryNeedId[];
+  featuredSaintSlugs: string[];
 }) {
   const [week, setWeek] = useState<WeekInTheChurch | null>(null);
   const [activeSheet, setActiveSheet] = useState(0);
   const t = LANDING_COPY[lang];
-  const featuredSaints = FEATURED_SAINTS.map((slug) => SAINTS.find((saint) => saint.slug === slug)).filter(Boolean);
+  const featuredSaints = featuredSaintSlugs.map((slug) => SAINTS.find((saint) => saint.slug === slug)).filter(Boolean);
   const showcasePrintables =
     carouselPrintables && carouselPrintables.length > 0 ? carouselPrintables : printables.slice(0, 3);
   const familyHref = lang === "es" ? "/es#library" : "/#library";
@@ -1013,8 +1009,7 @@ export default function LandingPage({
               <p className={styles.storiesClose}>{t.storiesClose}</p>
               <ReachStrip lang={lang} compact />
               <div className={styles.storiesActions}>
-                <Link href={t.storiesHref} className={styles.storiesPrimary}>{t.storiesCta}</Link>
-                <Link href={t.supportHref} className={styles.storiesSecondary}>{t.storiesSupport}</Link>
+                <Link href={t.supportHref} className={styles.storiesPrimary}>{t.storiesCta}</Link>
               </div>
               <nav className={styles.storiesLinks} aria-label={t.storiesEyebrow}>
                 {SOCIAL.map((item, index) => (

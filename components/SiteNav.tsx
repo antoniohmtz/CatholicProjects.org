@@ -22,7 +22,7 @@ import PortalAccount from "./PortalAccount";
 const CROSS_SRC = "/brand/catholicprojects-crucifix.png";
 
 type Lang = "en" | "es";
-type MenuKey = "printables" | "saints" | null;
+type MenuKey = "printables" | null;
 
 const PRINTABLE_CATEGORIES: ResourceCategory[] = [
   "prayers",
@@ -38,13 +38,10 @@ const COPY = {
   en: {
     printables: "Free Catholic Worksheets",
     allPrintables: "All Free Catholic Worksheets",
-    saints: "Saint Stories",
+    saints: "Saints",
     year: "Liturgical Year",
     mission: "Mission",
     support: "Support the Mission",
-    storiesLink: "Catholic Saint Stories",
-    readSaints: "Read About the Saints",
-    supportMission: "Support the Mission",
     saintsHref: "/catholic-saint-stories/saints",
     supportHref: "/catholic-saint-stories/support",
     yearHref: "/#this-week",
@@ -63,13 +60,10 @@ const COPY = {
   es: {
     printables: "Hojas gratis para catecismo",
     allPrintables: "Todas las hojas gratis para catecismo",
-    saints: "Historias de los santos",
+    saints: "Santos",
     year: "Año Litúrgico",
     mission: "Misión",
     support: "Apoyar la misión",
-    storiesLink: "Catholic Saint Stories",
-    readSaints: "Lee sobre los santos",
-    supportMission: "Apoyar la misión",
     saintsHref: "/catholic-saint-stories/santos",
     supportHref: "/catholic-saint-stories/apoyo",
     yearHref: "/#this-week",
@@ -113,10 +107,8 @@ export default function SiteNav({ onHome }: SiteNavProps) {
   const [liturgy, setLiturgy] = useState("†");
   const [desktopMenu, setDesktopMenu] = useState<MenuKey>(null);
   const [mobilePrintables, setMobilePrintables] = useState(false);
-  const [mobileSaints, setMobileSaints] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
   const printablesMenuId = useId();
-  const saintsMenuId = useId();
   const t = COPY[lang];
   const printablesHref = printableHubPath(lang);
   const homeHref = homePath(lang);
@@ -152,7 +144,6 @@ export default function SiteNav({ onHome }: SiteNavProps) {
   useEffect(() => {
     if (!open) {
       setMobilePrintables(false);
-      setMobileSaints(false);
     }
   }, [open]);
 
@@ -160,7 +151,6 @@ export default function SiteNav({ onHome }: SiteNavProps) {
     setOpen(false);
     setDesktopMenu(null);
     setMobilePrintables(false);
-    setMobileSaints(false);
   };
 
   const chooseLang = (next: Lang) => {
@@ -194,7 +184,6 @@ export default function SiteNav({ onHome }: SiteNavProps) {
             <span aria-hidden="true">|</span>
             <button type="button" className={lang === "es" ? "cpn-langOn" : "cpn-langBtn"} aria-pressed={lang === "es"} onClick={() => chooseLang("es")}>ES</button>
           </div>
-          <Link className="cpn-stories" href={t.saintsHref}>{t.storiesLink}</Link>
         </div>
       </div>
 
@@ -242,31 +231,7 @@ export default function SiteNav({ onHome }: SiteNavProps) {
             </div>
           </div>
 
-          <div
-            className={`cpn-drop${desktopMenu === "saints" ? " is-open" : ""}`}
-            onMouseEnter={() => setDesktopMenu("saints")}
-            onMouseLeave={() => setDesktopMenu((current) => (current === "saints" ? null : current))}
-          >
-            <button
-              type="button"
-              className="cpn-link cpn-dropTrigger"
-              aria-expanded={desktopMenu === "saints"}
-              aria-haspopup="true"
-              aria-controls={saintsMenuId}
-              onClick={() => toggleDesktopMenu("saints")}
-            >
-              <span>{t.saints}</span>
-              <Chevron />
-            </button>
-            <div className="cpn-menu" id={saintsMenuId} role="menu" hidden={desktopMenu !== "saints"}>
-              <Link className="cpn-menuItem" role="menuitem" href={t.saintsHref} onClick={close}>
-                {t.readSaints}
-              </Link>
-              <Link className="cpn-menuItem" role="menuitem" href={t.supportHref} onClick={close}>
-                {t.supportMission}
-              </Link>
-            </div>
-          </div>
+          <Link className="cpn-link" href={t.saintsHref}>{t.saints}</Link>
 
           <Link className="cpn-link" href={yearHref}>{t.year}</Link>
           <Link className="cpn-link" href={missionHref}>{t.mission}</Link>
@@ -317,28 +282,7 @@ export default function SiteNav({ onHome }: SiteNavProps) {
               )}
             </div>
 
-            <div className="cpn-sheetGroup">
-              <button
-                type="button"
-                className="cpn-sheetToggle"
-                aria-expanded={mobileSaints}
-                onClick={() => setMobileSaints((value) => !value)}
-              >
-                <span>{t.saints}</span>
-                <Chevron />
-              </button>
-              {mobileSaints && (
-                <div className="cpn-sheetSub">
-                  <Link className="cpn-sheetSubLink" href={t.saintsHref} onClick={close}>
-                    {t.readSaints}
-                  </Link>
-                  <Link className="cpn-sheetSubLink" href={t.supportHref} onClick={close}>
-                    {t.supportMission}
-                  </Link>
-                </div>
-              )}
-            </div>
-
+            <Link className="cpn-sheetRow" href={t.saintsHref} onClick={close}>{t.saints}</Link>
             <Link className="cpn-sheetRow" href={yearHref} onClick={close}>{t.year}</Link>
             <Link className="cpn-sheetRow" href={missionHref} onClick={close}>{t.mission}</Link>
             <PortalAccount lang={lang} variant="sheet" onNavigate={close} />
@@ -365,7 +309,6 @@ const CSS = `
 .cpn a{color:inherit;text-decoration:none;}
 .cpn a.cpn-link,.cpn a.cpn-sheetRow,.cpn a.cpn-menuItem,.cpn a.cpn-sheetSubLink{color:#1A1410;}
 .cpn a.cpn-cta,.cpn a.cpn-sheetCta{color:#FFFFFF;}
-.cpn a.cpn-stories{color:#FAF9F6;}
 .cpn a.cpn-brand{color:#1A1410;}
 .cpn a:focus-visible,.cpn button:focus-visible{outline:2px solid var(--n-crimson);outline-offset:3px;}
 
@@ -379,11 +322,6 @@ const CSS = `
   color:#FAF9F6;font-family:var(--font-dm-sans), "DM Sans",system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:.04em;
 }
 .cpn-utilityRight{display:flex;align-items:center;gap:16px;flex:0 0 auto;}
-.cpn-stories{
-  color:#FAF9F6;font-family:var(--font-dm-sans), "DM Sans",system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.04em;white-space:nowrap;
-}
-.cpn a.cpn-stories:hover{color:#FFFFFF;box-shadow:inset 0 -1px 0 rgba(250,249,246,.7);}
-
 .cpn-barWrap{width:100%;background:#FFFFFF;border-bottom:1px solid #E8E3DC;}
 .cpn-bar{
   position:relative;max-width:1240px;min-height:86px;margin:0 auto;padding:10px 28px;
@@ -487,7 +425,7 @@ const CSS = `
 }
 @media (max-width:980px){
   .cpn-utility{padding:0 16px;}
-  .cpn-stories,.cpn-langUtility{display:none;}
+  .cpn-langUtility{display:none;}
   .cpn-bar{min-height:72px;padding:8px 16px;gap:10px;}
   .cpn-cross{height:42px;width:42px;}
   .cpn-word{font-size:1.2rem;}

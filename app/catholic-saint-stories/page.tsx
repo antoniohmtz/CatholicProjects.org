@@ -13,7 +13,7 @@ export default function CatholicSaintStoriesIndex() {
 
   return (
     <main style={{ minHeight: "40vh", padding: "48px 24px", fontFamily: "Georgia, serif" }}>
-      <p>Catholic Saint Stories</p>
+      <p>Lives of the Saints</p>
     </main>
   );
 }

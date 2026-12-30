@@ -4,6 +4,7 @@ import { getLandingCarouselPrintables, getLandingPrintables, mapLandingPrintable
 import { categoriesWithPrintables, getPublishedPrintables } from "../lib/publicPrintables";
 import { availableLibraryNeeds } from "../lib/printableKind";
 import { buildHomeJsonLd, homeMetadata, jsonLdScript } from "../lib/siteSeo";
+import { upcomingSaints } from "./catholic-saint-stories/_lib/saintCalendar";
 
 export const revalidate = 60;
 export const metadata = homeMetadata;
@@ -37,6 +38,7 @@ export default async function HomePage({
         lang="en"
         populatedCategories={categoriesWithPrintables(allPrintables)}
         availableNeeds={availableLibraryNeeds(allPrintables).map((need) => need.id)}
+        featuredSaintSlugs={upcomingSaints(3).map((saint) => saint.slug)}
       />
     </>
   );

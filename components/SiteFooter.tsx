@@ -27,9 +27,10 @@ const COPY = {
     sacraments: "The Sacraments",
     saints: "Lives of the Saints",
     year: "The Liturgical Year",
-    stories: "Saint Stories",
-    storiesHome: "Catholic Saint Stories",
-    santos: "Historias de santos",
+    stories: "Saints",
+    storiesHome: "Lives of the Saints",
+    santos: "Vidas de los santos",
+    saintVideos: "Catholic Saint Stories",
     supportParish: "Support & Parish",
     support: "Support the Mission",
     request: "Request a parish printable",
@@ -37,7 +38,7 @@ const COPY = {
     privacy: "Privacy",
     privacyHref: "/privacy",
     note: "CatholicProjects.org is an independent Catholic project and does not claim parish, diocesan, or ecclesial endorsement unless specifically stated.",
-    storiesHref: "/catholic-saint-stories",
+    storiesHref: "/catholic-saint-stories/saints",
     supportHref: "/catholic-saint-stories/support",
   },
   es: {
@@ -50,9 +51,10 @@ const COPY = {
     sacraments: "Los Sacramentos",
     saints: "Vidas de los Santos",
     year: "El Año Litúrgico",
-    stories: "Historias de los santos",
-    storiesHome: "Catholic Saint Stories",
-    santos: "Historias de santos",
+    stories: "Santos",
+    storiesHome: "Vidas de los santos",
+    santos: "Lives of the Saints",
+    saintVideos: "Catholic Saint Stories",
     supportParish: "Apoyo y parroquia",
     support: "Apoyar la misión",
     request: "Pedir una hoja para la parroquia",
@@ -102,7 +104,8 @@ export default function SiteFooter() {
         <nav className={styles.column} aria-label={t.stories}>
           <p className={styles.label}>{t.stories}</p>
           <Link href={t.storiesHref}>{t.storiesHome}</Link>
-          <Link href="/catholic-saint-stories/santos">{t.santos}</Link>
+          <Link href={lang === "es" ? "/catholic-saint-stories/saints" : "/catholic-saint-stories/santos"}>{t.santos}</Link>
+          <Link href={t.supportHref}>{t.saintVideos}</Link>
           <div className={styles.socials}>
             {SOCIAL.map((item) => (
               <a key={item.name} href={item.href} target="_blank" rel="noreferrer">

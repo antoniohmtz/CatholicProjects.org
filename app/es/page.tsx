@@ -3,6 +3,7 @@ import { getLandingCarouselPrintables, getLandingPrintables, mapLandingPrintable
 import { categoriesWithPrintables, getPublishedPrintables } from "../../lib/publicPrintables";
 import { availableLibraryNeeds } from "../../lib/printableKind";
 import { buildHomeJsonLd, homeEsMetadata, jsonLdScript } from "../../lib/siteSeo";
+import { upcomingSaints } from "../catholic-saint-stories/_lib/saintCalendar";
 
 export const revalidate = 60;
 export const metadata = homeEsMetadata;
@@ -25,6 +26,7 @@ export default async function SpanishHomePage() {
         lang="es"
         populatedCategories={categoriesWithPrintables(allPrintables)}
         availableNeeds={availableLibraryNeeds(allPrintables).map((need) => need.id)}
+        featuredSaintSlugs={upcomingSaints(3).map((saint) => saint.slug)}
       />
     </>
   );

@@ -33,6 +33,21 @@ export function calendarHasFeastData() {
   return saintsWithFeastDates().length > 0;
 }
 
+/** Next feast days on or after today, wrapping into the new year. Same order in both languages. */
+export function upcomingSaints(count = 3, now: Date = new Date()): LoadedSaint[] {
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const year = today.getFullYear();
+  return saintsWithFeastDates()
+    .map((row) => {
+      let feast = new Date(year, row.month - 1, row.day);
+      if (feast < today) feast = new Date(year + 1, row.month - 1, row.day);
+      return { saint: row.saint, feast };
+    })
+    .sort((a, b) => a.feast.getTime() - b.feast.getTime() || a.saint.en.name.localeCompare(b.saint.en.name, "en"))
+    .slice(0, count)
+    .map((row) => row.saint);
+}
+
 export function calendarByMonth(lang: Lang) {
   const rows = saintsWithFeastDates().sort((a, b) => a.month - b.month || a.day - b.day || a.saint[lang].name.localeCompare(b.saint[lang].name, lang));
   return MONTH_NAMES[lang]

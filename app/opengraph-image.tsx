@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "nodejs";
-export const alt = "CatholicProjects.org — free Catholic printables and saint stories";
+export const alt = "CatholicProjects.org — free Catholic printables and lives of the saints";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

@@ -11,9 +11,9 @@ export const LOGO = `${SITE}/brand/catholicprojects-logo.png`;
 export const AUGUSTINE_PATH = "/resources/st-augustine-mini-stand-up-saint";
 export const AUGUSTINE_IMAGE = `${SITE}/resources/st-augustine-mini-stand-up-saint.png`;
 
-export const HOME_TITLE = "Free Catholic Worksheets, CCD Printables & Saint Stories | CatholicProjects.org";
+export const HOME_TITLE = "Free Catholic Worksheets, CCD Printables & Lives of the Saints | CatholicProjects.org";
 export const HOME_DESCRIPTION =
-  "Fresh, free Catholic resources across subjects for catechists and parish leaders, and short saint films that meet young people on social media and point them back to the parish. English and Spanish.";
+  "Fresh, free Catholic resources across subjects for catechists and parish leaders, and short lives of the saints. English and Spanish.";
 
 export const RESOURCES_TITLE = "Free Catholic CCD Worksheets for Catechists and Families | CatholicProjects.org";
 export const RESOURCES_DESCRIPTION =
@@ -92,12 +92,12 @@ export const homeMetadata = pageMetadata({
   path: "/",
   languages: HOME_LANGUAGES,
   image: "/opengraph-image",
-  imageAlt: "CatholicProjects.org — free Catholic printables and saint stories",
+  imageAlt: "CatholicProjects.org — free Catholic printables and lives of the saints",
   imageWidth: 1200,
   imageHeight: 630,
 });
 
-export const HOME_TITLE_ES = "Hojas católicas gratuitas, materiales de catequesis e historias de santos | CatholicProjects.org";
+export const HOME_TITLE_ES = "Hojas católicas gratuitas, materiales de catequesis y vidas de los santos | CatholicProjects.org";
 export const HOME_DESCRIPTION_ES =
   "Materiales católicos gratuitos en español e inglés, hechos por un catequista. Minilibros de santos, oraciones y hojas de los sacramentos para tu clase o tu hogar.";
 
@@ -107,7 +107,7 @@ export const homeEsMetadata = pageMetadata({
   path: "/es",
   languages: HOME_LANGUAGES,
   image: "/opengraph-image",
-  imageAlt: "CatholicProjects.org — materiales católicos gratuitos e historias de santos",
+  imageAlt: "CatholicProjects.org — materiales católicos gratuitos y vidas de los santos",
   imageWidth: 1200,
   imageHeight: 630,
   locale: "es_LA",
@@ -221,9 +221,9 @@ export function buildHomeJsonLd() {
       {
         "@type": "ItemList",
         "@id": `${SITE}/#faith-formation-resources`,
-        name: "Free Catholic CCD printables and saint stories",
+        name: "Free Catholic CCD printables and lives of the saints",
         description:
-          "Fresh, free resources across subjects for catechists and parish leaders, and saint stories that point young people back to the parish.",
+          "Fresh, free resources across subjects for catechists and parish leaders, and short lives of the saints.",
         numberOfItems: CATALOG.length + 2,
         itemListElement: [
           {
@@ -241,11 +241,11 @@ export function buildHomeJsonLd() {
             "@type": "ListItem",
             position: 2,
             item: learningResource({
-              name: "Catholic Saint Stories",
+              name: "Lives of the Saints",
               url: `${SITE}${SAINT_PATHS.en}`,
-              description: "Bilingual films of the saints for the feeds where young people live, pointing them back to the parish.",
+              description: "Short lives of the saints, with the feast day of each, in English and Spanish.",
               educationalLevel: "All ages",
-              learningResourceType: "Saint story",
+              learningResourceType: "Saint life",
             }),
           },
           ...CATALOG.map((item, index) => ({

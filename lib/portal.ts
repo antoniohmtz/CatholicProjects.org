@@ -6,7 +6,7 @@ export const PORTAL_ADMIN = "/portal/admin";
 export const PORTAL_LOGIN = "/portal/login";
 export const PORTAL_CALLBACK = "/auth/callback";
 export const PORTAL_SUPPORT = "/catholic-saint-stories/support";
-export const PORTAL_SAINT_STORIES = "/catholic-saint-stories";
+export const PORTAL_SAINT_STORIES = "/catholic-saint-stories/saints";
 
 export const PORTAL_ONBOARDING_SKIP_KEY = "cp-portal-onboarding-skip";
 export const PORTAL_ONBOARDING_SKIP_QUERY = "skip_onboarding";

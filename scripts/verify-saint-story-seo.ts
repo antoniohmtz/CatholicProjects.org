@@ -20,7 +20,13 @@ for (const lang of ["en", "es"] as const) {
   const hubLd = buildSaintIndexJsonLd(lang);
   const hubGraph = hubLd["@graph"] as Array<Record<string, unknown>>;
   assert(hub.alternates?.canonical === `${SITE}${lang === "en" ? "/catholic-saint-stories/saints" : "/catholic-saint-stories/santos"}`, `${lang} hub canonical`);
+  const hubTitle = hub.title && typeof hub.title === "object" && "absolute" in hub.title ? String(hub.title.absolute) : "";
+  assert(hubTitle === (lang === "en" ? "Lives of the Saints | CatholicProjects.org" : "Vidas de los santos | CatholicProjects.org"), `${lang} hub title`);
+  assert(!/video|film|story|stories|historia/i.test(`${hubTitle} ${hub.description ?? ""}`), `${lang} hub metadata stays free of video language`);
+  assert(hub.openGraph && "siteName" in hub.openGraph && hub.openGraph.siteName === "CatholicProjects.org", `${lang} hub og:site_name`);
   assert(hubGraph.some((node) => node["@type"] === "BreadcrumbList"), `${lang} hub BreadcrumbList`);
+  assert(!JSON.stringify(hubLd).includes("VideoObject"), `${lang} hub JSON-LD has no VideoObject`);
+  assert(!/short saint videos|videos cortos/i.test(JSON.stringify(hubLd)), `${lang} hub JSON-LD does not describe videos`);
 
   for (const saint of saints) {
     const meta = buildSaintMetadata(lang, saint);
@@ -58,6 +64,9 @@ for (const lang of ["en", "es"] as const) {
       assert(typeof article.image === "string" && String(article.image).startsWith(`${SITE}/saints/art/`), `${saint.slug} Article image`);
     }
     assert(crumbs, `${saint.slug} ${lang} BreadcrumbList`);
+    assert(meta.openGraph && "siteName" in meta.openGraph && meta.openGraph.siteName === "CatholicProjects.org", `${saint.slug} ${lang} og:site_name`);
+    assert(!JSON.stringify(ld).includes("VideoObject"), `${saint.slug} ${lang} JSON-LD has no VideoObject`);
+    assert(!/Catholic Saint Stories|Short Saint Videos/i.test(title), `${saint.slug} ${lang} title is a saint profile`);
 
     titles.add(`${lang}:${title}`);
     descriptions.add(`${lang}:${description}`);
@@ -67,6 +76,11 @@ for (const lang of ["en", "es"] as const) {
 assert(titles.size === 40, `expected 40 unique titles, got ${titles.size}`);
 assert(descriptions.size === 40, `expected 40 unique descriptions, got ${descriptions.size}`);
 assert(saintPageTitle(saints.find((saint) => saint.slug === "francis-of-assisi")!, "en") === "Saint Francis of Assisi | Feast Day: October 4", "Francis EN title");
+assert(saints.find((saint) => saint.slug === "padre-pio")!.en.name === "Saint Pio of Pietrelcina", "Pio EN display name");
+assert(saints.find((saint) => saint.slug === "padre-pio")!.en.title === "Padre Pio, Capuchin priest", "Pio EN title line");
+assert(saints.find((saint) => saint.slug === "padre-pio")!.es.name === "San Pío de Pietrelcina", "Pio ES display name");
+assert(saints.find((saint) => saint.slug === "padre-pio")!.es.title === "Padre Pío, sacerdote capuchino", "Pio ES title line");
+assert(saintPageTitle(saints.find((saint) => saint.slug === "padre-pio")!, "en") === "Saint Pio of Pietrelcina (Padre Pio) | Feast Day: September 23", "Pio EN SEO title");
 assert(saintPageTitle(saints.find((saint) => saint.slug === "francis-of-assisi")!, "es") === "San Francisco de Asís | Fiesta: 4 de octubre", "Francis ES title");
 
 console.log("saint story SEO checks passed");

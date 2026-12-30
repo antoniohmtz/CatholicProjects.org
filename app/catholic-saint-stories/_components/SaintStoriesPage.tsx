@@ -1,109 +1,27 @@
-"use client";
-
-import { useState, type ReactNode } from "react";
-import Link from "next/link";
-import { PATHS, SOCIAL, type Lang } from "../_lib/seo";
-import { SAINT_VIDEOS as VIDEOS } from "../_lib/videos";
+import type { ReactNode } from "react";
+import type { Lang } from "../_lib/seo";
 import SiteNav from "../../../components/SiteNav";
 import SiteFooter from "../../../components/SiteFooter";
-import ReachStrip, { LangBadge } from "./ReachStrip";
 
 /* =============================================================
-   Catholic Saint Stories — Saints / Santos showcase
-
-   Video-first ivory page (EN + ES), matching Support / Apoyo.
+   Lives of the Saints — hub (EN + ES)
      /catholic-saint-stories/saints  → lang="en"
      /catholic-saint-stories/santos  → lang="es"
    ============================================================= */
 
-const PRINTABLES = {
-  en: "/printables",
-  es: "/es/imprimibles",
-} as const;
-
 const COPY = {
   en: {
-    h1: "Catholic Saint Stories",
-    p1: "Short saint videos made for social media, so these stories keep reaching people in their daily feed and bringing them back to Christ.",
-    p2: "Tap a story to watch. Follow along on the channels below.",
-    play: "Play",
-    follow: "Follow on",
-    youtube: "YouTube",
-    instagram: "Instagram",
-    facebook: "Facebook",
-    tiktok: "TikTok",
-    supportH: "Support the Mission",
-    supportP: "Be part of the impact we are making across social media. Your support helps keep these saint stories reaching people and bringing them back to Christ and back to the Catholic Faith.",
-    supportCta: "Support the Mission",
-    printablesH: "Browse free Catholic printables",
-    printablesP: "English and Spanish worksheets for catechists and families.",
-    printablesCta: "Browse printables",
-    filterAll: "All",
-    filterEn: "English",
-    filterEs: "Español",
-    filterLabel: "Filter videos by language",
+    h1: "Lives of the Saints",
+    lead: "Short lives of the saints, with the feast day of each.",
   },
   es: {
-    h1: "Historias de los Santos",
-    p1: "Videos cortos de los santos hechos para redes sociales, para que estas historias sigan llegando a más personas y las acerquen a Cristo.",
-    p2: "Toca una historia para verla. Síguenos en los canales de abajo.",
-    play: "Reproducir",
-    follow: "Síguenos en",
-    youtube: "YouTube",
-    instagram: "Instagram",
-    facebook: "Facebook",
-    tiktok: "TikTok",
-    supportH: "Apoyar la misión",
-    supportP: "Sé parte del impacto que estamos logrando en las redes sociales. Tu apoyo ayuda a que estas historias de santos sigan llegando a más personas para acercarlas a Cristo y de vuelta a la Fe católica.",
-    supportCta: "Apoyar la misión",
-    printablesH: "Ver hojas católicas gratis",
-    printablesP: "Hojas en inglés y español para catequistas y familias.",
-    printablesCta: "Ver imprimibles",
-    filterAll: "Todos",
-    filterEn: "English",
-    filterEs: "Español",
-    filterLabel: "Filtrar videos por idioma",
+    h1: "Vidas de los santos",
+    lead: "Vidas breves de los santos, con el día de fiesta de cada uno.",
   },
 } as const;
-
-function PlayIcon() {
-  return (
-    <svg className="ss-playIcon" viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="11" fill="rgba(15,12,10,.72)" />
-      <path d="M10 8.2v7.6L16.2 12 10 8.2z" fill="#FFFFFF" />
-    </svg>
-  );
-}
-
-type VideoFilter = "all" | Lang;
 
 export default function SaintStoriesPage({ lang = "en", index }: { lang?: Lang; index?: ReactNode }) {
   const t = COPY[lang];
-  const [playing, setPlaying] = useState<string | null>(null);
-  const [filter, setFilter] = useState<VideoFilter>("all");
-  const enCount = VIDEOS.filter((video) => video.lang === "en").length;
-  const esCount = VIDEOS.filter((video) => video.lang === "es").length;
-  const visibleVideos = VIDEOS.filter((video) => filter === "all" || video.lang === filter);
-  const filters: { id: VideoFilter; label: string }[] =
-    lang === "es"
-      ? [
-          { id: "all", label: `${t.filterAll} (${VIDEOS.length})` },
-          { id: "es", label: `${t.filterEs} (${esCount})` },
-          { id: "en", label: `${t.filterEn} (${enCount})` },
-        ]
-      : [
-          { id: "all", label: `${t.filterAll} (${VIDEOS.length})` },
-          { id: "en", label: `${t.filterEn} (${enCount})` },
-          { id: "es", label: `${t.filterEs} (${esCount})` },
-        ];
-
-  function chooseFilter(next: VideoFilter) {
-    setFilter(next);
-    if (playing) {
-      const current = VIDEOS.find((video) => video.id === playing);
-      if (!current || (next !== "all" && current.lang !== next)) setPlaying(null);
-    }
-  }
 
   return (
     <div className="ss" lang={lang}>
@@ -114,116 +32,9 @@ export default function SaintStoriesPage({ lang = "en", index }: { lang?: Lang; 
         <article className="ss-sheet">
           <header className="ss-intro">
             <h1 className="ss-h1">{t.h1}</h1>
-            <p className="ss-lead">{t.p1}</p>
-            <p className="ss-lead">{t.p2}</p>
-            <p className="ss-follow">
-              {t.follow}{" "}
-              <a href={SOCIAL.youtube} target="_blank" rel="noopener noreferrer">
-                {t.youtube}
-              </a>
-              {", "}
-              <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer">
-                {t.instagram}
-              </a>
-              {", "}
-              <a href={SOCIAL.facebook} target="_blank" rel="noopener noreferrer">
-                {t.facebook}
-              </a>
-              {", "}
-              <a href={SOCIAL.tiktok} target="_blank" rel="noopener noreferrer">
-                {t.tiktok}
-              </a>
-              .
-            </p>
-            <ReachStrip lang={lang} />
+            <p className="ss-lead">{t.lead}</p>
           </header>
-
           {index}
-
-          <section className="ss-watch" aria-label={t.h1}>
-            <div className="ss-filters" role="group" aria-label={t.filterLabel}>
-              {filters.map((item, index) => (
-                <span key={item.id} className="ss-filterItem">
-                  {index > 0 ? <span className="ss-filterDot" aria-hidden="true">·</span> : null}
-                  <button
-                    type="button"
-                    className={filter === item.id ? "ss-filterOn" : "ss-filter"}
-                    aria-pressed={filter === item.id}
-                    onClick={() => chooseFilter(item.id)}
-                  >
-                    {item.label}
-                  </button>
-                </span>
-              ))}
-            </div>
-            <div className="ss-videos">
-              {visibleVideos.map((video) => {
-                const title = lang === "es" ? video.titleEs : video.titleEn;
-                const caption = lang === "es" ? video.capEs : video.capEn;
-                const isPlaying = playing === video.id;
-                return (
-                  <figure key={video.id} className="ss-video">
-                    <div className="ss-videoFrame">
-                      {isPlaying ? (
-                        <iframe
-                          title={title}
-                          src={`https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0`}
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                          allowFullScreen
-                          loading="lazy"
-                        />
-                      ) : (
-                        <button
-                          type="button"
-                          className="ss-thumb"
-                          onClick={() => setPlaying(video.id)}
-                          aria-label={`${t.play}: ${title}`}
-                        >
-                          <img
-                            src={video.cover}
-                            alt={title}
-                            width={1080}
-                            height={1920}
-                            loading="lazy"
-                            decoding="async"
-                            onError={(event) => {
-                              const img = event.currentTarget;
-                              if (img.dataset.fallback === "1") return;
-                              img.dataset.fallback = "1";
-                              img.src = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
-                            }}
-                          />
-                          <LangBadge videoLang={video.lang} />
-                          <PlayIcon />
-                        </button>
-                      )}
-                    </div>
-                    <figcaption className="ss-videoCap">
-                      <span className="ss-videoName">{title}</span>
-                      <span className="ss-videoNote">{caption}</span>
-                    </figcaption>
-                  </figure>
-                );
-              })}
-            </div>
-          </section>
-
-          <section className="ss-more" aria-label={lang === "es" ? "Más" : "More"}>
-            <div className="ss-callout">
-              <h2 className="ss-h2">{t.supportH}</h2>
-              <p className="ss-calloutP">{t.supportP}</p>
-              <Link className="ss-btn" href={PATHS[lang]}>
-                {t.supportCta}
-              </Link>
-            </div>
-            <div className="ss-callout">
-              <h2 className="ss-h2">{t.printablesH}</h2>
-              <p className="ss-calloutP">{t.printablesP}</p>
-              <Link className="ss-btn ss-btnGhost" href={PRINTABLES[lang]}>
-                {t.printablesCta}
-              </Link>
-            </div>
-          </section>
         </article>
       </main>
 
@@ -242,7 +53,6 @@ const CSS = `
   --faint:#8A7D70;
   --line:#E6DFD5;
   --crimson:#6E1926;
-  --crimson-deep:#5A1420;
   --serif:var(--cst-serif),var(--font-cormorant), "Cormorant Garamond",Georgia,serif;
   --sans:var(--lp-sans),var(--font-dm-sans), "DM Sans",system-ui,sans-serif;
   min-height:100svh;
@@ -271,234 +81,69 @@ const CSS = `
   border:1px solid var(--line);
 }
 
-.ss-intro{margin:0 0 22px;}
+.ss-intro{margin:0 0 28px;}
 .ss-h1{
   margin:0 0 12px;
   font-family:var(--serif);
   font-weight:600;
-  font-size:clamp(1.75rem,2.6vw,2.15rem);
-  line-height:1.2;
+  font-size:clamp(1.9rem,3vw,2.45rem);
+  line-height:1.15;
   letter-spacing:-.01em;
   color:var(--ink);
 }
 .ss-lead{
-  margin:0 0 10px;
+  margin:0;
   max-width:58ch;
   color:var(--body);
-  font-size:1rem;
+  font-size:1.05rem;
   line-height:1.6;
 }
-.ss-lead:last-of-type{margin-bottom:0;}
-.ss-follow{
-  margin:14px 0 0;
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.5;
-}
-.ss-follow a{
-  color:var(--crimson);
-  font-weight:600;
-  text-decoration:none;
-  border-bottom:1px solid rgba(110,25,38,.25);
-}
-.ss-follow a:hover{border-bottom-color:var(--crimson);}
 
-.ss-index{margin:0 0 28px;padding:0 0 24px;border-bottom:1px solid var(--line);}
-.ss-indexLead{margin:0 0 12px;color:var(--body);font-size:15px;line-height:1.55;}
-.ss-indexLead a{color:var(--crimson);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(110,25,38,.25);}
+.ss-index{margin:0;}
 .ss-monthFilter{display:flex;flex-wrap:wrap;gap:8px 12px;margin:0 0 16px;}
-.ss-storyList{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;}
-.ss-storyList a{display:flex;flex-direction:row;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;}
-.ss-storyThumb{position:relative;display:block;width:48px;height:62px;flex:0 0 48px;overflow:hidden;border:1px solid #D8CBB2;background:#F4EFE6;}
-.ss-storyThumb img{display:block;width:100%;height:100%;object-fit:cover;}
-.ss-storyThumbEmpty{display:flex;align-items:center;justify-content:center;color:#8A7D70;font-family:var(--serif);font-size:1.15rem;}
-.ss-storyCopy{display:flex;flex-direction:column;gap:2px;min-width:0;}
-.ss-storyName{color:var(--ink);font-weight:600;font-size:15px;}
-.ss-storyFeast{color:var(--muted);font-size:13px;}
-.ss-storyList a:hover .ss-storyName{color:var(--crimson);}
-.ss-watch{margin:0;}
-.ss-filters{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  margin:0 0 16px;
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.5;
-}
-.ss-filterItem{display:inline-flex;align-items:center;}
-.ss-filterDot{
-  display:inline-block;
-  margin:0 .55em;
-  color:var(--faint);
-}
-.ss-filter,
-.ss-filterOn{
-  padding:0;
-  border:0;
-  background:none;
-  cursor:pointer;
-  font:inherit;
-  color:var(--muted);
+.ss-filter,.ss-filterOn{
+  color:var(--muted);font-size:14px;text-decoration:none;
 }
 .ss-filter:hover{color:var(--crimson);}
-.ss-filterOn{
-  color:var(--crimson);
-  font-weight:600;
-  border-bottom:1px solid rgba(110,25,38,.28);
-}
-.ss-videos{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:16px 14px;
-}
-.ss-video{margin:0;}
-.ss-videoFrame{
-  position:relative;
-  width:100%;
-  aspect-ratio:9/16;
-  overflow:hidden;
-  background:#1A1410;
-  border:1px solid var(--line);
-}
-.ss-videoFrame iframe{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  border:0;
-}
-.ss-thumb{
-  position:absolute;
-  inset:0;
-  display:block;
-  width:100%;
-  height:100%;
-  padding:0;
-  border:0;
-  cursor:pointer;
-  background:#1A1410;
-}
-.ss-thumb img{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-.ss-playIcon{
-  position:absolute;
-  left:50%;
-  top:50%;
-  width:52px;
-  height:52px;
-  transform:translate(-50%,-50%);
-  pointer-events:none;
-  transition:transform 140ms ease;
-}
-.ss-thumb:hover .ss-playIcon{transform:translate(-50%,-50%) scale(1.05);}
-.ss-videoCap{
-  display:flex;
-  flex-direction:column;
-  gap:3px;
-  margin:9px 0 0;
-}
-.ss-videoName{
-  color:var(--ink);
-  font-size:14px;
-  line-height:1.35;
-  font-weight:600;
-}
-.ss-videoNote{
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.4;
-}
+.ss-filterOn{color:var(--crimson);font-weight:600;border-bottom:1px solid rgba(110,25,38,.28);}
+.ss-indexLead{margin:0 0 18px;color:var(--body);font-size:15px;line-height:1.55;}
+.ss-indexLead a{color:var(--crimson);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(110,25,38,.25);}
 
-.ss-more{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
-  margin:28px 0 0;
-  padding:24px 0 0;
-  border-top:1px solid var(--line);
+.ss-cardGrid{
+  margin:0;padding:0;list-style:none;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
 }
-.ss-callout{
-  padding:18px 18px 20px;
-  border:1px solid var(--line);
-  background:var(--bg);
+.ss-card{
+  display:flex;align-items:stretch;gap:16px;min-height:100%;
+  padding:14px;border:1px solid var(--line);background:var(--bg);
+  text-decoration:none;color:inherit;
 }
-.ss-h2{
-  margin:0 0 8px;
-  font-family:var(--serif);
-  font-weight:600;
-  font-size:clamp(1.15rem,1.8vw,1.3rem);
-  line-height:1.25;
-  color:var(--ink);
+.ss-card:hover{border-color:#CDBFAE;}
+.ss-cardArt{
+  position:relative;display:block;width:84px;height:112px;flex:0 0 84px;
+  overflow:hidden;border:1px solid #D8CBB2;background:#F4EFE6;
 }
-.ss-calloutP{
-  margin:0 0 14px;
-  color:var(--body);
-  font-size:14.5px;
-  line-height:1.55;
-  max-width:40ch;
+.ss-cardArt img{display:block;width:100%;height:100%;object-fit:cover;}
+.ss-cardMono{
+  display:flex;align-items:center;justify-content:center;width:100%;height:100%;
+  color:#9E7328;font-family:var(--serif);font-size:1.7rem;font-weight:600;
 }
-.ss-btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:44px;
-  padding:10px 16px;
-  background:var(--crimson);
-  color:#FFFFFF;
-  text-decoration:none;
-  font-size:14px;
-  font-weight:700;
-  transition:background 140ms ease;
+.ss-cardCopy{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;}
+.ss-cardName{
+  color:var(--ink);font-family:var(--serif);font-weight:600;font-size:1.28rem;line-height:1.15;
 }
-.ss a.ss-btn,
-.ss a.ss-btn:link,
-.ss a.ss-btn:visited,
-.ss a.ss-btn:hover,
-.ss a.ss-btn:active,
-.ss a.ss-btn:focus{
-  color:#FFFFFF;
-}
-.ss-btn:hover{background:var(--crimson-deep);}
-.ss-btnGhost{
-  background:transparent;
-  border:1.5px solid var(--crimson);
-  color:var(--crimson);
-}
-.ss a.ss-btnGhost,
-.ss a.ss-btnGhost:link,
-.ss a.ss-btnGhost:visited,
-.ss a.ss-btnGhost:hover,
-.ss a.ss-btnGhost:active,
-.ss a.ss-btnGhost:focus{
-  color:var(--crimson);
-}
-.ss a.ss-btnGhost:hover{
-  background:var(--crimson);
-  color:#FFFFFF;
-}
+.ss-cardTitle{color:var(--muted);font-family:var(--serif);font-style:italic;font-size:1.02rem;line-height:1.3;}
+.ss-cardFeast{color:var(--faint);font-size:13px;letter-spacing:.02em;}
+.ss-card:hover .ss-cardName{color:var(--crimson);}
 
-@media (max-width:960px){
-  .ss-videos{grid-template-columns:repeat(3,minmax(0,1fr));}
-}
 @media (max-width:720px){
-  .ss-storyList{grid-template-columns:1fr;}
-  .ss-videos{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;}
-  .ss-more{grid-template-columns:1fr;}
-  .ss-playIcon{width:46px;height:46px;}
+  .ss-cardGrid{grid-template-columns:1fr;}
 }
 @media (max-width:520px){
   .ss-main{padding:16px 14px 32px;}
   .ss-sheet{padding:18px 14px 22px;}
-  .ss-h1{font-size:1.7rem;}
-  .ss-intro{margin-bottom:18px;}
-}
-@media (prefers-reduced-motion:reduce){
-  .ss-btn,.ss-thumb:hover .ss-playIcon{transition:none;transform:none;}
+  .ss-h1{font-size:1.75rem;}
+  .ss-intro{margin-bottom:22px;}
+  .ss-cardArt{width:72px;height:96px;flex-basis:72px;}
 }
 `;
