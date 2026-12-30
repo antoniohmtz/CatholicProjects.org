@@ -7,6 +7,7 @@ import { buildHomeJsonLd, homeEsMetadata, jsonLdScript } from "../../lib/siteSeo
 import { upcomingSaints } from "../catholic-saint-stories/_lib/saintCalendar";
 import { previewOrientationFromSrc } from "../../lib/previewOrientation.server";
 import { featuredSaintCards } from "../../lib/featuredSaintCards";
+import { isLandingFeaturedWorksheet } from "../../lib/landingFeaturedWorksheet";
 
 export const revalidate = 60;
 export const metadata = homeEsMetadata;
@@ -19,12 +20,17 @@ export default async function SpanishHomePage() {
   ]);
   const printables = published.map(mapLandingPrintablePreviews);
   const carouselPrintables = carousel.map(mapLandingPrintablePreviews);
-  const lcpSrc = carouselPrintables[0]?.preview_es_color_path || printables[0]?.preview_es_color_path || "";
+  const jonah = printables.find((item) => item.featured || isLandingFeaturedWorksheet(item.slug));
+  const lcpSrc =
+    jonah?.preview_es_color_path ||
+    carouselPrintables[0]?.preview_es_color_path ||
+    printables[0]?.preview_es_color_path ||
+    "";
   const heroOrientation = await previewOrientationFromSrc(lcpSrc);
 
   return (
     <>
-      <LcpImagePreload src={lcpSrc} sizes="(max-width: 980px) 86vw, 400px" quality={85} />
+      <LcpImagePreload src={lcpSrc} sizes="(max-width: 980px) 92vw, 540px" quality={85} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(buildHomeJsonLd("es")) }} />
       <LandingPage
         printables={printables}

@@ -812,29 +812,65 @@ export default function LandingPage({
               <p className={styles.heroTrust}>{t.heroTrust}</p>
             </div>
 
-            <aside className={styles.showcase} aria-label={featuredTitle}>
-              <p className={styles.showcaseKicker}>{t.showcaseKicker}</p>
-              <div className={styles.paperMat}>
-                <HeroPrintableStack
-                  lang={lang}
-                  printables={showcasePrintables}
-                  activeIndex={Math.min(activeSheet, Math.max(showcasePrintables.length - 1, 0))}
-                  onSelect={setActiveSheet}
-                  initialOrientation={heroOrientation}
-                />
-              </div>
-              {featuredKind ? <p className={styles.showcaseMeta}>{featuredKind}</p> : null}
-              <p className={styles.showcaseTitle}>
-                {featuredPrintable ? <Link href={featuredHref}>{featuredTitle}</Link> : featuredTitle}
-              </p>
-              <Link
-                href={featuredPrintable ? featuredHref : printablesDirectoryHref(lang)}
-                className={styles.showcaseCta}
-                data-track={featuredPrintable ? `sheet:${featuredPrintable.slug}` : "cta:Browse Free Library"}
-              >
-                {featuredPrintable ? t.openPage : t.openPrint}
-              </Link>
-            </aside>
+            {featuredWorksheet ? (
+              <aside className={styles.jonahHero} aria-labelledby="jonah-hero-title">
+                <Link
+                  href={discoverHref(featuredWorksheet, lang)}
+                  className={styles.jonahHeroImage}
+                  aria-label={printableTitle(featuredWorksheet, lang)}
+                >
+                  <Image
+                    src={printablePreviews(featuredWorksheet, lang).color}
+                    alt={printableTitle(featuredWorksheet, lang)}
+                    fill
+                    sizes="(max-width: 980px) 92vw, 540px"
+                    quality={85}
+                    priority
+                    fetchPriority="high"
+                    className={styles.jonahHeroCover}
+                  />
+                </Link>
+                <div className={styles.jonahHeroCopy}>
+                  <p className={styles.jonahHeroLabels}>
+                    <span className={styles.libraryNewBadge}>{featuredWorksheetCopy.badge}</span>
+                    <span>{printableCategory(featuredWorksheet, lang)}</span>
+                  </p>
+                  <h2 id="jonah-hero-title">{printableTitle(featuredWorksheet, lang)}</h2>
+                  <p>{featuredWorksheetCopy.description}</p>
+                  <Link
+                    href={discoverHref(featuredWorksheet, lang)}
+                    className={styles.jonahHeroCta}
+                    data-track={`sheet:${featuredWorksheet.slug}`}
+                  >
+                    {featuredWorksheetCopy.open}
+                  </Link>
+                </div>
+              </aside>
+            ) : (
+              <aside className={styles.showcase} aria-label={featuredTitle}>
+                <p className={styles.showcaseKicker}>{t.showcaseKicker}</p>
+                <div className={styles.paperMat}>
+                  <HeroPrintableStack
+                    lang={lang}
+                    printables={showcasePrintables}
+                    activeIndex={Math.min(activeSheet, Math.max(showcasePrintables.length - 1, 0))}
+                    onSelect={setActiveSheet}
+                    initialOrientation={heroOrientation}
+                  />
+                </div>
+                {featuredKind ? <p className={styles.showcaseMeta}>{featuredKind}</p> : null}
+                <p className={styles.showcaseTitle}>
+                  {featuredPrintable ? <Link href={featuredHref}>{featuredTitle}</Link> : featuredTitle}
+                </p>
+                <Link
+                  href={featuredPrintable ? featuredHref : printablesDirectoryHref(lang)}
+                  className={styles.showcaseCta}
+                  data-track={featuredPrintable ? `sheet:${featuredPrintable.slug}` : "cta:Browse Free Library"}
+                >
+                  {featuredPrintable ? t.openPage : t.openPrint}
+                </Link>
+              </aside>
+            )}
           </div>
         </section>
 
@@ -1017,36 +1053,9 @@ export default function LandingPage({
               </article>
             ) : (
               <ul
-                className={`${styles.libraryGrid} ${libraryExamples.length === 2 && !featuredWorksheet ? styles.libraryGridTwo : ""}`}
+                className={`${styles.libraryGrid} ${libraryExamples.length === 2 ? styles.libraryGridTwo : ""}`}
                 data-count={libraryExamples.length}
-                data-featured={featuredWorksheet ? "true" : undefined}
               >
-                {featuredWorksheet ? (
-                  <li className={styles.libraryLeadItem}>
-                    <article className={`${styles.libraryLead} ${styles.libraryLeadInteractive}`}>
-                      <div className={styles.libraryLeadArt}>
-                        <PrintableSheet
-                          lang={lang}
-                          title={printableTitle(featuredWorksheet, lang)}
-                          colorSrc={printablePreviews(featuredWorksheet, lang).color}
-                          bwSrc={printablePreviews(featuredWorksheet, lang).bw}
-                          size="lead"
-                          href={discoverHref(featuredWorksheet, lang)}
-                          stretch
-                        />
-                      </div>
-                      <div className={styles.libraryLeadCopy}>
-                        <div className={styles.libraryLeadBadges}>
-                          <p className={styles.libraryNewBadge}>{featuredWorksheetCopy.badge}</p>
-                          <p className={styles.libraryBadge}>{printableKindLabel(featuredWorksheet, lang)}</p>
-                        </div>
-                        <h3>{printableTitle(featuredWorksheet, lang)}</h3>
-                        <p>{featuredWorksheetCopy.description}</p>
-                        <span className={styles.libraryLeadCta}>{featuredWorksheetCopy.open}</span>
-                      </div>
-                    </article>
-                  </li>
-                ) : null}
                 {libraryExamples.map((item) => {
                   const previews = printablePreviews(item, lang);
                   return (
