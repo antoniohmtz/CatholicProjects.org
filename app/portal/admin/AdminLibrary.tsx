@@ -24,7 +24,7 @@ import {
   extraPreviewStoragePath,
   parsePreviewFileName,
   previewColumn,
-  previewPublicUrl,
+  resourcePreviewUrl,
   previewStoragePath,
   resourceHasLang,
   resourceHasVariant,
@@ -319,7 +319,7 @@ function extraPagesFromRendered(
 function slotsFromResource(resource: ResourceRecord): Record<ResourceSlot, SlotState> {
   const next = blankSlots();
   for (const slot of RESOURCE_SLOTS) {
-    const previewUrl = previewPublicUrl(resource[previewColumn(slot)]);
+    const previewUrl = resourcePreviewUrl(resource, resource[previewColumn(slot)]);
     const hasPdf = Boolean(resource[pdfColumn(slot)]);
     if (!previewUrl && !hasPdf) continue;
     next[slot] = {
@@ -796,7 +796,7 @@ export default function AdminLibrary({ embedded = false }: { embedded?: boolean 
         : file.name.toLowerCase().endsWith(".jpg") || file.name.toLowerCase().endsWith(".jpeg")
           ? "jpg"
           : "webp";
-      const url = previewPublicUrl(`${resource.slug}/${file.name}`);
+      const url = resourcePreviewUrl(resource, `${resource.slug}/${file.name}`);
       if (!url) continue;
       next[parsed.slot] = {
         ...next[parsed.slot],
@@ -1287,9 +1287,9 @@ export default function AdminLibrary({ embedded = false }: { embedded?: boolean 
                 {resources.map((resource) => (
                   <article key={resource.id} className={styles.row}>
                     <div className={styles.thumb}>
-                      {previewPublicUrl(resource.en_color_preview_path || resource.en_bw_preview_path) ? (
+                      {resourcePreviewUrl(resource, resource.en_color_preview_path || resource.en_bw_preview_path) ? (
                         <img
-                          src={previewPublicUrl(resource.en_color_preview_path || resource.en_bw_preview_path)}
+                          src={resourcePreviewUrl(resource, resource.en_color_preview_path || resource.en_bw_preview_path)}
                           alt=""
                         />
                       ) : null}

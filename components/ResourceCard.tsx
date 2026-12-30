@@ -10,7 +10,7 @@ import {
   makeSlot,
   preferredLang,
   previewColumn,
-  previewPublicUrl,
+  resourcePreviewUrl,
   resourceHasLang,
   resourceHasVariant,
   resourceTypeLabel,
@@ -66,7 +66,7 @@ const COPY = {
 } as const;
 
 function previewUrl(resource: ResourceRecord, lang: ResourceLang, variant: "color" | "bw") {
-  return previewPublicUrl(resource[previewColumn(makeSlot(lang, variant))]);
+  return resourcePreviewUrl(resource, resource[previewColumn(makeSlot(lang, variant))]);
 }
 
 export default function ResourceCard({
