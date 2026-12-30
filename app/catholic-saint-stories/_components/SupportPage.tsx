@@ -165,7 +165,7 @@ const COPY = {
       "Every story stays free to watch and free to share, so it can travel from one person to another.",
     ],
     watchH2: "Watch a saint’s story",
-    watchLead: "These short films are how a young person can meet a saint today.",
+    watchLead: "This is what your gift makes possible.",
     play: "Play",
     follow: "Follow along on",
     youtube: "YouTube",
@@ -233,7 +233,7 @@ const COPY = {
       "Cada historia sigue siendo gratis para verla y para compartirla, para que pueda pasar de una persona a otra.",
     ],
     watchH2: "Mira la historia de un santo",
-    watchLead: "Estas películas breves son la manera en que un joven puede conocer a un santo hoy.",
+    watchLead: "Esto es lo que tu donativo hace posible.",
     play: "Reproducir",
     follow: "Síguenos en",
     youtube: "YouTube",
@@ -407,7 +407,7 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
   const [stickyGive, setStickyGive] = useState(false);
 
   useEffect(() => {
-    const nodes = ["sp-give-top", "sp-give-close"]
+    const nodes = ["sp-give-top", "sp-give-close", "sp-watch-h"]
       .map((id) => document.getElementById(id))
       .filter((node): node is HTMLElement => Boolean(node));
     const visible = new Set<string>();
@@ -512,20 +512,19 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <ReachStrip lang={initialLang} />
           </section>
 
           <section className="sp-watch" aria-labelledby="sp-watch-h">
             <h2 id="sp-watch-h" className="sp-h2">
               {t.watchH2}
             </h2>
-            <p className="sp-prose">{t.watchLead}</p>
+            <p className="sp-watchLead">{t.watchLead}</p>
             <div className="sp-videos">
-              {SHOWCASE.map((video) => {
+              {SHOWCASE.map((video, index) => {
                 const title = initialLang === "es" ? video.titleEs : video.titleEn;
                 const isPlaying = playing === video.id;
                 return (
-                  <figure key={video.id} className="sp-video">
+                  <figure key={video.id} className={`sp-video${index === 0 ? " sp-videoFeature" : ""}`}>
                     <div className="sp-videoFrame">
                       {isPlaying ? (
                         <iframe
@@ -560,6 +559,7 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
                 );
               })}
             </div>
+            <ReachStrip lang={initialLang} />
           </section>
 
           <section className="sp-behind" aria-labelledby="sp-behind-h">
@@ -1037,21 +1037,54 @@ const CSS = `
   border-top:1px solid var(--gold-line);
 }
 
+.sp-watch{
+  padding:26px 22px 22px;
+  background:var(--parchment);
+  border:1px solid var(--gold-line);
+  box-shadow:inset 0 3px 0 var(--crimson);
+}
+.sp-watchLead{
+  margin:0;
+  max-width:62ch;
+  color:var(--ink);
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:clamp(1.15rem,1.7vw,1.35rem);
+  line-height:1.4;
+}
 .sp-videos{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px;
+  gap:16px;
   margin:18px 0 0;
+  width:100%;
+  max-width:100%;
 }
-.sp-video{margin:0;}
+.sp-video,
+.sp-videoFeature{
+  margin:0;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+}
 .sp-videoFrame{
   position:relative;
   width:100%;
   aspect-ratio:9/16;
   overflow:hidden;
   background:#1A1410;
-  border:1px solid var(--line);
-  box-shadow:0 8px 18px rgba(26,20,16,.08);
+  border:1px solid var(--gold-line);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);
+}
+.sp .cst-langBadge{
+  top:8px;
+  left:8px;
+  border-radius:0;
+  background:rgba(250,248,244,.94);
+  color:var(--crimson);
+  border:1px solid var(--gold-line);
+  box-shadow:none;
+  letter-spacing:.04em;
 }
 .sp-videoFrame iframe{
   position:absolute;
@@ -1089,11 +1122,16 @@ const CSS = `
 }
 .sp-thumb:hover .sp-playIcon{transform:translate(-50%,-50%) scale(1.05);}
 .sp-videoCap{
-  margin:8px 0 0;
-  color:var(--body);
-  font-size:14px;
-  line-height:1.4;
+  margin:10px 0 0;
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:1.12rem;
   font-weight:600;
+  line-height:1.25;
+}
+.sp-watch .cst-reach{
+  margin-top:22px;
+  background:#FFFDF9;
 }
 .sp-follow{
   margin:16px 0 0;
@@ -1227,7 +1265,13 @@ const CSS = `
     font-size:11.5px;
     line-height:1.45;
   }
-  .sp-videos{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .sp-watch{padding:20px 14px 18px;}
+  .sp-videos{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px 12px;
+  }
+  .sp-videoCap{font-size:1.02rem;}
+  .sp-thumb{min-height:44px;}
   .sp-stickyGive{
     display:inline-flex;
     position:fixed;
@@ -1255,7 +1299,7 @@ const CSS = `
   }
 }
 @media (max-width:520px){
-  .sp-main{padding:12px 12px 32px;}
+  .sp-main{padding:12px 12px 84px;}
   .sp-sheet{padding:14px 14px 22px;}
   .sp-h1{font-size:2.05rem;margin-bottom:10px;}
   .sp-giveCard{padding:18px 16px 16px;}
@@ -1266,6 +1310,8 @@ const CSS = `
   .sp-saintArt img,
   .sp-saintQuote{width:78px;height:78px;}
   .sp-behind{padding:20px 14px 18px;}
+  .sp-watch{padding-bottom:36px;}
+  .sp-videoCap{padding-right:2px;}
 }
 
 @media (prefers-reduced-motion:reduce){
