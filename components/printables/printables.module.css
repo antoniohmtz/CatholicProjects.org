@@ -489,9 +489,9 @@
 }
 
 .readyBox {
-  margin: 0 0 14px;
-  padding: 14px 14px 16px;
-  border: 1px solid var(--line);
+  margin: 0 0 16px;
+  padding: 16px 14px 16px;
+  border: 1px solid var(--crimson);
   background: #faf8f4;
 }
 
@@ -501,6 +501,11 @@
   font-size: 0.95rem;
   line-height: 1.5;
   text-align: center;
+}
+
+.readyBox .ctaPrimary,
+.page .readyBox button.ctaPrimary {
+  margin: 0;
 }
 
 .authPanel {
@@ -530,17 +535,18 @@
 .optIn {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  margin: 0 0 16px;
-  color: var(--ink);
-  font-size: 0.92rem;
-  line-height: 1.45;
+  gap: 8px;
+  margin: 16px 0 0;
+  color: var(--sub);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .optIn input {
-  margin-top: 3px;
-  width: 18px;
-  height: 18px;
+  margin-top: 2px;
+  width: 15px;
+  height: 15px;
   flex-shrink: 0;
 }
 

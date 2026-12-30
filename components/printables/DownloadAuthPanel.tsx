@@ -50,7 +50,7 @@ const COPY = {
   },
   es: {
     title: "Cuenta gratis",
-    lead: "Todas las hojas, en inglés y en español, a color y para colorear.",
+    lead: "Todas las hojas, en español e inglés, a color y para colorear.",
     google: "Continuar con Google",
     or: "o",
     email: "Correo electrónico",
@@ -243,15 +243,6 @@ export default function DownloadAuthPanel({ lang, pending, onClose, onSignedIn }
       <h2 id="download-auth-title">{t.title}</h2>
       <p className={styles.authLead}>{t.lead}</p>
 
-      <label className={styles.optIn}>
-        <input
-          type="checkbox"
-          checked={optIn}
-          onChange={(event) => setOptIn(event.target.checked)}
-        />
-        <span>{t.optIn}</span>
-      </label>
-
       {googleEnabled ? (
         <button
           type="button"
@@ -367,6 +358,15 @@ export default function DownloadAuthPanel({ lang, pending, onClose, onSignedIn }
           {error}
         </p>
       ) : null}
+
+      <label className={styles.optIn}>
+        <input
+          type="checkbox"
+          checked={optIn}
+          onChange={(event) => setOptIn(event.target.checked)}
+        />
+        <span>{t.optIn}</span>
+      </label>
 
       <button type="button" className={styles.authClose} onClick={onClose}>
         {t.close}

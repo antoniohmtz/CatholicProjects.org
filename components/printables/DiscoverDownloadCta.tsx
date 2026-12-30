@@ -29,7 +29,7 @@ const COPY = {
   en: {
     color: "Download Color Version PDF",
     bw: "Download Coloring Page PDF",
-    reassure: "Free account. No credit card.",
+    reassure: "Always free.",
     checking: "Checking your account…",
     downloading: "Downloading…",
     downloadFailed: "Could not download right now. Please try again.",
@@ -39,7 +39,7 @@ const COPY = {
   es: {
     color: "Descargar PDF a color",
     bw: "Descargar PDF para colorear",
-    reassure: "Cuenta gratis. Sin tarjeta.",
+    reassure: "Siempre gratis.",
     checking: "Comprobando tu cuenta…",
     downloading: "Descargando…",
     downloadFailed: "No se pudo descargar ahora. Inténtalo de nuevo.",
@@ -210,7 +210,7 @@ export default function DiscoverDownloadCta({ lang, resource, returnPath }: Prop
       {hasColor ? (
         <button
           type="button"
-          className={`${styles.ctaPrimary} ${downloading === "color" ? styles.ctaBusy : ""}`}
+          className={`${readyVariant ? styles.ctaSecondaryBtn : styles.ctaPrimary} ${downloading === "color" ? styles.ctaBusy : ""}`}
           data-track="cta:Download Color Version PDF"
           onClick={onDownloadClick("color")}
           aria-busy={downloading === "color"}
@@ -222,7 +222,7 @@ export default function DiscoverDownloadCta({ lang, resource, returnPath }: Prop
       {hasBw ? (
         <button
           type="button"
-          className={`${hasColor ? styles.ctaSecondaryBtn : styles.ctaPrimary} ${downloading === "bw" ? styles.ctaBusy : ""}`}
+          className={`${hasColor || readyVariant ? styles.ctaSecondaryBtn : styles.ctaPrimary} ${downloading === "bw" ? styles.ctaBusy : ""}`}
           data-track="cta:Download Coloring Page PDF"
           onClick={onDownloadClick("bw")}
           aria-busy={downloading === "bw"}
@@ -251,7 +251,7 @@ export default function DiscoverDownloadCta({ lang, resource, returnPath }: Prop
         />
       ) : null}
 
-      <p className={styles.reassure}>{t.reassure}</p>
+      {!signedIn && !readyVariant ? <p className={styles.reassure}>{t.reassure}</p> : null}
     </div>
   );
 }
