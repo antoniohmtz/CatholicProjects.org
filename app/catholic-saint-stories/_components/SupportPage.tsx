@@ -117,9 +117,9 @@ const COPY = {
   en: {
     kicker: "Support the Mission",
     h1: "Meet the saints as real people who loved and served Christ.",
-    hook: "Catholic Saint Stories shares their lives in short films, in English and Spanish, on the social media where young people already are.",
+    hook: "A name on a calendar is not a life. Behind every saint is someone who said yes to God, served Christ, and left a story worth telling. Catholic Saint Stories tells those lives in short films, in English and Spanish, where young people already are.",
     giveH: "Support the Mission",
-    giveP: "Choose a monthly gift or a one-time gift. Each one helps keep these saint stories free.",
+    giveP: "Choose a monthly gift or a one-time gift. Each one helps the next young person meet a saint.",
     monthly: "Monthly",
     onceMode: "One-time",
     mostCommon: "Suggested",
@@ -139,22 +139,25 @@ const COPY = {
     trust: "Your gift helps make saint stories · Secure Stripe checkout · Cancel anytime",
     trustOnce: "Your gift helps make saint stories · Secure Stripe checkout",
     whyH: "Why their stories matter",
+    whyScene:
+      "At Auschwitz, prisoners were chosen to die of hunger. A Franciscan priest stepped forward and asked to take the place of another man, a father of a family. The Church remembers Saint Maximilian Kolbe as a martyr of charity. On Tepeyac, as the Church tells it, Our Lady appeared to Saint Juan Diego. When he opened his tilma before the bishop, her image remained there.",
     whyP1:
-      "Many people know a saint’s name. Far fewer know the life. What did this person do? How did they serve Christ? What made them holy?",
+      "Many people hear the saints’ names. They do not know what those saints did, how they served Christ, or what made them saints. Saints were not saints just to be saints. They were ordinary people who gave everything to Christ.",
     whyP2:
-      "Saints were ordinary people who said yes to God. They are not saints merely to be saints. Each life is a short story of someone who loved Christ in a real time and place, and who still has something to say to a young person today.",
+      "We tell their lives in short stories, fully Catholic in their sources, in English and Spanish, where young people already are. A young person can meet a saint the way one meets a friend: by hearing the story.",
     readLife: "Read this life",
     moreSaints: "See more lives of the saints",
     moreSaintsHref: "/catholic-saint-stories/saints",
     giftH: "What your gift makes possible",
-    giftLead: "Your support pays for the quiet work behind each short film.",
+    giftLead:
+      "A young person is scrolling, and a saint appears for the first time. Not only a name. A life. What that saint did. How that saint served Christ. And perhaps, for the first time, that young person learns to pray: Saint Maximilian Kolbe, pray for us.",
     giftItems: [
       "Every story is researched from Catholic sources.",
-      "Each story is made as a short video in English and in Spanish.",
-      "Every story stays free to watch and free to share.",
+      "Each story is made as a short video in English and in Spanish, so the same life can be heard in either language.",
+      "Every story stays free to watch and free to share, so it can travel from one person to another.",
     ],
     watchH2: "Watch a saint’s story",
-    watchLead: "These short films are the work your gift keeps going.",
+    watchLead: "These short films are how a young person can meet a saint today.",
     play: "Play",
     follow: "Follow along on",
     youtube: "YouTube",
@@ -163,7 +166,7 @@ const COPY = {
     tiktok: "TikTok",
     giveCloseH: "Help the next young person meet a saint",
     giveCloseP:
-      "These stories stay free because people who love the saints choose to support them. If this work has touched you, you can help the next story reach someone who has never heard it.",
+      "If a saint’s story has ever stayed with you, you already know why this work matters. Your gift helps the next young person hear that story, and learn to pray to that saint.",
     stickyGive: "Support",
     behindH: "Who began this work",
     behindP:
@@ -180,9 +183,9 @@ const COPY = {
   es: {
     kicker: "Apoyar la misión",
     h1: "Conoce a los santos como personas reales que amaron y sirvieron a Cristo.",
-    hook: "Catholic Saint Stories comparte sus vidas en películas breves, en español y en inglés, en las redes donde ya están los jóvenes.",
+    hook: "Un nombre en el calendario no es una vida. Detrás de cada santo hay alguien que le dijo sí a Dios, sirvió a Cristo y dejó una historia que vale la pena contar. Catholic Saint Stories cuenta esas vidas en películas breves, en español y en inglés, ahí donde ya están los jóvenes.",
     giveH: "Apoyar la misión",
-    giveP: "Elige un aporte mensual o un donativo único. Cada uno ayuda a que estas historias de santos sigan siendo gratis.",
+    giveP: "Elige un aporte mensual o un donativo único. Cada uno ayuda a que otro joven conozca a un santo.",
     monthly: "Mensual",
     onceMode: "Único",
     mostCommon: "Sugerido",
@@ -202,22 +205,25 @@ const COPY = {
     trust: "Tu aporte ayuda a crear historias de santos · Pago seguro con Stripe · Cancela cuando quieras",
     trustOnce: "Tu aporte ayuda a crear historias de santos · Pago seguro con Stripe",
     whyH: "Por qué importan sus historias",
+    whyScene:
+      "En Auschwitz, eligieron a unos prisioneros para morir de hambre. Un sacerdote franciscano dio un paso al frente y pidió tomar el lugar de otro hombre, un padre de familia. La Iglesia recuerda a San Maximiliano Kolbe como mártir de la caridad. En el Tepeyac, como lo cuenta la Iglesia, Nuestra Señora se le apareció a San Juan Diego. Cuando abrió su tilma ante el obispo, la imagen de Ella quedó ahí.",
     whyP1:
-      "Muchas personas conocen el nombre de un santo. Muy pocas conocen su vida. ¿Qué hizo? ¿Cómo sirvió a Cristo? ¿Qué lo hizo santo?",
+      "Muchas personas oyen el nombre de los santos. No saben lo que hicieron, cómo sirvieron a Cristo, ni qué los hizo santos. Los santos no fueron santos nomás por ser santos. Fueron personas comunes que lo dieron todo a Cristo.",
     whyP2:
-      "Los santos fueron personas comunes que le dijeron sí a Dios. No son santos solo por ser santos. Cada vida es la historia breve de alguien que amó a Cristo en un tiempo y un lugar reales, y que todavía tiene algo que decirle a un joven de hoy.",
+      "Contamos sus vidas en historias breves, tomadas fielmente de fuentes católicas, en español y en inglés, ahí donde ya están los jóvenes. Un joven puede conocer a un santo como se conoce a un amigo: escuchando su historia.",
     readLife: "Leer esta vida",
     moreSaints: "Ver más vidas de los santos",
     moreSaintsHref: "/catholic-saint-stories/santos",
     giftH: "Lo que tu donativo hace posible",
-    giftLead: "Tu apoyo sostiene el trabajo silencioso detrás de cada película breve.",
+    giftLead:
+      "Un joven va pasando el dedo por la pantalla, y de pronto aparece un santo por primera vez. No nomás un nombre. Una vida. Lo que ese santo hizo. Cómo sirvió a Cristo. Y tal vez, por primera vez, ese joven aprende a rezar: San Maximiliano Kolbe, ruega por nosotros.",
     giftItems: [
       "Cada historia se investiga en fuentes católicas.",
-      "Cada historia se hace como un video corto en español y en inglés.",
-      "Cada historia sigue siendo gratis para verla y para compartirla.",
+      "Cada historia se hace como un video corto en español y en inglés, para que la misma vida se pueda escuchar en cualquiera de los dos idiomas.",
+      "Cada historia sigue siendo gratis para verla y para compartirla, para que pueda pasar de una persona a otra.",
     ],
     watchH2: "Mira la historia de un santo",
-    watchLead: "Estas películas breves son la obra que tu aporte sostiene.",
+    watchLead: "Estas películas breves son la manera en que un joven puede conocer a un santo hoy.",
     play: "Reproducir",
     follow: "Síguenos en",
     youtube: "YouTube",
@@ -226,7 +232,7 @@ const COPY = {
     tiktok: "TikTok",
     giveCloseH: "Ayuda a que otro joven conozca a un santo",
     giveCloseP:
-      "Estas historias siguen siendo gratis porque quienes aman a los santos eligen sostenerlas. Si esta obra te ha tocado el corazón, puedes ayudar a que la próxima historia llegue a alguien que aún no la ha escuchado.",
+      "Si la historia de un santo alguna vez se te quedó en el corazón, ya sabes por qué importa esta obra. Tu donativo ayuda a que otro joven escuche esa historia y aprenda a rezarle a ese santo.",
     stickyGive: "Apoyar",
     behindH: "Quién comenzó esta obra",
     behindP:
@@ -429,6 +435,7 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
             <h2 id="sp-why-h" className="sp-h2">
               {t.whyH}
             </h2>
+            <p className="sp-scene">{t.whyScene}</p>
             <p className="sp-prose">{t.whyP1}</p>
             <p className="sp-prose">{t.whyP2}</p>
             <div className="sp-saints">
@@ -456,7 +463,11 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
                     </figure>
                   ) : saint.quote ? (
                     <blockquote className="sp-saintQuote">
+                      <span className="sp-saintMono" aria-hidden="true">
+                        CA
+                      </span>
                       <p>{saint.quote}</p>
+                      <footer>{saint.name}</footer>
                     </blockquote>
                   ) : null}
                   <h3 className="sp-h3">{saint.name}</h3>
@@ -539,9 +550,11 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
           </section>
 
           <section className="sp-behind" aria-labelledby="sp-behind-h">
-            <h2 id="sp-behind-h" className="sp-behindH">
+            <p className="sp-kicker">{t.kicker}</p>
+            <h2 id="sp-behind-h" className="sp-h2">
               {t.behindH}
             </h2>
+            <p className="sp-behindName">Antonio Hipolito</p>
             <p>{t.behindP}</p>
             <p className="sp-follow">
               {t.follow}{" "}
@@ -704,6 +717,14 @@ const CSS = `
   color:var(--body);
   font-size:1.02rem;
   line-height:1.66;
+}
+.sp-scene{
+  margin:0 0 16px;
+  max-width:68ch;
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:clamp(1.18rem,1.8vw,1.38rem);
+  line-height:1.5;
 }
 
 .sp-giveCard{
@@ -886,19 +907,47 @@ const CSS = `
 }
 .sp-saintQuote{
   display:flex;
+  flex-direction:column;
   align-items:center;
+  justify-content:center;
+  gap:16px;
   margin:0 0 12px;
-  padding:28px 22px;
-  aspect-ratio:auto;
-  min-height:280px;
+  padding:28px 22px 24px;
+  text-align:center;
+  background:
+    linear-gradient(180deg, #FBF7F0 0%, #F3EFE6 100%);
+  border:1px solid var(--gold-line);
+  box-shadow:inset 0 3px 0 var(--crimson);
+}
+.sp-saintMono{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:64px;
+  height:64px;
+  border:1px solid var(--gold-line);
+  color:var(--crimson);
+  font-family:var(--serif);
+  font-size:1.55rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  line-height:1;
 }
 .sp-saintQuote p{
   margin:0;
+  max-width:16ch;
   color:var(--ink);
   font-family:var(--serif);
   font-style:italic;
   font-size:clamp(1.35rem,2vw,1.7rem);
   line-height:1.3;
+}
+.sp-saintQuote footer{
+  color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
 }
 .sp-saintArt figcaption{
   margin:8px 0 0;
@@ -1067,20 +1116,26 @@ const CSS = `
   line-height:1.4;
 }
 
-.sp-behindH{
+.sp-behind{
+  padding:26px 22px 24px;
+  background:var(--parchment);
+  border:1px solid var(--gold-line);
+  box-shadow:inset 0 3px 0 var(--crimson);
+}
+.sp-behindName{
   margin:0 0 8px;
   color:var(--ink);
   font-family:var(--serif);
+  font-size:1.45rem;
   font-weight:600;
-  font-size:1.15rem;
-  line-height:1.3;
+  line-height:1.2;
 }
-.sp-behind p{
+.sp-behind p:not(.sp-kicker):not(.sp-behindName):not(.sp-follow){
   margin:0;
   max-width:68ch;
-  color:var(--muted);
-  font-size:14.5px;
-  line-height:1.65;
+  color:var(--body);
+  font-size:1.02rem;
+  line-height:1.66;
 }
 
 .sp-fine{
@@ -1122,15 +1177,28 @@ const CSS = `
     gap:4px 14px;
     align-items:start;
   }
-  .sp-saint:not(:has(.sp-saintArt)){grid-template-columns:1fr;}
-  .sp-saintArt{grid-row:1 / span 3;margin:0;}
-  .sp-saintArt img{
+  .sp-saintArt,
+  .sp-saintQuote{grid-row:1 / span 3;margin:0;}
+  .sp-saintArt img,
+  .sp-saintQuote{
     width:92px;
     height:92px;
     aspect-ratio:1/1;
   }
   .sp-saintArt img{object-position:var(--thumb-pos, 50% 30%);}
-  .sp-saintQuote{display:none;}
+  .sp-saintQuote{
+    gap:0;
+    padding:8px;
+    box-shadow:inset 0 2px 0 var(--crimson);
+  }
+  .sp-saintMono{
+    width:100%;
+    height:100%;
+    border:0;
+    font-size:1.35rem;
+  }
+  .sp-saintQuote p,
+  .sp-saintQuote footer{display:none;}
   .sp-saintArt figcaption{display:none;}
   .sp-artCredits{
     display:block;
@@ -1175,7 +1243,9 @@ const CSS = `
   .sp-chips{grid-template-columns:repeat(2,minmax(0,1fr));}
   .sp-playIcon{width:42px;height:42px;}
   .sp-saint{grid-template-columns:78px minmax(0,1fr);}
-  .sp-saintArt img{width:78px;height:78px;}
+  .sp-saintArt img,
+  .sp-saintQuote{width:78px;height:78px;}
+  .sp-behind{padding:20px 14px 18px;}
 }
 
 @media (prefers-reduced-motion:reduce){
