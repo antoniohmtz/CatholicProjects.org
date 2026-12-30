@@ -44,6 +44,7 @@ const SAINTS = {
       line: "A teenager who loved the Eucharist, served the poor, and offered his life to God.",
       image: null,
       quote: "The Eucharist is my highway to heaven.",
+      meta: "1991–2006 · Canonized September 7, 2025",
     },
     {
       href: "/catholic-saint-stories/saints/juan-diego",
@@ -58,6 +59,7 @@ const SAINTS = {
         source: "https://commons.wikimedia.org/wiki/File:MIguel_Cabrera_-_Fiel_retrato_do_vener%C3%A1vel_Juan_Diego.jpg",
       },
       quote: null,
+      meta: null,
     },
     {
       href: "/catholic-saint-stories/saints/maximilian-kolbe",
@@ -72,6 +74,7 @@ const SAINTS = {
         source: "https://commons.wikimedia.org/wiki/File:Fr.Maximilian_Kolbe_in_1936.jpg",
       },
       quote: null,
+      meta: null,
     },
   ],
   es: [
@@ -81,6 +84,7 @@ const SAINTS = {
       line: "Un adolescente que amó la Eucaristía, sirvió a los pobres y ofreció su vida a Dios.",
       image: null,
       quote: "La Eucaristía es mi autopista al cielo.",
+      meta: "1991–2006 · Canonizado el 7 de septiembre de 2025",
     },
     {
       href: "/catholic-saint-stories/santos/san-juan-diego",
@@ -95,6 +99,7 @@ const SAINTS = {
         source: "https://commons.wikimedia.org/wiki/File:MIguel_Cabrera_-_Fiel_retrato_do_vener%C3%A1vel_Juan_Diego.jpg",
       },
       quote: null,
+      meta: null,
     },
     {
       href: "/catholic-saint-stories/santos/maximilian-kolbe",
@@ -109,6 +114,7 @@ const SAINTS = {
         source: "https://commons.wikimedia.org/wiki/File:Fr.Maximilian_Kolbe_in_1936.jpg",
       },
       quote: null,
+      meta: null,
     },
   ],
 } as const;
@@ -117,7 +123,7 @@ const COPY = {
   en: {
     kicker: "Support the Mission",
     h1: "Meet the saints as real people who loved and served Christ.",
-    hook: "A name on a calendar is not a life. Behind every saint is someone who said yes to God, served Christ, and left a story worth telling. Catholic Saint Stories tells those lives in short films, in English and Spanish, where young people already are.",
+    hook: "A name on a calendar isn't a life. Behind every saint is someone who said yes to God, served Christ, and left a story worth telling. Catholic Saint Stories tells those lives in short films, in English and Spanish.",
     giveH: "Support the Mission",
     giveP: "Choose a monthly gift or a one-time gift. Each one helps the next young person meet a saint.",
     monthly: "Monthly",
@@ -139,12 +145,14 @@ const COPY = {
     trust: "Your gift helps make saint stories · Secure Stripe checkout · Cancel anytime",
     trustOnce: "Your gift helps make saint stories · Secure Stripe checkout",
     whyH: "Why their stories matter",
-    whyScene:
-      "At Auschwitz, prisoners were chosen to die of hunger. A Franciscan priest stepped forward and asked to take the place of another man, a father of a family. The Church remembers Saint Maximilian Kolbe as a martyr of charity. On Tepeyac, as the Church tells it, Our Lady appeared to Saint Juan Diego. When he opened his tilma before the bishop, her image remained there.",
-    whyP1:
-      "Many people hear the saints’ names. They do not know what those saints did, how they served Christ, or what made them saints. Saints were not saints just to be saints. They were ordinary people who gave everything to Christ.",
-    whyP2:
-      "We tell their lives in short stories, fully Catholic in their sources, in English and Spanish, where young people already are. A young person can meet a saint the way one meets a friend: by hearing the story.",
+    whyStory: [
+      "Auschwitz, the summer of 1941. Ten prisoners are chosen to die of hunger. One of them, Franciszek Gajowniczek, cries out for his wife and his children.",
+      "A Franciscan priest, prisoner 16670, steps out of line. “I am a Catholic priest,” he says. “Let me take his place.”",
+      "In the starvation bunker, he leads the others in prayer and song. He dies on August 14, 1941. The man he saved lives to see him canonized. Today the Church honors him as Saint Maximilian Kolbe, a martyr of charity.",
+      "Most people have heard a saint’s name. Far fewer know the story. What did they do? How did they serve Christ? What made them saints?",
+      "Saints weren’t saints just to be saints. They were ordinary people (students, mothers, priests, farmers, teenagers) who gave everything to Christ. Their stories can still change a life.",
+      "That’s why we tell them: short, true stories of the saints, every one researched from Catholic sources, in English and Spanish, right where young people already spend their time.",
+    ],
     readLife: "Read this life",
     moreSaints: "See more lives of the saints",
     moreSaintsHref: "/catholic-saint-stories/saints",
@@ -183,7 +191,7 @@ const COPY = {
   es: {
     kicker: "Apoyar la misión",
     h1: "Conoce a los santos como personas reales que amaron y sirvieron a Cristo.",
-    hook: "Un nombre en el calendario no es una vida. Detrás de cada santo hay alguien que le dijo sí a Dios, sirvió a Cristo y dejó una historia que vale la pena contar. Catholic Saint Stories cuenta esas vidas en películas breves, en español y en inglés, ahí donde ya están los jóvenes.",
+    hook: "Un nombre en el calendario no es una vida. Detrás de cada santo hay alguien que le dijo sí a Dios, sirvió a Cristo y dejó una historia que vale la pena contar. Catholic Saint Stories cuenta esas vidas en películas breves, en español y en inglés.",
     giveH: "Apoyar la misión",
     giveP: "Elige un aporte mensual o un donativo único. Cada uno ayuda a que otro joven conozca a un santo.",
     monthly: "Mensual",
@@ -205,18 +213,20 @@ const COPY = {
     trust: "Tu aporte ayuda a crear historias de santos · Pago seguro con Stripe · Cancela cuando quieras",
     trustOnce: "Tu aporte ayuda a crear historias de santos · Pago seguro con Stripe",
     whyH: "Por qué importan sus historias",
-    whyScene:
-      "En Auschwitz, eligieron a unos prisioneros para morir de hambre. Un sacerdote franciscano dio un paso al frente y pidió tomar el lugar de otro hombre, un padre de familia. La Iglesia recuerda a San Maximiliano Kolbe como mártir de la caridad. En el Tepeyac, como lo cuenta la Iglesia, Nuestra Señora se le apareció a San Juan Diego. Cuando abrió su tilma ante el obispo, la imagen de Ella quedó ahí.",
-    whyP1:
-      "Muchas personas oyen el nombre de los santos. No saben lo que hicieron, cómo sirvieron a Cristo, ni qué los hizo santos. Los santos no fueron santos nomás por ser santos. Fueron personas comunes que lo dieron todo a Cristo.",
-    whyP2:
-      "Contamos sus vidas en historias breves, tomadas fielmente de fuentes católicas, en español y en inglés, ahí donde ya están los jóvenes. Un joven puede conocer a un santo como se conoce a un amigo: escuchando su historia.",
+    whyStory: [
+      "Auschwitz, verano de 1941. Escogen a diez prisioneros para morir de hambre. Uno de ellos, Franciszek Gajowniczek, clama por su esposa y por sus hijos.",
+      "Un sacerdote franciscano, el prisionero 16670, sale de la fila. “Soy un sacerdote católico”, dice. “Déjenme tomar su lugar.”",
+      "En el búnker del hambre, acompaña a los demás con la oración y el canto. Muere el 14 de agosto de 1941. El hombre a quien salvó alcanza a verlo canonizado. Hoy la Iglesia lo honra como San Maximiliano Kolbe, mártir de la caridad.",
+      "Casi todos han oído el nombre de un santo. Muchos menos conocen la historia. ¿Qué hicieron? ¿Cómo sirvieron a Cristo? ¿Qué los hizo santos?",
+      "Los santos no fueron santos solo por ser santos. Fueron personas comunes (estudiantes, madres, sacerdotes, campesinos, adolescentes) que lo dieron todo a Cristo. Sus historias todavía pueden cambiar una vida.",
+      "Por eso las contamos: historias breves y verdaderas de los santos, cada una investigada en fuentes católicas, en español y en inglés, ahí donde los jóvenes ya pasan su tiempo.",
+    ],
     readLife: "Leer esta vida",
     moreSaints: "Ver más vidas de los santos",
     moreSaintsHref: "/catholic-saint-stories/santos",
     giftH: "Lo que tu donativo hace posible",
     giftLead:
-      "Un joven va pasando el dedo por la pantalla, y de pronto aparece un santo por primera vez. No nomás un nombre. Una vida. Lo que ese santo hizo. Cómo sirvió a Cristo. Y tal vez, por primera vez, ese joven aprende a rezar: San Maximiliano Kolbe, ruega por nosotros.",
+      "Un joven va pasando el dedo por la pantalla, y de pronto aparece un santo por primera vez. No solo un nombre. Una vida. Lo que ese santo hizo. Cómo sirvió a Cristo. Y tal vez, por primera vez, ese joven aprende a rezar: San Maximiliano Kolbe, ruega por nosotros.",
     giftItems: [
       "Cada historia se investiga en fuentes católicas.",
       "Cada historia se hace como un video corto en español y en inglés, para que la misma vida se pueda escuchar en cualquiera de los dos idiomas.",
@@ -236,7 +246,7 @@ const COPY = {
     stickyGive: "Apoyar",
     behindH: "Quién comenzó esta obra",
     behindP:
-      "Catholic Saint Stories fue comenzado por Antonio Hipolito, un catequista católico que ha enseñado durante cuatro años en una parroquia de California. Empezó esta obra para que los jóvenes pudieran encontrar a los santos en las redes sociales, en español y en inglés.",
+      "Antonio Hipolito comenzó Catholic Saint Stories. Es un catequista católico que ha enseñado durante cuatro años en una parroquia de California. Empezó esta obra para que los jóvenes pudieran conocer a los santos en las redes sociales, en español y en inglés.",
     fineH: "Una nota sobre tu aporte",
     fine:
       "CatholicProjects es un proyecto católico independiente, no una 501(c)(3). Los aportes no son deducibles de impuestos. Tu apoyo es voluntario, se recibe como ingreso ordinario, se declara correctamente y se destina al trabajo descrito arriba. Tu apoyo es para CatholicProjects.org y Catholic Saint Stories. No es un donativo a ninguna parroquia.",
@@ -435,9 +445,11 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
             <h2 id="sp-why-h" className="sp-h2">
               {t.whyH}
             </h2>
-            <p className="sp-scene">{t.whyScene}</p>
-            <p className="sp-prose">{t.whyP1}</p>
-            <p className="sp-prose">{t.whyP2}</p>
+            {t.whyStory.map((paragraph, index) => (
+              <p key={paragraph} className={index < 3 ? "sp-scene" : "sp-prose"}>
+                {paragraph}
+              </p>
+            ))}
             <div className="sp-saints">
               {saints.map((saint) => (
                 <article key={saint.href} className="sp-saint">
@@ -467,7 +479,8 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
                         CA
                       </span>
                       <p>{saint.quote}</p>
-                      <footer>{saint.name}</footer>
+                      <span className="sp-saintRule" aria-hidden="true" />
+                      {saint.meta ? <footer>{saint.meta}</footer> : null}
                     </blockquote>
                   ) : null}
                   <h3 className="sp-h3">{saint.name}</h3>
@@ -923,31 +936,37 @@ const CSS = `
   display:flex;
   align-items:center;
   justify-content:center;
-  width:64px;
-  height:64px;
+  width:92px;
+  height:92px;
   border:1px solid var(--gold-line);
   color:var(--crimson);
   font-family:var(--serif);
-  font-size:1.55rem;
+  font-size:2.35rem;
   font-weight:600;
-  letter-spacing:.08em;
+  letter-spacing:.1em;
   line-height:1;
 }
 .sp-saintQuote p{
   margin:0;
-  max-width:16ch;
+  max-width:11ch;
   color:var(--ink);
   font-family:var(--serif);
   font-style:italic;
-  font-size:clamp(1.35rem,2vw,1.7rem);
-  line-height:1.3;
+  font-size:clamp(1.85rem,2.6vw,2.35rem);
+  line-height:1.22;
+}
+.sp-saintRule{
+  display:block;
+  width:52px;
+  height:1px;
+  background:var(--gold);
 }
 .sp-saintQuote footer{
   color:var(--muted);
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:.12em;
-  text-transform:uppercase;
+  font-size:12.5px;
+  font-weight:600;
+  letter-spacing:.04em;
+  line-height:1.4;
 }
 .sp-saintArt figcaption{
   margin:8px 0 0;
@@ -1198,7 +1217,8 @@ const CSS = `
     font-size:1.35rem;
   }
   .sp-saintQuote p,
-  .sp-saintQuote footer{display:none;}
+  .sp-saintQuote footer,
+  .sp-saintRule{display:none;}
   .sp-saintArt figcaption{display:none;}
   .sp-artCredits{
     display:block;
