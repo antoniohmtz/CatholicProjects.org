@@ -28,7 +28,6 @@ export type LandingPrintable = {
   preview_es_bw_path: string;
   coverEn: string;
   coverEs: string;
-  featured?: boolean;
 };
 
 function firstPreviewUrl(resource: ResourceRecord, paths: Array<string | null | undefined>) {
