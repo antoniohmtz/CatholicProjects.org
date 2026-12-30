@@ -27,10 +27,7 @@ import StudioPreviewFrame from "../components/printables/StudioPreviewFrame";
 import { usePreviewOrientation } from "../components/printables/usePreviewOrientation";
 import type { PreviewOrientation } from "../lib/previewOrientation";
 import type { FeaturedSaintCard } from "../lib/featuredSaintCards";
-import {
-  isLandingFeaturedWorksheet,
-  landingFeaturedWorksheetCopy,
-} from "../lib/landingFeaturedWorksheet";
+import { landingFeaturedWorksheetCopy } from "../lib/landingFeaturedWorksheet";
 
 function discoverHref(item: LandingPrintable, lang: Lang) {
   return printableDetailPath(lang, item.category, item.slug);
@@ -146,13 +143,6 @@ function firstUrl(...urls: Array<string | undefined>) {
   return urls.find((url) => Boolean(url)) || "";
 }
 
-function printableSheetSizes(size: "hero" | "card" | "feature" | "lead") {
-  if (size === "hero") return "(max-width: 980px) 86vw, 400px";
-  if (size === "lead") return "(max-width: 767px) 92vw, (max-width: 980px) 86vw, 720px";
-  if (size === "feature") return "(max-width: 767px) 90vw, 380px";
-  return "(max-width: 767px) 90vw, 420px";
-}
-
 function printablePreviews(item: LandingPrintable, lang: Lang) {
   if (lang === "es") {
     return {
@@ -187,7 +177,7 @@ function PrintableSheet({
   colorSrc: string;
   bwSrc: string;
   priority?: boolean;
-  size?: "hero" | "card" | "feature" | "lead";
+  size?: "hero" | "card" | "feature";
   href?: string;
   stretch?: boolean;
   initialOrientation?: PreviewOrientation;
@@ -243,7 +233,7 @@ function PrintableSheet({
                 src={colorSrc}
                 alt={showBw ? "" : colorAlt}
                 fill
-                sizes={printableSheetSizes(size)}
+                sizes={size === "hero" ? "(max-width: 980px) 86vw, 400px" : "(max-width: 767px) 90vw, 420px"}
                 quality={85}
                 draggable={false}
                 className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerHidden : styles.sheetLayerVisible}`}
@@ -259,7 +249,7 @@ function PrintableSheet({
                 src={bwSrc}
                 alt={showBw ? bwAlt : ""}
                 fill
-                sizes={printableSheetSizes(size)}
+                sizes={size === "hero" ? "(max-width: 980px) 86vw, 400px" : "(max-width: 767px) 90vw, 420px"}
                 quality={85}
                 draggable={false}
                 className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerVisible : styles.sheetLayerHidden}`}
@@ -317,7 +307,7 @@ function PrintableSheet({
           </button>
         </div>
       ) : null}
-      {canFlip && size !== "lead" ? <p className={styles.previewTrust}>{t.libraryIncludes}</p> : null}
+      {canFlip ? <p className={styles.previewTrust}>{t.libraryIncludes}</p> : null}
     </div>
   );
 }
@@ -743,6 +733,7 @@ function colorName(lang: Lang, color: WeekInTheChurch["seasonColor"] | WeekInThe
 export default function LandingPage({
   printables,
   carouselPrintables,
+  featuredWorksheet = null,
   lang,
   populatedCategories,
   availableNeeds,
@@ -751,6 +742,7 @@ export default function LandingPage({
 }: {
   printables: LandingPrintable[];
   carouselPrintables?: LandingPrintable[];
+  featuredWorksheet?: LandingPrintable | null;
   lang: Lang;
   populatedCategories: ResourceCategory[];
   availableNeeds: LibraryNeedId[];
@@ -767,11 +759,6 @@ export default function LandingPage({
   const featuredTitle = featuredPrintable ? printableTitle(featuredPrintable, lang) : t.showcaseKicker;
   const featuredKind = featuredPrintable ? printableKindLabel(featuredPrintable, lang) : "";
   const featuredHref = featuredPrintable ? discoverHref(featuredPrintable, lang) : printablesDirectoryHref(lang);
-  const featuredWorksheet =
-    printables.find((item) => item.featured || isLandingFeaturedWorksheet(item.slug)) ?? null;
-  const libraryExamples = featuredWorksheet
-    ? printables.filter((item) => item.slug !== featuredWorksheet.slug)
-    : printables;
   const featuredWorksheetCopy = landingFeaturedWorksheetCopy(lang);
 
   useEffect(() => {
@@ -1026,24 +1013,24 @@ export default function LandingPage({
             </div>
             {printables.length === 0 ? (
               <p className={styles.libraryEmpty}>{t.libraryEmpty}</p>
-            ) : libraryExamples.length === 1 && !featuredWorksheet ? (
+            ) : printables.length === 1 ? (
               <article className={`${styles.libraryFeature} ${styles.libraryFeatureInteractive}`}>
                 <div className={styles.libraryFeatureArt}>
                   <PrintableSheet
                     lang={lang}
-                    title={printableTitle(libraryExamples[0], lang)}
-                    colorSrc={printablePreviews(libraryExamples[0], lang).color}
-                    bwSrc={printablePreviews(libraryExamples[0], lang).bw}
+                    title={printableTitle(printables[0], lang)}
+                    colorSrc={printablePreviews(printables[0], lang).color}
+                    bwSrc={printablePreviews(printables[0], lang).bw}
                     size="feature"
-                    href={discoverHref(libraryExamples[0], lang)}
+                    href={discoverHref(printables[0], lang)}
                     stretch
                   />
                 </div>
                 <div className={styles.libraryFeatureCopy}>
-                  <p className={styles.libraryBadge}>{printableKindLabel(libraryExamples[0], lang)}</p>
-                  <h3>{printableTitle(libraryExamples[0], lang)}</h3>
-                  {printableDescription(libraryExamples[0], lang) ? (
-                    <p>{printableDescription(libraryExamples[0], lang)}</p>
+                  <p className={styles.libraryBadge}>{printableKindLabel(printables[0], lang)}</p>
+                  <h3>{printableTitle(printables[0], lang)}</h3>
+                  {printableDescription(printables[0], lang) ? (
+                    <p>{printableDescription(printables[0], lang)}</p>
                   ) : null}
                   <span className={styles.libraryFeatureCta}>
                     {t.libraryFree}
@@ -1053,10 +1040,10 @@ export default function LandingPage({
               </article>
             ) : (
               <ul
-                className={`${styles.libraryGrid} ${libraryExamples.length === 2 ? styles.libraryGridTwo : ""}`}
-                data-count={libraryExamples.length}
+                className={`${styles.libraryGrid} ${printables.length === 2 ? styles.libraryGridTwo : ""}`}
+                data-count={printables.length}
               >
-                {libraryExamples.map((item) => {
+                {printables.map((item) => {
                   const previews = printablePreviews(item, lang);
                   return (
                     <li key={item.slug}>

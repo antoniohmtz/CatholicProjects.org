@@ -92,15 +92,15 @@ export function withLandingPreviewUrls(item: LandingPrintable): LandingPrintable
 
 export async function getLandingPrintables(limit = 6): Promise<LandingPrintable[]> {
   const published = await getPublishedPrintables();
+  return selectLandingShowcasePrintables(published, limit).map(toLandingPrintable);
+}
+
+export async function getLandingFeaturedWorksheet(): Promise<LandingPrintable | null> {
+  const published = await getPublishedPrintables();
   const featured = published.find(
     (item) => item.slug === LANDING_FEATURED_WORKSHEET.slug && item.status === "published",
   );
-  const showcase = selectLandingShowcasePrintables(published, limit)
-    .filter((item) => item.slug !== LANDING_FEATURED_WORKSHEET.slug)
-    .map(toLandingPrintable);
-
-  if (!featured) return showcase;
-  return [{ ...toLandingPrintable(featured), featured: true }, ...showcase];
+  return featured ? toLandingPrintable(featured) : null;
 }
 
 export async function getLandingCarouselPrintables(): Promise<LandingPrintable[]> {
