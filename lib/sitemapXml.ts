@@ -11,6 +11,7 @@ import { latestSitemapDate, sitemapDate, SITEMAP_DATES } from "./sitemapDates";
 import { SITE, PATHS } from "../app/catholic-saint-stories/_lib/seo";
 import { SAINTS, SAINT_PATHS, saintPath } from "../app/catholic-saint-stories/_lib/saints";
 import { SAINT_OG_PORTRAITS } from "../app/catholic-saint-stories/_lib/saintOgPortraits";
+import { CALENDAR_PATHS, calendarHasFeastData } from "../app/catholic-saint-stories/_lib/saintCalendar";
 
 export const SITEMAP_INDEX_PATHS = [
   "/sitemap-pages.xml",
@@ -177,6 +178,18 @@ export async function saintsSitemapEntries(): Promise<SitemapUrl[]> {
     "weekly",
     0.8,
   );
+
+  if (calendarHasFeastData()) {
+    entries.push(
+      ...pair(
+        `${SITE}${CALENDAR_PATHS.en}`,
+        `${SITE}${CALENDAR_PATHS.es}`,
+        storiesModified,
+        "weekly",
+        0.7,
+      ),
+    );
+  }
 
   for (const saint of SAINTS) {
     const images = saintImages(saint.slug);

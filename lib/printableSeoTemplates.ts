@@ -215,23 +215,6 @@ function descriptionFallback(resource: ResourceRecord, lang: ResourceLang) {
   return `${name} Catholic printable for catechism class and home. Color Version and Coloring Page PDFs in English and Spanish.`;
 }
 
-function clipToSentence(text: string, max: number) {
-  const value = text.trim();
-  if (value.length <= max) return value;
-  const sentences = completeSentences(value);
-  let built = "";
-  for (const sentence of sentences) {
-    const next = built ? `${built} ${sentence}` : sentence;
-    if (next.length > max) break;
-    built = next;
-  }
-  if (built) return built;
-  const sliced = value.slice(0, max - 1);
-  const lastSpace = sliced.lastIndexOf(" ");
-  const clipped = (lastSpace > 60 ? sliced.slice(0, lastSpace) : sliced).replace(/[.,;:]+$/, "").trim();
-  return `${clipped}.`;
-}
-
 function isCompleteSentence(sentence: string) {
   const value = sentence.trim();
   return Boolean(value) && /[.!?]["'”’»]?$/.test(value) && quotesBalanced(value);
