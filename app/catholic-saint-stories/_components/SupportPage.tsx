@@ -19,8 +19,7 @@ import ReachStrip, { LangBadge } from "./ReachStrip";
    ============================================================= */
 
 const CONTACT = "team@catholicprojects.org";
-const FEATURED = SAINT_VIDEOS[0];
-const MORE_VIDEOS = SAINT_VIDEOS.slice(1, 4);
+const SHOWCASE = SAINT_VIDEOS.slice(0, 4);
 
 /* Per-tier Stripe Payment Links — do not change these URLs.
    0 = $5/mo · 1 = $15/mo · 2 = $25/mo · 3 = $50/mo+ */
@@ -37,47 +36,149 @@ const DEFAULT_TIER = 1;
 type Lang = "en" | "es";
 type GiveMode = "monthly" | "once";
 
+const SAINTS = {
+  en: [
+    {
+      href: "/catholic-saint-stories/saints/carlo-acutis",
+      name: "Saint Carlo Acutis",
+      line: "A teenager who loved the Eucharist, served the poor, and offered his life to God.",
+      image: null,
+      quote: "The Eucharist is my highway to heaven.",
+      meta: "1991–2006 · Canonized September 7, 2025",
+    },
+    {
+      href: "/catholic-saint-stories/saints/juan-diego",
+      name: "Saint Juan Diego",
+      line: "A humble convert who carried Our Lady of Guadalupe’s message and then cared for the first pilgrims.",
+      image: {
+        src: "/saints/art/juan-diego.jpg",
+        alt: "Miguel Cabrera's portrait of Saint Juan Diego in a white cloak, holding a staff, with Our Lady of Guadalupe appearing above.",
+        position: "52% 38%",
+        thumbPosition: "50% 78%",
+        credit: "Miguel Cabrera, faithful portrait of Juan Diego, 18th century. Wikimedia Commons, public domain.",
+        source: "https://commons.wikimedia.org/wiki/File:MIguel_Cabrera_-_Fiel_retrato_do_vener%C3%A1vel_Juan_Diego.jpg",
+      },
+      quote: null,
+      meta: null,
+    },
+    {
+      href: "/catholic-saint-stories/saints/maximilian-kolbe",
+      name: "Saint Maximilian Kolbe",
+      line: "A Franciscan priest who offered his life at Auschwitz in place of another prisoner.",
+      image: {
+        src: "/saints/art/maximilian-kolbe.jpg",
+        alt: "1936 photograph of Saint Maximilian Kolbe in the Franciscan habit, with a long beard and round glasses.",
+        position: "49% 27%",
+        thumbPosition: "49% 27%",
+        credit: "Unknown photographer, Fr. Maximilian Kolbe in 1936, 1936. Wikimedia Commons, public domain.",
+        source: "https://commons.wikimedia.org/wiki/File:Fr.Maximilian_Kolbe_in_1936.jpg",
+      },
+      quote: null,
+      meta: null,
+    },
+  ],
+  es: [
+    {
+      href: "/catholic-saint-stories/santos/carlo-acutis",
+      name: "San Carlo Acutis",
+      line: "Un adolescente que amó la Eucaristía, sirvió a los pobres y ofreció su vida a Dios.",
+      image: null,
+      quote: "La Eucaristía es mi autopista al cielo.",
+      meta: "1991–2006 · Canonizado el 7 de septiembre de 2025",
+    },
+    {
+      href: "/catholic-saint-stories/santos/san-juan-diego",
+      name: "San Juan Diego",
+      line: "Un humilde convertido que llevó el mensaje de Nuestra Señora de Guadalupe y después atendió a los primeros peregrinos.",
+      image: {
+        src: "/saints/art/juan-diego.jpg",
+        alt: "Retrato de Miguel Cabrera de San Juan Diego con manto blanco, sosteniendo un bastón, y Nuestra Señora de Guadalupe apareciendo arriba.",
+        position: "52% 38%",
+        thumbPosition: "50% 78%",
+        credit: "Miguel Cabrera, fiel retrato de Juan Diego, siglo XVIII. Wikimedia Commons, dominio público.",
+        source: "https://commons.wikimedia.org/wiki/File:MIguel_Cabrera_-_Fiel_retrato_do_vener%C3%A1vel_Juan_Diego.jpg",
+      },
+      quote: null,
+      meta: null,
+    },
+    {
+      href: "/catholic-saint-stories/santos/maximilian-kolbe",
+      name: "San Maximiliano Kolbe",
+      line: "Un sacerdote franciscano que ofreció su vida en Auschwitz en lugar de otro prisionero.",
+      image: {
+        src: "/saints/art/maximilian-kolbe.jpg",
+        alt: "Fotografía de 1936 de San Maximiliano Kolbe con el hábito franciscano, con barba larga y gafas redondas.",
+        position: "49% 27%",
+        thumbPosition: "49% 27%",
+        credit: "Fotógrafo desconocido, El P. Maximiliano Kolbe en 1936, 1936. Wikimedia Commons, dominio público.",
+        source: "https://commons.wikimedia.org/wiki/File:Fr.Maximilian_Kolbe_in_1936.jpg",
+      },
+      quote: null,
+      meta: null,
+    },
+  ],
+} as const;
+
 const COPY = {
   en: {
     kicker: "Support the Mission",
-    h1: "Help bring the saints to young people.",
-    hook: "Every day, a saint’s story appears in someone’s feed. More than 40,000 people now follow along. Your support helps the next story reach someone who needs it.",
+    h1: "Meet the saints as real people who loved and served Christ.",
+    hook: "A name on a calendar isn't a life. Behind every saint is someone who said yes to God, served Christ, and left a story worth telling. Catholic Saint Stories tells those lives in short films, in English and Spanish.",
     giveH: "Support the Mission",
-    giveP: "Choose a monthly gift or a one-time gift. Each one keeps this work free and growing.",
+    giveP: "Choose a monthly gift or a one-time gift. Each one helps the next young person meet a saint.",
     monthly: "Monthly",
     onceMode: "One-time",
     mostCommon: "Suggested",
     fiftyPlus: "+",
     impact: {
       monthly: [
-        "Helps keep bilingual Catholic printables free for catechists and families.",
-        "Suggested — helps fund new cinematic saint stories reaching young Catholics every week.",
-        "Helps produce bilingual saint stories and expand reach across Instagram, YouTube, Facebook, and TikTok.",
-        "Sustains both Catholic Saint Stories and free CatholicProjects.org resources for parishes worldwide.",
+        "Helps keep short saint stories free to watch and share.",
+        "Suggested — helps make new saint stories in English and Spanish.",
+        "Helps share bilingual saint stories with more young people on social media.",
+        "Sustains the work of telling the lives of the saints, freely, in English and Spanish.",
       ],
-      once: "Every one-time gift goes directly toward new cinematic saint stories and free Catholic resources.",
+      once: "Every one-time gift goes toward new saint stories that stay free to watch and share.",
     },
     giveMonthly: "Give",
     perMonth: "/ month",
     giveOnceCta: "Make a one-time gift →",
-    trust: "Your support helps make saint videos and free Catholic printables · Secure Stripe checkout · Cancel anytime",
-    trustOnce: "Your support helps make saint videos and free Catholic printables · Secure Stripe checkout",
-    watchH2: "See the quality your support funds",
-    watchNote: "Every story is researched from Catholic sources.",
+    trust: "Your gift helps make saint stories · Secure Stripe checkout · Cancel anytime",
+    trustOnce: "Your gift helps make saint stories · Secure Stripe checkout",
+    whyH: "Why their stories matter",
+    whyStory: [
+      "Auschwitz, the summer of 1941. Ten prisoners are chosen to die of hunger. One of them, Franciszek Gajowniczek, cries out for his wife and his children.",
+      "A Franciscan priest, prisoner 16670, steps out of line. “I am a Catholic priest,” he says. “Let me take his place.”",
+      "In the starvation bunker, he leads the others in prayer and song. He dies on August 14, 1941. The man he saved lives to see him canonized. Today the Church honors him as Saint Maximilian Kolbe, a martyr of charity.",
+      "Most people have heard a saint’s name. Far fewer know the story. What did they do? How did they serve Christ? What made them saints?",
+      "Saints weren’t saints just to be saints. They were ordinary people (students, mothers, priests, farmers, teenagers) who gave everything to Christ. Their stories can still change a life.",
+      "That’s why we tell them: short, true stories of the saints, every one researched from Catholic sources, in English and Spanish, right where young people already spend their time.",
+    ],
+    readLife: "Read this life",
+    moreSaints: "See more lives of the saints",
+    moreSaintsHref: "/catholic-saint-stories/saints",
+    giftH: "What your gift makes possible",
+    giftLead:
+      "A young person is scrolling, and a saint appears for the first time. Not only a name. A life. What that saint did. How that saint served Christ. And perhaps, for the first time, that young person learns to pray: Saint Maximilian Kolbe, pray for us.",
+    giftItems: [
+      "Every story is researched from Catholic sources.",
+      "Each story is made as a short video in English and in Spanish, so the same life can be heard in either language.",
+      "Every story stays free to watch and free to share, so it can travel from one person to another.",
+    ],
+    watchH2: "Watch a saint’s story",
+    watchLead: "These short films are how a young person can meet a saint today.",
     play: "Play",
     follow: "Follow along on",
     youtube: "YouTube",
     instagram: "Instagram",
     facebook: "Facebook",
     tiktok: "TikTok",
-    nextLine: "Next: longer films, more free worksheets and, one day, help for other parishes.",
-    giveCloseH: "Help make an impact",
+    giveCloseH: "Help the next young person meet a saint",
     giveCloseP:
-      "Our goal is to offer these videos and resources free for Catholic parishes and for Catholics around the world. Let’s help bring young people back to Christ, one saint at a time.",
+      "If a saint’s story has ever stayed with you, you already know why this work matters. Your gift helps the next young person hear that story, and learn to pray to that saint.",
     stickyGive: "Support",
-    behindH: "Who is behind CatholicProjects.org",
+    behindH: "Who began this work",
     behindP:
-      "Both projects were started by Antonio Hipolito, a Catholic catechist who has taught for the past four years at a parish in California. He started Catholic Saint Stories to bring the saints to young people on social media, where more than 40,000 people now follow along. CatholicProjects.org gives parishes and families free resources, in English and Spanish, to help teach the Faith.",
+      "Catholic Saint Stories was begun by Antonio Hipolito, a Catholic catechist who has taught for four years at a parish in California. He started this work so young people could meet the saints on social media, in English and Spanish.",
     fineH: "A note about your gift",
     fine:
       "CatholicProjects is an independent Catholic project, not a 501(c)(3). Contributions are not tax-deductible. Your support is voluntary, received as ordinary income, reported properly, and spent on the work described above. Gifts support CatholicProjects.org and Catholic Saint Stories. They are not donations to any parish.",
@@ -89,44 +190,63 @@ const COPY = {
   },
   es: {
     kicker: "Apoyar la misión",
-    h1: "Ayúdanos a acercar los santos a los jóvenes.",
-    hook: "Cada día, la historia de un santo aparece en las redes de alguien. Más de 40,000 personas ya nos siguen. Tu apoyo ayuda a que la próxima historia llegue a quien la necesita.",
+    h1: "Conoce a los santos como personas reales que amaron y sirvieron a Cristo.",
+    hook: "Un nombre en el calendario no es una vida. Detrás de cada santo hay alguien que le dijo sí a Dios, sirvió a Cristo y dejó una historia que vale la pena contar. Catholic Saint Stories cuenta esas vidas en películas breves, en español y en inglés.",
     giveH: "Apoyar la misión",
-    giveP: "Elige un aporte mensual o un donativo único. Cada uno mantiene este trabajo gratuito y en crecimiento.",
+    giveP: "Elige un aporte mensual o un donativo único. Cada uno ayuda a que otro joven conozca a un santo.",
     monthly: "Mensual",
     onceMode: "Único",
     mostCommon: "Sugerido",
     fiftyPlus: "+",
     impact: {
       monthly: [
-        "Ayuda a mantener gratis los imprimibles católicos para catequistas y familias.",
-        "Sugerido — ayuda a producir nuevas historias de santos que llegan a jóvenes cada semana.",
-        "Ayuda a producir historias bilingües y ampliar el alcance en Instagram, YouTube, Facebook y TikTok.",
-        "Sostiene tanto Catholic Saint Stories como los recursos gratuitos de CatholicProjects.org en todo el mundo.",
+        "Ayuda a que las historias breves de los santos sigan siendo gratis para verlas y compartirlas.",
+        "Sugerido — ayuda a hacer nuevas historias de santos en español y en inglés.",
+        "Ayuda a compartir historias bilingües de los santos con más jóvenes en las redes.",
+        "Sostiene la obra de contar las vidas de los santos, de forma gratuita, en español y en inglés.",
       ],
-      once: "Cada donativo único se destina directamente a nuevas historias de santos y recursos católicos gratuitos.",
+      once: "Cada donativo único se destina a nuevas historias de santos que siguen siendo gratis para verlas y compartirlas.",
     },
     giveMonthly: "Donar",
     perMonth: "/ mes",
     giveOnceCta: "Hacer un donativo único →",
-    trust: "Tu apoyo ayuda a crear videos de santos y materiales católicos gratuitos · Pago seguro con Stripe · Cancela cuando quieras",
-    trustOnce: "Tu apoyo ayuda a crear videos de santos y materiales católicos gratuitos · Pago seguro con Stripe",
-    watchH2: "Mira la calidad que tu apoyo sostiene",
-    watchNote: "Cada historia se investiga en fuentes católicas.",
+    trust: "Tu aporte ayuda a crear historias de santos · Pago seguro con Stripe · Cancela cuando quieras",
+    trustOnce: "Tu aporte ayuda a crear historias de santos · Pago seguro con Stripe",
+    whyH: "Por qué importan sus historias",
+    whyStory: [
+      "Auschwitz, verano de 1941. Escogen a diez prisioneros para morir de hambre. Uno de ellos, Franciszek Gajowniczek, clama por su esposa y por sus hijos.",
+      "Un sacerdote franciscano, el prisionero 16670, sale de la fila. “Soy un sacerdote católico”, dice. “Déjenme tomar su lugar.”",
+      "En el búnker del hambre, acompaña a los demás con la oración y el canto. Muere el 14 de agosto de 1941. El hombre a quien salvó alcanza a verlo canonizado. Hoy la Iglesia lo honra como San Maximiliano Kolbe, mártir de la caridad.",
+      "Casi todos han oído el nombre de un santo. Muchos menos conocen la historia. ¿Qué hicieron? ¿Cómo sirvieron a Cristo? ¿Qué los hizo santos?",
+      "Los santos no fueron santos solo por ser santos. Fueron personas comunes (estudiantes, madres, sacerdotes, campesinos, adolescentes) que lo dieron todo a Cristo. Sus historias todavía pueden cambiar una vida.",
+      "Por eso las contamos: historias breves y verdaderas de los santos, cada una investigada en fuentes católicas, en español y en inglés, ahí donde los jóvenes ya pasan su tiempo.",
+    ],
+    readLife: "Leer esta vida",
+    moreSaints: "Ver más vidas de los santos",
+    moreSaintsHref: "/catholic-saint-stories/santos",
+    giftH: "Lo que tu donativo hace posible",
+    giftLead:
+      "Un joven va pasando el dedo por la pantalla, y de pronto aparece un santo por primera vez. No solo un nombre. Una vida. Lo que ese santo hizo. Cómo sirvió a Cristo. Y tal vez, por primera vez, ese joven aprende a rezar: San Maximiliano Kolbe, ruega por nosotros.",
+    giftItems: [
+      "Cada historia se investiga en fuentes católicas.",
+      "Cada historia se hace como un video corto en español y en inglés, para que la misma vida se pueda escuchar en cualquiera de los dos idiomas.",
+      "Cada historia sigue siendo gratis para verla y para compartirla, para que pueda pasar de una persona a otra.",
+    ],
+    watchH2: "Mira la historia de un santo",
+    watchLead: "Estas películas breves son la manera en que un joven puede conocer a un santo hoy.",
     play: "Reproducir",
     follow: "Síguenos en",
     youtube: "YouTube",
     instagram: "Instagram",
     facebook: "Facebook",
     tiktok: "TikTok",
-    nextLine: "Lo que sigue: videos más largos, más hojas gratuitas y, algún día, ayuda para otras parroquias.",
-    giveCloseH: "Ayuda a lograr un impacto",
+    giveCloseH: "Ayuda a que otro joven conozca a un santo",
     giveCloseP:
-      "Nuestro objetivo es ofrecer estos videos y recursos gratis para las parroquias católicas y para los católicos en todo el mundo. Ayudemos a los jóvenes a volver a Cristo, un santo a la vez.",
+      "Si la historia de un santo alguna vez se te quedó en el corazón, ya sabes por qué importa esta obra. Tu donativo ayuda a que otro joven escuche esa historia y aprenda a rezarle a ese santo.",
     stickyGive: "Apoyar",
-    behindH: "Quién está detrás de CatholicProjects.org",
+    behindH: "Quién comenzó esta obra",
     behindP:
-      "Ambos proyectos fueron iniciados por Antonio Hipolito, un catequista católico que ha enseñado durante los últimos cuatro años en una parroquia de California. Comenzó Catholic Saint Stories para acercar a los santos a los jóvenes en redes sociales, donde ya lo siguen más de 40,000 personas. CatholicProjects.org ofrece a parroquias y familias recursos gratuitos, en inglés y en español, para ayudar a enseñar la Fe.",
+      "Antonio Hipolito comenzó Catholic Saint Stories. Es un catequista católico que ha enseñado durante cuatro años en una parroquia de California. Empezó esta obra para que los jóvenes pudieran conocer a los santos en las redes sociales, en español y en inglés.",
     fineH: "Una nota sobre tu aporte",
     fine:
       "CatholicProjects es un proyecto católico independiente, no una 501(c)(3). Los aportes no son deducibles de impuestos. Tu apoyo es voluntario, se recibe como ingreso ordinario, se declara correctamente y se destina al trabajo descrito arriba. Tu apoyo es para CatholicProjects.org y Catholic Saint Stories. No es un donativo a ninguna parroquia.",
@@ -282,6 +402,7 @@ function GiveCard({
 export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang }) {
   useLang(initialLang);
   const t = COPY[initialLang];
+  const saints = SAINTS[initialLang];
   const [playing, setPlaying] = useState<string | null>(null);
   const [stickyGive, setStickyGive] = useState(false);
 
@@ -318,48 +439,89 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
               <p className="sp-lead">{t.hook}</p>
             </div>
             <GiveCard id="sp-give-top" heading={t.giveH} body={t.giveP} t={t} lang={initialLang} />
-            <figure className="sp-video sp-heroVideo">
-              <div className="sp-videoFrame">
-                {playing === FEATURED.id ? (
-                  <iframe
-                    title={initialLang === "es" ? FEATURED.titleEs : FEATURED.titleEn}
-                    src={`https://www.youtube.com/embed/${FEATURED.id}?autoplay=1&rel=0`}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    loading="lazy"
-                  />
-                ) : (
-                  <button
-                    type="button"
-                    className="sp-thumb"
-                    onClick={() => setPlaying(FEATURED.id)}
-                    aria-label={`${t.play}: ${initialLang === "es" ? FEATURED.titleEs : FEATURED.titleEn}`}
-                  >
-                    <img
-                      src={FEATURED.cover}
-                      alt=""
-                      width={1080}
-                      height={1920}
-                      loading="eager"
-                      decoding="async"
-                    />
-                    <LangBadge videoLang={FEATURED.lang} />
-                    <PlayIcon />
-                  </button>
-                )}
-              </div>
-              <figcaption className="sp-videoCap">{initialLang === "es" ? FEATURED.titleEs : FEATURED.titleEn}</figcaption>
-            </figure>
           </section>
 
-          <ReachStrip lang={initialLang} />
+          <section className="sp-why" aria-labelledby="sp-why-h">
+            <h2 id="sp-why-h" className="sp-h2">
+              {t.whyH}
+            </h2>
+            {t.whyStory.map((paragraph, index) => (
+              <p key={paragraph} className={index < 3 ? "sp-scene" : "sp-prose"}>
+                {paragraph}
+              </p>
+            ))}
+            <div className="sp-saints">
+              {saints.map((saint) => (
+                <article key={saint.href} className="sp-saint">
+                  {saint.image ? (
+                    <figure className="sp-saintArt">
+                      <img
+                        src={saint.image.src}
+                        alt={saint.image.alt}
+                        width={480}
+                        height={640}
+                        loading="lazy"
+                        decoding="async"
+                        style={{
+                          objectPosition: saint.image.position,
+                          ["--thumb-pos" as string]: saint.image.thumbPosition,
+                        }}
+                      />
+                      <figcaption>
+                        <a href={saint.image.source} target="_blank" rel="noopener noreferrer">
+                          {saint.image.credit}
+                        </a>
+                      </figcaption>
+                    </figure>
+                  ) : saint.quote ? (
+                    <blockquote className="sp-saintQuote">
+                      <span className="sp-saintMono" aria-hidden="true">
+                        CA
+                      </span>
+                      <p>{saint.quote}</p>
+                      <span className="sp-saintRule" aria-hidden="true" />
+                      {saint.meta ? <footer>{saint.meta}</footer> : null}
+                    </blockquote>
+                  ) : null}
+                  <h3 className="sp-h3">{saint.name}</h3>
+                  <p>{saint.line}</p>
+                  <a className="sp-saintLink" href={saint.href}>
+                    {t.readLife}
+                  </a>
+                </article>
+              ))}
+            </div>
+            <p className="sp-moreSaints">
+              <a href={t.moreSaintsHref}>{t.moreSaints}</a>
+            </p>
+            <p className="sp-artCredits">
+              {saints
+                .filter((saint) => saint.image)
+                .map((saint) => saint.image?.credit)
+                .join(" ")}
+            </p>
+          </section>
+
+          <section className="sp-gift" aria-labelledby="sp-gift-h">
+            <h2 id="sp-gift-h" className="sp-h2">
+              {t.giftH}
+            </h2>
+            <p className="sp-prose">{t.giftLead}</p>
+            <ul className="sp-giftList">
+              {t.giftItems.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <ReachStrip lang={initialLang} />
+          </section>
 
           <section className="sp-watch" aria-labelledby="sp-watch-h">
             <h2 id="sp-watch-h" className="sp-h2">
               {t.watchH2}
             </h2>
+            <p className="sp-prose">{t.watchLead}</p>
             <div className="sp-videos">
-              {MORE_VIDEOS.map((video) => {
+              {SHOWCASE.map((video) => {
                 const title = initialLang === "es" ? video.titleEs : video.titleEn;
                 const isPlaying = playing === video.id;
                 return (
@@ -385,7 +547,7 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
                             alt=""
                             width={1080}
                             height={1920}
-                            loading="eager"
+                            loading="lazy"
                             decoding="async"
                           />
                           <LangBadge videoLang={video.lang} />
@@ -398,7 +560,15 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
                 );
               })}
             </div>
-            <p className="sp-watchNote">{t.watchNote}</p>
+          </section>
+
+          <section className="sp-behind" aria-labelledby="sp-behind-h">
+            <p className="sp-kicker">{t.kicker}</p>
+            <h2 id="sp-behind-h" className="sp-h2">
+              {t.behindH}
+            </h2>
+            <p className="sp-behindName">Antonio Hipolito</p>
+            <p>{t.behindP}</p>
             <p className="sp-follow">
               {t.follow}{" "}
               <a href={SOCIAL.youtube} target="_blank" rel="noopener noreferrer">
@@ -418,14 +588,6 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
               </a>
               .
             </p>
-            <p className="sp-nextLine">{t.nextLine}</p>
-          </section>
-
-          <section className="sp-behind" aria-labelledby="sp-behind-h">
-            <h2 id="sp-behind-h" className="sp-behindH">
-              {t.behindH}
-            </h2>
-            <p>{t.behindP}</p>
           </section>
 
           <section className="sp-closeBand" aria-labelledby="sp-close-h">
@@ -518,18 +680,8 @@ const CSS = `
 .sp-hero{
   display:grid;
   grid-template-columns:minmax(0,1.15fr) minmax(320px,.9fr);
-  grid-template-areas:
-    "intro give"
-    "feature give";
   gap:28px 32px;
   align-items:start;
-}
-.sp-heroIntro{grid-area:intro;}
-.sp-hero .sp-giveCard{grid-area:give;}
-.sp-heroVideo{
-  grid-area:feature;
-  width:min(240px,100%);
-  margin:4px 0 0;
 }
 .sp-kicker{
   margin:0 0 10px;
@@ -565,12 +717,27 @@ const CSS = `
   color:var(--ink);
 }
 .sp-h3{
-  margin:0 0 10px;
+  margin:0 0 8px;
   font-family:var(--serif);
   font-weight:600;
-  font-size:clamp(1.22rem,1.8vw,1.42rem);
+  font-size:clamp(1.18rem,1.7vw,1.35rem);
   line-height:1.25;
   color:var(--ink);
+}
+.sp-prose{
+  margin:0 0 12px;
+  max-width:68ch;
+  color:var(--body);
+  font-size:1.02rem;
+  line-height:1.66;
+}
+.sp-scene{
+  margin:0 0 16px;
+  max-width:68ch;
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:clamp(1.18rem,1.8vw,1.38rem);
+  line-height:1.5;
 }
 
 .sp-giveCard{
@@ -719,36 +886,162 @@ const CSS = `
   text-align:center;
 }
 
+.sp-why,
+.sp-gift,
+.sp-watch,
+.sp-behind{
+  margin:30px 0 0;
+  padding:26px 0 0;
+  border-top:1px solid var(--line);
+}
+.sp-saints{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  margin:22px 0 0;
+}
+.sp-saint{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+}
+.sp-saintQuote{flex:1 1 auto;}
+.sp-saintArt{
+  margin:0 0 12px;
+}
+.sp-saintArt img,
+.sp-saintQuote{
+  display:block;
+  width:100%;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  background:var(--parchment);
+  border:1px solid var(--line);
+}
+.sp-saintQuote{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  margin:0 0 12px;
+  padding:28px 22px 24px;
+  text-align:center;
+  background:
+    linear-gradient(180deg, #FBF7F0 0%, #F3EFE6 100%);
+  border:1px solid var(--gold-line);
+  box-shadow:inset 0 3px 0 var(--crimson);
+}
+.sp-saintMono{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:92px;
+  height:92px;
+  border:1px solid var(--gold-line);
+  color:var(--crimson);
+  font-family:var(--serif);
+  font-size:2.35rem;
+  font-weight:600;
+  letter-spacing:.1em;
+  line-height:1;
+}
+.sp-saintQuote p{
+  margin:0;
+  max-width:11ch;
+  color:var(--ink);
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:clamp(1.85rem,2.6vw,2.35rem);
+  line-height:1.22;
+}
+.sp-saintRule{
+  display:block;
+  width:52px;
+  height:1px;
+  background:var(--gold);
+}
+.sp-saintQuote footer{
+  color:var(--muted);
+  font-size:12.5px;
+  font-weight:600;
+  letter-spacing:.04em;
+  line-height:1.4;
+}
+.sp-saintArt figcaption{
+  margin:8px 0 0;
+  color:var(--muted);
+  font-size:11.5px;
+  line-height:1.45;
+}
+.sp-saintArt figcaption a{
+  color:var(--muted);
+  text-decoration:none;
+  border-bottom:1px solid rgba(95,83,72,.28);
+}
+.sp-saint > p{
+  margin:0 0 10px;
+  color:var(--body);
+  font-size:14.5px;
+  line-height:1.55;
+}
+.sp-saintLink,
+.sp-moreSaints a{
+  color:var(--crimson);
+  font-weight:600;
+  text-decoration:none;
+  border-bottom:1px solid rgba(110,25,38,.25);
+}
+.sp-saintLink:hover,
+.sp-moreSaints a:hover{border-bottom-color:var(--crimson);}
+.sp-moreSaints{
+  margin:18px 0 0;
+  font-size:14.5px;
+}
+.sp-artCredits{display:none;}
+.sp-why h2,
+.sp-gift h2,
+.sp-watch h2,
+.sp-behind h2,
+.sp-closeBand h2{scroll-margin-top:96px;}
+
+.sp-giftList{
+  margin:8px 0 0;
+  padding:0;
+  list-style:none;
+  max-width:68ch;
+}
+.sp-giftList li{
+  position:relative;
+  margin:0 0 10px;
+  padding:0 0 0 1.15em;
+  color:var(--body);
+  font-size:1.02rem;
+  line-height:1.6;
+}
+.sp-giftList li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:.62em;
+  width:6px;
+  height:6px;
+  background:var(--crimson);
+}
+
 .sp .cst-reach{
-  margin-top:28px;
+  margin-top:22px;
   padding:20px 18px 18px;
   background:var(--parchment);
   border:1px solid var(--line);
   border-top:1px solid var(--gold-line);
 }
 
-.sp-watch{
-  margin:30px 0 0;
-  padding:26px 0 0;
-  border-top:1px solid var(--line);
-}
-.sp-watchNote{
-  margin:16px 0 0;
-  max-width:62ch;
-  color:var(--body);
-  font-size:15.5px;
-  line-height:1.62;
-}
-.sp-nextLine{
-  margin:16px 0 0;
-  color:var(--body);
-  font-size:15.5px;
-  line-height:1.62;
-}
 .sp-videos{
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:14px;
+  margin:18px 0 0;
 }
 .sp-video{margin:0;}
 .sp-videoFrame{
@@ -843,24 +1136,25 @@ const CSS = `
 }
 
 .sp-behind{
-  margin:28px 0 0;
-  padding:20px 0 0;
-  border-top:1px solid var(--line);
+  padding:26px 22px 24px;
+  background:var(--parchment);
+  border:1px solid var(--gold-line);
+  box-shadow:inset 0 3px 0 var(--crimson);
 }
-.sp-behindH{
+.sp-behindName{
   margin:0 0 8px;
   color:var(--ink);
   font-family:var(--serif);
+  font-size:1.45rem;
   font-weight:600;
-  font-size:1.15rem;
-  line-height:1.3;
+  line-height:1.2;
 }
-.sp-behind p{
+.sp-behind p:not(.sp-kicker):not(.sp-behindName):not(.sp-follow){
   margin:0;
   max-width:68ch;
-  color:var(--muted);
-  font-size:14.5px;
-  line-height:1.65;
+  color:var(--body);
+  font-size:1.02rem;
+  line-height:1.66;
 }
 
 .sp-fine{
@@ -895,11 +1189,43 @@ const CSS = `
 @media (max-width:920px){
   .sp-hero,
   .sp-closeBand{grid-template-columns:1fr;}
-  .sp-hero{
-    grid-template-areas:
-      "intro"
-      "give"
-      "feature";
+  .sp-saints{grid-template-columns:1fr;gap:22px;}
+  .sp-saint{
+    display:grid;
+    grid-template-columns:92px minmax(0,1fr);
+    gap:4px 14px;
+    align-items:start;
+  }
+  .sp-saintArt,
+  .sp-saintQuote{grid-row:1 / span 3;margin:0;}
+  .sp-saintArt img,
+  .sp-saintQuote{
+    width:92px;
+    height:92px;
+    aspect-ratio:1/1;
+  }
+  .sp-saintArt img{object-position:var(--thumb-pos, 50% 30%);}
+  .sp-saintQuote{
+    gap:0;
+    padding:8px;
+    box-shadow:inset 0 2px 0 var(--crimson);
+  }
+  .sp-saintMono{
+    width:100%;
+    height:100%;
+    border:0;
+    font-size:1.35rem;
+  }
+  .sp-saintQuote p,
+  .sp-saintQuote footer,
+  .sp-saintRule{display:none;}
+  .sp-saintArt figcaption{display:none;}
+  .sp-artCredits{
+    display:block;
+    margin:12px 0 0;
+    color:var(--muted);
+    font-size:11.5px;
+    line-height:1.45;
   }
   .sp-videos{grid-template-columns:repeat(2,minmax(0,1fr));}
   .sp-stickyGive{
@@ -936,7 +1262,10 @@ const CSS = `
   .sp-closeBand{padding:20px 14px;}
   .sp-chips{grid-template-columns:repeat(2,minmax(0,1fr));}
   .sp-playIcon{width:42px;height:42px;}
-  .sp-heroVideo{width:min(200px,100%);}
+  .sp-saint{grid-template-columns:78px minmax(0,1fr);}
+  .sp-saintArt img,
+  .sp-saintQuote{width:78px;height:78px;}
+  .sp-behind{padding:20px 14px 18px;}
 }
 
 @media (prefers-reduced-motion:reduce){

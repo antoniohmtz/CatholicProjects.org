@@ -28,15 +28,15 @@ export const FAQ = {
   en: [
     {
       q: "What is Catholic Saint Stories?",
-      a: "Short, faithful films about the lives of the saints, shared free on Instagram, Facebook, TikTok, and YouTube, so a young person can meet an ordinary life given to Christ and be moved to return to the parish. CatholicProjects.org is a separate effort: we offer fresh, free resources across subjects to support catechists and parish leaders.",
+      a: "Short films about the lives of the saints, shared free on Instagram, Facebook, TikTok, and YouTube, in English and Spanish, so a young person can meet a real life given to Christ.",
     },
     {
       q: "Why do you need support?",
-      a: "The films and the free tools are paid for out of pocket by an independent Catholic creator. There is no parish, diocese, or foundation behind this work. Viewer support is what keeps it going.",
+      a: "The films are paid for out of pocket by an independent Catholic creator. There is no parish, diocese, or foundation behind this work. Viewer support is what keeps it going.",
     },
     {
       q: "How does a gift help?",
-      a: "It keeps cinematic saint stories reaching people in their daily social media feed, pointing them back to Christ and their local parish, and it keeps CatholicProjects.org printables free for catechists, parishes, and families.",
+      a: "It keeps short saint stories reaching young people on social media, in English and Spanish, and it keeps every story free to watch and share.",
     },
     {
       q: "Are gifts tax-deductible?",
@@ -54,15 +54,15 @@ export const FAQ = {
   es: [
     {
       q: "¿Qué es Catholic Saint Stories?",
-      a: "Películas breves y fieles sobre las vidas de los santos, compartidas gratis en Instagram, Facebook, TikTok y YouTube, para que un joven encuentre una vida común entregada a Cristo y se sienta movido a volver a la parroquia. CatholicProjects.org es un esfuerzo aparte: ofrecemos recursos frescos y gratuitos de muchos temas para apoyar a catequistas y líderes parroquiales.",
+      a: "Películas breves sobre las vidas de los santos, compartidas gratis en Instagram, Facebook, TikTok y YouTube, en español y en inglés, para que un joven encuentre una vida real entregada a Cristo.",
     },
     {
       q: "¿Por qué necesitan apoyo?",
-      a: "Las películas y las herramientas gratuitas las paga de su bolsillo un creador católico independiente. No hay parroquia, diócesis ni fundación detrás. El apoyo de quienes miran es lo que permite seguir.",
+      a: "Las películas las paga de su bolsillo un creador católico independiente. No hay parroquia, diócesis ni fundación detrás. El apoyo de quienes miran es lo que permite seguir.",
     },
     {
       q: "¿En qué ayuda un aporte?",
-      a: "Mantiene las historias cinematográficas de los santos llegando a las personas en su día a día en las redes, invitándolas a volver a Cristo y a su parroquia, y conserva gratuitas las hojas de CatholicProjects.org para catequistas, parroquias y familias.",
+      a: "Mantiene las historias breves de los santos llegando a los jóvenes en las redes, en español y en inglés, y conserva cada historia gratis para verla y compartirla.",
     },
     {
       q: "¿Los aportes son deducibles de impuestos?",
@@ -83,26 +83,26 @@ export const SEO = {
   en: {
     title: "Support the Mission | CatholicProjects.org",
     description:
-      "Your gift puts cinematic saint stories into the daily social media feed and keeps CatholicProjects.org printables free for parishes, catechists, and families. Give once or monthly.",
+      "Support Catholic Saint Stories so young people can meet the saints as real people who loved and served Christ. Give once or monthly to keep every short story free in English and Spanish.",
     ogTitle: "Support the Mission",
     ogSub: "CatholicProjects.org · English & Español",
     locale: "en_US",
     breadcrumb: "Support",
     donateName: "Support the Mission",
     donateDescription:
-      "A voluntary gift that keeps free saint stories reaching younger audiences on social media and keeps every CatholicProjects.org printable free.",
+      "A voluntary gift that keeps short saint stories reaching young people on social media, in English and Spanish, and keeps every story free to watch and share.",
   },
   es: {
     title: "Apoyar la misión | CatholicProjects.org",
     description:
-      "Tu aporte pone historias cinematográficas de los santos en el día a día de las redes y conserva gratuitas las hojas de CatholicProjects.org para parroquias, catequistas y familias. Dona una vez o cada mes.",
+      "Apoya Catholic Saint Stories para que los jóvenes conozcan a los santos como personas reales que amaron y sirvieron a Cristo. Dona una vez o cada mes para que cada historia breve siga siendo gratis en español y en inglés.",
     ogTitle: "Apoyar la misión",
     ogSub: "CatholicProjects.org · Español e inglés",
     locale: "es_LA",
     breadcrumb: "Apoyar",
     donateName: "Apoyar la misión",
     donateDescription:
-      "Un aporte voluntario que mantiene las historias gratuitas de los santos llegando a las audiencias más jóvenes en redes sociales y conserva gratuita cada hoja de CatholicProjects.org.",
+      "Un aporte voluntario que mantiene las historias breves de los santos llegando a los jóvenes en las redes, en español y en inglés, y conserva cada historia gratis para verla y compartirla.",
   },
 } as const;
 
@@ -172,8 +172,8 @@ export function buildJsonLd(lang: Lang) {
         sameAs: Object.values(SOCIAL),
         description:
           lang === "en"
-            ? "Faithful short films about the lives of the saints, released free in English and Spanish on the feeds where young people live."
-            : "Películas breves y fieles sobre las vidas de los santos, publicadas gratis en español e inglés en las redes donde viven los jóvenes.",
+            ? "Short films about the lives of the saints, released free in English and Spanish on the feeds where young people live."
+            : "Películas breves sobre las vidas de los santos, publicadas gratis en español e inglés en las redes donde viven los jóvenes.",
       },
       {
         "@type": "Project",
