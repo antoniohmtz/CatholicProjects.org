@@ -1,5 +1,5 @@
 import { headers } from 'next/headers';
-import { Cormorant_Garamond, DM_Sans, Inter } from 'next/font/google';
+import { Cinzel, Cormorant_Garamond, DM_Sans, Inter } from 'next/font/google';
 import { Suspense } from 'react';
 import DeferredAnalytics from '../components/DeferredAnalytics';
 import DeferredSiteTracker from '../components/DeferredSiteTracker';
@@ -23,6 +23,15 @@ const dmSans = DM_Sans({
   adjustFontFallback: true,
   preload: true,
   variable: '--font-dm-sans',
+});
+
+const cinzel = Cinzel({
+  subsets: ['latin'],
+  weight: ['500', '600'],
+  display: 'swap',
+  adjustFontFallback: true,
+  preload: true,
+  variable: '--font-cinzel',
 });
 
 const inter = Inter({
@@ -51,7 +60,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   const lang = headers().get('x-cp-lang') === 'es' ? 'es' : 'en';
   return (
-    <html lang={lang} className={`${cormorant.variable} ${dmSans.variable} ${inter.variable}`}>
+    <html lang={lang} className={`${cormorant.variable} ${dmSans.variable} ${cinzel.variable} ${inter.variable}`}>
       <body style={{ margin: 0, background: '#faf9f6' }}>
         <Suspense fallback={null}>
           <RouteProgress />

@@ -472,7 +472,11 @@ function HeroPrintableStack({
 function StoriesEmblem() {
   return (
     <aside className={styles.storiesEmblemCard}>
+      <span className={styles.storiesEmblemFrame} aria-hidden="true" />
+      <span className={styles.storiesEmblemFrameInner} aria-hidden="true" />
       <SaintStoriesEmblem className={styles.saintEmblem} />
+      <p className={styles.storiesEmblemTitle}>Catholic Saint Stories</p>
+      <p className={styles.storiesEmblemHandle}>@CATHOLICSAINTSTORIES</p>
     </aside>
   );
 }
