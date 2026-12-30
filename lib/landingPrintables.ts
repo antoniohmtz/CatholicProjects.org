@@ -8,6 +8,7 @@ import {
 } from "./resources";
 import { getPublishedPrintables, selectLandingCarouselPrintables, selectLandingShowcasePrintables } from "./publicPrintables";
 import { displayResourceTitle, libraryTypeLabel } from "./printableKind";
+import { LANDING_FEATURED_WORKSHEET } from "./landingFeaturedWorksheet";
 
 export type LandingPrintable = {
   slug: string;
@@ -27,6 +28,7 @@ export type LandingPrintable = {
   preview_es_bw_path: string;
   coverEn: string;
   coverEs: string;
+  featured?: boolean;
 };
 
 function firstPreviewUrl(paths: Array<string | null | undefined>) {
@@ -90,7 +92,15 @@ export function withLandingPreviewUrls(item: LandingPrintable): LandingPrintable
 
 export async function getLandingPrintables(limit = 6): Promise<LandingPrintable[]> {
   const published = await getPublishedPrintables();
-  return selectLandingShowcasePrintables(published, limit).map(toLandingPrintable);
+  const featured = published.find(
+    (item) => item.slug === LANDING_FEATURED_WORKSHEET.slug && item.status === "published",
+  );
+  const showcase = selectLandingShowcasePrintables(published, limit)
+    .filter((item) => item.slug !== LANDING_FEATURED_WORKSHEET.slug)
+    .map(toLandingPrintable);
+
+  if (!featured) return showcase;
+  return [{ ...toLandingPrintable(featured), featured: true }, ...showcase];
 }
 
 export async function getLandingCarouselPrintables(): Promise<LandingPrintable[]> {

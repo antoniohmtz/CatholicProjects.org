@@ -434,6 +434,7 @@
   .sheetHit,
   .libraryCardInteractive,
   .libraryFeatureInteractive,
+  .libraryLeadInteractive,
   .saintCard,
   .storiesReelFrame,
   .categoryCard {
@@ -443,6 +444,7 @@
   .sheetHit:hover,
   .libraryCardInteractive:hover,
   .libraryFeatureInteractive:hover,
+  .libraryLeadInteractive:hover,
   .saintCard:hover,
   .storiesReelFrame:hover,
   .categoryCard:hover {
@@ -933,6 +935,83 @@
 }
 
 .libraryGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.libraryLeadItem { grid-column: span 2; min-width: 0; }
+.libraryLead {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.92fr) minmax(0, 1.08fr);
+  gap: 28px;
+  align-items: center;
+  height: 100%;
+  padding: 22px;
+  border: 1px solid #d8cbb8;
+  background: #ffffff;
+  box-shadow: 0 22px 40px -26px rgba(26, 20, 16, 0.34);
+}
+.libraryLeadInteractive {
+  position: relative;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+.libraryLeadInteractive:hover {
+  border-color: #cbbba6;
+  box-shadow: 0 26px 42px -24px rgba(26, 20, 16, 0.4);
+  transform: translateY(-2px);
+}
+.libraryLeadInteractive:has(.sheetHitStretch:focus-visible) {
+  outline: 2px solid #6e1926;
+  outline-offset: 3px;
+}
+.libraryLeadArt {
+  padding: 14px 14px 12px;
+  background: linear-gradient(180deg, #f8f4ed 0%, #f1ebe1 100%);
+  border: 1px solid #e4dccf;
+}
+.libraryLeadBadges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.libraryNewBadge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  margin: 0;
+  padding: 4px 10px;
+  border: 1px solid rgba(182, 141, 62, 0.55);
+  border-radius: 999px;
+  background: #fbf6ea;
+  color: #7a5a22;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+.libraryLeadCopy h3 {
+  margin: 12px 0 0;
+  color: var(--charcoal);
+  font-family: var(--lp-serif), Georgia, serif;
+  font-size: clamp(1.7rem, 2.5vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.12;
+}
+.libraryLeadCopy p {
+  margin: 12px 0 0;
+  color: var(--sub);
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+.libraryLeadCta {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 20px;
+  color: var(--crimson);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.libraryLeadInteractive:hover .libraryLeadCta { text-decoration: underline; text-underline-offset: 3px; }
 .libraryGrid[data-count="4"],
 .libraryGrid[data-count="5"],
 .libraryGrid[data-count="6"] {
@@ -1753,6 +1832,7 @@
   .libraryGrid[data-count="2"],
   .libraryGridTwo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .libraryFeature { grid-template-columns: 1fr; gap: 24px; }
+  .libraryLead { grid-template-columns: 1fr; gap: 20px; }
   .sectionHead, .weekHead, .gallerySocial { flex-direction: column; align-items: flex-start; }
   .footerBase { flex-direction: column; }
   .heroInner { padding: 36px 20px 28px; gap: 32px; width: 100%; }
@@ -1766,6 +1846,7 @@
   .libraryGrid[data-count="6"],
   .libraryGridTwo,
   .saintGrid { grid-template-columns: 1fr; }
+  .libraryLeadItem { grid-column: auto; }
 }
 
 @media (max-width: 620px) {
@@ -1779,8 +1860,10 @@
   .libraryGridTwo,
   .saintGrid,
   .categoryGrid { grid-template-columns: 1fr; }
+  .libraryLeadItem { grid-column: auto; }
   .libraryFeature { padding: 18px; }
   .libraryFeatureCta { width: 100%; }
+  .libraryLead { padding: 16px; }
   .libraryInner, .galleryInner, .projectsInner, .storiesInner, .missionInner, .weekInner, .footerInner, .footerPrayer, .footerBase, .directionGrid, .directionKicker, .heroInner, .categoriesInner, .antonioInner, .needTodayInner {
     padding-left: 18px;
     padding-right: 18px;

@@ -17,7 +17,7 @@ export default async function SpanishHomePage() {
     getLandingCarouselPrintables(),
     getPublishedPrintables(),
   ]);
-  const printables = published.slice(0, 6).map(mapLandingPrintablePreviews);
+  const printables = published.map(mapLandingPrintablePreviews);
   const carouselPrintables = carousel.map(mapLandingPrintablePreviews);
   const lcpSrc = carouselPrintables[0]?.preview_es_color_path || printables[0]?.preview_es_color_path || "";
   const heroOrientation = await previewOrientationFromSrc(lcpSrc);
