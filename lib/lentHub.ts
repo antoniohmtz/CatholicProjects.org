@@ -56,7 +56,7 @@ export const LENT_HUB_COPY = {
     morePrintables: "When a new Lent page is added to this library, it will appear with the worksheets below.",
   },
   es: {
-    seoTitle: "Cuaresma para niños católicos | Catholic Projects",
+    seoTitle: "Cuaresma para niños: Miércoles de Ceniza | Catholic Projects",
     seoDescription:
       "Cuaresma para niños, Miércoles de Ceniza y Vía Crucis para niños. Hojas católicas gratis para imprimir, para el catecismo y el hogar.",
     h1: "Cuaresma para niños católicos",

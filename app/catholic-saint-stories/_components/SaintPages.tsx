@@ -357,7 +357,7 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
             </p>
           ) : null}
           {printableBlock.links.some((item) => item.kind === "coloring") ? (
-            <p className="cst-printablesLead">
+            <p className="cst-printablesMore">
               <Link href={lang === "es" ? "/es/imprimibles/dibujos-catolicos-para-colorear" : "/printables/catholic-coloring-pages"}>
                 {lang === "es" ? "Más dibujos de santos para colorear" : "More saint coloring pages"}
               </Link>
@@ -638,9 +638,14 @@ const CSS = `
 .cst-printables{margin-top:40px;padding-top:28px;border-top:1px solid var(--hair);}
 .cst-printablesNear{width:min(860px,calc(100% - 40px));margin:28px auto 0;padding-top:8px;border-top:0;}
 .cst-printablesNear a{color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px;}
+.cst-printablesNear .cst-printablesMore a{color:var(--muted);}
+.cst-printablesNear .cst-printablesMore a:hover{color:var(--gold-bright);}
 .cst-printables h2{margin:0 0 8px;font-family:var(--serif);font-weight:600;font-size:1.7rem;line-height:1.2;}
 .cst-printablesLead{margin:0 0 20px;color:var(--muted);font-family:var(--sans);font-size:15px;line-height:1.55;}
 .cst-printablesFallback{margin:0;font-family:var(--sans);font-size:15px;line-height:1.55;}
+.cst-printablesMore{margin:22px 0 0;padding-top:4px;font-family:var(--sans);font-size:14px;line-height:1.5;}
+.cst-printablesMore a{color:var(--muted);text-decoration:underline;text-underline-offset:3px;}
+.cst-printablesMore a:hover{color:var(--gold-bright);}
 .cst-printableGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none;}
 .cst-printableCard{display:flex;flex-direction:column;gap:10px;min-width:0;color:var(--text);text-decoration:none;}
 .cst-printableThumb{position:relative;display:block;width:100%;aspect-ratio:4/3;overflow:hidden;border:1px solid rgba(196,161,90,.38);background:#1A140F;
@@ -718,6 +723,7 @@ const CSS = `
   .cst-grid,.cst-gridThree{grid-template-columns:1fr;}
   .cst-quoteCard,.cst-holyCard{padding-left:18px;padding-right:18px;}
   .cst-printables h2{font-size:1.5rem;}
+  .cst-printablesMore{margin-top:20px;}
   .cst-sourcesBlock{margin-top:52px;padding-top:28px;}
   .cst-sourceList{gap:10px;font-size:16px;line-height:1.55;}
   .cst-sourceList a{display:block;padding-block:10px;}

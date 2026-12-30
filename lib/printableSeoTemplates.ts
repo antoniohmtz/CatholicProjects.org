@@ -78,8 +78,8 @@ function titleCandidates(resource: ResourceRecord, lang: ResourceLang) {
           "Padre Nuestro para niños",
         ]
       : [
-          "Lord's Prayer Worksheet for Kids",
-          "Lord's Prayer Printable for Kids",
+          "Our Father (Lord's Prayer) for Kids",
+          "Our Father Worksheet for Kids",
           "Our Father Printable for Kids",
         ];
   }

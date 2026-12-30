@@ -33,12 +33,12 @@ const CATEGORY_SEO_TITLES: Record<ResourceCategory, { en: string; es: string }> 
     es: "Oraciones católicas para niños",
   },
   mass: {
-    en: "Mass Worksheets for Catechism Class",
+    en: "Catholic Mass Worksheets for Catechism Class",
     es: "Hojas de la Santa Misa para catecismo",
   },
   sacraments: {
-    en: "Sacraments Worksheets for Catechism",
-    es: "Hojas de los sacramentos para catecismo",
+    en: "Sacraments Worksheets: First Reconciliation",
+    es: "Hojas de sacramentos: Primera Reconciliación",
   },
   saints: {
     en: "Free Catholic Saints Worksheets",
@@ -54,7 +54,7 @@ const CATEGORY_SEO_TITLES: Record<ResourceCategory, { en: string; es: string }> 
   },
   "lent-easter": {
     en: "Lent Activities for Kids: Ash Wednesday and Stations",
-    es: "Cuaresma para niños católicos",
+    es: "Cuaresma para niños: Miércoles de Ceniza",
   },
   "liturgical-year": {
     en: "Free Printable Liturgical Year Worksheets for Kids",
@@ -432,8 +432,8 @@ const H1: Record<ResourceCategory, { en: string; es: string }> = {
     es: "Hojas de la Santa Misa",
   },
   sacraments: {
-    en: "Sacraments Worksheets for Catechism",
-    es: "Hojas de los sacramentos para catecismo",
+    en: "Sacraments Worksheets: First Reconciliation",
+    es: "Hojas de sacramentos: Primera Reconciliación",
   },
   saints: {
     en: "Catholic Saints Worksheets",
