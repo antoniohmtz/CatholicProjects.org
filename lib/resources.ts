@@ -254,40 +254,15 @@ export function titleFromSlug(slug: string) {
     .join(" ");
 }
 
-export function previewCacheVersion(
-  resource: Pick<ResourceRecord, "updated_at" | "created_at"> | null | undefined,
-) {
-  const stamp = Date.parse(resource?.updated_at || resource?.created_at || "");
-  return Number.isFinite(stamp) && stamp > 0 ? String(Math.trunc(stamp)) : "";
-}
-
-function appendPreviewCacheVersion(url: string, version?: string | null) {
-  if (!url || !version) return url;
-  if (url.startsWith("blob:") || url.startsWith("data:")) return url;
-  if (/[?&]v=/.test(url)) return url;
-  return `${url}${url.includes("?") ? "&" : "?"}v=${encodeURIComponent(version)}`;
-}
-
-export function previewPublicUrl(path: string | null | undefined, version?: string | null) {
+export function previewPublicUrl(path: string | null | undefined) {
   if (!path) return "";
-  if (path.startsWith("blob:") || path.startsWith("data:")) return path;
-  if (path.startsWith("/") || path.startsWith("http://") || path.startsWith("https://")) {
-    return appendPreviewCacheVersion(path, version);
+  if (path.startsWith("/") || path.startsWith("blob:") || path.startsWith("data:") || path.startsWith("http://") || path.startsWith("https://")) {
+    return path;
   }
   const { url, configured } = getSupabasePublicConfig();
   if (!configured) return "";
   const clean = path.replace(/^\/+/, "");
-  return appendPreviewCacheVersion(
-    `${url.replace(/\/+$/, "")}/storage/v1/object/public/${PREVIEW_BUCKET}/${clean}`,
-    version,
-  );
-}
-
-export function resourcePreviewUrl(
-  resource: Pick<ResourceRecord, "updated_at" | "created_at">,
-  path: string | null | undefined,
-) {
-  return previewPublicUrl(path, previewCacheVersion(resource));
+  return `${url.replace(/\/+$/, "")}/storage/v1/object/public/${PREVIEW_BUCKET}/${clean}`;
 }
 
 export function resourceTitle(resource: ResourceRecord, lang: ResourceLang) {

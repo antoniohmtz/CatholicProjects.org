@@ -1,6 +1,6 @@
 import {
   RESOURCE_CATEGORY_LABELS,
-  resourcePreviewUrl,
+  previewPublicUrl,
   resourceDescription,
   type ResourceCategory,
   type ResourceLang,
@@ -8,7 +8,6 @@ import {
 } from "./resources";
 import { getPublishedPrintables, selectLandingCarouselPrintables, selectLandingShowcasePrintables } from "./publicPrintables";
 import { displayResourceTitle, libraryTypeLabel } from "./printableKind";
-import { LANDING_FEATURED_WORKSHEET } from "./landingFeaturedWorksheet";
 
 export type LandingPrintable = {
   slug: string;
@@ -28,12 +27,11 @@ export type LandingPrintable = {
   preview_es_bw_path: string;
   coverEn: string;
   coverEs: string;
-  featured?: boolean;
 };
 
-function firstPreviewUrl(resource: ResourceRecord, paths: Array<string | null | undefined>) {
+function firstPreviewUrl(paths: Array<string | null | undefined>) {
   for (const path of paths) {
-    const url = resourcePreviewUrl(resource, path);
+    const url = previewPublicUrl(path);
     if (url) return url;
   }
   return "";
@@ -55,7 +53,7 @@ export function landingCoverUrl(resource: ResourceRecord, lang: ResourceLang) {
           resource.es_bw_preview_path,
         ];
 
-  return firstPreviewUrl(resource, paths);
+  return firstPreviewUrl(paths);
 }
 
 export function toLandingPrintable(resource: ResourceRecord): LandingPrintable {
@@ -71,10 +69,10 @@ export function toLandingPrintable(resource: ResourceRecord): LandingPrintable {
     titleEs: displayResourceTitle(resource, "es"),
     descriptionEn: resourceDescription(resource, "en"),
     descriptionEs: resourceDescription(resource, "es"),
-    preview_en_color_path: resourcePreviewUrl(resource, resource.en_color_preview_path),
-    preview_en_bw_path: resourcePreviewUrl(resource, resource.en_bw_preview_path),
-    preview_es_color_path: resourcePreviewUrl(resource, resource.es_color_preview_path),
-    preview_es_bw_path: resourcePreviewUrl(resource, resource.es_bw_preview_path),
+    preview_en_color_path: previewPublicUrl(resource.en_color_preview_path),
+    preview_en_bw_path: previewPublicUrl(resource.en_bw_preview_path),
+    preview_es_color_path: previewPublicUrl(resource.es_color_preview_path),
+    preview_es_bw_path: previewPublicUrl(resource.es_bw_preview_path),
     coverEn: landingCoverUrl(resource, "en"),
     coverEs: landingCoverUrl(resource, "es"),
   };
@@ -83,24 +81,16 @@ export function toLandingPrintable(resource: ResourceRecord): LandingPrintable {
 export function withLandingPreviewUrls(item: LandingPrintable): LandingPrintable {
   return {
     ...item,
-    preview_en_color_path: resourcePreviewUrl({ updated_at: null, created_at: null }, item.preview_en_color_path) || item.preview_en_color_path,
-    preview_en_bw_path: resourcePreviewUrl({ updated_at: null, created_at: null }, item.preview_en_bw_path) || item.preview_en_bw_path,
-    preview_es_color_path: resourcePreviewUrl({ updated_at: null, created_at: null }, item.preview_es_color_path) || item.preview_es_color_path,
-    preview_es_bw_path: resourcePreviewUrl({ updated_at: null, created_at: null }, item.preview_es_bw_path) || item.preview_es_bw_path,
+    preview_en_color_path: previewPublicUrl(item.preview_en_color_path) || item.preview_en_color_path,
+    preview_en_bw_path: previewPublicUrl(item.preview_en_bw_path) || item.preview_en_bw_path,
+    preview_es_color_path: previewPublicUrl(item.preview_es_color_path) || item.preview_es_color_path,
+    preview_es_bw_path: previewPublicUrl(item.preview_es_bw_path) || item.preview_es_bw_path,
   };
 }
 
 export async function getLandingPrintables(limit = 6): Promise<LandingPrintable[]> {
   const published = await getPublishedPrintables();
-  const featured = published.find(
-    (item) => item.slug === LANDING_FEATURED_WORKSHEET.slug && item.status === "published",
-  );
-  const showcase = selectLandingShowcasePrintables(published, limit)
-    .filter((item) => item.slug !== LANDING_FEATURED_WORKSHEET.slug)
-    .map(toLandingPrintable);
-
-  if (!featured) return showcase;
-  return [{ ...toLandingPrintable(featured), featured: true }, ...showcase];
+  return selectLandingShowcasePrintables(published, limit).map(toLandingPrintable);
 }
 
 export async function getLandingCarouselPrintables(): Promise<LandingPrintable[]> {

@@ -1,7 +1,7 @@
 import { getSaint, saintPath, saintSlug, type Saint } from "../app/catholic-saint-stories/_lib/saints";
 import { libraryTypeLabel } from "./printableKind";
 import { printableDetailPath } from "./publicPrintables";
-import { resourcePreviewUrl, type ResourceLang, type ResourceRecord } from "./resources";
+import { previewPublicUrl, type ResourceLang, type ResourceRecord } from "./resources";
 
 /**
  * Explicit story-slug → printable-stem table.
@@ -175,7 +175,7 @@ function linksForSlugs(
       href: printableDetailPath(lang, "saints", slug),
       label: libraryTypeLabel(resource, lang),
       kind,
-      previewUrl: resourcePreviewUrl(resource, saintPrintablePreviewPath(resource, lang)),
+      previewUrl: previewPublicUrl(saintPrintablePreviewPath(resource, lang)),
       alt: entry ? saintPrintablePreviewAlt(lang, entry, kind) : resource.title_en,
       freeLabel: saintPrintableFreeLabel(lang),
     });
@@ -214,7 +214,7 @@ export function publishedPrintableLinksForSaint(
       href: printableDetailPath(lang, "saints", slug),
       label: libraryTypeLabel(resource, lang),
       kind,
-      previewUrl: resourcePreviewUrl(resource, saintPrintablePreviewPath(resource, lang)),
+      previewUrl: previewPublicUrl(saintPrintablePreviewPath(resource, lang)),
       alt: saintPrintablePreviewAlt(lang, entry, kind),
       freeLabel: saintPrintableFreeLabel(lang),
     });
