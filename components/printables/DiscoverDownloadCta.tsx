@@ -123,6 +123,9 @@ export default function DiscoverDownloadCta({ lang, resource, returnPath }: Prop
       } catch {
         if (fromAuto) {
           setReadyVariant(variant);
+          window.setTimeout(() => {
+            document.getElementById("download-ready-title")?.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 40);
         } else {
           setDownloadError(t.downloadFailed);
         }
@@ -167,6 +170,9 @@ export default function DiscoverDownloadCta({ lang, resource, returnPath }: Prop
     setPending(nextPending);
     setAuthOpen(true);
     trackFunnel({ event: "auth_prompt_shown", path, lang, label: variant });
+    window.setTimeout(() => {
+      document.getElementById("download-auth-title")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 40);
   };
 
   const onDownloadClick = (variant: ResourceVariant) => async (event: MouseEvent<HTMLButtonElement>) => {
@@ -188,7 +194,7 @@ export default function DiscoverDownloadCta({ lang, resource, returnPath }: Prop
     <div className={styles.downloadStack}>
       {readyVariant ? (
         <div className={styles.readyBox}>
-          <p className={styles.readyLead}>{t.readyLead}</p>
+          <p id="download-ready-title" className={styles.readyLead}>{t.readyLead}</p>
           <button
             type="button"
             className={styles.ctaPrimary}

@@ -30,6 +30,9 @@ export async function POST(request: Request) {
 
   const optedIn = Boolean(body && typeof body === "object" && (body as { opted_in?: unknown }).opted_in === true);
   const token = bearerToken(request);
+  if (!token) {
+    return NextResponse.json({ ok: false, error: "unsigned" }, { status: 401 });
+  }
   const supabase = getSupabaseUserServer(token);
   if (!supabase) {
     return NextResponse.json({ ok: false, error: "unconfigured" }, { status: 503 });
