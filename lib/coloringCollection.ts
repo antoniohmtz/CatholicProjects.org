@@ -90,7 +90,7 @@ export function seasonSubheading(category: ResourceCategory, lang: ResourceLang)
 
 export const COLORING_COLLECTION_COPY = {
   en: {
-    title: "Free Catholic Coloring Pages | CatholicProjects.org",
+    title: "Free Catholic Coloring Pages | Catholic Projects",
     description:
       "Free Catholic coloring pages for catechism class and home. Saint coloring pages, prayers, and seasons, ready to print in English and Spanish.",
     h1: "Free Catholic Coloring Pages",
@@ -132,7 +132,7 @@ export const COLORING_COLLECTION_COPY = {
     accountNote: "The clean, print-ready PDF needs a free account.",
   },
   es: {
-    title: "Dibujos católicos para colorear | CatholicProjects.org",
+    title: "Dibujos católicos para colorear | Catholic Projects",
     description:
       "Dibujos católicos para colorear e imprimir, para el catecismo y el hogar. Dibujos de santos para colorear, oraciones y tiempos litúrgicos, en español e inglés.",
     h1: "Dibujos católicos para colorear",

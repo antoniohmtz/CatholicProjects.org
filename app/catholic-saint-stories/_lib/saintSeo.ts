@@ -6,7 +6,7 @@ import { saintFaqForLang } from "./saintStorySchema";
 import { saintPageTitle } from "./saintStoryView";
 import { CALENDAR_PATHS, calendarHasFeastData } from "./saintCalendar";
 
-const SITE_NAME = "CatholicProjects.org";
+const SITE_NAME = "Catholic Projects";
 
 function resolveSaint(saint: Saint): LoadedSaint | Saint {
   return loadSaint(saint.slug) ?? saint;
@@ -14,8 +14,8 @@ function resolveSaint(saint: Saint): LoadedSaint | Saint {
 
 export function buildSaintIndexMetadata(lang: Lang): Metadata {
   const title = lang === "en"
-    ? "Lives of the Saints | CatholicProjects.org"
-    : "Vidas de los santos | CatholicProjects.org";
+    ? "Lives of the Saints | Catholic Projects"
+    : "Vidas de los santos | Catholic Projects";
   const description = lang === "en"
     ? "Short lives of the saints, with the feast day of each, in English and Spanish."
     : "Vidas breves de los santos, con el día de fiesta de cada uno, en español y en inglés.";
@@ -46,8 +46,8 @@ export function buildSaintIndexMetadata(lang: Lang): Metadata {
 
 export function buildSaintCalendarMetadata(lang: Lang): Metadata {
   const title = lang === "en"
-    ? "Catholic feast days by month | CatholicProjects.org"
-    : "Santoral por mes | CatholicProjects.org";
+    ? "Catholic feast days by month | Catholic Projects"
+    : "Santoral por mes | Catholic Projects";
   const description = lang === "en"
     ? "Lives of the saints listed by feast month and day."
     : "Vidas de los santos, ordenadas por mes y día de fiesta.";

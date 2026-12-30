@@ -12,7 +12,7 @@ import {
   type ResourceRecord,
 } from "./resources";
 
-export const SEO_TITLE_SUFFIX = " | CatholicProjects.org";
+export const SEO_TITLE_SUFFIX = " | Catholic Projects";
 export const SEO_TITLE_MAX = 60;
 export const SEO_DESCRIPTION_MIN = 120;
 export const SEO_DESCRIPTION_MAX = 155;
@@ -179,7 +179,7 @@ function titleCandidates(resource: ResourceRecord, lang: ResourceLang) {
 
 export function fitSeoTitle(candidates: string[]) {
   for (const candidate of candidates) {
-    const withSuffix = `${candidate}${SEO_TITLE_SUFFIX}`;
+    const withSuffix = candidate.endsWith(SEO_TITLE_SUFFIX) ? candidate : `${candidate}${SEO_TITLE_SUFFIX}`;
     if (withSuffix.length <= SEO_TITLE_MAX) return withSuffix;
     if (candidate.length <= SEO_TITLE_MAX) return candidate;
   }

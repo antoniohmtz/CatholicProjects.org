@@ -142,7 +142,7 @@ export default function SiteFooter() {
       </div>
 
       <div className={styles.base}>
-        <p>© 2026 CatholicProjects.org</p>
+        <p>© 2026 Catholic Projects</p>
         <p className={styles.legal}>
           <Link href={t.privacyHref}>{t.privacy}</Link>
         </p>

@@ -34,7 +34,7 @@ export default function NotFound() {
   const t = COPY[lang];
 
   useEffect(() => {
-    document.title = lang === "es" ? "Página no encontrada | CatholicProjects.org" : "Page not found | CatholicProjects.org";
+    document.title = lang === "es" ? "Página no encontrada | Catholic Projects" : "Page not found | Catholic Projects";
     document.documentElement.lang = lang;
   }, [lang]);
 

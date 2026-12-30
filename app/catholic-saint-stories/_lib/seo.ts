@@ -81,7 +81,7 @@ export const FAQ = {
 
 export const SEO = {
   en: {
-    title: "Support the Mission | CatholicProjects.org",
+    title: "Support the Mission | Catholic Projects",
     description:
       "Support Catholic Saint Stories so young people can meet the saints as real people who loved and served Christ. Give once or monthly to keep every short story free in English and Spanish.",
     ogTitle: "Support the Mission",
@@ -93,7 +93,7 @@ export const SEO = {
       "A voluntary gift that keeps short saint stories reaching young people on social media, in English and Spanish, and keeps every story free to watch and share.",
   },
   es: {
-    title: "Apoyar la misión | CatholicProjects.org",
+    title: "Apoyar la misión | Catholic Projects",
     description:
       "Apoya Catholic Saint Stories para que los jóvenes conozcan a los santos como personas reales que amaron y sirvieron a Cristo. Dona una vez o cada mes para que cada historia breve siga siendo gratis en español y en inglés.",
     ogTitle: "Apoyar la misión",

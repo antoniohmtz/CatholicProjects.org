@@ -507,7 +507,7 @@ const WHY_TITLE_ES = "Por qué importa en la catequesis";
 
 export function getCategoryEditorial(category: ResourceCategory, lang: ResourceLang): CategoryEditorial {
   return {
-    seoTitle: `${CATEGORY_SEO_TITLES[category][lang]} | CatholicProjects.org`,
+    seoTitle: `${CATEGORY_SEO_TITLES[category][lang]} | Catholic Projects`,
     seoDescription: CATEGORY_SEO_DESCRIPTIONS[category][lang],
     h1: H1[category][lang],
     lede: LEDE[category][lang],

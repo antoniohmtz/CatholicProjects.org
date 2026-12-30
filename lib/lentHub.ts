@@ -28,7 +28,7 @@ const LENT_SAINTS = [
 
 export const LENT_HUB_COPY = {
   en: {
-    seoTitle: "Lent Activities for Kids: Ash Wednesday and Stations | CatholicProjects.org",
+    seoTitle: "Lent Activities for Kids: Ash Wednesday and Stations | Catholic Projects",
     seoDescription:
       "Lent activities for kids, Ash Wednesday for kids, and Stations of the Cross for kids. Free Catholic printables for catechism class and home.",
     h1: "Lent Activities for Kids",
@@ -56,7 +56,7 @@ export const LENT_HUB_COPY = {
     morePrintables: "When a new Lent page is added to this library, it will appear with the worksheets below.",
   },
   es: {
-    seoTitle: "Cuaresma para niños: Miércoles de Ceniza y Vía Crucis | CatholicProjects.org",
+    seoTitle: "Cuaresma para niños: Miércoles de Ceniza y Vía Crucis | Catholic Projects",
     seoDescription:
       "Cuaresma para niños, Miércoles de Ceniza y Vía Crucis para niños. Hojas católicas gratis para imprimir, para el catecismo y el hogar.",
     h1: "Cuaresma para niños",

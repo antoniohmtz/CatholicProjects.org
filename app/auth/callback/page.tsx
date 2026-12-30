@@ -1,7 +1,7 @@
 import AuthCallback from "./AuthCallback";
 
 export const metadata = {
-  title: "Sign In | CatholicProjects.org",
+  title: { absolute: "Sign In | Catholic Projects" },
   robots: { index: false, follow: false },
 };
 
