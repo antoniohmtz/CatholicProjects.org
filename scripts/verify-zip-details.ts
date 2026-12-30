@@ -146,6 +146,24 @@ async function main() {
   assert(dropped.descriptionEn === "Doctor of Grace.", "dropped details.json should fill English description");
   assert(dropped.category === "saints", "dropped files should keep filename category when details omit it");
 
+  const bibleStories = await parseZipPackage(
+    await zipFile("bible-stories_noahs-ark.zip", {
+      "details.json": JSON.stringify({
+        slug: "noahs-ark-wks",
+        category: "bible-stories",
+        resource_type: "worksheet",
+        title_en: "Noah's Ark",
+        title_es: "El arca de Noé",
+      }),
+      "noahs-ark-en-color.pdf": "%PDF-1.4 en-color",
+      "noahs-ark-es-bw.pdf": "%PDF-1.4 es-bw",
+    }),
+  );
+  assert(bibleStories.detailsLoaded === true, "bible-stories details.json should load");
+  assert(bibleStories.category === "bible-stories", `expected bible-stories category, got ${bibleStories.category}`);
+  assert(bibleStories.slug === "noahs-ark-wks", `expected slug noahs-ark-wks, got ${bibleStories.slug}`);
+  assert(bibleStories.titleEn === "Noah's Ark", `expected English title, got ${bibleStories.titleEn}`);
+
   const parsedInvalid = parsePackageDetailsText("[]");
   assert(parsedInvalid.ok === false, "a JSON array is not a valid details object");
 
@@ -157,6 +175,7 @@ async function main() {
   console.log(`  missing: ${missing.slug} / ${missing.titleEn}`);
   console.log(`  meta.json: ${meta.slug} / ${meta.detailsFile}`);
   console.log(`  dropped: ${dropped.titleEs} / ${dropped.category}`);
+  console.log(`  bible-stories: ${bibleStories.slug} / ${bibleStories.category}`);
 }
 
 main().catch((error) => {

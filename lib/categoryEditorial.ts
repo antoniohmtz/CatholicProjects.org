@@ -44,6 +44,10 @@ const CATEGORY_SEO_TITLES: Record<ResourceCategory, { en: string; es: string }> 
     en: "Free Catholic Saints Worksheets",
     es: "Hojas de Trabajo de Santos Católicos Gratis para Imprimir",
   },
+  "bible-stories": {
+    en: "Free Catholic Bible Story Printables for CCD",
+    es: "Hojas de Historias Bíblicas para Catequesis Gratis",
+  },
   "advent-christmas": {
     en: "Free Catholic Advent & Christmas Worksheets for CCD",
     es: "Actividades de Adviento y Navidad Católicas para Catequesis",
@@ -74,6 +78,10 @@ const CATEGORY_SEO_DESCRIPTIONS: Record<ResourceCategory, { en: string; es: stri
   saints: {
     en: "Free Catholic saints worksheets for catechism class. Short lives of the saints pages children can color, read, and take home.",
     es: "Hojas de santos católicos gratis para catequesis. Vidas breves de los santos para colorear, leer y llevar a casa.",
+  },
+  "bible-stories": {
+    en: "Free Bible story printables for catechism class, Catholic school and home: crafts, puppets and story pages in English and Spanish.",
+    es: "Hojas gratis de historias bíblicas para catecismo, escuela católica y el hogar: manualidades, títeres y páginas de historia en inglés y español.",
   },
   "advent-christmas": {
     en: "Free Advent and Christmas worksheets for CCD. Wreath, Nativity, and feast-day pages for parish class and Catholic families.",
@@ -156,6 +164,24 @@ const BUILDING: Record<ResourceCategory, { en: string[]; es: string[] }> = {
       "Página de Santa María, Madre de Dios",
       "San José para el 19 de marzo",
       "Actividad de Todos los Santos",
+    ],
+  },
+  "bible-stories": {
+    en: [
+      "Creation coloring and story page",
+      "Noah and the Ark retelling sheet",
+      "Moses and the Passover for older grades",
+      "Parables of Jesus classroom page",
+      "Bible story puppets for CCD",
+      "Holy Week story sequence cards",
+    ],
+    es: [
+      "Página de la Creación para colorear y contar",
+      "Hoja para volver a contar Noé y el arca",
+      "Moisés y la Pascua para grados mayores",
+      "Página de las parábolas de Jesús para el aula",
+      "Títeres de historias bíblicas para catecismo",
+      "Tarjetas para ordenar la historia de Semana Santa",
     ],
   },
   "advent-christmas": {
@@ -255,6 +281,16 @@ const WHY: Record<ResourceCategory, { en: [string, string]; es: [string, string]
       "Las parroquias a menudo necesitan una página de fiesta con poco aviso. Cuando hay una hoja de santo lista para imprimir, el catequista puede abrir la clase con una historia, una página para colorear y una oración sencilla para llevar a casa.",
     ],
   },
+  "bible-stories": {
+    en: [
+      "Children come to know Jesus through the stories of Sacred Scripture: Creation, the Exodus, the parables, and the life of Christ. A simple Bible story page gives the class one account to hear, color, and retell.",
+      "When a craft, puppet, or story sheet goes home, Wednesday CCD does not stay in the classroom. Parents can read the same Bible story with their child, and the parish's teaching continues at the kitchen table.",
+    ],
+    es: [
+      "Los niños conocen a Jesús por las historias de la Sagrada Escritura: la Creación, el Éxodo, las parábolas y la vida de Cristo. Una hoja sencilla de historia bíblica da a la clase un relato para escuchar, colorear y volver a contar.",
+      "Cuando una manualidad, un títere o una hoja de historia llega a casa, el catecismo del miércoles no se queda en el aula. Los padres pueden leer la misma historia bíblica con su hijo, y la enseñanza de la parroquia sigue en la mesa de la cocina.",
+    ],
+  },
   "advent-christmas": {
     en: [
       "Advent moves quickly in a busy parish. Children need a calm way to mark the weeks of waiting, light the wreath, and keep Christmas focused on the Birth of Christ rather than only gifts and parties.",
@@ -336,6 +372,18 @@ const HOW: Record<ResourceCategory, { en: [string, string, string]; es: [string,
       "Envía la página terminada a casa con una oración de una línea, para que la familia pida la intercesión de ese santo durante la semana.",
     ],
   },
+  "bible-stories": {
+    en: [
+      "Read the Bible story aloud, then let children color or assemble the page while you retell one clear moment from Scripture.",
+      "Use puppets or a simple craft when the class needs to act out a parable, then send the finished page home in the folder.",
+      "Keep Old Testament and Gospel story sheets in a binder so a volunteer catechist can match the Sunday reading or the week's lesson.",
+    ],
+    es: [
+      "Lee en voz alta la historia bíblica, y deja que los niños coloreen o armen la página mientras vuelves a contar un momento claro de la Escritura.",
+      "Usa títeres o una manualidad sencilla cuando la clase necesite representar una parábola, y luego envía la página terminada a casa en la carpeta.",
+      "Guarda las hojas del Antiguo Testamento y del Evangelio en una carpeta, para que el catequista voluntario pueda unirlas a la lectura del domingo o a la lección de la semana.",
+    ],
+  },
   "advent-christmas": {
     en: [
       "Use one Advent wreath page each week of Advent so the class lights the season together.",
@@ -391,6 +439,10 @@ const H1: Record<ResourceCategory, { en: string; es: string }> = {
     en: "Catholic Saints Worksheets",
     es: "Hojas de Trabajo de Santos Católicos",
   },
+  "bible-stories": {
+    en: "Catholic Bible Story Printables",
+    es: "Hojas de Historias Bíblicas para Catequesis",
+  },
   "advent-christmas": {
     en: "Catholic Advent & Christmas Worksheets for CCD",
     es: "Actividades de Adviento y Navidad Católicas",
@@ -422,6 +474,10 @@ const LEDE: Record<ResourceCategory, { en: string; es: string }> = {
     en: "Short lives of the saints pages for feast days, CCD nights, and home. Stories children can color, read, and remember.",
     es: "Vidas breves de los santos para días de fiesta, noches de catequesis y el hogar. Historias que los niños pueden colorear, leer y recordar.",
   },
+  "bible-stories": {
+    en: "Free Bible story printables for catechism class, Catholic school and home: crafts, puppets and story pages in English and Spanish.",
+    es: "Hojas gratis de historias bíblicas para catecismo, escuela católica y el hogar: manualidades, títeres y páginas de historia en inglés y español.",
+  },
   "advent-christmas": {
     en: "Seasonal worksheets for Advent waiting and Christmas joy: wreath, Nativity, and feast-day pages for parish class and family faith at home.",
     es: "Hojas de temporada para la espera del Adviento y la alegría de la Navidad: corona, Nacimiento y fiestas para la clase parroquial y la fe en familia.",
@@ -441,6 +497,7 @@ const WHY_TITLE_EN: Record<ResourceCategory, string> = {
   mass: "Why the Mass matters in Religious Education",
   sacraments: "Why the Sacraments matter in Religious Education",
   saints: "Why Lives of the Saints matter in Religious Education",
+  "bible-stories": "Why Bible stories matter in Religious Education",
   "advent-christmas": "Why Advent and Christmas matter in Religious Education",
   "lent-easter": "Why Lent and Easter matter in Religious Education",
   "liturgical-year": "Why the Liturgical Year matters in Religious Education",
