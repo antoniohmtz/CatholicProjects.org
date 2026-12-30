@@ -1294,18 +1294,6 @@
   opacity: 0.82;
 }
 
-.saintEmblem {
-  position: relative;
-  z-index: 1;
-  width: min(168px, 52%);
-}
-
-.saintEmblem svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 .storiesEmblemTitle,
 .storiesEmblemHandle {
   position: relative;
@@ -1315,23 +1303,34 @@
 }
 
 .storiesEmblemTitle {
-  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.08em;
   max-width: 100%;
   color: #f6f0e6;
   font-family: var(--font-cinzel), Cinzel, serif;
-  font-size: clamp(1.05rem, 2.1vw, 1.42rem);
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
   font-weight: 500;
-  letter-spacing: 0.12em;
-  line-height: 1.35;
+  letter-spacing: 0.16em;
+  line-height: 1.15;
+}
+
+.storiesEmblemTitle span {
+  display: block;
+  white-space: nowrap;
 }
 
 .storiesEmblemHandle {
-  margin-top: 10px;
-  color: #d7bc7a;
+  margin-top: 22px;
+  background: linear-gradient(120deg, #f0d7a0 0%, #d4b36a 42%, #a78445 72%, #e6cc8e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   font-family: var(--lp-sans), var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.28em;
   line-height: 1.4;
 }
 
@@ -1357,12 +1356,15 @@
     padding: 64px 40px 52px;
   }
 
-  .saintEmblem { width: min(220px, 58%); }
-
   .storiesEmblemTitle {
-    margin-top: 22px;
-    font-size: 1.38rem;
-    letter-spacing: 0.14em;
+    font-size: 2.05rem;
+    letter-spacing: 0.18em;
+  }
+
+  .storiesEmblemHandle {
+    margin-top: 28px;
+    font-size: 0.72rem;
+    letter-spacing: 0.32em;
   }
 }
 
@@ -1839,8 +1841,8 @@
     aspect-ratio: 4 / 5;
     padding: 36px 22px 30px;
   }
-  .storiesEmblemTitle { font-size: 1.02rem; letter-spacing: 0.1em; }
-  .storiesEmblemHandle { font-size: 0.62rem; letter-spacing: 0.16em; }
+  .storiesEmblemTitle { font-size: 1.46rem; letter-spacing: 0.12em; }
+  .storiesEmblemHandle { margin-top: 18px; font-size: 0.58rem; letter-spacing: 0.18em; }
   .storiesCopy .eyebrow {
     font-size: 11px;
     letter-spacing: 0.09em;

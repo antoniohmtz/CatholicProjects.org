@@ -26,7 +26,6 @@ import StudioPreviewFrame from "../components/printables/StudioPreviewFrame";
 import { usePreviewOrientation } from "../components/printables/usePreviewOrientation";
 import type { PreviewOrientation } from "../lib/previewOrientation";
 import type { FeaturedSaintCard } from "../lib/featuredSaintCards";
-import { SaintStoriesEmblem } from "./landingMarks";
 
 function discoverHref(item: LandingPrintable, lang: Lang) {
   return printableDetailPath(lang, item.category, item.slug);
@@ -474,8 +473,10 @@ function StoriesEmblem() {
     <aside className={styles.storiesEmblemCard}>
       <span className={styles.storiesEmblemFrame} aria-hidden="true" />
       <span className={styles.storiesEmblemFrameInner} aria-hidden="true" />
-      <SaintStoriesEmblem className={styles.saintEmblem} />
-      <p className={styles.storiesEmblemTitle}>Catholic Saint Stories</p>
+      <p className={styles.storiesEmblemTitle}>
+        <span>Catholic</span>
+        <span>Saint Stories</span>
+      </p>
       <p className={styles.storiesEmblemHandle}>@CATHOLICSAINTSTORIES</p>
     </aside>
   );
