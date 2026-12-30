@@ -41,6 +41,14 @@ export const SAINT_OG_PORTRAITS: Record<string, SaintOgPortrait> = {
   "francis-of-assisi": { file: "francis-of-assisi.jpg", credit: "Guido Reni, 1622" },
   "rita-of-cascia": { file: "rita-of-cascia.jpg", credit: "Unknown Portuguese painter, 16th century" },
   "john-paul-ii": { file: "john-paul-ii.jpg", credit: "White House Photographic Office, 1987" },
+  agnes: { file: "agnes.jpg", credit: "Unknown, Sant'Agnese fuori le mura" },
+  "thomas-aquinas": { file: "thomas-aquinas.jpg", credit: "Carlo Crivelli, 1476" },
+  "ignatius-of-loyola": { file: "ignatius-of-loyola.jpg", credit: "Peter Paul Rubens, c. 1620" },
+  "clare-of-assisi": { file: "clare-of-assisi.jpg", credit: "Simone Martini, 1322-1326" },
+  monica: { file: "monica.jpg", credit: "Ary Scheffer, 19th century" },
+  augustine: { file: "augustine.jpg", credit: "Ary Scheffer, 19th century" },
+  lucy: { file: "lucy.jpg", credit: "Francesco del Cossa, 1473" },
+  nicholas: { file: "nicholas.jpg", credit: "Unknown, before 1650" },
 };
 
 export function saintOgPageCredit(slug: string, lang: "en" | "es") {

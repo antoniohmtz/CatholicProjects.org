@@ -26,8 +26,8 @@ function assert(condition: unknown, message: string): asserts condition {
 resetSaintLoaderCache();
 const loaded = loadAllSaints();
 assert(loaded.length === SAINTS.length, `loader should keep all ${SAINTS.length} saints, got ${loaded.length}`);
-assert(loaded.length === 20, `expected 20 saints, got ${loaded.length}`);
-assert(content.length === 20, "verified content must cover 20 saints");
+assert(loaded.length === 44, `expected 44 saints, got ${loaded.length}`);
+assert(content.length === 44, "verified content must cover 44 saints");
 
 for (const saint of SAINTS) {
   const live = loadSaint(saint.slug);
@@ -72,7 +72,27 @@ const guadalupeView = saintStoryView(guadalupe, "en");
 assert(guadalupeView.quoteLabel === "Words of Mary, from tradition", "Guadalupe quote label");
 assert(saintStoryView(guadalupe, "es").quoteLabel === "Palabras de María, según la tradición", "Guadalupe Spanish quote label");
 assert(guadalupeView.reelCaption === "The account of the apparitions, as handed down by tradition", "Guadalupe reel caption");
-const noImage = new Set(["carlo-acutis", "padre-pio", "therese-of-lisieux"]);
+const noImage = new Set([
+  "carlo-acutis",
+  "padre-pio",
+  "therese-of-lisieux",
+  "john-bosco",
+  "valentine",
+  "patrick",
+  "benedict",
+  "faustina",
+  "catherine-of-siena",
+  "our-lady-of-fatima",
+  "joan-of-arc",
+  "anne-and-joachim",
+  "rose-of-lima",
+  "teresa-of-calcutta",
+  "martin-de-porres",
+  "tarcisius",
+  "juan-diego",
+  "peter-and-paul",
+  "kateri",
+]);
 for (const saint of loadAllSaints()) {
   const en = saintStoryView(saint, "en");
   const es = saintStoryView(saint, "es");
@@ -119,15 +139,15 @@ assert(names.join("|") === sorted.join("|"), "name sort helper must stay alphabe
 const feastOrder = saintsSortedByFeast().map((saint) => saint.slug);
 assert(feastOrder[0] === "mary-mother-of-god", "hub list must start with Mary, Mother of God on January 1");
 assert(feastOrder[1] === "sebastian", "hub list must follow the liturgical calendar");
-assert(feastOrder.at(-1) === "our-lady-of-guadalupe", "hub list must end with Our Lady of Guadalupe on December 12");
+assert(feastOrder.at(-1) === "lucy", "hub list must end with Saint Lucy on December 13");
 assert(calendarHasFeastData(), "existing feast dates should fill the calendar");
-assert(saintsWithFeastDates().length === 20, "every current saint already has a feast date");
+assert(saintsWithFeastDates().length === 44, "every current saint already has a feast date");
 assert(
-  upcomingSaints(3, new Date(2026, 11, 29)).map((saint) => saint.slug).join("|") === "mary-mother-of-god|sebastian|joseph",
-  "on December 29 the next feasts wrap to Mary, Sebastian, and Joseph",
+  upcomingSaints(3, new Date(2026, 11, 29)).map((saint) => saint.slug).join("|") === "mary-mother-of-god|sebastian|agnes",
+  "on December 29 the next feasts wrap to Mary, Sebastian, and Agnes",
 );
 assert(
-  upcomingSaints(3, new Date(2026, 0, 1)).map((saint) => saint.slug).join("|") === "mary-mother-of-god|sebastian|joseph",
+  upcomingSaints(3, new Date(2026, 0, 1)).map((saint) => saint.slug).join("|") === "mary-mother-of-god|sebastian|agnes",
   "a feast today stays first among the upcoming saints",
 );
 

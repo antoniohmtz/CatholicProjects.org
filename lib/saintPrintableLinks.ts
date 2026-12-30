@@ -85,13 +85,8 @@ export type SaintPrintableLink = {
   freeLabel: string;
 };
 
-export function saintPrintableHeading(lang: ResourceLang, entry: SaintPrintableMapEntry) {
-  if (lang === "es") {
-    if (entry.esHeading === "santa") return "Hojas gratis de esta santa";
-    if (entry.esHeading === "santos") return "Hojas gratis de estos santos";
-    return "Hojas gratis de este santo";
-  }
-  return "Printables for this saint";
+export function saintPrintableHeading(lang: ResourceLang, _entry?: SaintPrintableMapEntry | null) {
+  return lang === "es" ? "Hojas gratis para catecismo" : "Free Catholic Worksheets";
 }
 
 export function saintPrintableSubline(lang: ResourceLang) {
@@ -103,7 +98,7 @@ export function saintPrintableFreeLabel(lang: ResourceLang) {
 }
 
 export function saintStoryReadLabel(lang: ResourceLang, entry: SaintPrintableMapEntry) {
-  return lang === "es" ? `Lee la historia de ${entry.watchName.es}` : `Read the story of ${entry.watchName.en}`;
+  return lang === "es" ? `Lee sobre ${entry.watchName.es}` : `Read about ${entry.watchName.en}`;
 }
 
 export function saintPrintablePreviewPath(resource: ResourceRecord, lang: ResourceLang) {
@@ -199,7 +194,7 @@ export function publishedPrintableLinksForSaint(
     const links = linksForSlugs(saint.printables, lang, published, entry);
     if (!links.length) return null;
     return {
-      heading: entry ? saintPrintableHeading(lang, entry) : lang === "es" ? "Hojas gratis de este santo" : "Printables for this saint",
+      heading: saintPrintableHeading(lang, entry),
       subline: saintPrintableSubline(lang),
       links,
     };

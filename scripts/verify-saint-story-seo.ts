@@ -8,9 +8,29 @@ function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
 }
 
-const NO_IMAGE = new Set(["carlo-acutis", "padre-pio", "therese-of-lisieux"]);
+const NO_IMAGE = new Set([
+  "carlo-acutis",
+  "padre-pio",
+  "therese-of-lisieux",
+  "john-bosco",
+  "valentine",
+  "patrick",
+  "benedict",
+  "faustina",
+  "catherine-of-siena",
+  "our-lady-of-fatima",
+  "joan-of-arc",
+  "anne-and-joachim",
+  "rose-of-lima",
+  "teresa-of-calcutta",
+  "martin-de-porres",
+  "tarcisius",
+  "juan-diego",
+  "peter-and-paul",
+  "kateri",
+]);
 const saints = loadAllSaints();
-assert(saints.length === 20, "expected 20 saints");
+assert(saints.length === 44, "expected 44 saints");
 
 const titles = new Set<string>();
 const descriptions = new Set<string>();
@@ -73,8 +93,8 @@ for (const lang of ["en", "es"] as const) {
   }
 }
 
-assert(titles.size === 40, `expected 40 unique titles, got ${titles.size}`);
-assert(descriptions.size === 40, `expected 40 unique descriptions, got ${descriptions.size}`);
+assert(titles.size === 88, `expected 88 unique titles, got ${titles.size}`);
+assert(descriptions.size === 88, `expected 88 unique descriptions, got ${descriptions.size}`);
 assert(saintPageTitle(saints.find((saint) => saint.slug === "francis-of-assisi")!, "en") === "Saint Francis of Assisi | Feast Day: October 4", "Francis EN title");
 assert(saints.find((saint) => saint.slug === "padre-pio")!.en.name === "Saint Pio of Pietrelcina", "Pio EN display name");
 assert(saints.find((saint) => saint.slug === "padre-pio")!.en.title === "Padre Pio, Capuchin priest", "Pio EN title line");

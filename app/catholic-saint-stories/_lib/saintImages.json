@@ -449,5 +449,245 @@
     "commons_file": "File:Pope John Paul II (1987).jpg",
     "credit_en": "White House Photographic Office, Pope John Paul II, 1987. Wikimedia Commons, public domain.",
     "credit_es": "White House Photographic Office, El papa Juan Pablo II, 1987. Wikimedia Commons, dominio público."
+  },
+  {
+    "slug": "agnes",
+    "status": "found",
+    "title": "Saint Agnes mosaic, Sant'Agnese fuori le mura",
+    "artist": "Unknown medieval mosaicist",
+    "date": "medieval",
+    "location": "Sant'Agnese fuori le mura, Rome",
+    "file_page_url": "https://commons.wikimedia.org/wiki/File:Sant%27Agnese_fuori_le_mura_-_Saint_Agnes_mosaic.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "alt_en": "Medieval mosaic of Saint Agnes in Sant'Agnese fuori le mura, Rome, standing in a jeweled robe with a halo.",
+    "alt_es": "Mosaico medieval de Santa Inés en Sant'Agnese fuori le mura, Roma, de pie con túnica enjoyada y aureola.",
+    "focal_point": "face at 50% x, 18% y",
+    "credit_en": "Unknown, Saint Agnes mosaic, Sant'Agnese fuori le mura, Rome. Wikimedia Commons, public domain.",
+    "credit_es": "Autor desconocido, Mosaico de Santa Inés, Sant'Agnese fuori le mura, Roma. Wikimedia Commons, dominio público."
+  },
+  {
+    "slug": "thomas-aquinas",
+    "status": "found",
+    "title": "Saint Thomas Aquinas",
+    "artist": "Carlo Crivelli",
+    "date": "1476",
+    "location": "National Gallery, London",
+    "file_page_url": "https://commons.wikimedia.org/wiki/File:Saint_Thomas_Aquinas_(Crivelli,_15th-century).jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "alt_en": "Saint Thomas Aquinas by Carlo Crivelli, in the Dominican habit, holding a book and a model of a church.",
+    "alt_es": "Santo Tomás de Aquino, de Carlo Crivelli, con el hábito dominico, sosteniendo un libro y la maqueta de una iglesia.",
+    "focal_point": "face at 48% x, 22% y",
+    "credit_en": "Carlo Crivelli, Saint Thomas Aquinas, 1476. Wikimedia Commons, public domain.",
+    "credit_es": "Carlo Crivelli, Santo Tomás de Aquino, 1476. Wikimedia Commons, dominio público."
+  },
+  {
+    "slug": "john-bosco",
+    "status": "none",
+    "reason": "No clearly licensed public-domain or Creative Commons image was verified for this saint. The page uses the monogram.",
+    "credit_en": null,
+    "credit_es": null
+  },
+  {
+    "slug": "valentine",
+    "status": "none",
+    "reason": "No clearly licensed public-domain or Creative Commons image was verified for this saint. The page uses the monogram.",
+    "credit_en": null,
+    "credit_es": null
+  },
+  {
+    "slug": "patrick",
+    "status": "none",
+    "reason": "No clearly licensed public-domain or Creative Commons image was verified for this saint. The page uses the monogram.",
+    "credit_en": null,
+    "credit_es": null
+  },
+  {
+    "slug": "benedict",
+    "status": "none",
+    "reason": "No clearly licensed public-domain or Creative Commons image was verified for this saint. The page uses the monogram.",
+    "credit_en": null,
+    "credit_es": null
+  },
+  {
+    "slug": "faustina",
+    "status": "none",
+    "reason": "No clearly licensed public-domain or Creative Commons image was verified for this saint. The page uses the monogram.",
+    "credit_en": null,
+    "credit_es": null
+  },
+  {
+    "slug": "catherine-of-siena",
+    "status": "none",
+    "reason": "No clearly licensed public-domain or Creative Commons image was verified for this saint. The page uses the monogram.",
+    "credit_en": null,
+    "credit_es": null
+  },
+  {
+    "slug": "our-lady-of-fatima",
+    "status": "none",
+    "reason": "No clearly licensed public-domain or Creative Commons image was verified for this saint. The page uses the monogram.",
+    "credit_en": null,
+    "credit_es": null
+  },
+  {
+    "slug": "joan-of-arc",
+    "status": "none",
+    "reason": "No clearly licensed public-domain or Creative Commons image was verified for this saint. The page uses the monogram.",
+    "credit_en": null,
+    "credit_es": null
+  },
+  {
+    "slug": "anne-and-joachim",
+    "status": "none",
+    "reason": "No clearly licensed public-domain or Creative Commons image was verified for this saint. The page uses the monogram.",
+    "credit_en": null,
+    "credit_es": null
+  },
+  {
+    "slug": "ignatius-of-loyola",
+    "status": "found",
+    "title": "Saint Ignatius of Loyola",
+    "artist": "Peter Paul Rubens",
+    "date": "c. 1620-1622",
+    "location": "Norton Simon Museum, Pasadena",
+    "file_page_url": "https://commons.wikimedia.org/wiki/File:St_Ignatius_of_Loyola_(1491-1556)_Founder_of_the_Jesuits.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "alt_en": "Saint Ignatius of Loyola by Peter Paul Rubens, in a red chasuble, looking upward with an open book.",
+    "alt_es": "San Ignacio de Loyola, de Peter Paul Rubens, con casulla roja, mirando hacia arriba junto a un libro abierto.",
+    "focal_point": "face at 42% x, 16% y",
+    "credit_en": "Peter Paul Rubens, Saint Ignatius of Loyola, c. 1620-1622. Wikimedia Commons, public domain.",
+    "credit_es": "Peter Paul Rubens, San Ignacio de Loyola, c. 1620-1622. Wikimedia Commons, dominio público."
+  },
+  {
+    "slug": "clare-of-assisi",
+    "status": "found",
+    "title": "Saint Clare of Assisi",
+    "artist": "Simone Martini",
+    "date": "1322-1326",
+    "location": "Lower Basilica of Saint Francis, Assisi",
+    "file_page_url": "https://commons.wikimedia.org/wiki/File:Simone_Martini_047.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "alt_en": "Fresco of Saint Clare of Assisi by Simone Martini, with a gold halo and a white veil.",
+    "alt_es": "Fresco de Santa Clara de Asís, de Simone Martini, con aureola dorada y velo blanco.",
+    "focal_point": "face at 50% x, 38% y",
+    "credit_en": "Simone Martini, Saint Clare of Assisi, 1322-1326. Wikimedia Commons, public domain.",
+    "credit_es": "Simone Martini, Santa Clara de Asís, 1322-1326. Wikimedia Commons, dominio público."
+  },
+  {
+    "slug": "monica",
+    "status": "found",
+    "title": "Saint Augustine and Saint Monica",
+    "artist": "Ary Scheffer",
+    "date": "19th century",
+    "location": "Musée de la Vie romantique, Paris",
+    "file_page_url": "https://commons.wikimedia.org/wiki/File:Scheffer,_Ary_-_Saint_Augustin_et_Sainte_Monique_-_88.45_-_Mus%C3%A9e_de_la_Vie_romantique.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "alt_en": "Saint Monica in a white veil, seated beside Saint Augustine, by Ary Scheffer.",
+    "alt_es": "Santa Mónica con velo blanco, sentada junto a San Agustín, por Ary Scheffer.",
+    "focal_point": "Monica's face at 58% x, 28% y",
+    "credit_en": "Ary Scheffer, Saint Augustine and Saint Monica, 19th century. Wikimedia Commons, public domain.",
+    "credit_es": "Ary Scheffer, San Agustín y Santa Mónica, siglo XIX. Wikimedia Commons, dominio público."
+  },
+  {
+    "slug": "augustine",
+    "status": "found",
+    "title": "Saint Augustine and Saint Monica, detail",
+    "artist": "Ary Scheffer",
+    "date": "19th century",
+    "location": "Musée de la Vie romantique, Paris",
+    "file_page_url": "https://commons.wikimedia.org/wiki/File:Scheffer,_Ary_-_Saint_Augustin_et_Sainte_Monique_-_88.45_-_Mus%C3%A9e_de_la_Vie_romantique.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "alt_en": "Saint Augustine by Ary Scheffer, seated in a red tunic, with Saint Monica behind him.",
+    "alt_es": "San Agustín, de Ary Scheffer, sentado con túnica roja, y Santa Mónica detrás de él.",
+    "focal_point": "face at 62% x, 22% y",
+    "credit_en": "Ary Scheffer, Saint Augustine and Saint Monica, 19th century. Wikimedia Commons, public domain.",
+    "credit_es": "Ary Scheffer, San Agustín y Santa Mónica, siglo XIX. Wikimedia Commons, dominio público."
+  },
+  {
+    "slug": "rose-of-lima",
+    "status": "none",
+    "reason": "No clearly licensed public-domain or Creative Commons image was verified for this saint. The page uses the monogram.",
+    "credit_en": null,
+    "credit_es": null
+  },
+  {
+    "slug": "teresa-of-calcutta",
+    "status": "none",
+    "reason": "No clearly licensed public-domain or Creative Commons image was verified for this saint. The page uses the monogram.",
+    "credit_en": null,
+    "credit_es": null
+  },
+  {
+    "slug": "martin-de-porres",
+    "status": "none",
+    "reason": "No clearly licensed public-domain or Creative Commons image was verified for this saint. The page uses the monogram.",
+    "credit_en": null,
+    "credit_es": null
+  },
+  {
+    "slug": "tarcisius",
+    "status": "none",
+    "reason": "No clearly licensed public-domain or Creative Commons image was verified for this saint. The page uses the monogram.",
+    "credit_en": null,
+    "credit_es": null
+  },
+  {
+    "slug": "juan-diego",
+    "status": "none",
+    "reason": "No clearly licensed public-domain or Creative Commons image was verified for this saint. The page uses the monogram.",
+    "credit_en": null,
+    "credit_es": null
+  },
+  {
+    "slug": "nicholas",
+    "status": "found",
+    "title": "Saint Nicholas",
+    "artist": "Unknown",
+    "date": "before 1650",
+    "location": "Agia Triada Monastery, Crete",
+    "file_page_url": "https://commons.wikimedia.org/wiki/File:Saint_Nicholas_painting_at_Agia_Triada_Monastery.png",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "alt_en": "Icon of Saint Nicholas as a bishop, holding a Gospel book, with small figures of Christ and Mary at the sides.",
+    "alt_es": "Icono de San Nicolás como obispo, con un libro de los Evangelios, y pequeñas figuras de Cristo y María a los lados.",
+    "focal_point": "face at 50% x, 28% y",
+    "credit_en": "Unknown artist, Saint Nicholas, before 1650. Photograph released to the public domain. Wikimedia Commons, public domain.",
+    "credit_es": "Autor desconocido, San Nicolás, antes de 1650. Fotografía cedida al dominio público. Wikimedia Commons, dominio público."
+  },
+  {
+    "slug": "lucy",
+    "status": "found",
+    "title": "Saint Lucy",
+    "artist": "Francesco del Cossa",
+    "date": "1473",
+    "location": "National Gallery of Art, Washington",
+    "file_page_url": "https://commons.wikimedia.org/wiki/File:Francesco_del_Cossa,_Saint_Lucy,_1473,_National_Gallery_of_Art,_Washington.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "alt_en": "Saint Lucy by Francesco del Cossa, holding a palm and a small dish, against a gold ground.",
+    "alt_es": "Santa Lucía, de Francesco del Cossa, con una palma y un pequeño plato, sobre fondo dorado.",
+    "focal_point": "face at 52% x, 22% y",
+    "credit_en": "Francesco del Cossa, Saint Lucy, 1473. Wikimedia Commons, public domain.",
+    "credit_es": "Francesco del Cossa, Santa Lucía, 1473. Wikimedia Commons, dominio público."
+  },
+  {
+    "slug": "peter-and-paul",
+    "status": "none",
+    "reason": "No clearly licensed public-domain or Creative Commons image was verified for this saint. The page uses the monogram.",
+    "credit_en": null,
+    "credit_es": null
+  },
+  {
+    "slug": "kateri",
+    "status": "none",
+    "reason": "No clearly licensed public-domain or Creative Commons image was verified for this saint. The page uses the monogram.",
+    "credit_en": null,
+    "credit_es": null
   }
 ]

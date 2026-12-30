@@ -5,8 +5,8 @@ import { SAINT_PATHS, saintFeastDisplay, saintPath, saintSlug, type Saint } from
 import { SITE, type Lang } from "../_lib/seo";
 import { exploreSaints } from "../_lib/saintEditorial";
 import { saintOgPageCredit } from "../_lib/saintOgPortraits";
-import { publishedPrintableLinksForSaint } from "../../../lib/saintPrintableLinks";
-import { getPublishedPrintables } from "../../../lib/publicPrintables";
+import { publishedPrintableLinksForSaint, saintPrintableHeading } from "../../../lib/saintPrintableLinks";
+import { getPublishedPrintables, printableHubPath } from "../../../lib/publicPrintables";
 import { saintStoryView } from "../_lib/saintStoryView";
 import type { LoadedSaint } from "../_lib/saintStoryLoader";
 import type { SaintImage } from "../_lib/saintStorySchema";
@@ -193,7 +193,7 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
   } catch {
     printableBlock = null;
   }
-  const showTeach = Boolean(view.kids || printableBlock);
+  const showTeach = Boolean(view.kids);
   const feastKicker = view.facts.find((fact) => fact.key === "feast")?.value ?? saintFeastDisplay(saint, lang);
   const nameLines = saintNameLines(c.name);
   const imageAlt = view.image ? (lang === "es" ? view.image.alt_es : view.image.alt_en) : "";
@@ -278,6 +278,44 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
         </div>
       )}
 
+      <section className="cst-printables cst-printablesNear" data-saint-section="worksheets" aria-labelledby="saint-printables-heading">
+        <h2 id="saint-printables-heading">{saintPrintableHeading(lang)}</h2>
+        {printableBlock ? (
+          <>
+            <p className="cst-printablesLead">{printableBlock.subline}</p>
+            <ul className="cst-printableGrid">
+              {printableBlock.links.map((item) => (
+                <li key={item.slug}>
+                  <Link href={item.href} className="cst-printableCard">
+                    <span className="cst-printableThumb">
+                      {item.previewUrl ? (
+                        <Image
+                          src={item.previewUrl}
+                          alt={item.alt}
+                          fill
+                          sizes="(max-width: 680px) 78px, 220px"
+                          loading="lazy"
+                        />
+                      ) : null}
+                    </span>
+                    <span className="cst-printableCopy">
+                      <span className="cst-printableLabel">{item.label}</span>
+                      <span className="cst-printableFree">{item.freeLabel}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <p className="cst-printablesLead">
+            <Link href={printableHubPath(lang)}>
+              {lang === "es" ? "Ver hojas gratis para el catecismo." : "See free Catholic worksheets for catechism."}
+            </Link>
+          </p>
+        )}
+      </section>
+
       <main className="cst-main">
         <figure className="cst-quoteCard">
           <p className="cst-kicker">{quoteLabel}</p>
@@ -360,35 +398,6 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
                 <p className="cst-kicker">{t.kids}</p>
                 <p>{view.kids}</p>
               </div>
-            ) : null}
-            {printableBlock ? (
-              <section className="cst-printables" aria-labelledby="saint-printables-heading">
-                <h2 id="saint-printables-heading">{printableBlock.heading}</h2>
-                <p className="cst-printablesLead">{printableBlock.subline}</p>
-                <ul className="cst-printableGrid">
-                  {printableBlock.links.map((item) => (
-                    <li key={item.slug}>
-                      <Link href={item.href} className="cst-printableCard">
-                        <span className="cst-printableThumb">
-                          {item.previewUrl ? (
-                            <Image
-                              src={item.previewUrl}
-                              alt={item.alt}
-                              fill
-                              sizes="(max-width: 680px) 78px, 220px"
-                              loading="lazy"
-                            />
-                          ) : null}
-                        </span>
-                        <span className="cst-printableCopy">
-                          <span className="cst-printableLabel">{item.label}</span>
-                          <span className="cst-printableFree">{item.freeLabel}</span>
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
             ) : null}
           </section>
         ) : null}
@@ -577,6 +586,8 @@ const CSS = `
 .cst-reelFacade img{object-fit:cover;}
 .cst-reelPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 16px;border:1px solid var(--gold);background:rgba(16,12,9,.78);color:var(--gold-bright);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
 .cst-printables{margin-top:40px;padding-top:28px;border-top:1px solid var(--hair);}
+.cst-printablesNear{width:min(860px,calc(100% - 40px));margin:28px auto 0;padding-top:8px;border-top:0;}
+.cst-printablesNear a{color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px;}
 .cst-printables h2{margin:0 0 8px;font-family:var(--serif);font-weight:600;font-size:1.7rem;line-height:1.2;}
 .cst-printablesLead{margin:0 0 20px;color:var(--muted);font-family:var(--sans);font-size:15px;line-height:1.55;}
 .cst-printableGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none;}

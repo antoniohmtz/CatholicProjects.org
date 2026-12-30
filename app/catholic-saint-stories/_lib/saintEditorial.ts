@@ -586,6 +586,654 @@ export const SAINT_EDITORIAL: Record<string, SaintEditorial> = {
       whyToday: "Juan Pablo II formó a una generación de jóvenes católicos para llevar la fe a la vida pública. La Jornada Mundial de la Juventud sigue siendo un fruto de esa confianza.",
     },
   },
+  "agnes": {
+    categories: ["martyrs", "young"],
+    monogram: "A",
+    feastMonth: 1,
+    feastDay: 21,
+    search: ["agnes", "ines", "inés", "rome", "roma", "lamb", "cordero", "martyr"],
+    en: {
+      lived: "Rome, early Church",
+      hook: "A young martyr of Rome, honored since the fourth century.",
+      beats: [
+        { heading: "Honored in Rome", body: "The Catholic Encyclopedia records that Saint Agnes was held in high honor from the fourth century. The calendar of 354 places her feast on 21 January, near her grave on the Via Nomentana." },
+        { heading: "A young witness", body: "Saint Ambrose gives her age as twelve, and Saint Augustine as thirteen. The earliest accounts differ on the details of her death. The sources agree on her youth and her martyrdom." },
+        { heading: "The lamb", body: "A basilica rose over her grave in the time of Constantine. She is shown with a lamb. On her feast the lambs are blessed whose wool is used for the palliums of archbishops." }
+      ],
+      whyToday: "Agnes shows that fidelity to Christ does not wait for age. The Church keeps her name because her witness is enough.",
+    },
+    es: {
+      lived: "Roma, Iglesia primera",
+      hook: "Una joven mártir de Roma, venerada desde el siglo IV.",
+      beats: [
+        { heading: "Honrada en Roma", body: "La Enciclopedia Católica recoge que Santa Inés fue muy honrada desde el siglo IV. El calendario del año 354 pone su fiesta el 21 de enero, cerca de su tumba en la Vía Nomentana." },
+        { heading: "Un testimonio joven", body: "San Ambrosio le da doce años, y San Agustín trece. Los relatos más antiguos difieren en los detalles de su muerte. Las fuentes coinciden en su juventud y su martirio." },
+        { heading: "El cordero", body: "En tiempos de Constantino se alzó una basílica sobre su tumba. Se la representa con un cordero. En su fiesta se bendicen los corderos cuya lana sirve para los palios de los arzobispos." }
+      ],
+      whyToday: "Inés muestra que la fidelidad a Cristo no espera a la edad. La Iglesia guarda su nombre porque su testimonio basta.",
+    },
+  },
+  "thomas-aquinas": {
+    categories: ["doctors"],
+    monogram: "T",
+    feastMonth: 1,
+    feastDay: 28,
+    search: ["thomas", "tomas", "tomás", "aquinas", "aquino", "doctor", "dominican", "dominico"],
+    en: {
+      lived: "1225–1274",
+      hook: "The Dominican doctor who joined faith and reason in the service of the Church.",
+      beats: [
+        { heading: "Roccasecca and Naples", body: "The Catholic Encyclopedia records that Thomas was born at Roccasecca in 1225 or 1227. He was sent to Monte Cassino as a boy and later studied at Naples." },
+        { heading: "A Dominican teacher", body: "He received the Dominican habit and, after his family opposed him, studied under Saint Albert and taught at Paris. The Summa theologiae grew from that teaching." },
+        { heading: "Doctor of the Church", body: "The Encyclopedia names him a Doctor of the Church and patron of Catholic schools. He died at Fossanova on 7 March 1274. His memorial is 28 January." }
+      ],
+      whyToday: "Thomas still teaches the Church to seek truth without setting faith aside. Study, for him, was a way of loving God.",
+    },
+    es: {
+      lived: "1225–1274",
+      hook: "El doctor dominico que unió la fe y la razón al servicio de la Iglesia.",
+      beats: [
+        { heading: "Roccasecca y Nápoles", body: "La Enciclopedia Católica recoge que Tomás nació en Roccasecca en 1225 o 1227. De niño fue enviado a Montecasino y más tarde estudió en Nápoles." },
+        { heading: "Maestro dominico", body: "Recibió el hábito dominico y, después de la oposición de su familia, estudió con San Alberto y enseñó en París. De esa enseñanza nació la Suma teológica." },
+        { heading: "Doctor de la Iglesia", body: "La Enciclopedia lo nombra Doctor de la Iglesia y patrono de las escuelas católicas. Murió en Fossanova el 7 de marzo de 1274. Su memoria es el 28 de enero." }
+      ],
+      whyToday: "Tomás sigue enseñando a la Iglesia a buscar la verdad sin dejar la fe. Para él, estudiar era una forma de amar a Dios.",
+    },
+  },
+  "john-bosco": {
+    categories: ["young"],
+    monogram: "J",
+    feastMonth: 1,
+    feastDay: 31,
+    search: ["john bosco", "juan bosco", "don bosco", "salesian", "salesiano", "youth", "jóvenes", "turin", "turín"],
+    en: {
+      lived: "1815–1888",
+      hook: "The priest who met poor boys with kindness and taught them to love God.",
+      beats: [
+        { heading: "Becchi and Turin", body: "The Catholic Encyclopedia records that John Bosco was born at Becchi on 16 August 1815 and ordained after studies at Chieri. In Turin he saw the need of boys left without care." },
+        { heading: "The Oratory", body: "On 8 December 1841 he began with Bartolomeo Garelli. The Oratory grew, with night schools, workshops, and the help of his mother, Mama Margaret." },
+        { heading: "The Salesians", body: "Pius IX approved the Salesian Society in 1874. Don Bosco taught by kindness. Pius XI canonized him in 1934. His memorial is 31 January." }
+      ],
+      whyToday: "Don Bosco still shows catechists that a young person is won more by kindness than by fear.",
+    },
+    es: {
+      lived: "1815–1888",
+      hook: "El sacerdote que recibió a muchachos pobres con bondad y les enseñó a amar a Dios.",
+      beats: [
+        { heading: "Becchi y Turín", body: "La Enciclopedia Católica recoge que Juan Bosco nació en Becchi el 16 de agosto de 1815 y fue ordenado después de estudiar en Chieri. En Turín vio la necesidad de muchachos sin cuidado." },
+        { heading: "El Oratorio", body: "El 8 de diciembre de 1841 comenzó con Bartolomé Garelli. El Oratorio creció, con escuelas nocturnas, talleres y la ayuda de su madre, Mamá Margarita." },
+        { heading: "Los salesianos", body: "Pío IX aprobó la Sociedad Salesiana en 1874. Don Bosco enseñaba con bondad. Pío XI lo canonizó en 1934. Su memoria es el 31 de enero." }
+      ],
+      whyToday: "Don Bosco sigue mostrando a los catequistas que a un joven se le gana más con la bondad que con el miedo.",
+    },
+  },
+  "valentine": {
+    categories: ["martyrs"],
+    monogram: "V",
+    feastMonth: 2,
+    feastDay: 14,
+    search: ["valentine", "valentin", "valentín", "terni", "rome", "roma", "martyr"],
+    en: {
+      lived: "Rome or Terni, third century",
+      hook: "A martyr of 14 February, whose later legends must be told as tradition.",
+      beats: [
+        { heading: "Named on 14 February", body: "The Catholic Encyclopedia records that early martyrologies name martyr Valentines on 14 February, including a priest of Rome and a bishop of Terni." },
+        { heading: "What cannot be proved", body: "The later Acta are judged of no historical value. Little more than the fact of martyrdom can be held with confidence." },
+        { heading: "A later custom", body: "Medieval custom linked 14 February with lovers. That custom is tradition. The U.S. calendar for 2026 does not list Saint Valentine on that day." }
+      ],
+      whyToday: "Valentine reminds us to honor a martyr without turning pious stories into facts the sources cannot prove.",
+    },
+    es: {
+      lived: "Roma o Terni, siglo III",
+      hook: "Un mártir del 14 de febrero, cuyas leyendas posteriores hay que contar como tradición.",
+      beats: [
+        { heading: "Nombrado el 14 de febrero", body: "La Enciclopedia Católica recoge que los martirologios antiguos nombran a mártires Valentines el 14 de febrero, entre ellos un sacerdote de Roma y un obispo de Terni." },
+        { heading: "Lo que no puede probarse", body: "Las Actas posteriores se juzgan sin valor histórico. Poco más que el hecho del martirio puede sostenerse con seguridad." },
+        { heading: "Una costumbre posterior", body: "La costumbre medieval unió el 14 de febrero con los enamorados. Esa costumbre es tradición. El calendario de Estados Unidos de 2026 no pone a San Valentín ese día." }
+      ],
+      whyToday: "Valentín nos recuerda honrar a un mártir sin convertir relatos piadosos en hechos que las fuentes no pueden probar.",
+    },
+  },
+  "patrick": {
+    categories: ["miracle"],
+    monogram: "P",
+    feastMonth: 3,
+    feastDay: 17,
+    search: ["patrick", "patricio", "ireland", "irlanda", "shamrock", "bishop", "obispo"],
+    en: {
+      lived: "Fifth century",
+      hook: "The apostle of Ireland, whose own Confessio tells of captivity and mission.",
+      beats: [
+        { heading: "Captivity", body: "The Catholic Encyclopedia records that Patrick was carried to Ireland in his sixteenth year and spent six years as a shepherd. In the Confessio he says prayer grew in him during that time." },
+        { heading: "Return as bishop", body: "He later returned to Ireland to preach the Gospel. The Encyclopedia treats many colorful details as tradition, while holding his mission as the heart of his life." },
+        { heading: "17 March", body: "He is honored as apostle of Ireland. In the United States his day is an optional memorial on 17 March." }
+      ],
+      whyToday: "Patrick shows that a hard captivity can become a preparation for mission, if a person keeps praying.",
+    },
+    es: {
+      lived: "Siglo V",
+      hook: "El apóstol de Irlanda, cuya propia Confesión habla de cautiverio y misión.",
+      beats: [
+        { heading: "Cautiverio", body: "La Enciclopedia Católica recoge que Patricio fue llevado a Irlanda a los dieciséis años y pasó seis años como pastor. En la Confesión dice que la oración creció en él durante ese tiempo." },
+        { heading: "Regreso como obispo", body: "Más tarde volvió a Irlanda a predicar el Evangelio. La Enciclopedia trata muchos detalles vistosos como tradición, y sostiene su misión como el centro de su vida." },
+        { heading: "17 de marzo", body: "Se le honra como apóstol de Irlanda. En Estados Unidos su día es memoria libre el 17 de marzo." }
+      ],
+      whyToday: "Patricio muestra que un cautiverio duro puede preparar una misión, si la persona sigue rezando.",
+    },
+  },
+  "benedict": {
+    categories: ["doctors"],
+    monogram: "B",
+    feastMonth: 7,
+    feastDay: 11,
+    search: ["benedict", "benito", "nursia", "monte cassino", "rule", "regla", "monk", "monje"],
+    en: {
+      lived: "c. 480–543",
+      hook: "The abbot whose Rule joined prayer and work in a common life.",
+      beats: [
+        { heading: "Nursia and Subiaco", body: "The Catholic Encyclopedia records that Benedict was born at Nursia about 480. After leaving Rome he lived as a hermit at Subiaco." },
+        { heading: "The Rule", body: "He gathered monks and wrote a Rule that joins prayer, work, and common life. Saint Gregory's Dialogues are the chief ancient source." },
+        { heading: "Monte Cassino", body: "He died at Monte Cassino in 543. His memorial is 11 July." }
+      ],
+      whyToday: "Benedict still teaches that ordinary work, done with others and offered to God, can be a school of holiness.",
+    },
+    es: {
+      lived: "c. 480–543",
+      hook: "El abad cuya Regla unió la oración y el trabajo en una vida común.",
+      beats: [
+        { heading: "Nursia y Subiaco", body: "La Enciclopedia Católica recoge que Benito nació en Nursia hacia el año 480. Después de dejar Roma vivió como ermitaño en Subiaco." },
+        { heading: "La Regla", body: "Reunió monjes y escribió una Regla que une oración, trabajo y vida común. Los Diálogos de San Gregorio son la principal fuente antigua." },
+        { heading: "Montecasino", body: "Murió en Montecasino en 543. Su memoria es el 11 de julio." }
+      ],
+      whyToday: "Benito sigue enseñando que el trabajo ordinario, hecho con otros y ofrecido a Dios, puede ser escuela de santidad.",
+    },
+  },
+  "faustina": {
+    categories: ["doctors"],
+    monogram: "F",
+    feastMonth: 10,
+    feastDay: 5,
+    search: ["faustina", "kowalska", "divine mercy", "divina misericordia", "poland", "polonia"],
+    en: {
+      lived: "1905–1938",
+      hook: "The sister through whom the Church received a renewed call to trust in God's mercy.",
+      beats: [
+        { heading: "A poor family in Poland", body: "The Holy See records that Helena Kowalska was born on 25 August 1905. In 1925 she entered the Sisters of Our Lady of Mercy and received the name Faustina." },
+        { heading: "A hidden life", body: "She worked as cook, gardener, and porter. The Holy See says her outward life was ordinary, while her Diary records a deep union with God and a mission to speak of mercy." },
+        { heading: "Krakow, 1938", body: "She died on 5 October 1938. John Paul II beatified her in 1993. Her optional memorial is 5 October." }
+      ],
+      whyToday: "Faustina's life was quiet work and prayer. Her message is trust in God and mercy toward other people.",
+    },
+    es: {
+      lived: "1905–1938",
+      hook: "La religiosa por quien la Iglesia recibió una llamada renovada a confiar en la misericordia de Dios.",
+      beats: [
+        { heading: "Una familia pobre en Polonia", body: "La Santa Sede recoge que Elena Kowalska nació el 25 de agosto de 1905. En 1925 entró en las Hermanas de Nuestra Señora de la Misericordia y recibió el nombre de Faustina." },
+        { heading: "Una vida escondida", body: "Trabajó como cocinera, hortelana y portera. La Santa Sede dice que su vida exterior era ordinaria, mientras su Diario recoge una unión profunda con Dios y la misión de hablar de la misericordia." },
+        { heading: "Cracovia, 1938", body: "Murió el 5 de octubre de 1938. Juan Pablo II la beatificó en 1993. Su memoria libre es el 5 de octubre." }
+      ],
+      whyToday: "La vida de Faustina fue trabajo callado y oración. Su mensaje es confianza en Dios y misericordia hacia los demás.",
+    },
+  },
+  "catherine-of-siena": {
+    categories: ["doctors"],
+    monogram: "C",
+    feastMonth: 4,
+    feastDay: 29,
+    search: ["catherine", "catalina", "siena", "doctor", "dominican", "dominica"],
+    en: {
+      lived: "1347–1380",
+      hook: "The lay Dominican who nursed the sick and called the Church back to Rome.",
+      beats: [
+        { heading: "Siena", body: "The Catholic Encyclopedia records that Catherine was born at Siena on 25 March 1347. She became a Dominican tertiary and served the sick and the poor." },
+        { heading: "Letters and Rome", body: "She wrote to Gregory XI urging his return from Avignon. The pope returned to Rome in 1377. She died in Rome on 29 April 1380." },
+        { heading: "Doctor of the Church", body: "Pius II canonized her in 1461. Her memorial is 29 April." }
+      ],
+      whyToday: "Catherine shows that a lay vocation can serve the Church in public life without leaving prayer.",
+    },
+    es: {
+      lived: "1347–1380",
+      hook: "La dominica laica que cuidó a los enfermos y llamó a la Iglesia a volver a Roma.",
+      beats: [
+        { heading: "Siena", body: "La Enciclopedia Católica recoge que Catalina nació en Siena el 25 de marzo de 1347. Fue terciaria dominica y sirvió a los enfermos y a los pobres." },
+        { heading: "Cartas y Roma", body: "Escribió a Gregorio XI pidiendo su regreso de Aviñón. El papa volvió a Roma en 1377. Ella murió en Roma el 29 de abril de 1380." },
+        { heading: "Doctora de la Iglesia", body: "Pío II la canonizó en 1461. Su memoria es el 29 de abril." }
+      ],
+      whyToday: "Catalina muestra que una vocación laical puede servir a la Iglesia en la vida pública sin dejar la oración.",
+    },
+  },
+  "our-lady-of-fatima": {
+    categories: ["marian"],
+    monogram: "F",
+    feastMonth: 5,
+    feastDay: 13,
+    search: ["fatima", "fátima", "fatima", "our lady", "virgen", "lucia", "portugal"],
+    en: {
+      lived: "Apparitions in 1917",
+      hook: "Mary's visit to three children at Fatima, calling the Church to prayer and penance.",
+      beats: [
+        { heading: "1917", body: "The Holy See records that the three children of Fatima saw and heard in 1917, and that Lucia later wrote the account." },
+        { heading: "Prayer and penance", body: "The message published by the Congregation for the Doctrine of the Faith is a call to conversion and penance, leading back to the Gospel." },
+        { heading: "13 May", body: "Francisco and Jacinta were canonized at Fatima on 13 May 2017. The optional memorial of Our Lady of Fatima is 13 May." }
+      ],
+      whyToday: "Fatima still asks for the Rosary, conversion, and prayer for sinners. The message leads back to the Gospel.",
+    },
+    es: {
+      lived: "Apariciones en 1917",
+      hook: "La visita de María a tres niños en Fátima, llamando a la Iglesia a la oración y a la penitencia.",
+      beats: [
+        { heading: "1917", body: "La Santa Sede recoge que los tres niños de Fátima vieron y oyeron en 1917, y que Lucía escribió después el relato." },
+        { heading: "Oración y penitencia", body: "El mensaje publicado por la Congregación para la Doctrina de la Fe es una llamada a la conversión y a la penitencia, que lleva de nuevo al Evangelio." },
+        { heading: "13 de mayo", body: "Francisco y Jacinta fueron canonizados en Fátima el 13 de mayo de 2017. La memoria libre de Nuestra Señora de Fátima es el 13 de mayo." }
+      ],
+      whyToday: "Fátima sigue pidiendo el Rosario, la conversión y la oración por los pecadores. El mensaje lleva de nuevo al Evangelio.",
+    },
+  },
+  "joan-of-arc": {
+    categories: ["young", "martyrs"],
+    monogram: "J",
+    feastMonth: 5,
+    feastDay: 30,
+    search: ["joan", "juana", "arc", "arco", "orleans", "rouen", "france", "francia"],
+    en: {
+      lived: "1412–1431",
+      hook: "The Maid of Orleans, who died with the name of Jesus on her lips.",
+      beats: [
+        { heading: "Domremy", body: "Benedict XVI records that Joan was born at Domremy and that her religious life deepened from the age of 13." },
+        { heading: "Orleans and Rouen", body: "In 1429 she took part in the liberation of Orleans and the coronation at Rheims. She was condemned at Rouen and died on 30 May 1431." },
+        { heading: "Canonized in 1920", body: "The condemnation was declared null in 1456. Benedict XV canonized her in 1920. She is remembered on 30 May." }
+      ],
+      whyToday: "Joan shows that holiness can be lived in public trials, with prayer and fidelity to the Church.",
+    },
+    es: {
+      lived: "1412–1431",
+      hook: "La Doncella de Orleans, que murió con el nombre de Jesús en los labios.",
+      beats: [
+        { heading: "Domrémy", body: "Benedicto XVI recoge que Juana nació en Domrémy y que su vida religiosa se ahondó desde los 13 años." },
+        { heading: "Orleans y Ruán", body: "En 1429 participó en la liberación de Orleans y en la coronación de Reims. Fue condenada en Ruán y murió el 30 de mayo de 1431." },
+        { heading: "Canonizada en 1920", body: "La condena fue declarada nula en 1456. Benedicto XV la canonizó en 1920. Se la recuerda el 30 de mayo." }
+      ],
+      whyToday: "Juana muestra que la santidad puede vivirse en pruebas públicas, con oración y fidelidad a la Iglesia.",
+    },
+  },
+  "anne-and-joachim": {
+    categories: ["marian"],
+    monogram: "A",
+    feastMonth: 7,
+    feastDay: 26,
+    search: ["anne", "ana", "joachim", "joaquin", "joaquín", "parents of mary", "padres de maria"],
+    en: {
+      lived: "Tradition of the early Church",
+      hook: "The parents of Mary, known to the Church by ancient tradition.",
+      beats: [
+        { heading: "Parents of Mary", body: "The Catholic Encyclopedia records that Anne and Joachim are the traditional names of the parents of the Blessed Virgin. Scripture does not give their names." },
+        { heading: "Tradition, told as tradition", body: "Many stories about their lives come from apocryphal writings. The Church honors them, while those details remain tradition." },
+        { heading: "26 July", body: "Their memorial is 26 July, as parents of the Blessed Virgin Mary." }
+      ],
+      whyToday: "Anne and Joachim remind families that the home can be the first school of faith.",
+    },
+    es: {
+      lived: "Tradición de la Iglesia primera",
+      hook: "Los padres de María, conocidos por la Iglesia por una tradición antigua.",
+      beats: [
+        { heading: "Padres de María", body: "La Enciclopedia Católica recoge que Ana y Joaquín son los nombres tradicionales de los padres de la Bienaventurada Virgen. La Escritura no da sus nombres." },
+        { heading: "Tradición, contada como tradición", body: "Muchos relatos de sus vidas vienen de escritos apócrifos. La Iglesia los honra, y esos detalles siguen siendo tradición." },
+        { heading: "26 de julio", body: "Su memoria es el 26 de julio, como padres de la Bienaventurada Virgen María." }
+      ],
+      whyToday: "Ana y Joaquín recuerdan a las familias que el hogar puede ser la primera escuela de la fe.",
+    },
+  },
+  "ignatius-of-loyola": {
+    categories: ["doctors"],
+    monogram: "I",
+    feastMonth: 7,
+    feastDay: 31,
+    search: ["ignatius", "ignacio", "loyola", "jesuit", "jesuita", "spiritual exercises", "ejercicios"],
+    en: {
+      lived: "1491–1556",
+      hook: "The founder of the Jesuits, converted while recovering from a battle wound.",
+      beats: [
+        { heading: "Loyola and Pamplona", body: "The Catholic Encyclopedia records that Ignatius was born in 1491 and wounded at Pamplona in 1521. His conversion began during recovery." },
+        { heading: "Study and companions", body: "He studied and gathered companions. Together they formed the Society of Jesus." },
+        { heading: "Rome, 1556", body: "He died in Rome on 31 July 1556 and was canonized in 1622. His memorial is 31 July." }
+      ],
+      whyToday: "Ignatius teaches that a life can turn toward God even after years of ambition, if a person begins to listen.",
+    },
+    es: {
+      lived: "1491–1556",
+      hook: "El fundador de los jesuitas, convertido mientras sanaba de una herida de guerra.",
+      beats: [
+        { heading: "Loyola y Pamplona", body: "La Enciclopedia Católica recoge que Ignacio nació en 1491 y fue herido en Pamplona en 1521. Su conversión comenzó durante la recuperación." },
+        { heading: "Estudio y compañeros", body: "Estudió y reunió compañeros. Juntos formaron la Compañía de Jesús." },
+        { heading: "Roma, 1556", body: "Murió en Roma el 31 de julio de 1556 y fue canonizado en 1622. Su memoria es el 31 de julio." }
+      ],
+      whyToday: "Ignacio enseña que una vida puede volverse a Dios aun después de años de ambición, si la persona empieza a escuchar.",
+    },
+  },
+  "clare-of-assisi": {
+    categories: ["doctors"],
+    monogram: "C",
+    feastMonth: 8,
+    feastDay: 11,
+    search: ["clare", "clara", "assisi", "asis", "poor clares", "clarisas"],
+    en: {
+      lived: "1194–1253",
+      hook: "The sister of the Poor Ladies, who held to poverty at San Damiano.",
+      beats: [
+        { heading: "Assisi", body: "The Catholic Encyclopedia records that Clare was born at Assisi in 1194. At eighteen she asked Saint Francis to help her follow the Gospel." },
+        { heading: "San Damiano", body: "Francis received her at the Porziuncola. At San Damiano she kept the poverty of the Poor Ladies." },
+        { heading: "1253", body: "She died on 11 August 1253 and was canonized in 1255. Her memorial is 11 August." }
+      ],
+      whyToday: "Clare shows that a hidden life of prayer can strengthen the whole Church.",
+    },
+    es: {
+      lived: "1194–1253",
+      hook: "La hermana de las Damas Pobres, que guardó la pobreza en San Damián.",
+      beats: [
+        { heading: "Asís", body: "La Enciclopedia Católica recoge que Clara nació en Asís en 1194. A los dieciocho años pidió a San Francisco ayuda para seguir el Evangelio." },
+        { heading: "San Damián", body: "Francisco la recibió en la Porciúncula. En San Damián guardó la pobreza de las Damas Pobres." },
+        { heading: "1253", body: "Murió el 11 de agosto de 1253 y fue canonizada en 1255. Su memoria es el 11 de agosto." }
+      ],
+      whyToday: "Clara muestra que una vida escondida de oración puede sostener a toda la Iglesia.",
+    },
+  },
+  "monica": {
+    categories: ["doctors"],
+    monogram: "M",
+    feastMonth: 8,
+    feastDay: 27,
+    search: ["monica", "monica", "mother", "madre", "augustine", "agustin"],
+    en: {
+      lived: "333–387",
+      hook: "The mother whose tears and prayer accompanied Augustine until his baptism.",
+      beats: [
+        { heading: "Tagaste", body: "The Catholic Encyclopedia records that Monica was born at Tagaste in 333 and became the mother of Augustine." },
+        { heading: "Prayer for her son", body: "She prayed for years while Augustine wandered from the faith. A bishop told her that the child of those tears would not perish." },
+        { heading: "Ostia", body: "Augustine was baptized at Milan. Monica died at Ostia in 387. Her memorial is 27 August." }
+      ],
+      whyToday: "Monica shows that patient prayer for a child is a real work of the Church.",
+    },
+    es: {
+      lived: "333–387",
+      hook: "La madre cuyas lágrimas y oración acompañaron a Agustín hasta su bautismo.",
+      beats: [
+        { heading: "Tagaste", body: "La Enciclopedia Católica recoge que Mónica nació en Tagaste en 333 y fue la madre de Agustín." },
+        { heading: "Oración por su hijo", body: "Rezó durante años mientras Agustín se alejaba de la fe. Un obispo le dijo que el hijo de esas lágrimas no perecería." },
+        { heading: "Ostia", body: "Agustín fue bautizado en Milán. Mónica murió en Ostia en 387. Su memoria es el 27 de agosto." }
+      ],
+      whyToday: "Mónica muestra que la oración paciente por un hijo es un verdadero trabajo de la Iglesia.",
+    },
+  },
+  "augustine": {
+    categories: ["doctors"],
+    monogram: "A",
+    feastMonth: 8,
+    feastDay: 28,
+    search: ["augustine", "agustin", "agustín", "hippo", "doctor", "confessions", "confesiones"],
+    en: {
+      lived: "354–430",
+      hook: "The bishop of Hippo who sought God and then served the Church as a pastor.",
+      beats: [
+        { heading: "Tagaste and Milan", body: "The Catholic Encyclopedia records that Augustine was born at Tagaste in 354. In Milan he heard Saint Ambrose and was baptized in 387." },
+        { heading: "Hippo", body: "He was ordained at Hippo in 391 and later became its bishop. He preached and wrote for the Church." },
+        { heading: "430", body: "He died at Hippo in 430. His memorial is 28 August." }
+      ],
+      whyToday: "Augustine still teaches that a restless heart finds rest only in God.",
+    },
+    es: {
+      lived: "354–430",
+      hook: "El obispo de Hipona que buscó a Dios y luego sirvió a la Iglesia como pastor.",
+      beats: [
+        { heading: "Tagaste y Milán", body: "La Enciclopedia Católica recoge que Agustín nació en Tagaste en 354. En Milán oyó a San Ambrosio y fue bautizado en 387." },
+        { heading: "Hipona", body: "Fue ordenado en Hipona en 391 y más tarde fue su obispo. Predicó y escribió para la Iglesia." },
+        { heading: "430", body: "Murió en Hipona en 430. Su memoria es el 28 de agosto." }
+      ],
+      whyToday: "Agustín sigue enseñando que un corazón inquieto solo descansa en Dios.",
+    },
+  },
+  "rose-of-lima": {
+    categories: ["doctors"],
+    monogram: "R",
+    feastMonth: 8,
+    feastDay: 23,
+    search: ["rose", "rosa", "lima", "peru", "peru", "americas"],
+    en: {
+      lived: "1586–1617",
+      hook: "The first canonized saint of the Americas, a Dominican tertiary of Lima.",
+      beats: [
+        { heading: "Lima", body: "The Catholic Encyclopedia records that Rose was born at Lima in 1586. She took Saint Catherine of Siena as her model." },
+        { heading: "Work and care", body: "She helped her family by work and later cared for the poor and the sick in her home." },
+        { heading: "First of the Americas", body: "Clement X canonized her in 1671. Her optional memorial is 23 August." }
+      ],
+      whyToday: "Rose shows that holiness took root in the Americas in the first century of the Gospel there.",
+    },
+    es: {
+      lived: "1586–1617",
+      hook: "La primera santa canonizada de América, terciaria dominica de Lima.",
+      beats: [
+        { heading: "Lima", body: "La Enciclopedia Católica recoge que Rosa nació en Lima en 1586. Tomó como modelo a Santa Catalina de Siena." },
+        { heading: "Trabajo y cuidado", body: "Ayudó a su familia con el trabajo y más tarde cuidó en su casa a pobres y enfermos." },
+        { heading: "Primera de América", body: "Clemente X la canonizó en 1671. Su memoria libre es el 23 de agosto." }
+      ],
+      whyToday: "Rosa muestra que la santidad echó raíz en América en el primer siglo del Evangelio allí.",
+    },
+  },
+  "teresa-of-calcutta": {
+    categories: ["miracle"],
+    monogram: "T",
+    feastMonth: 9,
+    feastDay: 5,
+    search: ["teresa", "mother teresa", "madre teresa", "calcutta", "calcuta", "kolkata", "missionaries of charity"],
+    en: {
+      lived: "1910–1997",
+      hook: "Mother Teresa, who sought Jesus in the poorest of the poor.",
+      beats: [
+        { heading: "Skopje and Calcutta", body: "The Holy See records that she was born in Skopje in 1910 and arrived in Calcutta in 1929 as a Sister of Loreto." },
+        { heading: "The poorest of the poor", body: "In 1946 she received a call to serve the poorest. The Missionaries of Charity were established in 1950." },
+        { heading: "Canonized in 2016", body: "She died on 5 September 1997 and was canonized by Pope Francis in 2016. Her optional memorial is 5 September." }
+      ],
+      whyToday: "Teresa still asks the Church to see Christ in the person no one else wants to see.",
+    },
+    es: {
+      lived: "1910–1997",
+      hook: "La Madre Teresa, que buscó a Jesús en los más pobres de los pobres.",
+      beats: [
+        { heading: "Skopje y Calcuta", body: "La Santa Sede recoge que nació en Skopje en 1910 y llegó a Calcuta en 1929 como hermana de Loreto." },
+        { heading: "Los más pobres", body: "En 1946 recibió la llamada a servir a los más pobres. Las Misioneras de la Caridad se establecieron en 1950." },
+        { heading: "Canonizada en 2016", body: "Murió el 5 de septiembre de 1997 y fue canonizada por el papa Francisco en 2016. Su memoria libre es el 5 de septiembre." }
+      ],
+      whyToday: "Teresa sigue pidiendo a la Iglesia que vea a Cristo en la persona a quien nadie más quiere mirar.",
+    },
+  },
+  "martin-de-porres": {
+    categories: ["miracle"],
+    monogram: "M",
+    feastMonth: 11,
+    feastDay: 3,
+    search: ["martin", "martin de porres", "martin de porres", "lima", "dominican", "dominico"],
+    en: {
+      lived: "1579–1639",
+      hook: "The Dominican brother of Lima who treated every person as a brother.",
+      beats: [
+        { heading: "Lima", body: "Franciscan Media records that Martin was born in Lima in 1579. He learned care of the sick as a young apprentice." },
+        { heading: "A Dominican brother", body: "He entered the Dominicans and served the sick and the poor. John XXIII praised his charity at the canonization." },
+        { heading: "1962", body: "He was canonized on 6 May 1962. His optional memorial is 3 November." }
+      ],
+      whyToday: "Martin shows that holiness can grow in hidden work, when charity is stronger than contempt.",
+    },
+    es: {
+      lived: "1579–1639",
+      hook: "El hermano dominico de Lima que trató a cada persona como hermano.",
+      beats: [
+        { heading: "Lima", body: "Franciscan Media recoge que Martín nació en Lima en 1579. De joven aprendió el cuidado de los enfermos." },
+        { heading: "Hermano dominico", body: "Entró con los dominicos y sirvió a enfermos y pobres. Juan XXIII alabó su caridad en la canonización." },
+        { heading: "1962", body: "Fue canonizado el 6 de mayo de 1962. Su memoria libre es el 3 de noviembre." }
+      ],
+      whyToday: "Martín muestra que la santidad puede crecer en un trabajo escondido, cuando la caridad es más fuerte que el desprecio.",
+    },
+  },
+  "tarcisius": {
+    categories: ["martyrs", "young"],
+    monogram: "T",
+    feastMonth: 8,
+    feastDay: 15,
+    search: ["tarcisius", "tarsicius", "tarsicio", "eucharist", "eucaristia", "martyr"],
+    en: {
+      lived: "Rome, third or early fourth century",
+      hook: "The young martyr who would not give up the Body of Christ.",
+      beats: [
+        { heading: "The poem of Damasus", body: "The Catholic Encyclopedia says the sure source is Pope Damasus, who says Tarcisius died rather than surrender the Blessed Sacrament." },
+        { heading: "What is not known", body: "Little else is certain. Later stories that call him an acolyte are tradition." },
+        { heading: "15 August", body: "The Encyclopedia gives his feast as 15 August. That day is the Assumption, and he is not on the U.S. calendar." }
+      ],
+      whyToday: "Tarcisius still teaches reverence for the Eucharist, especially for those who carry Communion to the sick.",
+    },
+    es: {
+      lived: "Roma, siglo III o comienzos del IV",
+      hook: "El joven mártir que no quiso entregar el Cuerpo de Cristo.",
+      beats: [
+        { heading: "El poema de Dámaso", body: "La Enciclopedia Católica dice que la fuente segura es el papa Dámaso, quien dice que Tarsicio murió antes que entregar el Santísimo Sacramento." },
+        { heading: "Lo que no se sabe", body: "Poco más es seguro. Los relatos posteriores que lo llaman acólito son tradición." },
+        { heading: "15 de agosto", body: "La Enciclopedia da su fiesta el 15 de agosto. Ese día es la Asunción, y él no está en el calendario de Estados Unidos." }
+      ],
+      whyToday: "Tarsicio sigue enseñando reverencia por la Eucaristía, especialmente a quienes llevan la Comunión a los enfermos.",
+    },
+  },
+  "juan-diego": {
+    categories: ["marian"],
+    monogram: "J",
+    feastMonth: 12,
+    feastDay: 9,
+    search: ["juan diego", "guadalupe", "tepeyac", "mexico", "tilma"],
+    en: {
+      lived: "1474–1548",
+      hook: "The messenger of Guadalupe, who carried roses to the bishop in winter.",
+      beats: [
+        { heading: "Cuauhtitlan", body: "The Holy See records that Juan Diego was born in 1474 and baptized as an adult." },
+        { heading: "Tepeyac", body: "In December 1531 Our Lady appeared to him and left her image on his tilma." },
+        { heading: "9 December", body: "He died in 1548 and was canonized in 2002. His optional memorial is 9 December." }
+      ],
+      whyToday: "Juan Diego shows that God chooses the humble, and that Mary is mother of the peoples of America.",
+    },
+    es: {
+      lived: "1474–1548",
+      hook: "El mensajero de Guadalupe, que llevó rosas al obispo en invierno.",
+      beats: [
+        { heading: "Cuautitlán", body: "La Santa Sede recoge que Juan Diego nació en 1474 y fue bautizado de adulto." },
+        { heading: "Tepeyac", body: "En diciembre de 1531 Nuestra Señora se le apareció y dejó su imagen en su tilma." },
+        { heading: "9 de diciembre", body: "Murió en 1548 y fue canonizado en 2002. Su memoria libre es el 9 de diciembre." }
+      ],
+      whyToday: "Juan Diego muestra que Dios elige a los humildes, y que María es madre de los pueblos de América.",
+    },
+  },
+  "nicholas": {
+    categories: ["miracle"],
+    monogram: "N",
+    feastMonth: 12,
+    feastDay: 6,
+    search: ["nicholas", "nicolas", "myra", "bari", "bishop", "obispo", "children", "ninos"],
+    en: {
+      lived: "Fourth century",
+      hook: "The bishop of Myra, loved by the Church, whose legends are told as tradition.",
+      beats: [
+        { heading: "Bishop of Myra", body: "The Catholic Encyclopedia says the certain fact is that Nicholas was bishop of Myra in the fourth century." },
+        { heading: "Legend and Bari", body: "Later stories grew around him. In 1087 his body was taken to Bari." },
+        { heading: "6 December", body: "He is patron of children and travelers. His optional memorial is 6 December." }
+      ],
+      whyToday: "Nicholas reminds us that charity can be quiet, and that popular stories need the honesty of tradition.",
+    },
+    es: {
+      lived: "Siglo IV",
+      hook: "El obispo de Mira, amado por la Iglesia, cuyas leyendas se cuentan como tradición.",
+      beats: [
+        { heading: "Obispo de Mira", body: "La Enciclopedia Católica dice que el hecho cierto es que Nicolás fue obispo de Mira en el siglo IV." },
+        { heading: "Leyenda y Bari", body: "Crecieron relatos posteriores en torno a él. En 1087 su cuerpo fue llevado a Bari." },
+        { heading: "6 de diciembre", body: "Es patrono de niños y viajeros. Su memoria libre es el 6 de diciembre." }
+      ],
+      whyToday: "Nicolás nos recuerda que la caridad puede ser callada, y que los relatos populares necesitan la honestidad de la tradición.",
+    },
+  },
+  "lucy": {
+    categories: ["martyrs"],
+    monogram: "L",
+    feastMonth: 12,
+    feastDay: 13,
+    search: ["lucy", "lucia", "lucía", "syracuse", "siracusa", "light", "luz"],
+    en: {
+      lived: "Syracuse, early fourth century",
+      hook: "The martyr of Syracuse whose name is kept in the Roman Canon.",
+      beats: [
+        { heading: "Syracuse", body: "The Catholic Encyclopedia records that Lucy was a virgin martyr of Syracuse, named in the Roman Canon." },
+        { heading: "Tradition, told carefully", body: "The later Acta are not sure history. Her martyrdom at Syracuse is the firm point." },
+        { heading: "13 December", body: "Her memorial is 13 December. Stories about her eyes are tradition." }
+      ],
+      whyToday: "Lucy is honored for fidelity unto death. Later stories about her eyes are tradition.",
+    },
+    es: {
+      lived: "Siracusa, comienzos del siglo IV",
+      hook: "La mártir de Siracusa cuyo nombre se guarda en el Canon romano.",
+      beats: [
+        { heading: "Siracusa", body: "La Enciclopedia Católica recoge que Lucía fue virgen y mártir de Siracusa, nombrada en el Canon romano." },
+        { heading: "Tradición, contada con cuidado", body: "Las Actas posteriores no son historia segura. Su martirio en Siracusa es el punto firme." },
+        { heading: "13 de diciembre", body: "Su memoria es el 13 de diciembre. Los relatos sobre sus ojos son tradición." }
+      ],
+      whyToday: "Lucía es honrada por su fidelidad hasta la muerte. Los relatos posteriores sobre sus ojos son tradición.",
+    },
+  },
+  "peter-and-paul": {
+    categories: ["martyrs"],
+    monogram: "P",
+    feastMonth: 6,
+    feastDay: 29,
+    search: ["peter", "paul", "pedro", "pablo", "apostles", "apostoles", "rome", "roma"],
+    en: {
+      lived: "First century",
+      hook: "Peter and Paul, the Apostles whose martyrdom is remembered together.",
+      beats: [
+        { heading: "Peter", body: "The Catholic Encyclopedia records that Simon Peter was a fisherman whom Christ called, and that he died as a martyr in Rome." },
+        { heading: "Paul", body: "Paul of Tarsus was converted and became the Apostle of the Gentiles. He too died in Rome." },
+        { heading: "29 June", body: "The Church keeps their solemnity together on 29 June." }
+      ],
+      whyToday: "Their feast keeps the Church close to the Apostles who preached Christ in Rome.",
+    },
+    es: {
+      lived: "Siglo I",
+      hook: "Pedro y Pablo, los Apóstoles cuyo martirio se recuerda juntos.",
+      beats: [
+        { heading: "Pedro", body: "La Enciclopedia Católica recoge que Simón Pedro fue un pescador a quien Cristo llamó, y que murió mártir en Roma." },
+        { heading: "Pablo", body: "Pablo de Tarso se convirtió y fue el Apóstol de los gentiles. También murió en Roma." },
+        { heading: "29 de junio", body: "La Iglesia celebra juntos su solemnidad el 29 de junio." }
+      ],
+      whyToday: "Su fiesta mantiene a la Iglesia cerca de los Apóstoles que predicaron a Cristo en Roma.",
+    },
+  },
+  "kateri": {
+    categories: ["young"],
+    monogram: "K",
+    feastMonth: 7,
+    feastDay: 14,
+    search: ["kateri", "tekakwitha", "mohawk", "lily of the mohawks", "indigenous"],
+    en: {
+      lived: "1656–1680",
+      hook: "The first Native American saint, who loved the Eucharist and the Rosary.",
+      beats: [
+        { heading: "A Mohawk village", body: "Pope Francis records that Kateri was born about 1656 and was baptized on Easter 1676." },
+        { heading: "The mission", body: "Near Montreal she lived a life of Mass, the Rosary, and care for others. In 1679 she vowed virginity." },
+        { heading: "14 July", body: "She died in 1680 and was canonized in 2012. Her U.S. memorial is 14 July." }
+      ],
+      whyToday: "Kateri shows that the Gospel can take root in every people, and that ordinary fidelity is holiness.",
+    },
+    es: {
+      lived: "1656–1680",
+      hook: "La primera santa indígena de América del Norte, que amó la Eucaristía y el Rosario.",
+      beats: [
+        { heading: "Una aldea mohawk", body: "El papa Francisco recoge que Kateri nació hacia 1656 y fue bautizada en la Pascua de 1676." },
+        { heading: "La misión", body: "Cerca de Montreal vivió de la Misa, el Rosario y el cuidado de los demás. En 1679 hizo voto de virginidad." },
+        { heading: "14 de julio", body: "Murió en 1680 y fue canonizada en 2012. Su memoria en Estados Unidos es el 14 de julio." }
+      ],
+      whyToday: "Kateri muestra que el Evangelio puede echar raíz en todo pueblo, y que la fidelidad ordinaria es santidad.",
+    },
+  }
 };
 
 export function getEditorial(slug: string) {

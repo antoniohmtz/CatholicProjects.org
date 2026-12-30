@@ -77,20 +77,20 @@ assert(saintPath("en", "francis-of-assisi") === "/catholic-saint-stories/saints/
 assert(saintPath("es", "francis-of-assisi") === "/catholic-saint-stories/santos/san-francisco-de-asis", "ES Francis story path");
 assert(saintPath("es", "rita-of-cascia") === "/catholic-saint-stories/santos/santa-rita-de-casia", "ES Rita story path");
 
-assert(!getSaint("juan-diego"), "Juan Diego has no story page yet");
-assert(!getSaint("tarcisius"), "Tarcisius has no story page yet");
-assert(!getSaint("augustine"), "Augustine has no story page yet");
-assert(!getSaint("john-bosco"), "John Bosco has no story page yet");
+assert(getSaint("juan-diego"), "Juan Diego now has a story page");
+assert(getSaint("tarcisius"), "Tarcisius now has a story page");
+assert(getSaint("augustine"), "Augustine now has a story page");
+assert(getSaint("john-bosco"), "John Bosco now has a story page");
 assert(!getSaint("francisco-and-jacinta-marto"), "Fátima shepherds have no story page yet");
 
-assert(saintPrintableHeading("en", francis!) === "Printables for this saint", "EN heading");
-assert(saintPrintableHeading("es", francis!) === "Hojas gratis de este santo", "ES heading for a saint");
-assert(saintPrintableHeading("es", mapEntryForStorySlug("rita-of-cascia")!) === "Hojas gratis de esta santa", "ES heading for St. Rita");
-assert(saintPrintableHeading("es", fatima!) === "Hojas gratis de estos santos", "ES heading for plural saints");
+assert(saintPrintableHeading("en", francis!) === "Free Catholic Worksheets", "EN heading");
+assert(saintPrintableHeading("es", francis!) === "Hojas gratis para catecismo", "ES heading for a saint");
+assert(saintPrintableHeading("es", mapEntryForStorySlug("rita-of-cascia")!) === "Hojas gratis para catecismo", "ES heading for St. Rita");
+assert(saintPrintableHeading("es", fatima!) === "Hojas gratis para catecismo", "ES heading for plural saints");
 
-assert(saintStoryReadLabel("en", francis!) === "Read the story of St. Francis of Assisi", "EN read label");
-assert(saintStoryReadLabel("es", francis!) === "Lee la historia de San Francisco de Asís", "ES read label");
-assert(saintStoryReadLabel("es", mapEntryForStorySlug("rita-of-cascia")!) === "Lee la historia de Santa Rita de Casia", "ES Rita read label");
+assert(saintStoryReadLabel("en", francis!) === "Read about St. Francis of Assisi", "EN read label");
+assert(saintStoryReadLabel("es", francis!) === "Lee sobre San Francisco de Asís", "ES read label");
+assert(saintStoryReadLabel("es", mapEntryForStorySlug("rita-of-cascia")!) === "Lee sobre Santa Rita de Casia", "ES Rita read label");
 assert(saintPrintableSubline("en") === "Print them for catechism class or home.", "EN printables subline");
 assert(saintPrintableSubline("es") === "Imprímelas para el catecismo o la casa.", "ES printables subline");
 assert(
@@ -171,10 +171,17 @@ assert(ritaLinks === null, "draft Rita sheets must stay unpublished");
 const backEn = saintStoryBackLinkForPrintable("st-francis-of-assisi-ref", "en");
 const backEs = saintStoryBackLinkForPrintable("st-francis-of-assisi-coloring-wks", "es");
 assert(backEn?.href === "/catholic-saint-stories/saints/francis-of-assisi", "EN back-link path");
-assert(backEn?.label === "Read the story of St. Francis of Assisi", "EN back-link label");
+assert(backEn?.label === "Read about St. Francis of Assisi", "EN back-link label");
 assert(backEs?.href === "/catholic-saint-stories/santos/san-francisco-de-asis", "ES back-link path");
-assert(backEs?.label === "Lee la historia de San Francisco de Asís", "ES back-link label");
-assert(saintStoryBackLinkForPrintable("st-juan-diego-ref", "en") === null, "no back-link without a story page");
+assert(backEs?.label === "Lee sobre San Francisco de Asís", "ES back-link label");
+assert(
+  saintStoryBackLinkForPrintable("st-juan-diego-ref", "en")?.href === "/catholic-saint-stories/saints/juan-diego",
+  "Juan Diego printable links back to the saint profile",
+);
+assert(
+  saintStoryBackLinkForPrintable("st-juan-diego-ref", "es")?.label === "Lee sobre San Juan Diego",
+  "Spanish Juan Diego printable links back to the saint profile",
+);
 assert(
   saintStoryBackLinkForPrintable("st-joseph-stand-up-wks", "en")?.href === "/catholic-saint-stories/saints/joseph",
   "Joseph stand-up printable should link to the Joseph story page",
