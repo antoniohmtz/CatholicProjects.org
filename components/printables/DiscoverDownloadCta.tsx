@@ -1,11 +1,19 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useState, type MouseEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import BusyLabel from "../BusyLabel";
-import { portalLoginHref } from "../../lib/portal";
+import { trackFunnel } from "../../lib/funnelTrack";
+import {
+  clearPendingDownload,
+  readDownloadVariant,
+  readPendingDownload,
+  rememberPendingDownload,
+  takeWeeklyEmailOptIn,
+  type PendingDownload,
+} from "../../lib/pendingDownload";
 import { writePortalAccessCookie } from "../../lib/portalAuth";
 import { downloadPortalPdf } from "../../lib/portalPdfDownload";
+import { saveWeeklyEmailOptIn } from "../../lib/weeklyEmail";
 import {
   downloadHref,
   resourceHasVariant,
@@ -14,28 +22,29 @@ import {
   type ResourceVariant,
 } from "../../lib/resources";
 import { getSupabaseBrowser } from "../../lib/supabaseBrowser";
+import DownloadAuthPanel from "./DownloadAuthPanel";
 import styles from "./printables.module.css";
 
 const COPY = {
   en: {
-    download: "Sign up free to print",
-    signIn: "Already have an account? Sign in to download",
     color: "Download Color Version PDF",
     bw: "Download Coloring Page PDF",
-    reassure: "Free account, takes 30 seconds, no credit card",
+    reassure: "Free account. No credit card.",
     checking: "Checking your account…",
     downloading: "Downloading…",
     downloadFailed: "Could not download right now. Please try again.",
+    ready: "Your download is ready",
+    readyLead: "Tap the button to save the clean PDF.",
   },
   es: {
-    download: "Regístrate gratis para imprimir",
-    signIn: "¿Ya tienes cuenta? Inicia sesión para descargar",
     color: "Descargar PDF a color",
     bw: "Descargar PDF para colorear",
-    reassure: "Cuenta gratis, toma 30 segundos, sin tarjeta",
+    reassure: "Cuenta gratis. Sin tarjeta.",
     checking: "Comprobando tu cuenta…",
     downloading: "Descargando…",
     downloadFailed: "No se pudo descargar ahora. Inténtalo de nuevo.",
+    ready: "Tu descarga está lista",
+    readyLead: "Pulsa el botón para guardar el PDF limpio.",
   },
 } as const;
 
@@ -51,6 +60,12 @@ export default function DiscoverDownloadCta({ lang, resource, returnPath }: Prop
   const [signedIn, setSignedIn] = useState(false);
   const [downloading, setDownloading] = useState<ResourceVariant | null>(null);
   const [downloadError, setDownloadError] = useState("");
+  const [authOpen, setAuthOpen] = useState(false);
+  const [pending, setPending] = useState<PendingDownload | null>(null);
+  const [readyVariant, setReadyVariant] = useState<ResourceVariant | null>(null);
+  const autoStarted = useRef(false);
+
+  const path = returnPath.split("?")[0] || returnPath;
 
   useEffect(() => {
     const supabase = getSupabaseBrowser();
@@ -81,74 +96,156 @@ export default function DiscoverDownloadCta({ lang, resource, returnPath }: Prop
 
   const hasColor = resourceHasVariant(resource, lang, "color");
   const hasBw = resourceHasVariant(resource, lang, "bw");
-  const createAccountHref = `/portal/login?tab=create&next=${encodeURIComponent(returnPath)}`;
-  const signInHref = portalLoginHref(returnPath);
 
-  const startDownload = (variant: ResourceVariant) => async (event: MouseEvent<HTMLAnchorElement>) => {
+  const runDownload = useCallback(
+    async (variant: ResourceVariant, fromAuto: boolean) => {
+      setDownloadError("");
+      setDownloading(variant);
+      const href = downloadHref(resource.slug, lang, variant);
+      try {
+        await downloadPortalPdf(href, `${resource.slug}-${lang}-${variant}.pdf`);
+        trackFunnel({
+          event: "pdf_download_complete",
+          path,
+          lang,
+          label: variant,
+        });
+        clearPendingDownload();
+        setReadyVariant(null);
+        setAuthOpen(false);
+        if (typeof window !== "undefined") {
+          const url = new URL(window.location.href);
+          if (url.searchParams.has("download")) {
+            url.searchParams.delete("download");
+            window.history.replaceState({}, "", `${url.pathname}${url.search}${url.hash}`);
+          }
+        }
+      } catch {
+        if (fromAuto) {
+          setReadyVariant(variant);
+        } else {
+          setDownloadError(t.downloadFailed);
+        }
+      } finally {
+        setDownloading(null);
+      }
+    },
+    [lang, path, resource.slug, t.downloadFailed],
+  );
+
+  useEffect(() => {
+    if (!ready || !signedIn || autoStarted.current) return;
+    const params = new URLSearchParams(window.location.search);
+    const fromQuery = readDownloadVariant(params.get("download"));
+    const stored = readPendingDownload();
+    const variant =
+      fromQuery ||
+      (stored && stored.slug === resource.slug && stored.lang === lang ? stored.variant : null);
+    if (!variant) return;
+    if (!resourceHasVariant(resource, lang, variant)) return;
+
+    autoStarted.current = true;
+    const optIn = takeWeeklyEmailOptIn();
+    if (optIn !== null) {
+      void saveWeeklyEmailOptIn(optIn);
+    }
+    if (stored) {
+      trackFunnel({ event: "signup_complete", path, lang, label: variant });
+    }
+
+    void runDownload(variant, true);
+  }, [lang, path, ready, resource, runDownload, signedIn]);
+
+  const openAuth = (variant: ResourceVariant) => {
+    const nextPending: PendingDownload = {
+      path,
+      slug: resource.slug,
+      lang,
+      variant,
+    };
+    rememberPendingDownload(nextPending);
+    setPending(nextPending);
+    setAuthOpen(true);
+    trackFunnel({ event: "auth_prompt_shown", path, lang, label: variant });
+  };
+
+  const onDownloadClick = (variant: ResourceVariant) => async (event: MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
     if (downloading) return;
-    setDownloadError("");
-    setDownloading(variant);
-    const href = downloadHref(resource.slug, lang, variant);
-    try {
-      await downloadPortalPdf(href, `${resource.slug}-${lang}-${variant}.pdf`);
-    } catch {
-      setDownloadError(t.downloadFailed);
-    } finally {
-      setDownloading(null);
+    trackFunnel({ event: "download_click", path, lang, label: variant });
+    if (!signedIn) {
+      openAuth(variant);
+      return;
     }
+    await runDownload(variant, false);
   };
 
   if (!ready) {
     return <p className={styles.reassure}>{t.checking}</p>;
   }
 
-  if (signedIn) {
-    return (
-      <div className={styles.downloadStack}>
-        {hasColor ? (
-          <a
-            className={`${styles.ctaPrimary} ${downloading === "color" ? styles.ctaBusy : ""}`}
-            href={downloadHref(resource.slug, lang, "color")}
-            data-track="cta:Download Color Version PDF"
-            onClick={startDownload("color")}
-            aria-busy={downloading === "color"}
-            aria-disabled={Boolean(downloading)}
-          >
-            {downloading === "color" ? <BusyLabel label={t.downloading} /> : t.color}
-          </a>
-        ) : null}
-        {hasBw ? (
-          <a
-            className={`${hasColor ? styles.ctaSecondaryBtn : styles.ctaPrimary} ${downloading === "bw" ? styles.ctaBusy : ""}`}
-            href={downloadHref(resource.slug, lang, "bw")}
-            data-track="cta:Download Coloring Page PDF"
-            onClick={startDownload("bw")}
-            aria-busy={downloading === "bw"}
-            aria-disabled={Boolean(downloading)}
-          >
-            {downloading === "bw" ? <BusyLabel label={t.downloading} /> : t.bw}
-          </a>
-        ) : null}
-        {downloadError ? (
-          <p className={styles.downloadError} role="alert">
-            {downloadError}
-          </p>
-        ) : null}
-        <p className={styles.reassure}>{t.reassure}</p>
-      </div>
-    );
-  }
-
   return (
-    <>
-      <Link href={createAccountHref} className={styles.ctaPrimary} data-track="cta:Sign up free to print">
-        {t.download}
-      </Link>
-      <Link href={signInHref} className={styles.ctaSecondary} data-track="cta:Sign in to download">
-        {t.signIn}
-      </Link>
+    <div className={styles.downloadStack}>
+      {readyVariant ? (
+        <div className={styles.readyBox}>
+          <p className={styles.readyLead}>{t.readyLead}</p>
+          <button
+            type="button"
+            className={styles.ctaPrimary}
+            onClick={() => runDownload(readyVariant, false)}
+            disabled={Boolean(downloading)}
+            aria-busy={downloading === readyVariant}
+          >
+            {downloading === readyVariant ? <BusyLabel label={t.downloading} /> : t.ready}
+          </button>
+        </div>
+      ) : null}
+
+      {hasColor ? (
+        <button
+          type="button"
+          className={`${styles.ctaPrimary} ${downloading === "color" ? styles.ctaBusy : ""}`}
+          data-track="cta:Download Color Version PDF"
+          onClick={onDownloadClick("color")}
+          aria-busy={downloading === "color"}
+          disabled={Boolean(downloading)}
+        >
+          {downloading === "color" ? <BusyLabel label={t.downloading} /> : t.color}
+        </button>
+      ) : null}
+      {hasBw ? (
+        <button
+          type="button"
+          className={`${hasColor ? styles.ctaSecondaryBtn : styles.ctaPrimary} ${downloading === "bw" ? styles.ctaBusy : ""}`}
+          data-track="cta:Download Coloring Page PDF"
+          onClick={onDownloadClick("bw")}
+          aria-busy={downloading === "bw"}
+          disabled={Boolean(downloading)}
+        >
+          {downloading === "bw" ? <BusyLabel label={t.downloading} /> : t.bw}
+        </button>
+      ) : null}
+
+      {downloadError ? (
+        <p className={styles.downloadError} role="alert">
+          {downloadError}
+        </p>
+      ) : null}
+
+      {authOpen && pending ? (
+        <DownloadAuthPanel
+          lang={lang}
+          pending={pending}
+          onClose={() => setAuthOpen(false)}
+          onSignedIn={() => {
+            setSignedIn(true);
+            setAuthOpen(false);
+            void runDownload(pending.variant, true);
+          }}
+        />
+      ) : null}
+
       <p className={styles.reassure}>{t.reassure}</p>
-    </>
+    </div>
   );
 }

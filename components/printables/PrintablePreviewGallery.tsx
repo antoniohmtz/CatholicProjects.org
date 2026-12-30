@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
+import { trackFunnel } from "../../lib/funnelTrack";
 import type { PrintablePreviewView } from "../../lib/printablePreviewGallery";
 import type { PreviewOrientation } from "../../lib/previewOrientation";
 import type { ResourceLang } from "../../lib/resources";
@@ -85,11 +86,19 @@ export default function PrintablePreviewGallery({
     priority && activeId === firstId ? initialOrientation : "pending",
   );
   const [stageOrientation, setStageOrientation] = useState(orientation);
+  const previewTracked = useRef(false);
 
   useEffect(() => {
     setActiveId(usable[0]?.id || "");
     setFailedIds({});
   }, [usable]);
+
+  useEffect(() => {
+    if (previewTracked.current || !usable.length) return;
+    previewTracked.current = true;
+    const path = window.location.pathname || "/";
+    trackFunnel({ event: "preview_view", path, lang });
+  }, [lang, usable.length]);
 
   useEffect(() => {
     if (orientation !== "pending") setStageOrientation(orientation);
