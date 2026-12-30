@@ -23,8 +23,10 @@ import {
 } from "../../lib/resources";
 import { LibraryCategoryGrid, LibraryHubGrid } from "./LibraryBrowser";
 import { isLibraryNeedId, sheetMatchesNeed } from "../../lib/printableKind";
+import { coloringCollectionPath } from "../../lib/printablePaths";
 import type { PreviewOrientation } from "../../lib/previewOrientation";
 import { PrintableBreadcrumbs, PrintableLangSwitch } from "./PrintableChrome";
+import { LentHubExtras } from "./LentHubExtras";
 import styles from "./printables.module.css";
 
 const UI = {
@@ -38,6 +40,8 @@ const UI = {
     comingBody: "More worksheets for this topic are on the way. Check back soon, or browse the prayers already ready to print.",
     empty: "No worksheets in this category yet. More are coming soon.",
     comingSoon: "Coming soon",
+    coloring: "Catholic Coloring Pages",
+    coloringLead: "Browse free Catholic coloring pages",
   },
   es: {
     home: "Inicio",
@@ -49,6 +53,8 @@ const UI = {
     comingBody: "Pronto habrá más hojas para este tema. Mientras tanto, puedes ver las oraciones que ya están listas para imprimir.",
     empty: "Aún no hay hojas en esta categoría. Pronto habrá más.",
     comingSoon: "Próximamente",
+    coloring: "Dibujos católicos para colorear",
+    coloringLead: "Ver dibujos católicos para colorear",
   },
 } as const;
 
@@ -105,6 +111,10 @@ export function PrintablesHubView({ lang, printables, populatedCategories, need,
             {t.comingBody}
           </div>
         )}
+
+        <p className={styles.hubCollectionLink}>
+          <Link href={coloringCollectionPath(lang)}>{t.coloringLead}</Link>
+        </p>
 
         <div className={styles.requestBlock}>
           <WorksheetRequestCard />
@@ -209,6 +219,8 @@ export function PrintablesCategoryView({ lang, category, printables, populatedCa
           </>
         )}
 
+        {category === "lent-easter" ? <LentHubExtras lang={lang} printables={printables} /> : null}
+
         <section className={styles.section} aria-labelledby="why-heading">
           <h2 id="why-heading">{editorial.whyTitle}</h2>
           <p>{editorial.why[0]}</p>
@@ -241,6 +253,9 @@ export function PrintablesCategoryView({ lang, category, printables, populatedCa
                 <Link href={item.href}>{categoryLabel(item.category, lang)}</Link>
               </li>
             ))}
+            <li>
+              <Link href={coloringCollectionPath(lang)}>{t.coloring}</Link>
+            </li>
             <li>
               <Link href={categoryHubHref(lang)}>{editorial.hubLink}</Link>
             </li>

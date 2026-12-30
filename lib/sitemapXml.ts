@@ -7,6 +7,7 @@ import {
   printablePreviewUrls,
 } from "./publicPrintables";
 import { RESOURCE_CATEGORIES } from "./resources";
+import { coloringCollectionAlternates } from "./coloringCollection";
 import { latestSitemapDate, sitemapDate, SITEMAP_DATES } from "./sitemapDates";
 import { SITE, PATHS } from "../app/catholic-saint-stories/_lib/seo";
 import { SAINTS, SAINT_PATHS, saintPath } from "../app/catholic-saint-stories/_lib/saints";
@@ -132,6 +133,11 @@ export async function printablesSitemapEntries(): Promise<SitemapUrl[]> {
     hubModified,
     "weekly",
     0.95,
+  );
+
+  const coloringAlts = coloringCollectionAlternates();
+  entries.push(
+    ...pair(absoluteUrl(coloringAlts.en), absoluteUrl(coloringAlts.es), hubModified, "weekly", 0.92),
   );
 
   for (const category of RESOURCE_CATEGORIES) {

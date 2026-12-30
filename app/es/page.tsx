@@ -32,7 +32,7 @@ export default async function SpanishHomePage() {
         lang="es"
         populatedCategories={categoriesWithPrintables(allPrintables)}
         availableNeeds={availableLibraryNeeds(allPrintables).map((need) => need.id)}
-        featuredSaints={featuredSaintCards("es", upcomingSaints(3).map((saint) => saint.slug))}
+        featuredSaints={featuredSaintCards("es", upcomingSaints(3).map((saint) => saint.slug), allPrintables)}
         heroOrientation={heroOrientation}
       />
     </>

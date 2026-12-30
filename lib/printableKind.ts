@@ -107,7 +107,7 @@ export function displayResourceTitle(resource: ResourceRecord, lang: ResourceLan
     if (lang === "en") title = title.replace(/\s+Coloring Page$/i, "") + " Coloring Page";
     if (lang === "es") {
       const saint = spanishSaintName(resource);
-      title = saint ? `Para colorear: ${saint}` : title;
+      title = saint ? `${saint} para colorear` : title;
     }
   }
 

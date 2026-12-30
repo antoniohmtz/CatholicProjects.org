@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PrivacyPage from "../../../components/PrivacyPage";
 
 export const metadata: Metadata = {
-  title: { absolute: "Privacidad | CatholicProjects.org" },
+  title: { absolute: "Privacidad | Catholic Projects" },
   description: "CatholicProjects.org es un sitio gratuito de recursos católicos. Solo guardamos lo necesario para mantener la biblioteca gratuita.",
   alternates: {
     canonical: "/es/privacidad",

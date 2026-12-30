@@ -1,0 +1,201 @@
+.block {
+  scroll-margin-top: 120px;
+}
+
+.hub {
+  margin: 18px 0 28px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px 24px;
+  margin: 0 0 18px;
+}
+
+.kicker {
+  margin: 0 0 6px;
+  color: #9e7328;
+  font-family: var(--lp-sans), var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.head h2 {
+  margin: 0;
+  color: #1a1410;
+  font-family: var(--lp-serif), var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.calendarLink {
+  color: #6e1926;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.calendarLink:hover {
+  color: #4f101b;
+}
+
+.grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  padding: 12px;
+  border: 1px solid #e6dfd5;
+  background: #fff;
+}
+
+.item:hover {
+  border-color: #cdbbae;
+}
+
+.card {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 auto;
+  text-decoration: none;
+  color: inherit;
+}
+
+.art {
+  position: relative;
+  display: block;
+  width: 64px;
+  height: 86px;
+  flex: 0 0 64px;
+  overflow: hidden;
+  border: 1px solid #d8cbb2;
+  background: #f4efe6;
+}
+
+.art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #9e7328;
+  font-family: var(--lp-serif), var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.name {
+  color: #1a1410;
+  font-family: var(--lp-serif), var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.card:hover .name {
+  color: #6e1926;
+}
+
+.feast {
+  color: #5f5348;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.printables {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 6px 10px;
+  margin: auto 0 0;
+  padding-top: 8px;
+  border-top: 1px solid #efe8de;
+}
+
+.printables a {
+  color: #6e1926;
+  font-size: 0.78rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.printables a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.empty {
+  margin: 0;
+  color: #5f5348;
+  line-height: 1.55;
+}
+
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .item {
+    padding: 10px;
+  }
+
+  .card {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .art {
+    width: 100%;
+    height: 118px;
+    flex-basis: auto;
+  }
+
+  .name {
+    font-size: 1.02rem;
+  }
+}

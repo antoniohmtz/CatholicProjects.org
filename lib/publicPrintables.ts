@@ -90,7 +90,7 @@ const DEFAULT_TAGS_ES = ["Grados K–8", "Catecismo", "A color + Para colorear",
 const BUNDLED_PRAYER_COPY: Record<string, BundledPrayerCopy> = {
   "the-hail-mary": {
     h1En: "The Hail Mary Printable Worksheet",
-    h1Es: "Hoja de Trabajo: El Ave María",
+    h1Es: "El Ave María para niños",
     summaryEn:
       "Color Cover PDF plus a printer-friendly B&W Activity page, in English and Spanish. Free for parish CCD, Faith Formation, and home use.",
     summaryEs:
@@ -114,7 +114,7 @@ const BUNDLED_PRAYER_COPY: Record<string, BundledPrayerCopy> = {
   },
   "the-lords-prayer": {
     h1En: "The Lord's Prayer / Our Father Printable Worksheet",
-    h1Es: "Hoja de Trabajo: El Padre Nuestro",
+    h1Es: "Oración del Padre Nuestro para niños",
     summaryEn:
       "A clear Our Father sheet with a Color Cover and calm B&W Activity page. English and Spanish PDFs, free for CCD and Faith Formation.",
     summaryEs:
@@ -138,7 +138,7 @@ const BUNDLED_PRAYER_COPY: Record<string, BundledPrayerCopy> = {
   },
   "the-glory-be": {
     h1En: "The Glory Be Printable Worksheet",
-    h1Es: "Hoja de Trabajo: El Gloria al Padre",
+    h1Es: "El Gloria al Padre para niños",
     summaryEn:
       "A short doxology sheet for teaching the Glory Be. Color Cover and B&W Activity PDFs in English and Spanish, free for catechists and families.",
     summaryEs:
@@ -162,7 +162,7 @@ const BUNDLED_PRAYER_COPY: Record<string, BundledPrayerCopy> = {
   },
   "guardian-angel-prayer": {
     h1En: "Guardian Angel Prayer Printable Worksheet",
-    h1Es: "Hoja de Trabajo: Oración al Ángel de la Guarda",
+    h1Es: "Oración al Ángel de la Guarda para niños",
     summaryEn:
       "A gentle Guardian Angel prayer pack with Color Cover and B&W Activity pages. English and Spanish, free for parish and home.",
     summaryEs:
@@ -186,7 +186,7 @@ const BUNDLED_PRAYER_COPY: Record<string, BundledPrayerCopy> = {
   },
   "act-of-contrition": {
     h1En: "Act of Contrition Printable Worksheet",
-    h1Es: "Hoja de Trabajo: Acto de Contrición",
+    h1Es: "Acto de Contrición para niños",
     summaryEn:
       "A bilingual Act of Contrition sheet for First Reconciliation and examination of conscience. Color Cover and B&W Activity PDFs, free to print.",
     summaryEs:
@@ -210,7 +210,7 @@ const BUNDLED_PRAYER_COPY: Record<string, BundledPrayerCopy> = {
   },
   "grace-before-meals": {
     h1En: "Grace Before Meals Printable Worksheet",
-    h1Es: "Hoja de Trabajo: Bendición de los Alimentos",
+    h1Es: "Bendición de los alimentos para niños",
     summaryEn:
       "A thankful table blessing ready to print in Color or B&W. English and Spanish PDFs for parish, Catholic school, and home.",
     summaryEs:
@@ -234,7 +234,7 @@ const BUNDLED_PRAYER_COPY: Record<string, BundledPrayerCopy> = {
   },
   "prayer-to-st-michael": {
     h1En: "Prayer to St. Michael Printable Worksheet",
-    h1Es: "Hoja de Trabajo: Oración a San Miguel Arcángel",
+    h1Es: "Oración a San Miguel Arcángel para niños",
     summaryEn:
       "Pray with St. Michael the Archangel using a Color Cover and B&W Activity sheet. Free English and Spanish PDFs for CCD and older Faith Formation classes.",
     summaryEs:
@@ -258,7 +258,7 @@ const BUNDLED_PRAYER_COPY: Record<string, BundledPrayerCopy> = {
   },
   "the-apostles-creed": {
     h1En: "The Apostles' Creed Printable Worksheet",
-    h1Es: "Hoja de Trabajo: El Credo de los Apóstoles",
+    h1Es: "El Credo de los Apóstoles para niños",
     summaryEn:
       "A clear bilingual Creed sheet for teaching the essentials of the Catholic faith. Color Cover and B&W Activity PDFs, free for parish and home.",
     summaryEs:

@@ -36,7 +36,10 @@ const inter = Inter({
 
 export const metadata = {
   metadataBase: new URL('https://www.catholicprojects.org'),
-  title: 'CatholicProjects.org',
+  title: {
+    default: 'Catholic Projects',
+    template: '%s | Catholic Projects',
+  },
   description:
     'Fresh, free Catholic resources across subjects for catechists and parish leaders, and short lives of the saints. English and Spanish.',
   icons: {

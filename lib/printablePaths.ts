@@ -2,6 +2,8 @@ import type { ResourceCategory, ResourceLang } from "./resources";
 
 export const PRINTABLES_HUB_EN = "/printables";
 export const PRINTABLES_HUB_ES = "/es/imprimibles";
+export const COLORING_COLLECTION_EN = "/printables/catholic-coloring-pages";
+export const COLORING_COLLECTION_ES = "/es/imprimibles/dibujos-catolicos-para-colorear";
 
 export const CATEGORY_ES_SLUG: Record<ResourceCategory, string> = {
   prayers: "oraciones",
@@ -27,6 +29,10 @@ const CATEGORY_LABELS: Record<ResourceCategory, { en: string; es: string }> = {
 
 export function printableHubPath(lang: ResourceLang) {
   return lang === "es" ? PRINTABLES_HUB_ES : PRINTABLES_HUB_EN;
+}
+
+export function coloringCollectionPath(lang: ResourceLang) {
+  return lang === "es" ? COLORING_COLLECTION_ES : COLORING_COLLECTION_EN;
 }
 
 export function printableCategoryPath(lang: ResourceLang, category: ResourceCategory) {

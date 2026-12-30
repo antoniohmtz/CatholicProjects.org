@@ -34,12 +34,12 @@ const educationalAudience = [
 export function buildPrintablesHubMetadata(lang: ResourceLang): Metadata {
   const title =
     lang === "es"
-      ? "Hojas gratis para catecismo | CatholicProjects.org"
-      : "Free Catholic Worksheets | CatholicProjects.org";
+      ? "Hojas católicas gratis para imprimir | Catholic Projects"
+      : "Free Printable Catholic Worksheets for Catechism Class | Catholic Projects";
   const description =
     lang === "es"
-      ? "Hojas gratis para catecismo, a color y para colorear, en inglés y español. Gratis para catequistas, parroquias y familias."
-      : "Free Catholic worksheets for catechism class. Color Version and Coloring Page PDFs in English and Spanish. Free for catechists, parishes, and families.";
+      ? "Hojas católicas para imprimir y catecismo para niños. A color y para colorear, en español e inglés. Gratis para catequistas, parroquias y familias."
+      : "Free printable Catholic worksheets for catechism class. Color Version and Coloring Page PDFs in English and Spanish. Free for catechists, parishes, and families.";
   const path = printableHubPath(lang);
   const languages = printableHubAlternates();
   return {

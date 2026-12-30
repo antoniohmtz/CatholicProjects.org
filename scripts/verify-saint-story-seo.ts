@@ -33,9 +33,9 @@ for (const lang of ["en", "es"] as const) {
   const hubGraph = hubLd["@graph"] as Array<Record<string, unknown>>;
   assert(hub.alternates?.canonical === `${SITE}${lang === "en" ? "/catholic-saint-stories/saints" : "/catholic-saint-stories/santos"}`, `${lang} hub canonical`);
   const hubTitle = hub.title && typeof hub.title === "object" && "absolute" in hub.title ? String(hub.title.absolute) : "";
-  assert(hubTitle === (lang === "en" ? "Lives of the Saints | CatholicProjects.org" : "Vidas de los santos | CatholicProjects.org"), `${lang} hub title`);
+  assert(hubTitle === (lang === "en" ? "Lives of the Saints | Catholic Projects" : "Vidas de los santos | Catholic Projects"), `${lang} hub title`);
   assert(!/video|film|story|stories|historia/i.test(`${hubTitle} ${hub.description ?? ""}`), `${lang} hub metadata stays free of video language`);
-  assert(hub.openGraph && "siteName" in hub.openGraph && hub.openGraph.siteName === "CatholicProjects.org", `${lang} hub og:site_name`);
+  assert(hub.openGraph && "siteName" in hub.openGraph && hub.openGraph.siteName === "Catholic Projects", `${lang} hub og:site_name`);
   assert(hubGraph.some((node) => node["@type"] === "BreadcrumbList"), `${lang} hub BreadcrumbList`);
   assert(hubGraph.some((node) => node["@type"] === "WebSite" && JSON.stringify(node).includes("SearchAction")), `${lang} hub SearchAction`);
   assert(!JSON.stringify(hubLd).includes("VideoObject"), `${lang} hub JSON-LD has no VideoObject`);
@@ -77,7 +77,7 @@ for (const lang of ["en", "es"] as const) {
       assert(typeof article.image === "string" && String(article.image).startsWith(`${SITE}/saints/art/`), `${saint.slug} Article image`);
     }
     assert(crumbs, `${saint.slug} ${lang} BreadcrumbList`);
-    assert(meta.openGraph && "siteName" in meta.openGraph && meta.openGraph.siteName === "CatholicProjects.org", `${saint.slug} ${lang} og:site_name`);
+    assert(meta.openGraph && "siteName" in meta.openGraph && meta.openGraph.siteName === "Catholic Projects", `${saint.slug} ${lang} og:site_name`);
     assert(!JSON.stringify(ld).includes("VideoObject"), `${saint.slug} ${lang} JSON-LD has no VideoObject`);
     assert(!/Catholic Saint Stories|Short Saint Videos/i.test(title), `${saint.slug} ${lang} title is a saint profile`);
 

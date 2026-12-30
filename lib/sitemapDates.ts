@@ -2,7 +2,7 @@
 export const SITEMAP_DATES = {
   home: "2026-12-29",
   privacy: "2026-12-28",
-  printablesHub: "2026-12-29",
+  printablesHub: "2026-12-30",
   saintStories: "2026-12-30",
   saintSupport: "2026-12-25",
 } as const;

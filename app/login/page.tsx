@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 
 export const metadata = {
-  title: "Sign in | CatholicProjects.org",
+  title: { absolute: "Sign in | Catholic Projects" },
   robots: { index: false, follow: false },
 };
 

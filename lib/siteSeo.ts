@@ -4,22 +4,24 @@ import { SAINT_PATHS } from "../app/catholic-saint-stories/_lib/saints";
 
 /* Canonical host used by sitemap XML, robots.ts, and saint-story SEO. */
 export const SITE = "https://www.catholicprojects.org";
-export const BRAND = "CatholicProjects.org";
-export const ORG_NAME = "CatholicProjects";
+export const BRAND = "Catholic Projects";
+export const ORG_NAME = "Catholic Projects";
+export const ORG_ALTERNATE_NAMES = ["CatholicProjects.org", "CatholicProjects"] as const;
+export const SITE_ALTERNATE_NAME = "CatholicProjects.org";
 export const CONTACT = "team@catholicprojects.org";
 export const LOGO = `${SITE}/brand/catholicprojects-logo.png`;
 export const AUGUSTINE_PATH = "/resources/st-augustine-mini-stand-up-saint";
 export const AUGUSTINE_IMAGE = `${SITE}/resources/st-augustine-mini-stand-up-saint.png`;
 
-export const HOME_TITLE = "Free Catholic Worksheets, CCD Printables & Lives of the Saints | CatholicProjects.org";
+export const HOME_TITLE = "Catholic Projects | Free Catholic Worksheets & Lives of the Saints";
 export const HOME_DESCRIPTION =
-  "Fresh, free Catholic resources across subjects for catechists and parish leaders, and short lives of the saints. English and Spanish.";
+  "Free Catholic worksheets for catechism class and home, with short lives of the saints. Printable pages in English and Spanish for catechists and families.";
 
-export const RESOURCES_TITLE = "Free Catholic CCD Worksheets for Catechists and Families | CatholicProjects.org";
+export const RESOURCES_TITLE = "Free Catholic CCD Worksheets for Catechists and Families | Catholic Projects";
 export const RESOURCES_DESCRIPTION =
   "CatholicProjects.org offers fresh, free pages across subjects for catechists and parish leaders. English and Spanish. Free for catechists, parishes, and families.";
 
-export const AUGUSTINE_TITLE = "St. Augustine Mini Stand-Up Saint Printable | CatholicProjects.org";
+export const AUGUSTINE_TITLE = "St. Augustine Mini Stand-Up Saint Printable | Catholic Projects";
 export const AUGUSTINE_DESCRIPTION =
   "Free printable St. Augustine stand-up saint for volunteer catechists and the home. Color, cut, fold, and stand, with a 30-second Catechist’s Companion. English and Spanish. Free account for catechists, parishes, and families.";
 
@@ -97,9 +99,9 @@ export const homeMetadata = pageMetadata({
   imageHeight: 630,
 });
 
-export const HOME_TITLE_ES = "Hojas católicas gratuitas, materiales de catequesis y vidas de los santos | CatholicProjects.org";
+export const HOME_TITLE_ES = "Catholic Projects | Hojas de catecismo gratis para imprimir";
 export const HOME_DESCRIPTION_ES =
-  "Materiales católicos gratuitos en español e inglés, hechos por un catequista. Minilibros de santos, oraciones y hojas de los sacramentos para tu clase o tu hogar.";
+  "Hojas católicas para catecismo e imprimir, con vidas breves de los santos. Páginas en español e inglés para catequistas y familias.";
 
 export const homeEsMetadata = pageMetadata({
   title: HOME_TITLE_ES,
@@ -195,6 +197,7 @@ export function buildHomeJsonLd(lang: "en" | "es" = "en") {
         "@type": "Organization",
         "@id": `${SITE}/#organization`,
         name: ORG_NAME,
+        alternateName: [...ORG_ALTERNATE_NAMES],
         url: SITE,
         logo: { "@type": "ImageObject", url: LOGO },
         email: CONTACT,
@@ -205,6 +208,7 @@ export function buildHomeJsonLd(lang: "en" | "es" = "en") {
         "@type": "WebSite",
         "@id": `${SITE}/#website`,
         name: BRAND,
+        alternateName: SITE_ALTERNATE_NAME,
         url: SITE,
         publisher: { "@id": `${SITE}/#organization` },
         description: HOME_DESCRIPTION,

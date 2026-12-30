@@ -44,7 +44,7 @@ export default async function HomePage({
         lang="en"
         populatedCategories={categoriesWithPrintables(allPrintables)}
         availableNeeds={availableLibraryNeeds(allPrintables).map((need) => need.id)}
-        featuredSaints={featuredSaintCards("en", upcomingSaints(3).map((saint) => saint.slug))}
+        featuredSaints={featuredSaintCards("en", upcomingSaints(3).map((saint) => saint.slug), allPrintables)}
         heroOrientation={heroOrientation}
       />
     </>

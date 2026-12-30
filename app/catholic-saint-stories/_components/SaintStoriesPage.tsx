@@ -20,7 +20,13 @@ const COPY = {
   },
 } as const;
 
-export default function SaintStoriesPage({ lang = "en", index }: { lang?: Lang; index?: ReactNode }) {
+export default function SaintStoriesPage({
+  lang = "en",
+  index,
+}: {
+  lang?: Lang;
+  index?: ReactNode;
+}) {
   const t = COPY[lang];
 
   return (
@@ -136,6 +142,22 @@ const CSS = `
   font-weight:600;font-size:14px;text-decoration:none;background:var(--bg);
 }
 .ss-indexLead a:hover{border-color:var(--crimson);}
+.ss a.ss-monthCalendarLink{
+  color:var(--crimson);
+  font-weight:600;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.ss a.ss-monthCalendarLink:hover{color:#4f101b;}
+.ss a.ss-monthPrintableLink{
+  color:var(--crimson);
+  font-weight:650;
+  text-decoration:none;
+}
+.ss a.ss-monthPrintableLink:hover{
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
 
 .ss-cardGrid{
   margin:0;padding:0;list-style:none;

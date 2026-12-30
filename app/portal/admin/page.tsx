@@ -8,7 +8,7 @@ import { getSignedInAuthFromToken } from "../../../lib/portalServerAuth";
 import AdminDashboard from "./AdminDashboard";
 
 export const metadata = {
-  title: "Admin Dashboard | CatholicProjects.org",
+  title: { absolute: "Admin Dashboard | Catholic Projects" },
   description: "Private CatholicProjects.org admin dashboard and worksheet library.",
   robots: { index: false, follow: false },
 };
