@@ -1253,9 +1253,21 @@
   border: 1px solid rgba(201, 162, 75, 0.45);
 }
 
-.saintEmblem {
-  width: min(280px, 100%);
-  height: auto;
+@media (min-width: 1024px) {
+  .storiesMediaCol {
+    align-items: flex-start;
+  }
+
+  .storiesEmblemCard {
+    position: sticky;
+    top: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 4 / 5;
+    min-height: 0;
+    padding: 48px 32px;
+  }
 }
 
 .storiesLinks {
@@ -1477,6 +1489,10 @@
 
 .projectLogo { height: 76px; width: auto; }
 .saintEmblem { width: min(280px, 100%); height: auto; }
+
+@media (min-width: 1024px) {
+  .saintEmblem { width: 100%; max-width: none; }
+}
 
 .projectKicker { margin: 8px 22px 0; color: #6e1926; }
 .projectCard h3 { margin: 0 22px; color: var(--charcoal); font-size: 2rem; }
