@@ -1947,11 +1947,8 @@
   .jonahHeroCopy { padding: 8px 2px 0; }
   .jonahHeroCopy h2 { margin-top: 6px; font-size: 1.35rem; }
   .jonahHeroCopy p:not(.jonahHeroLabels) {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
     font-size: 0.9rem;
+    line-height: 1.35;
   }
   .jonahHeroCta { width: 100%; margin-top: 10px; min-height: 42px; }
 }

@@ -17,7 +17,7 @@ export const LANDING_FEATURED_WORKSHEET = {
     es: {
       badge: "Nuevo",
       description:
-        "Dóblalo, abre el gran pez y encuentra a Jonás dentro. Incluye una página con la Historia de Jonás.",
+        "Dóblalo, abre el gran pez y encuentra a Jonás. Incluye la Historia de Jonás.",
       open: "Abrir la hoja gratis",
     },
   },
