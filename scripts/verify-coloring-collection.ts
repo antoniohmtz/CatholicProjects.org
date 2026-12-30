@@ -1,5 +1,5 @@
 import { coloringPrintables, groupedColoringPrintables, coloringCollectionPath } from "../lib/coloringCollection";
-import { currentFeastMonth, losAngelesYearMonth, saintsForFeastMonth } from "../lib/monthSaints";
+import { currentFeastMonth, losAngelesYearMonth, saintsForFeastMonth, saintsForMonthBlock } from "../lib/monthSaints";
 import { LENT_2027_DATES } from "../lib/lentHub";
 import type { ResourceRecord } from "../lib/resources";
 
@@ -54,7 +54,10 @@ assert(losAngelesYearMonth(december).month === 12, "December 30 UTC evening is s
 assert(currentFeastMonth(december) === 12, "current feast month uses America/Los_Angeles");
 assert(saintsForFeastMonth(12).some((row) => row.saint.slug === "juan-diego"), "December includes Juan Diego");
 assert(saintsForFeastMonth(1).some((row) => row.saint.slug === "mary-mother-of-god"), "January includes Mary, Mother of God");
-assert(saintsForFeastMonth(1).length <= 8, "January month block stays within the display cap");
+assert(saintsForMonthBlock(12).length % 4 === 0, "December month block fills a 4-column grid");
+assert(saintsForMonthBlock(1).length % 4 === 0, "January month block fills a 4-column grid");
+assert(saintsForMonthBlock(12).some((row) => row.saint.slug === "juan-diego"), "December block keeps Juan Diego");
+assert(saintsForMonthBlock(1).length <= 8, "January month block stays within the display cap");
 
 assert(LENT_2027_DATES.ashWednesday.iso === "2027-02-10", "Ash Wednesday 2027");
 assert(LENT_2027_DATES.easter.iso === "2027-03-28", "Easter 2027");

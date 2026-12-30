@@ -27,6 +27,7 @@ export type MonthSaintItem = {
 };
 
 export const MONTH_SAINTS_LIMIT = 8;
+export const MONTH_SAINTS_COLUMNS = 4;
 
 export function losAngelesYearMonth(now: Date = new Date()) {
   const parts = new Intl.DateTimeFormat("en-US", {
@@ -54,14 +55,32 @@ export function saintsForFeastMonth(month: number) {
     .sort((a, b) => a.day - b.day || a.saint.en.name.localeCompare(b.saint.en.name, "en"));
 }
 
+/** Fill a 4-column grid: keep this month's feasts, then the next months' first feasts. */
+export function saintsForMonthBlock(month: number, cap = MONTH_SAINTS_LIMIT) {
+  const rows = [...saintsForFeastMonth(month)];
+  let next = month;
+  while (rows.length < cap && rows.length % MONTH_SAINTS_COLUMNS !== 0) {
+    next = next === 12 ? 1 : next + 1;
+    if (next === month) break;
+    for (const row of saintsForFeastMonth(next)) {
+      if (rows.length >= cap || rows.length % MONTH_SAINTS_COLUMNS === 0) break;
+      if (rows.some((item) => item.saint.slug === row.saint.slug)) continue;
+      rows.push(row);
+    }
+  }
+  if (rows.length > cap) return rows.slice(0, cap - (cap % MONTH_SAINTS_COLUMNS));
+  if (rows.length % MONTH_SAINTS_COLUMNS === 0) return rows;
+  const even = rows.length - (rows.length % 2);
+  return even ? rows.slice(0, even) : rows;
+}
+
 export function monthSaintItems(
   lang: ResourceLang,
   published: ResourceRecord[],
   now: Date = new Date(),
 ): { month: number; monthLabel: string; saints: MonthSaintItem[]; calendarHref: string } {
   const month = currentFeastMonth(now);
-  const saints = saintsForFeastMonth(month)
-    .slice(0, MONTH_SAINTS_LIMIT)
+  const saints = saintsForMonthBlock(month)
     .map((row) => {
       const block = publishedPrintableLinksForSaint(row.saint, lang, published);
       const image = row.saint.image?.src ? row.saint.image : null;

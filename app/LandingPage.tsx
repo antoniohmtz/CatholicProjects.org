@@ -27,8 +27,6 @@ import StudioPreviewFrame from "../components/printables/StudioPreviewFrame";
 import { usePreviewOrientation } from "../components/printables/usePreviewOrientation";
 import type { PreviewOrientation } from "../lib/previewOrientation";
 import type { FeaturedSaintCard } from "../lib/featuredSaintCards";
-import { MonthSaintsBlock } from "../components/MonthSaintsBlock";
-import type { MonthSaintItem } from "../lib/monthSaints";
 
 function discoverHref(item: LandingPrintable, lang: Lang) {
   return printableDetailPath(lang, item.category, item.slug);
@@ -741,7 +739,6 @@ export default function LandingPage({
   populatedCategories,
   availableNeeds,
   featuredSaints,
-  monthSaints,
   heroOrientation = "pending",
 }: {
   printables: LandingPrintable[];
@@ -750,7 +747,6 @@ export default function LandingPage({
   populatedCategories: ResourceCategory[];
   availableNeeds: LibraryNeedId[];
   featuredSaints: FeaturedSaintCard[];
-  monthSaints: { monthLabel: string; saints: MonthSaintItem[]; calendarHref: string };
   heroOrientation?: PreviewOrientation;
 }) {
   const [week, setWeek] = useState<WeekInTheChurch | null>(null);
@@ -1074,15 +1070,6 @@ export default function LandingPage({
           </div>
         </section>
 
-        <div className={styles.monthSaintsWrap}>
-          <MonthSaintsBlock
-            lang={lang}
-            monthLabel={monthSaints.monthLabel}
-            saints={monthSaints.saints}
-            calendarHref={monthSaints.calendarHref}
-          />
-        </div>
-
         <section className={styles.gallery} id="saints">
           <div className={styles.galleryInner}>
             <div className={styles.sectionHead}>
@@ -1090,21 +1077,35 @@ export default function LandingPage({
                 <p className={styles.eyebrow}>{t.saintsEyebrow}</p>
                 <h2>{t.saintsTitle}</h2>
               </div>
-              <Link href={t.saintsHref} className={styles.textLink}>{t.saintsAll}</Link>
+              <div className={styles.sectionLinks}>
+                <Link href={t.saintsHref} className={styles.textLink}>{t.saintsAll}</Link>
+                <Link href={t.saintsCalendarHref} className={styles.textLink}>{t.saintsCalendar}</Link>
+              </div>
             </div>
             <ul className={styles.saintGrid}>
               {featuredSaints.map((saint) => (
                   <li key={saint.slug}>
-                    <Link href={saint.href} className={styles.saintCard}>
-                      <div className={styles.saintPlate}>
-                        <p className={styles.saintFeast}>{saint.feastLabel}</p>
-                        <h3>{saint.name}</h3>
-                        <p className={styles.saintTitle}>{saint.title}</p>
-                      </div>
-                      <p className={styles.saintHook}>{saint.summary}</p>
-                      <p className={styles.saintPatron}>{t.patronageLabel}: {saint.patronage}</p>
-                      <em>{t.saintRead}</em>
-                    </Link>
+                    <article className={styles.saintCard}>
+                      <Link href={saint.href} className={styles.saintCardMain}>
+                        <div className={styles.saintPlate}>
+                          <p className={styles.saintFeast}>{saint.feastLabel}</p>
+                          <h3>{saint.name}</h3>
+                          <p className={styles.saintTitle}>{saint.title}</p>
+                        </div>
+                        <p className={styles.saintHook}>{saint.summary}</p>
+                        <p className={styles.saintPatron}>{t.patronageLabel}: {saint.patronage}</p>
+                        <em>{t.saintRead}</em>
+                      </Link>
+                      {saint.printables.length ? (
+                        <p className={styles.saintPrintables}>
+                          {saint.printables.map((item) => (
+                            <Link key={item.href} href={item.href}>
+                              {item.label}
+                            </Link>
+                          ))}
+                        </p>
+                      ) : null}
+                    </article>
                   </li>
               ))}
             </ul>

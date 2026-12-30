@@ -23,11 +23,9 @@ const COPY = {
 export default function SaintStoriesPage({
   lang = "en",
   index,
-  monthSaints,
 }: {
   lang?: Lang;
   index?: ReactNode;
-  monthSaints?: ReactNode;
 }) {
   const t = COPY[lang];
 
@@ -42,7 +40,6 @@ export default function SaintStoriesPage({
             <h1 className="ss-h1">{t.h1}</h1>
             <p className="ss-lead">{t.lead}</p>
           </header>
-          {monthSaints}
           {index}
         </article>
       </main>
@@ -145,16 +142,22 @@ const CSS = `
   font-weight:600;font-size:14px;text-decoration:none;background:var(--bg);
 }
 .ss-indexLead a:hover{border-color:var(--crimson);}
-.ss-monthSaints{margin:0 0 28px;padding:0 0 8px;}
-.ss-monthSaints h2{margin:0 0 8px;font-family:var(--serif);font-weight:600;font-size:1.45rem;line-height:1.2;}
-.ss-monthSaints p{margin:0 0 12px;color:var(--body);line-height:1.55;}
-.ss-monthSaints ul{margin:0;padding:0;list-style:none;}
-.ss-monthSaints li{display:grid;gap:4px;padding:10px 0;border-top:1px solid var(--line);}
-.ss-monthSaints li > a{font-weight:650;text-decoration:none;color:var(--ink);}
-.ss-monthSaints li > a:hover{color:var(--crimson);}
-.ss-monthSaints li > span{color:var(--muted);font-size:13px;}
-.ss-monthPrintables{display:flex;flex-wrap:wrap;gap:8px 12px;}
-.ss-monthPrintables a{color:var(--crimson);font-weight:650;font-size:13px;text-decoration:none;}
+.ss a.ss-monthCalendarLink{
+  color:var(--crimson);
+  font-weight:600;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.ss a.ss-monthCalendarLink:hover{color:#4f101b;}
+.ss a.ss-monthPrintableLink{
+  color:var(--crimson);
+  font-weight:650;
+  text-decoration:none;
+}
+.ss a.ss-monthPrintableLink:hover{
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
 
 .ss-cardGrid{
   margin:0;padding:0;list-style:none;

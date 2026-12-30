@@ -893,11 +893,6 @@
 .library { background: #ffffff; scroll-margin-top: 96px; border-bottom: 1px solid #e8e2d8; }
 .gallery { background: #faf8f5; scroll-margin-top: 96px; border-bottom: 1px solid #e8e2d8; }
 
-.monthSaintsWrap {
-  background: #ffffff;
-  border-bottom: 1px solid #e8e2d8;
-}
-
 .libraryInner,
 .galleryInner {
   max-width: 1180px;
@@ -927,6 +922,13 @@
 
 .page a.textLink { color: var(--crimson); font-weight: 700; }
 .page a.textLink:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.sectionLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 22px;
+}
 
 .libraryGrid,
 .saintGrid {
@@ -1108,12 +1110,42 @@
   transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
 }
 
+.saintCardMain {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.saintPrintables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #efe8de;
+}
+
+.saintPrintables a {
+  color: #6e1926;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.saintPrintables a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .saintCard:hover {
   box-shadow: 0 20px 32px -22px rgba(26, 20, 16, 0.4);
   transform: translateY(-2px);
 }
 
-.saintCard:focus-visible {
+.saintCardMain:focus-visible {
   outline: 2px solid #6e1926;
   outline-offset: 3px;
 }
@@ -1759,6 +1791,7 @@
   .libraryGridTwo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .libraryFeature { grid-template-columns: 1fr; gap: 24px; }
   .sectionHead, .weekHead, .gallerySocial { flex-direction: column; align-items: flex-start; }
+  .sectionLinks { justify-content: flex-start; }
   .footerBase { flex-direction: column; }
   .heroInner { padding: 36px 20px 28px; gap: 32px; width: 100%; }
 }

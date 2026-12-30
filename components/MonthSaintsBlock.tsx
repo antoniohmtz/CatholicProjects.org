@@ -23,16 +23,15 @@ type Props = {
   monthLabel: string;
   saints: MonthSaintItem[];
   calendarHref: string;
-  variant?: "home" | "hub";
 };
 
-export function MonthSaintsBlock({ lang, monthLabel, saints, calendarHref, variant = "home" }: Props) {
+export function MonthSaintsBlock({ lang, monthLabel, saints, calendarHref }: Props) {
   const t = COPY[lang];
   const heading = t.heading(monthLabel);
 
   return (
     <section
-      className={`${styles.block} ${variant === "hub" ? styles.hub : styles.home}`}
+      className={`${styles.block} ${styles.hub}`}
       id="this-month-saints"
       aria-labelledby="this-month-saints-title"
     >
@@ -41,7 +40,7 @@ export function MonthSaintsBlock({ lang, monthLabel, saints, calendarHref, varia
           <p className={styles.kicker}>{t.kicker}</p>
           <h2 id="this-month-saints-title">{heading}</h2>
         </div>
-        <Link href={calendarHref} className={styles.calendarLink}>
+        <Link href={calendarHref} className={`${styles.calendarLink} ss-monthCalendarLink`}>
           {t.calendar}
         </Link>
       </div>
@@ -75,7 +74,7 @@ export function MonthSaintsBlock({ lang, monthLabel, saints, calendarHref, varia
               {saint.printables.length ? (
                 <p className={styles.printables}>
                   {saint.printables.map((item) => (
-                    <Link key={item.href} href={item.href}>
+                    <Link key={item.href} href={item.href} className="ss-monthPrintableLink">
                       {item.label}
                     </Link>
                   ))}

@@ -105,6 +105,7 @@ export const LANDING_COPY = {
     saintsTitle: "Read a saint’s life for the feast ahead",
     saintsLede: "",
     saintsAll: "See every saint’s life",
+    saintsCalendar: "See the feast calendar",
     saintsFollow: "Follow @catholicsaintstories",
     patronageLabel: "Patronage",
     storiesEyebrow: "Projects by CatholicProjects.org",
@@ -183,6 +184,7 @@ export const LANDING_COPY = {
     footerNote:
       "CatholicProjects is an independent Catholic project and does not claim parish, diocesan, or ecclesial endorsement unless specifically stated.",
     saintsHref: "/catholic-saint-stories/saints",
+    saintsCalendarHref: "/catholic-saint-stories/calendar",
     storiesHref: "/catholic-saint-stories/support",
     supportHref: "/catholic-saint-stories/support",
     familyHref: "/#library",
@@ -291,6 +293,7 @@ export const LANDING_COPY = {
     saintsTitle: "Lee la vida de un santo para la fiesta que viene",
     saintsLede: "",
     saintsAll: "Ver la vida de cada santo",
+    saintsCalendar: "Ver el santoral",
     saintsFollow: "Sigue @catholicsaintstories",
     patronageLabel: "Patrocinio",
     storiesEyebrow: "Proyectos de CatholicProjects.org",
@@ -369,6 +372,7 @@ export const LANDING_COPY = {
     footerNote:
       "CatholicProjects es un proyecto católico independiente y no afirma el respaldo de una parroquia, diócesis u otra autoridad eclesial, salvo que se indique expresamente.",
     saintsHref: "/catholic-saint-stories/santos",
+    saintsCalendarHref: "/catholic-saint-stories/calendario",
     storiesHref: "/catholic-saint-stories/apoyo",
     supportHref: "/catholic-saint-stories/apoyo",
     familyHref: "/#library",

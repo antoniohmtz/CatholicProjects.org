@@ -7,6 +7,7 @@ import { saintSearchHaystack } from "../_lib/saintHubSearch";
 import { SaintHubSearch } from "./SaintHubSearch";
 import { MONTH_NAMES, calendarHasFeastData, CALENDAR_PATHS } from "../_lib/saintCalendar";
 import type { Lang } from "../_lib/seo";
+import type { ReactNode } from "react";
 
 const COPY = {
   en: {
@@ -29,7 +30,17 @@ function hubHref(hub: string, month: number | undefined, query: string) {
   return search ? `${hub}?${search}` : hub;
 }
 
-export function SaintStoryIndex({ lang, month, query = "" }: { lang: Lang; month?: number; query?: string }) {
+export function SaintStoryIndex({
+  lang,
+  month,
+  query = "",
+  afterSearch,
+}: {
+  lang: Lang;
+  month?: number;
+  query?: string;
+  afterSearch?: ReactNode;
+}) {
   const t = COPY[lang];
   const saints = saintsSortedByFeast().filter((saint) => {
     if (!month) return true;
@@ -43,6 +54,7 @@ export function SaintStoryIndex({ lang, month, query = "" }: { lang: Lang; month
   return (
     <section className="ss-index" aria-label={lang === "es" ? "Santos" : "Saints"}>
       <SaintHubSearch lang={lang} initialQuery={query} />
+      {afterSearch}
       <nav className="ss-monthFilter" aria-label={t.filter}>
         <Link href={hubHref(hub, undefined, query)} className={!month ? "ss-filterOn" : "ss-filter"}>
           {t.allMonths}
