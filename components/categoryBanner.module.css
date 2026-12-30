@@ -5,32 +5,23 @@
   width: 100%;
   height: 220px;
   overflow: hidden;
+  background: #6e1926;
+  color: #c9a24b;
 }
 
-.prayers { background: #1B2D45; }
-.mass { background: #5e1721; }
-.sacraments { background: #6f511a; }
-.saints { background: #3d2410; }
-.bible { background: #3d2a18; }
-.advent { background: #1c3a2b; }
-.lent { background: #3d2054; }
-.year { background: #3D342C; }
-
-.medallion {
+.icon {
   display: block;
-  width: min(188px, 78%);
-  height: min(188px, 78%);
-  object-fit: contain;
-  object-position: center;
+  width: 132px;
+  height: 132px;
 }
 
 .compact {
   height: 156px;
 }
 
-.compact .medallion {
-  width: min(132px, 78%);
-  height: min(132px, 78%);
+.compact .icon {
+  width: 96px;
+  height: 96px;
 }
 
 @media (max-width: 639px) {
@@ -38,8 +29,8 @@
     height: 200px;
   }
 
-  .banner:not(.compact) .medallion {
-    width: min(168px, 76%);
-    height: min(168px, 76%);
+  .banner:not(.compact) .icon {
+    width: 118px;
+    height: 118px;
   }
 }

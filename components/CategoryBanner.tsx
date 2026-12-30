@@ -1,17 +1,7 @@
+import CategoryIcon, { type CategoryKind } from "./CategoryIcons";
 import styles from "./categoryBanner.module.css";
 
-export type CategoryKind = "prayers" | "mass" | "sacraments" | "saints" | "bible" | "advent" | "lent" | "year";
-
-const MEDALLIONS: Record<CategoryKind, string> = {
-  prayers: "/images/categories/prayers.webp",
-  mass: "/images/categories/mass.webp",
-  sacraments: "/images/categories/sacraments.webp",
-  saints: "/images/categories/saints.webp",
-  bible: "/images/categories/bible-stories.svg",
-  advent: "/images/categories/advent-christmas.webp",
-  lent: "/images/categories/lent-easter.webp",
-  year: "/images/categories/liturgical-year.svg",
-};
+export type { CategoryKind };
 
 const MEDALLION_ALT: Record<CategoryKind, { en: string; es: string }> = {
   prayers: { en: "Catholic prayers worksheet category", es: "Categoría de hojas de oraciones católicas" },
@@ -34,8 +24,12 @@ export default function CategoryBanner({
   compact?: boolean;
 }) {
   return (
-    <span className={`${styles.banner} ${styles[kind]} ${compact ? styles.compact : ""}`}>
-      <img className={styles.medallion} src={MEDALLIONS[kind]} alt={MEDALLION_ALT[kind][lang]} width={512} height={512} loading="lazy" decoding="async" />
+    <span
+      className={`${styles.banner} ${compact ? styles.compact : ""}`}
+      role="img"
+      aria-label={MEDALLION_ALT[kind][lang]}
+    >
+      <CategoryIcon kind={kind} className={styles.icon} />
     </span>
   );
 }

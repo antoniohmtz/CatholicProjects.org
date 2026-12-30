@@ -951,17 +951,31 @@ export default function LandingPage({
                 const populated = populatedCategories.includes(item.category);
                 return (
                 <li key={item.kind}>
-                  <Link href={categoryHref(item.category, lang)} className={styles.categoryCard}>
-                    <CategoryBanner kind={item.kind} lang={lang} />
-                    <span className={styles.categoryBody}>
-                      <h3>{t[item.title]}</h3>
-                      <span>{t[item.text]}</span>
-                      <span className={styles.categoryFooter}>
-                        <span className={styles.categoryPill}>{populated ? t.categoryPill : t.categorySoon}</span>
-                        <em>{populated ? t.categoryCta : t.categorySoon}</em>
+                  {populated ? (
+                    <Link href={categoryHref(item.category, lang)} className={styles.categoryCard}>
+                      <CategoryBanner kind={item.kind} lang={lang} />
+                      <span className={styles.categoryBody}>
+                        <h3>{t[item.title]}</h3>
+                        <span>{t[item.text]}</span>
+                        <span className={styles.categoryFooter}>
+                          <span className={styles.categoryPill}>{t.categoryPill}</span>
+                          <em>{t.categoryCta}</em>
+                        </span>
                       </span>
-                    </span>
-                  </Link>
+                    </Link>
+                  ) : (
+                    <div className={`${styles.categoryCard} ${styles.categoryCardSoon}`}>
+                      <CategoryBanner kind={item.kind} lang={lang} />
+                      <span className={styles.categoryBody}>
+                        <h3>{t[item.title]}</h3>
+                        <span>{t[item.text]}</span>
+                        <span className={styles.categoryFooter}>
+                          <span className={styles.categoryPill}>{t.categorySoon}</span>
+                          <em>{t.categorySoon}</em>
+                        </span>
+                      </span>
+                    </div>
+                  )}
                 </li>
                 );
               })}
