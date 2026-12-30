@@ -435,7 +435,6 @@
   .libraryCardInteractive,
   .libraryFeatureInteractive,
   .saintCard,
-  .storiesReelFrame,
   .categoryCard {
     transition: none;
   }
@@ -444,7 +443,6 @@
   .libraryCardInteractive:hover,
   .libraryFeatureInteractive:hover,
   .saintCard:hover,
-  .storiesReelFrame:hover,
   .categoryCard:hover {
     transform: none;
   }
@@ -1241,118 +1239,23 @@
 
 .storiesMediaCol {
   min-width: 0;
-}
-
-.storiesMedia {
-  margin: 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  gap: 10px;
-  min-width: 0;
-  position: sticky;
-  top: 112px;
 }
 
-.storiesReelFrame {
-  position: relative;
-  display: block;
+.storiesEmblemCard {
+  display: grid;
+  place-items: center;
   width: 100%;
-  max-width: 472px;
-  aspect-ratio: 9 / 16;
+  min-height: 280px;
+  padding: 36px 28px;
+  background: #140f0c;
+  border: 1px solid rgba(201, 162, 75, 0.45);
+}
+
+.saintEmblem {
+  width: min(280px, 100%);
   height: auto;
-  padding: 0;
-  overflow: hidden;
-  border-radius: 22px;
-  background: #1a1410;
-  border: 2px solid rgba(138, 104, 64, 0.5);
-  box-shadow:
-    0 16px 32px -22px rgba(92, 64, 36, 0.28),
-    0 4px 12px -8px rgba(122, 88, 48, 0.16);
-  cursor: pointer;
-  appearance: none;
-  font: inherit;
-  color: inherit;
-  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
-}
-
-.storiesReelFrame:hover {
-  border-color: rgba(110, 25, 38, 0.45);
-  box-shadow:
-    0 20px 36px -20px rgba(92, 64, 36, 0.34),
-    0 6px 14px -8px rgba(122, 88, 48, 0.2);
-  transform: translateY(-2px);
-}
-
-.storiesReelFrame:focus-visible {
-  outline: 2px solid #6e1926;
-  outline-offset: 4px;
-}
-
-.storiesReelFrame video,
-.storiesReelFrame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 20px;
-  background: #1a1410;
-}
-
-.storiesReelMeta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  max-width: 100%;
-}
-
-.storiesReelCaption {
-  margin: 0;
-  max-width: 100%;
-  color: #5f5348;
-  font-family: var(--lp-sans), var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  line-height: 1.4;
-  text-align: center;
-}
-
-.page button.storiesWatch {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.48em;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #6e1926;
-  font-family: var(--lp-sans), var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  line-height: 1.2;
-  cursor: pointer;
-}
-
-.page button.storiesWatch:hover {
-  color: #5a1420;
-}
-
-.page button.storiesWatch:focus-visible {
-  outline: 2px solid #6e1926;
-  outline-offset: 4px;
-}
-
-.storiesWatchGlyph {
-  width: 0.72em;
-  height: 0.72em;
-  fill: currentColor;
-  flex: 0 0 auto;
 }
 
 .storiesLinks {
@@ -1760,11 +1663,8 @@
     grid-template-columns: 1fr;
     gap: 32px;
   }
-  .storiesMedia {
-    position: static;
-  }
-  .storiesReelFrame {
-    width: min(360px, 46vw);
+  .storiesEmblemCard {
+    min-height: 240px;
   }
 }
 
@@ -1779,11 +1679,8 @@
   .storiesInner {
     gap: 36px;
   }
-  .storiesMedia {
-    position: static;
-  }
-  .storiesReelFrame {
-    width: min(340px, 52vw);
+  .storiesEmblemCard {
+    min-height: 240px;
   }
   .categoryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .libraryGrid, .saintGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1826,21 +1723,7 @@
   .directionKicker { padding-top: 48px; }
   .directionGrid { padding-bottom: 48px; }
   .storiesInner { padding-top: 48px; padding-bottom: 48px; gap: 22px; }
-  .storiesReelFrame {
-    width: 65vw;
-    border-radius: 20px;
-  }
-  .storiesReelFrame video,
-  .storiesReelFrame img {
-    border-radius: 18px;
-  }
-  .storiesReelCaption {
-    font-size: 0.78rem;
-  }
-  .page button.storiesWatch {
-    font-size: 0.76rem;
-    letter-spacing: 0.06em;
-  }
+  .storiesEmblemCard { min-height: 220px; padding: 28px 18px; }
   .storiesCopy .eyebrow {
     font-size: 11px;
     letter-spacing: 0.09em;
@@ -1873,90 +1756,3 @@
   .showcaseTitle { min-height: 2.6em; }
 }
 
-.storyLightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 28px 20px;
-  box-sizing: border-box;
-}
-
-.storyLightbox *,
-.storyLightbox *::before,
-.storyLightbox *::after {
-  box-sizing: border-box;
-}
-
-.storyLightboxBackdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(18, 13, 10, 0.94);
-}
-
-.storyLightboxDialog {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 10px;
-  max-width: 100%;
-  max-height: 100%;
-}
-
-.storyLightboxTitle {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-.storyLightboxClose {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #f3eadc;
-  font-family: var(--lp-sans), var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  line-height: 1.2;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.storyLightboxClose:hover {
-  color: #ffffff;
-}
-
-.storyLightboxClose:focus-visible {
-  outline: 2px solid #c9a24b;
-  outline-offset: 4px;
-}
-
-.storyLightboxVideo {
-  display: block;
-  width: min(420px, calc(100vw - 40px), calc(78vh * 9 / 16));
-  height: auto;
-  aspect-ratio: 9 / 16;
-  object-fit: contain;
-  border-radius: 20px;
-  background: #1a1410;
-}
-
-@media (max-width: 620px) {
-  .storyLightbox {
-    padding: 18px 16px 20px;
-  }
-
-  .storyLightboxVideo {
-    width: min(calc(100vw - 32px), calc(74vh * 9 / 16));
-    border-radius: 18px;
-  }
-}
