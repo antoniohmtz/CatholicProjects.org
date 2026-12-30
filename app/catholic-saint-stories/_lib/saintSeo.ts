@@ -15,10 +15,10 @@ function resolveSaint(saint: Saint): LoadedSaint | Saint {
 export function buildSaintIndexMetadata(lang: Lang): Metadata {
   const title = lang === "en"
     ? "Lives of the Saints | Catholic Projects"
-    : "Vidas de los santos | Catholic Projects";
+    : "Vidas de santos para niños | Catholic Projects";
   const description = lang === "en"
     ? "Short lives of the saints, with the feast day of each, in English and Spanish."
-    : "Vidas breves de los santos, con el día de fiesta de cada uno, en español y en inglés.";
+    : "Vidas de santos para niños, con el día de fiesta de cada uno, en español y en inglés.";
   return {
     metadataBase: new URL(SITE),
     title: { absolute: title },
@@ -122,10 +122,10 @@ export function buildSaintIndexJsonLd(lang: Lang) {
         "@type": "CollectionPage",
         "@id": url,
         url,
-        name: lang === "en" ? "Lives of the Saints" : "Vidas de los santos",
+        name: lang === "en" ? "Lives of the Saints" : "Vidas de santos para niños",
         description: lang === "en"
           ? "Short lives of the saints, with the feast day of each."
-          : "Vidas breves de los santos, con el día de fiesta de cada uno.",
+          : "Vidas de santos para niños, con el día de fiesta de cada uno.",
         inLanguage: lang,
         isPartOf: { "@id": `${SITE}/#website` },
         publisher: PUBLISHER,
@@ -145,12 +145,12 @@ export function buildSaintIndexJsonLd(lang: Lang) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "CatholicProjects.org", item: PARENT_URL },
-          { "@type": "ListItem", position: 2, name: lang === "en" ? "Lives of the Saints" : "Vidas de los santos", item: url },
+          { "@type": "ListItem", position: 2, name: lang === "en" ? "Lives of the Saints" : "Vidas de santos para niños", item: url },
         ],
       },
       {
         "@type": "ItemList",
-        name: lang === "en" ? "Lives of the Saints" : "Vidas de los santos",
+        name: lang === "en" ? "Lives of the Saints" : "Vidas de santos para niños",
         numberOfItems: saints.length,
         itemListElement: saints.map((saint, i) => ({
           "@type": "ListItem",
@@ -188,7 +188,7 @@ export function buildSaintJsonLd(lang: Lang, saint: Saint) {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "CatholicProjects.org", item: PARENT_URL },
-        { "@type": "ListItem", position: 2, name: lang === "en" ? "Lives of the Saints" : "Vidas de los santos", item: `${SITE}${SAINT_PATHS[lang]}` },
+        { "@type": "ListItem", position: 2, name: lang === "en" ? "Lives of the Saints" : "Vidas de santos para niños", item: `${SITE}${SAINT_PATHS[lang]}` },
         { "@type": "ListItem", position: 3, name: c.name, item: url },
       ],
     },

@@ -48,7 +48,13 @@ export function formatSaintSeoTitle(title: string, lang: Lang) {
 }
 
 export function saintPageTitle(saint: Saint, lang: Lang) {
-  return formatSaintSeoTitle(saint[lang].seoTitle, lang);
+  const formatted = formatSaintSeoTitle(saint[lang].seoTitle, lang);
+  if (lang !== "es" || formatted.length <= 62) return formatted;
+  const feast = formatted.match(/\s+\|\s+.+$/)?.[0] ?? "";
+  const withName = `${saint.es.name}${feast}`.trim();
+  if (withName.length <= 62) return withName;
+  const shortened = formatted.replace(/^([^|,]+),\s+[^|]+(\s+\|.+)$/, "$1$2");
+  return shortened.length < formatted.length ? shortened : formatted;
 }
 
 function editorialFor(saint: Saint, lang: Lang): SaintEditorial {

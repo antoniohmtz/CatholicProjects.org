@@ -30,70 +30,70 @@ const CREATE_ACCOUNT_HREF = "/portal/login?tab=create&next=/portal";
 const CATEGORY_SEO_TITLES: Record<ResourceCategory, { en: string; es: string }> = {
   prayers: {
     en: "Free Catholic Prayer Worksheets & Activities (PDF)",
-    es: "Hojas de Catequesis de Oraciones Católicas Gratis (PDF)",
+    es: "Oraciones católicas para niños",
   },
   mass: {
     en: "Catholic Mass Worksheets for Catechism Class",
     es: "Hojas de la Santa Misa para catecismo",
   },
   sacraments: {
-    en: "Free First Communion and Confirmation Worksheets",
-    es: "Hojas de Primera Comunión y Confirmación para imprimir",
+    en: "Sacraments Worksheets: First Reconciliation",
+    es: "Hojas de sacramentos: Primera Reconciliación",
   },
   saints: {
     en: "Free Catholic Saints Worksheets",
-    es: "Hojas de santos católicos para imprimir",
+    es: "Vidas de santos: hojas para imprimir",
   },
   "bible-stories": {
     en: "Free Catholic Bible Story Printables for CCD",
-    es: "Hojas de Historias Bíblicas para Catequesis Gratis",
+    es: "Historias bíblicas para catecismo",
   },
   "advent-christmas": {
     en: "Free Printable Advent and Christmas Worksheets for Kids",
-    es: "Adviento y Navidad para niños: hojas para imprimir",
+    es: "Adviento y Navidad para niños",
   },
   "lent-easter": {
     en: "Lent Activities for Kids: Ash Wednesday and Stations",
-    es: "Cuaresma para niños: Miércoles de Ceniza y Vía Crucis",
+    es: "Cuaresma para niños: Miércoles de Ceniza",
   },
   "liturgical-year": {
     en: "Free Printable Liturgical Year Worksheets for Kids",
-    es: "Año litúrgico para niños: hojas para imprimir",
+    es: "Año litúrgico para niños",
   },
 };
 
 const CATEGORY_SEO_DESCRIPTIONS: Record<ResourceCategory, { en: string; es: string }> = {
   prayers: {
     en: "Free Catholic prayer worksheets for catechism class. Color Version and Coloring Page PDFs in English and Spanish. Ready for parish class and home.",
-    es: "Hojas de oraciones católicas gratis para catecismo. A color y para colorear, en inglés y español.",
+    es: "Oraciones católicas para niños, listas para el catecismo y el hogar. Hojas a color y para colorear, en español e inglés.",
   },
   mass: {
     en: "Catholic Mass worksheets for catechism class. Pages for the parts of the Mass will appear here as they are added. English and Spanish.",
     es: "Hojas de la Santa Misa para catecismo. Las páginas sobre las partes de la Misa aparecerán aquí cuando se publiquen. Español e inglés.",
   },
   sacraments: {
-    en: "Free First Communion and Confirmation worksheets for catechism class, with First Reconciliation prep. English and Spanish printables.",
-    es: "Hojas de Primera Comunión y Confirmación para imprimir, con preparación a la Primera Reconciliación. Español e inglés.",
+    en: "Sacraments worksheets for catechism class, including Confession and Anointing of the Sick. English and Spanish printables for parish and home.",
+    es: "Hojas de los sacramentos para catecismo, con Confesión y Unción de los Enfermos. Páginas en español e inglés para la parroquia y el hogar.",
   },
   saints: {
     en: "Free Catholic saints worksheets for catechism class. Short lives of the saints pages children can color, read, and take home.",
-    es: "Hojas de santos católicos gratis para catequesis. Vidas breves de los santos para colorear, leer y llevar a casa.",
+    es: "Vidas de santos para niños, en hojas para imprimir. Los niños pueden colorear, leer y llevar a casa una vida breve del santo.",
   },
   "bible-stories": {
     en: "Free Bible story printables for catechism class, Catholic school and home: crafts, puppets and story pages in English and Spanish.",
-    es: "Hojas gratis de historias bíblicas para catecismo, escuela católica y el hogar: manualidades, títeres y páginas de historia en inglés y español.",
+    es: "Historias bíblicas para catecismo, con manualidades, títeres y páginas de la Sagrada Escritura. En español e inglés, para la clase y el hogar.",
   },
   "advent-christmas": {
     en: "Free printable Advent and Christmas worksheets for kids. Wreath, Nativity, and feast-day pages for catechism class and home.",
-    es: "Hojas de Adviento y Navidad para niños, para imprimir. Corona, Nacimiento y fiestas para el catecismo y el hogar.",
+    es: "Adviento y Navidad para niños: corona, Nacimiento y fiestas para imprimir. Hojas para el catecismo y el hogar, en español e inglés.",
   },
   "lent-easter": {
     en: "Lent activities for kids, Ash Wednesday for kids, and Stations of the Cross for kids. Free Catholic printables for class and home.",
-    es: "Cuaresma para niños, Miércoles de Ceniza y Vía Crucis para niños. Hojas católicas para imprimir, para el catecismo y el hogar.",
+    es: "Cuaresma para niños católicos, con Miércoles de Ceniza y Vía Crucis para niños. Hojas para el catecismo y el hogar.",
   },
   "liturgical-year": {
     en: "Free printable liturgical year worksheets for kids. Help children follow the seasons and colors of the Church year.",
-    es: "Hojas del año litúrgico para niños, para imprimir. Ayuda a seguir los tiempos y colores de la Iglesia.",
+    es: "Año litúrgico para niños: hojas para seguir los tiempos y colores de la Iglesia. Páginas para el catecismo y el hogar.",
   },
 };
 
@@ -425,35 +425,35 @@ const HOW: Record<ResourceCategory, { en: [string, string, string]; es: [string,
 const H1: Record<ResourceCategory, { en: string; es: string }> = {
   prayers: {
     en: "Catholic Prayer Worksheets & Activities",
-    es: "Hojas de Catequesis de Oraciones Católicas",
+    es: "Oraciones católicas para niños",
   },
   mass: {
     en: "Catholic Mass Worksheets",
     es: "Hojas de la Santa Misa",
   },
   sacraments: {
-    en: "First Communion and Confirmation Worksheets",
-    es: "Hojas de Primera Comunión y Confirmación",
+    en: "Sacraments Worksheets: First Reconciliation",
+    es: "Hojas de sacramentos: Primera Reconciliación",
   },
   saints: {
     en: "Catholic Saints Worksheets",
-    es: "Hojas de santos católicos para imprimir",
+    es: "Vidas de santos para niños",
   },
   "bible-stories": {
     en: "Catholic Bible Story Printables",
-    es: "Hojas de Historias Bíblicas para Catequesis",
+    es: "Historias bíblicas para catecismo",
   },
   "advent-christmas": {
     en: "Catholic Advent & Christmas Worksheets for CCD",
-    es: "Actividades de Adviento y Navidad Católicas",
+    es: "Adviento y Navidad para niños",
   },
   "lent-easter": {
     en: "Lent Activities for Kids",
-    es: "Cuaresma para niños",
+    es: "Cuaresma para niños católicos",
   },
   "liturgical-year": {
     en: "Catholic Liturgical Year Worksheets",
-    es: "Actividades del Año Litúrgico Católico para Niños",
+    es: "Año litúrgico para niños",
   },
 };
 
@@ -467,12 +467,12 @@ const LEDE: Record<ResourceCategory, { en: string; es: string }> = {
     es: "Un lugar para que los catequistas encuentren hojas de la Misa para la clase y el hogar. Las hojas de este tema aparecerán aquí cuando se publiquen.",
   },
   sacraments: {
-    en: "Clear worksheets for teaching the Sacraments in Religious Education, including First Reconciliation, First Communion, and Confirmation preparation.",
-    es: "Hojas claras para enseñar los Sacramentos en la Educación Religiosa, incluyendo Primera Reconciliación, Primera Comunión y preparación a la Confirmación.",
+    en: "Clear worksheets for teaching the Sacraments in Religious Education. Confession, examination of conscience, and Anointing of the Sick pages are ready to print.",
+    es: "Hojas claras para enseñar los Sacramentos en la Educación Religiosa. Ya puedes imprimir Confesión, el examen de conciencia y la Unción de los Enfermos.",
   },
   saints: {
     en: "Short lives of the saints pages for feast days, CCD nights, and home. Stories children can color, read, and remember.",
-    es: "Vidas breves de los santos para días de fiesta, noches de catequesis y el hogar. Historias que los niños pueden colorear, leer y recordar.",
+    es: "Vidas de santos para niños, para días de fiesta, noches de catequesis y el hogar. Historias que pueden colorear, leer y recordar.",
   },
   "bible-stories": {
     en: "Free Bible story printables for catechism class, Catholic school and home: crafts, puppets and story pages in English and Spanish.",

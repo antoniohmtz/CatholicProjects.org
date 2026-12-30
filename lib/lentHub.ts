@@ -56,10 +56,10 @@ export const LENT_HUB_COPY = {
     morePrintables: "When a new Lent page is added to this library, it will appear with the worksheets below.",
   },
   es: {
-    seoTitle: "Cuaresma para niños: Miércoles de Ceniza y Vía Crucis | Catholic Projects",
+    seoTitle: "Cuaresma para niños: Miércoles de Ceniza | Catholic Projects",
     seoDescription:
       "Cuaresma para niños, Miércoles de Ceniza y Vía Crucis para niños. Hojas católicas gratis para imprimir, para el catecismo y el hogar.",
-    h1: "Cuaresma para niños",
+    h1: "Cuaresma para niños católicos",
     lede: "Cuaresma para niños, desde el Miércoles de Ceniza hasta la Pascua. Hojas católicas sencillas para el catecismo y el hogar: oración, ayuno, limosna y el camino a la Resurrección.",
     datesTitle: "Cuaresma y Pascua 2027",
     datesLead: "Estas fechas siguen el calendario litúrgico de la USCCB para las diócesis de Estados Unidos.",

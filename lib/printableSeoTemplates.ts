@@ -60,8 +60,8 @@ function titleCandidates(resource: ResourceRecord, lang: ResourceLang) {
   if (resource.slug === "nativity-storybook-wks") {
     return lang === "es"
       ? [
+          "Librito de la Navidad para colorear",
           "Librito de la Navidad para doblar y colorear – gratis",
-          "Librito de la Navidad para colorear – gratis",
           "Librito de la Navidad",
         ]
       : [
@@ -78,8 +78,8 @@ function titleCandidates(resource: ResourceRecord, lang: ResourceLang) {
           "Padre Nuestro para niños",
         ]
       : [
-          "Our Father Prayer Printable for Kids (Free PDF)",
-          "Our Father Prayer Printable for Kids",
+          "Our Father (Lord's Prayer) for Kids",
+          "Our Father Worksheet for Kids",
           "Our Father Printable for Kids",
         ];
   }
@@ -94,37 +94,37 @@ function titleCandidates(resource: ResourceRecord, lang: ResourceLang) {
   if (lang === "es") {
     if (kind === "coloring") {
       return [
-        `${name} para colorear – dibujo católico gratis`,
-        `${name} para colorear – dibujo gratis`,
         `${name} para colorear`,
+        `${name} para colorear – dibujo gratis`,
+        `${name} para colorear – dibujo católico gratis`,
       ];
     }
     if (kind === "reference") {
       return [
-        `${name}: hoja informativa para niños – gratis`,
-        `${name}: hoja informativa para niños`,
         `${name}: hoja para niños`,
+        `${name}: hoja informativa para niños`,
+        `${name}: hoja informativa para niños – gratis`,
       ];
     }
     if (kind === "storybook") {
       return [
-        `${name}: librito para doblar y colorear – gratis`,
-        `${name}: librito para doblar – gratis`,
         `${name}: librito para colorear`,
+        `${name}: librito para doblar – gratis`,
+        `${name}: librito para doblar y colorear – gratis`,
       ];
     }
     if (kind === "prayer") {
       return [
-        `${name}: hoja de oración católica para niños – gratis`,
-        `${name}: hoja de oración católica – gratis`,
+        `${name}: oración para niños`,
         `${name}: hoja de oración – gratis`,
+        `${name}: hoja de oración católica para niños – gratis`,
       ];
     }
     return [
-      `${name} – hoja católica gratis`,
-      `${name}: hoja católica gratis`,
-      `${name} – hoja gratis`,
+      `${name} para imprimir`,
       name,
+      `${name} – hoja gratis`,
+      `${name} – hoja católica gratis`,
     ];
   }
 

@@ -101,7 +101,7 @@ assert(
   `unexpected Bosco EN coloring title: ${printableSeoTitle(boscoColor, "en")}`,
 );
 assert(
-  printableSeoTitle(boscoColor, "es") === "San Juan Bosco para colorear – dibujo católico gratis",
+  printableSeoTitle(boscoColor, "es") === "San Juan Bosco para colorear | Catholic Projects",
   `unexpected Bosco ES coloring title: ${printableSeoTitle(boscoColor, "es")}`,
 );
 assert(
@@ -151,7 +151,7 @@ assert(
   `stand-up EN title: ${standEn.seoTitle}`,
 );
 assert(
-  standEs.seoTitle === "Manualidad: San José el carpintero – hoja católica gratis",
+  standEs.seoTitle === "Manualidad: San José el carpintero para imprimir",
   `stand-up ES title: ${standEs.seoTitle}`,
 );
 assert(!/fold-and-color|saint book|mini book|librito|para colorear/i.test(`${standEn.seoTitle} ${standEs.seoTitle} ${standEn.h1} ${standEs.h1}`), "stand-up titles must not use book or coloring wording");
@@ -166,7 +166,7 @@ assert(
   `unknown craft H1 should stay the record title, got ${getPrintableSeoContent(wreath, "en").h1}`,
 );
 assert(
-  printableSeoTitle(wreath, "es") === "Corona navideña del Nacimiento – hoja católica gratis",
+  printableSeoTitle(wreath, "es") === "Corona navideña del Nacimiento para imprimir",
   `unknown craft ES title: ${printableSeoTitle(wreath, "es")}`,
 );
 
