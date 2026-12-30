@@ -469,13 +469,42 @@ function HeroPrintableStack({
 }
 
 function StoriesEmblem() {
+  const cardRef = useRef<HTMLElement | null>(null);
+  const [motion, setMotion] = useState<"idle" | "pending" | "in">("idle");
+
+  useEffect(() => {
+    const node = cardRef.current;
+    if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const rect = node.getBoundingClientRect();
+    const alreadyVisible = rect.top < window.innerHeight * 0.92 && rect.bottom > window.innerHeight * 0.08;
+    if (alreadyVisible) return;
+
+    setMotion("pending");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        setMotion("in");
+        observer.disconnect();
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  const motionClass =
+    motion === "pending" ? styles.storiesEmblemPending : motion === "in" ? styles.storiesEmblemIn : "";
+
   return (
-    <aside className={styles.storiesEmblemCard}>
+    <aside ref={cardRef} className={`${styles.storiesEmblemCard} ${motionClass}`.trim()}>
+      <span className={styles.storiesEmblemLight} aria-hidden="true" />
+      <span className={styles.storiesEmblemLetterbox} aria-hidden="true" />
       <span className={styles.storiesEmblemFrame} aria-hidden="true" />
-      <span className={styles.storiesEmblemFrameInner} aria-hidden="true" />
       <p className={styles.storiesEmblemTitle}>
-        <span>Catholic</span>
-        <span>Saint Stories</span>
+        <span className={styles.storiesEmblemKicker}>Catholic</span>
+        <span className={styles.storiesEmblemName}>Saint Stories</span>
       </p>
       <p className={styles.storiesEmblemHandle}>@CATHOLICSAINTSTORIES</p>
     </aside>

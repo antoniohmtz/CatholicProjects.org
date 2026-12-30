@@ -1255,49 +1255,72 @@
   padding: 42px 28px 36px;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 68% 42% at 50% 16%, rgba(186, 138, 68, 0.18), transparent 64%),
-    radial-gradient(ellipse 120% 100% at 50% 48%, transparent 46%, rgba(0, 0, 0, 0.62) 100%),
-    #0b0908;
-  background-size: 140% 140%, 100% 100%, auto;
-  border: 1px solid rgba(168, 132, 68, 0.28);
-  animation: storiesLightDrift 28s ease-in-out infinite;
+    radial-gradient(ellipse 130% 100% at 50% 46%, transparent 38%, rgba(0, 0, 0, 0.78) 100%),
+    #070605;
+  border: 0;
+}
+
+.storiesEmblemLight,
+.storiesEmblemLetterbox,
+.storiesEmblemFrame {
+  position: absolute;
+  pointer-events: none;
+}
+
+.storiesEmblemLight {
+  z-index: 0;
+  top: -8%;
+  left: -16%;
+  width: 132%;
+  height: 72%;
+  background:
+    radial-gradient(ellipse 28% 70% at 50% 0%, rgba(242, 206, 128, 0.62), transparent 58%),
+    radial-gradient(ellipse 52% 78% at 50% 8%, rgba(196, 138, 58, 0.28), transparent 68%),
+    radial-gradient(ellipse 14% 42% at 50% -2%, rgba(255, 244, 214, 0.28), transparent 64%);
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  animation: storiesLightDrift 26s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
 .storiesEmblemCard::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 1;
   pointer-events: none;
-  opacity: 0.11;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.13;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
   mix-blend-mode: overlay;
 }
 
-.storiesEmblemFrame,
-.storiesEmblemFrameInner {
-  position: absolute;
+.storiesEmblemLetterbox {
   z-index: 1;
-  pointer-events: none;
-  padding: 1px;
-  background: linear-gradient(155deg, #f4e2b4 0%, #d2b06a 36%, #8a6730 68%, #ead29a 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.34), transparent 20%),
+    linear-gradient(to top, rgba(0, 0, 0, 0.62), transparent 18%);
 }
 
-.storiesEmblemFrame { inset: 12px; }
-.storiesEmblemFrameInner {
-  inset: 17px;
-  padding: 0.6px;
-  opacity: 0.82;
+.storiesEmblemFrame {
+  z-index: 2;
+  inset: 14px;
+  border: 1px solid rgba(214, 180, 108, 0.34);
+  background:
+    linear-gradient(#e6cc8e, #e6cc8e) left top / 11px 1px no-repeat,
+    linear-gradient(#e6cc8e, #e6cc8e) left top / 1px 11px no-repeat,
+    linear-gradient(#e6cc8e, #e6cc8e) right top / 11px 1px no-repeat,
+    linear-gradient(#e6cc8e, #e6cc8e) right top / 1px 11px no-repeat,
+    linear-gradient(#e6cc8e, #e6cc8e) left bottom / 11px 1px no-repeat,
+    linear-gradient(#e6cc8e, #e6cc8e) left bottom / 1px 11px no-repeat,
+    linear-gradient(#e6cc8e, #e6cc8e) right bottom / 11px 1px no-repeat,
+    linear-gradient(#e6cc8e, #e6cc8e) right bottom / 1px 11px no-repeat;
 }
 
 .storiesEmblemTitle,
 .storiesEmblemHandle {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   margin: 0;
   text-align: center;
 }
@@ -1306,41 +1329,104 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.08em;
+  gap: 0.42em;
   max-width: 100%;
-  color: #f6f0e6;
   font-family: var(--font-cinzel), Cinzel, serif;
-  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
   font-weight: 500;
-  letter-spacing: 0.16em;
-  line-height: 1.15;
 }
 
-.storiesEmblemTitle span {
+.storiesEmblemKicker,
+.storiesEmblemName {
   display: block;
   white-space: nowrap;
+  text-transform: uppercase;
 }
 
-.storiesEmblemHandle {
-  margin-top: 22px;
-  background: linear-gradient(120deg, #f0d7a0 0%, #d4b36a 42%, #a78445 72%, #e6cc8e 100%);
+.storiesEmblemKicker {
+  color: #f4ecdf;
+  font-size: 0.78rem;
+  letter-spacing: 0.46em;
+  line-height: 1.2;
+  padding-left: 0.46em;
+}
+
+.storiesEmblemName {
+  font-size: clamp(1.55rem, 3.1vw, 2.05rem);
+  letter-spacing: 0.16em;
+  line-height: 1.05;
+  padding-left: 0.16em;
+  background: linear-gradient(180deg, #fbf6ec 0%, #f0dfb4 42%, #d4b36a 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.storiesEmblemHandle {
+  margin-top: 28px;
+  color: #b89558;
   font-family: var(--lp-sans), var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 600;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.3em;
   line-height: 1.4;
+  padding-left: 0.3em;
+}
+
+.storiesEmblemPending .storiesEmblemKicker,
+.storiesEmblemPending .storiesEmblemName,
+.storiesEmblemPending .storiesEmblemHandle {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+}
+
+.storiesEmblemIn .storiesEmblemKicker,
+.storiesEmblemIn .storiesEmblemHandle {
+  animation: storiesFadeUp 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.storiesEmblemIn .storiesEmblemHandle {
+  animation-delay: 140ms;
+}
+
+.storiesEmblemIn .storiesEmblemName {
+  animation: storiesNameIn 820ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
 }
 
 @keyframes storiesLightDrift {
-  0%, 100% { background-position: 50% 14%, center, center; }
-  50% { background-position: 53% 20%, center, center; }
+  0%, 100% { transform: translate3d(-1.4%, 0, 0); opacity: 0.84; }
+  50% { transform: translate3d(1.6%, 2.4%, 0); opacity: 1; }
+}
+
+@keyframes storiesFadeUp {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes storiesNameIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    letter-spacing: 0.26em;
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    letter-spacing: 0.16em;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .storiesEmblemCard { animation: none; }
+  .storiesEmblemLight { animation: none; opacity: 0.92; transform: none; }
+  .storiesEmblemPending .storiesEmblemKicker,
+  .storiesEmblemPending .storiesEmblemName,
+  .storiesEmblemPending .storiesEmblemHandle,
+  .storiesEmblemIn .storiesEmblemKicker,
+  .storiesEmblemIn .storiesEmblemName,
+  .storiesEmblemIn .storiesEmblemHandle {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -1356,28 +1442,93 @@
     padding: 72px 36px;
   }
 
-  .storiesEmblemTitle {
-    font-size: 2.2rem;
-    letter-spacing: 0.14em;
+  .storiesEmblemFrame { inset: 18px; }
+
+  .storiesEmblemKicker {
+    font-size: 0.92rem;
+    letter-spacing: 0.5em;
+    padding-left: 0.5em;
+  }
+
+  .storiesEmblemName {
+    font-size: 2.12rem;
+    letter-spacing: 0.11em;
+    padding-left: 0.11em;
   }
 
   .storiesEmblemHandle {
-    margin-top: 28px;
-    font-size: 0.72rem;
-    letter-spacing: 0.3em;
+    margin-top: 36px;
+    font-size: 0.7rem;
+    letter-spacing: 0.32em;
+    padding-left: 0.32em;
+  }
+
+  .storiesEmblemIn .storiesEmblemName {
+    animation-name: storiesNameInDesktop;
+  }
+}
+
+@keyframes storiesNameInDesktop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    letter-spacing: 0.2em;
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    letter-spacing: 0.11em;
   }
 }
 
 @media (min-width: 1280px) {
-  .storiesEmblemTitle {
-    font-size: 2.55rem;
-    letter-spacing: 0.14em;
+  .storiesEmblemKicker {
+    font-size: 1.02rem;
+    letter-spacing: 0.54em;
+    padding-left: 0.54em;
+  }
+
+  .storiesEmblemName {
+    font-size: 2.52rem;
+    letter-spacing: 0.12em;
+    padding-left: 0.12em;
   }
 
   .storiesEmblemHandle {
-    margin-top: 34px;
-    font-size: 0.76rem;
-    letter-spacing: 0.32em;
+    margin-top: 42px;
+    font-size: 0.74rem;
+    letter-spacing: 0.34em;
+    padding-left: 0.34em;
+  }
+
+  .storiesEmblemIn .storiesEmblemName {
+    animation-name: storiesNameInWide;
+  }
+}
+
+@keyframes storiesNameInWide {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    letter-spacing: 0.22em;
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    letter-spacing: 0.12em;
+  }
+}
+
+@keyframes storiesNameInPhone {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    letter-spacing: 0.18em;
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    letter-spacing: 0.1em;
   }
 }
 
@@ -1854,8 +2005,11 @@
     aspect-ratio: 4 / 3;
     padding: 32px 22px 28px;
   }
-  .storiesEmblemTitle { font-size: 1.46rem; letter-spacing: 0.12em; }
-  .storiesEmblemHandle { margin-top: 18px; font-size: 0.58rem; letter-spacing: 0.18em; }
+  .storiesEmblemFrame { inset: 10px; }
+  .storiesEmblemKicker { font-size: 0.68rem; letter-spacing: 0.34em; padding-left: 0.34em; }
+  .storiesEmblemName { font-size: 1.42rem; letter-spacing: 0.1em; padding-left: 0.1em; }
+  .storiesEmblemHandle { margin-top: 20px; font-size: 0.56rem; letter-spacing: 0.18em; padding-left: 0.18em; }
+  .storiesEmblemIn .storiesEmblemName { animation-name: storiesNameInPhone; }
   .storiesCopy .eyebrow {
     font-size: 11px;
     letter-spacing: 0.09em;
