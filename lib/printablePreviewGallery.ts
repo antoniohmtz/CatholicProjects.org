@@ -4,7 +4,7 @@ import {
   extraPreviewStoragePath,
   parsePreviewFileName,
   previewColumn,
-  previewPublicUrl,
+  resourcePreviewUrl,
   previewStoragePath,
   slotLang,
   slotVariant,
@@ -77,7 +77,7 @@ function viewFromPath(
   page: number,
   extra: boolean,
 ): PrintablePreviewView | null {
-  const src = previewPublicUrl(path);
+  const src = resourcePreviewUrl(resource, path);
   if (!src) return null;
   const labels = slotLabel(slot, page, extra);
   return {

@@ -364,7 +364,10 @@ function HeroPrintableStack({
       return pills;
     },
     [],
-  );
+  ).sort((a, b) => {
+    const order = ["saints", "prayers", "sacraments", "mass", "bible-stories", "advent-christmas", "lent-easter", "liturgical-year"];
+    return order.indexOf(a.category) - order.indexOf(b.category);
+  });
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
   const showNav = count > 1;
@@ -806,7 +809,11 @@ export default function LandingPage({
                   initialOrientation={heroOrientation}
                 />
               </div>
-              {featuredKind ? <p className={styles.showcaseMeta}>{featuredKind}</p> : null}
+              {featuredKind ? (
+                <p className={styles.showcaseMeta}>
+                  {featuredPrintable?.slug === "jonah-cootie-catcher-wks" ? `${lang === "es" ? "Nuevo" : "New"} · ${featuredKind}` : featuredKind}
+                </p>
+              ) : null}
               <p className={styles.showcaseTitle}>
                 {featuredPrintable ? <Link href={featuredHref}>{featuredTitle}</Link> : featuredTitle}
               </p>
