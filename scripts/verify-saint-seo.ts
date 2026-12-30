@@ -163,7 +163,7 @@ assert(
   `unexpected Fátima ES coloring title: ${fatimaColorEs.seoTitle}`,
 );
 assert(
-  fatimaColorEs.h1 === "Para colorear: San Francisco y Santa Jacinta Marto",
+  fatimaColorEs.h1 === "San Francisco y Santa Jacinta Marto para colorear",
   `unexpected Fátima ES coloring H1: ${fatimaColorEs.h1}`,
 );
 assert(
@@ -211,7 +211,7 @@ assert(
 );
 assert(francisRefEs.h1 === "San Francisco de Asís · Para aprender", `Assisi ES ref H1 should stay unchanged, got ${francisRefEs.h1}`);
 assert(
-  getPrintableSeoContent(francisColoring, "es").h1 === "Para colorear: San Francisco de Asís",
+  getPrintableSeoContent(francisColoring, "es").h1 === "San Francisco de Asís para colorear",
   "Assisi ES coloring H1 should stay unchanged",
 );
 assert(

@@ -8,6 +8,7 @@ import { buildHomeJsonLd, homeMetadata, jsonLdScript } from "../lib/siteSeo";
 import { upcomingSaints } from "./catholic-saint-stories/_lib/saintCalendar";
 import { previewOrientationFromSrc } from "../lib/previewOrientation.server";
 import { featuredSaintCards } from "../lib/featuredSaintCards";
+import { monthSaintItems } from "../lib/monthSaints";
 
 export const revalidate = 60;
 export const metadata = homeMetadata;
@@ -45,6 +46,7 @@ export default async function HomePage({
         populatedCategories={categoriesWithPrintables(allPrintables)}
         availableNeeds={availableLibraryNeeds(allPrintables).map((need) => need.id)}
         featuredSaints={featuredSaintCards("en", upcomingSaints(3).map((saint) => saint.slug))}
+        monthSaints={monthSaintItems("en", allPrintables)}
         heroOrientation={heroOrientation}
       />
     </>

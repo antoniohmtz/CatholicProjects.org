@@ -714,6 +714,16 @@
   line-height: 1.65;
 }
 
+.hubCollectionLink {
+  margin: 12px 0 0;
+}
+
+.hubCollectionLink a {
+  color: var(--crimson);
+  font-weight: 700;
+  text-decoration: none;
+}
+
 .categoryNav,
 .typeFilters {
   display: flex;
@@ -1065,6 +1075,83 @@
 
 .requestBlock {
   margin-top: 48px;
+}
+
+.faqList {
+  margin: 0;
+  padding: 0;
+}
+
+.faqItem {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.faqItem dt {
+  margin: 0 0 6px;
+  color: var(--charcoal);
+  font-weight: 700;
+}
+
+.faqItem dd {
+  margin: 0;
+  color: var(--sub);
+  line-height: 1.6;
+}
+
+.coloringSeason {
+  margin: 0 0 28px;
+}
+
+.coloringSeasonTitle {
+  margin: 0 0 14px;
+  color: var(--charcoal);
+  font-family: var(--lp-serif), var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.collectionBack {
+  margin: 28px 0 0;
+}
+
+.collectionBack a {
+  color: var(--crimson);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.lentDates {
+  margin: 16px 0 0;
+}
+
+#lent-dates-heading {
+  scroll-margin-top: 120px;
+}
+
+.lentDateRow {
+  display: grid;
+  grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr);
+  gap: 8px 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.lentDateRow dt {
+  margin: 0;
+  color: var(--charcoal);
+  font-weight: 700;
+}
+
+.lentDateRow dd {
+  margin: 0;
+  color: var(--sub);
+}
+
+@media (max-width: 640px) {
+  .lentDateRow {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 640px) {

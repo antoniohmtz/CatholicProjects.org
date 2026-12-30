@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 import { getWeekInTheChurch } from "../lib/liturgicalCalendar";
 import { SEASON_LABEL, observanceLabel } from "../app/landingCopy";
 import { homePath, langFromPath, languageSwitchHref } from "../lib/languageRoutes";
-import { printableCategoryPath, printableHubPath } from "../lib/printablePaths";
+import { coloringCollectionPath, printableCategoryPath, printableHubPath } from "../lib/printablePaths";
 import type { ResourceCategory } from "../lib/resources";
 import DeferredPortalAccount from "./DeferredPortalAccount";
 
@@ -39,6 +39,7 @@ const COPY = {
   en: {
     printables: "Free Catholic Worksheets",
     allPrintables: "All Free Catholic Worksheets",
+    coloring: "Catholic Coloring Pages",
     saints: "Saints",
     year: "Liturgical Year",
     mission: "Mission",
@@ -62,6 +63,7 @@ const COPY = {
   es: {
     printables: "Hojas gratis para catecismo",
     allPrintables: "Todas las hojas gratis para catecismo",
+    coloring: "Dibujos católicos para colorear",
     saints: "Santos",
     year: "Año Litúrgico",
     mission: "Misión",
@@ -114,6 +116,7 @@ export default function SiteNav({ onHome }: SiteNavProps) {
   const printablesMenuId = useId();
   const t = COPY[lang];
   const printablesHref = printableHubPath(lang);
+  const coloringHref = coloringCollectionPath(lang);
   const homeHref = homePath(lang);
   const yearHref = `${homeHref}#this-week`;
   const missionHref = `${homeHref}#mission`;
@@ -219,6 +222,9 @@ export default function SiteNav({ onHome }: SiteNavProps) {
               <Link className="cpn-menuItem cpn-menuItemStrong" role="menuitem" href={printablesHref} onClick={close}>
                 {t.allPrintables}
               </Link>
+              <Link className="cpn-menuItem" role="menuitem" href={coloringHref} onClick={close}>
+                {t.coloring}
+              </Link>
               <div className="cpn-menuRule" aria-hidden="true" />
               {PRINTABLE_CATEGORIES.map((category) => (
                 <Link
@@ -269,6 +275,9 @@ export default function SiteNav({ onHome }: SiteNavProps) {
                 <div className="cpn-sheetSub">
                   <Link className="cpn-sheetSubLink cpn-sheetSubStrong" href={printablesHref} onClick={close}>
                     {t.allPrintables}
+                  </Link>
+                  <Link className="cpn-sheetSubLink" href={coloringHref} onClick={close}>
+                    {t.coloring}
                   </Link>
                   <div className="cpn-sheetRule" aria-hidden="true" />
                   {PRINTABLE_CATEGORIES.map((category) => (

@@ -70,6 +70,19 @@ function titleCandidates(resource: ResourceRecord, lang: ResourceLang) {
           "Nativity Mini Book for Kids",
         ];
   }
+  if (resource.slug === "the-lords-prayer") {
+    return lang === "es"
+      ? [
+          "Oración del Padre Nuestro para niños (PDF gratis)",
+          "Padre Nuestro para niños – PDF gratis",
+          "Padre Nuestro para niños",
+        ]
+      : [
+          "Our Father Prayer Printable for Kids (Free PDF)",
+          "Our Father Prayer Printable for Kids",
+          "Our Father Printable for Kids",
+        ];
+  }
   if (lang === "es" && resource.slug === "lent-words-wks") {
     return [
       "Cuaresma: palabras de la Iglesia – hoja gratis para niños",

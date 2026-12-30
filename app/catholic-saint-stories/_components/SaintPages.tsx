@@ -350,6 +350,13 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
               </li>
             ))}
           </ul>
+          {printableBlock.links.some((item) => item.kind === "coloring") ? (
+            <p className="cst-printablesLead">
+              <Link href={lang === "es" ? "/es/imprimibles/dibujos-catolicos-para-colorear" : "/printables/catholic-coloring-pages"}>
+                {lang === "es" ? "Más dibujos de santos para colorear" : "More saint coloring pages"}
+              </Link>
+            </p>
+          ) : null}
         </section>
       ) : null}
 

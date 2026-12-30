@@ -27,6 +27,8 @@ import StudioPreviewFrame from "../components/printables/StudioPreviewFrame";
 import { usePreviewOrientation } from "../components/printables/usePreviewOrientation";
 import type { PreviewOrientation } from "../lib/previewOrientation";
 import type { FeaturedSaintCard } from "../lib/featuredSaintCards";
+import { MonthSaintsBlock } from "../components/MonthSaintsBlock";
+import type { MonthSaintItem } from "../lib/monthSaints";
 
 function discoverHref(item: LandingPrintable, lang: Lang) {
   return printableDetailPath(lang, item.category, item.slug);
@@ -739,6 +741,7 @@ export default function LandingPage({
   populatedCategories,
   availableNeeds,
   featuredSaints,
+  monthSaints,
   heroOrientation = "pending",
 }: {
   printables: LandingPrintable[];
@@ -747,6 +750,7 @@ export default function LandingPage({
   populatedCategories: ResourceCategory[];
   availableNeeds: LibraryNeedId[];
   featuredSaints: FeaturedSaintCard[];
+  monthSaints: { monthLabel: string; saints: MonthSaintItem[] };
   heroOrientation?: PreviewOrientation;
 }) {
   const [week, setWeek] = useState<WeekInTheChurch | null>(null);
@@ -1069,6 +1073,10 @@ export default function LandingPage({
             </div>
           </div>
         </section>
+
+        <div className={styles.monthSaintsWrap}>
+          <MonthSaintsBlock lang={lang} monthLabel={monthSaints.monthLabel} saints={monthSaints.saints} />
+        </div>
 
         <section className={styles.gallery} id="saints">
           <div className={styles.galleryInner}>

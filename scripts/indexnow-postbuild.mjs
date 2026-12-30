@@ -84,6 +84,8 @@ async function reconstructedSitemapUrls() {
     `${SITE}/resources/our-lady-of-guadalupe-worksheet`,
     `${SITE}/printables`,
     `${SITE}/es/imprimibles`,
+    `${SITE}/printables/catholic-coloring-pages`,
+    `${SITE}/es/imprimibles/dibujos-catolicos-para-colorear`,
     `${SITE}/catholic-saint-stories/support`,
     `${SITE}/catholic-saint-stories/apoyo`,
     `${SITE}/catholic-saint-stories`,

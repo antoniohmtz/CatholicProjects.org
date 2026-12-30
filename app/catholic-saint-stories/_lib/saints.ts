@@ -407,8 +407,8 @@ export const SAINTS: Saint[] = [
         "A later legend says that while performing before Diocletian he pretended to receive Baptism in order to mock Christian rites, then declared himself a Christian, and was tortured and beheaded. The Encyclopedia says the historic value of those Acts, dating from the seventh century, is very doubtful, and that even his existence has been questioned. He was nevertheless venerated at Rome in the fourth century, and a church in his honor was repaired by Gregory III in 741.",
       ],
       prayer: "Saint Genesius, martyr, pray for us.",
-      seoTitle: "Saint Genesius of Rome, Patron of Actors | August 25",
-      seoDescription: "Saint Genesius of Rome, martyr, remembered on August 25, honored as patron of theatrical performers and musicians. What Catholic sources can and cannot prove.",
+      seoTitle: "St. Genesius, Patron Saint of Actors | August 25",
+      seoDescription: "St. Genesius of Rome, patron saint of actors and musicians, remembered on August 25. What Catholic sources say about his life and martyrdom.",
     },
     es: {
       name: "San Ginés de Roma",
@@ -421,8 +421,8 @@ export const SAINTS: Saint[] = [
         "Una leyenda posterior dice que, actuando ante Diocleciano, fingió recibir el Bautismo para burlarse de los ritos cristianos, luego se declaró cristiano, y fue torturado y decapitado. La Enciclopedia dice que el valor histórico de esas Actas, del siglo VII, es muy dudoso, y que incluso se ha puesto en duda su existencia. Aun así, fue venerado en Roma en el siglo IV, y Gregorio III restauró en 741 una iglesia en su honor.",
       ],
       prayer: "San Ginés, mártir, ruega por nosotros.",
-      seoTitle: "San Ginés de Roma, patrono de los actores | 25 de agosto",
-      seoDescription: "San Ginés de Roma, mártir, recordado el 25 de agosto, honrado como patrono de actores y músicos. Lo que las fuentes católicas pueden y no pueden probar.",
+      seoTitle: "San Ginés, santo patrono de los actores | 25 de agosto",
+      seoDescription: "San Ginés de Roma, santo patrono de los actores y los músicos, recordado el 25 de agosto. Lo que las fuentes católicas dicen de su vida y martirio.",
     },
   },
   {

@@ -6,6 +6,9 @@ import {
   printableCategoryPath,
   printableDetailPath,
   printableHubPath,
+  COLORING_COLLECTION_EN,
+  COLORING_COLLECTION_ES,
+  coloringCollectionPath,
 } from "./printablePaths";
 
 const SAINT_PATHS = {
@@ -64,6 +67,10 @@ export function languageSwitchHref(pathname: string, next: SiteLang): string {
 
   if (path === "/printables" || path === "/es/imprimibles") {
     return printableHubPath(next);
+  }
+
+  if (path === COLORING_COLLECTION_EN || path === COLORING_COLLECTION_ES) {
+    return coloringCollectionPath(next);
   }
 
   const enCategoryMatch = path.match(/^\/printables\/([^/]+)$/);

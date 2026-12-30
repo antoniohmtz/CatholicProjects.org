@@ -4,6 +4,8 @@ import SiteFooter from "../../../components/SiteFooter";
 import { calendarByMonth, calendarHasFeastData, CALENDAR_PATHS } from "../_lib/saintCalendar";
 import { SAINT_PATHS, saintPath, saintSlug } from "../_lib/saints";
 import type { Lang } from "../_lib/seo";
+import { saintPrintableLinksForCalendar } from "../../../lib/monthSaints";
+import type { ResourceRecord } from "../../../lib/resources";
 
 const COPY = {
   en: {
@@ -12,6 +14,7 @@ const COPY = {
     empty: "The feast-day calendar will appear here when feast dates are recorded.",
     back: "All saints",
     other: "Español",
+    printables: "Free Catholic Worksheets",
   },
   es: {
     h1: "Santoral por mes",
@@ -19,10 +22,11 @@ const COPY = {
     empty: "El santoral aparecerá aquí cuando estén registradas las fechas de las fiestas.",
     back: "Todos los santos",
     other: "English",
+    printables: "Hojas gratis para catecismo",
   },
 } as const;
 
-export function SaintCalendarPage({ lang }: { lang: Lang }) {
+export function SaintCalendarPage({ lang, printables = [] }: { lang: Lang; printables?: ResourceRecord[] }) {
   const t = COPY[lang];
   const other: Lang = lang === "en" ? "es" : "en";
   const groups = calendarByMonth(lang);
@@ -45,17 +49,31 @@ export function SaintCalendarPage({ lang }: { lang: Lang }) {
               <section key={group.month} className="ss-calMonth">
                 <h2 className="ss-h2">{group.name}</h2>
                 <ol className="ss-calList">
-                  {group.saints.map((row) => (
-                    <li key={row.saint.slug}>
-                      <Link href={saintPath(lang, saintSlug(row.saint, lang))}>
-                        <span className="ss-calDay">{row.day}</span>
-                        <span>
-                          <span className="ss-storyName">{row.saint[lang].name}</span>
-                          <span className="ss-storyFeast">{row.saint[lang].feast}</span>
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
+                  {group.saints.map((row) => {
+                    const sheets = saintPrintableLinksForCalendar(lang, row.saint, printables);
+                    return (
+                      <li key={row.saint.slug}>
+                        <div className="ss-calRow">
+                          <Link href={saintPath(lang, saintSlug(row.saint, lang))}>
+                            <span className="ss-calDay">{row.day}</span>
+                            <span>
+                              <span className="ss-storyName">{row.saint[lang].name}</span>
+                              <span className="ss-storyFeast">{row.saint[lang].feast}</span>
+                            </span>
+                          </Link>
+                          {sheets.length ? (
+                            <p className="ss-calPrintables">
+                              {sheets.map((sheet) => (
+                                <Link key={sheet.slug} href={sheet.href}>
+                                  {sheet.label}
+                                </Link>
+                              ))}
+                            </p>
+                          ) : null}
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ol>
               </section>
             ))
@@ -84,8 +102,11 @@ const CSS = `
 .ss-calBack a,.ss-calLang a{color:var(--crimson);font-weight:600;text-decoration:none;}
 .ss-calMonth{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);}
 .ss-calList{margin:0;padding:0;list-style:none;}
-.ss-calList a{display:flex;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;}
+.ss-calRow{padding:10px 0;border-bottom:1px solid var(--line);}
+.ss-calList a{display:flex;gap:14px;align-items:baseline;text-decoration:none;}
 .ss-calDay{min-width:2rem;color:var(--crimson);font-weight:700;}
 .ss-storyName{display:block;font-weight:600;}
 .ss-storyFeast{display:block;color:var(--muted);font-size:13px;}
+.ss-calPrintables{display:flex;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0 2.9rem;}
+.ss-calPrintables a{color:var(--crimson);font-weight:650;font-size:13px;}
 `;
