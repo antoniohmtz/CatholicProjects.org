@@ -801,7 +801,7 @@ export const SAINT_EDITORIAL: Record<string, SaintEditorial> = {
     search: ["catherine", "catalina", "siena", "doctor", "dominican", "dominica"],
     en: {
       lived: "1347–1380",
-      hook: "The lay Dominican who nursed the sick and called the Church back to Rome.",
+      hook: "The Dominican laywoman who nursed the sick and urged the pope to return to Rome.",
       beats: [
         { heading: "A daughter of Siena", body: "Catherine was born at Siena on March 25, 1347. Her father was a dyer, and she was one of many children in the Benincasa household. From girlhood she wanted to belong wholly to Christ, and she later took the habit of the Dominican tertiaries." },
         { heading: "Service and letters", body: "She tended the sick and served the poor. She wrote letters to people in every condition of life, including princes and popes. She worked for the return of the pope from Avignon to Rome." },
@@ -813,7 +813,7 @@ export const SAINT_EDITORIAL: Record<string, SaintEditorial> = {
     },
     es: {
       lived: "1347–1380",
-      hook: "La dominica laica que cuidó a los enfermos y llamó a la Iglesia a volver a Roma.",
+      hook: "La laica dominica que cuidó a los enfermos y pidió al papa volver a Roma.",
       beats: [
         { heading: "Una hija de Siena", body: "Catalina nació en Siena el 25 de marzo de 1347. Su padre era tintorero, y ella fue una de muchos hijos en la casa de los Benincasa. Desde niña quiso pertenecer del todo a Cristo, y más tarde tomó el hábito de las terciarias dominicas." },
         { heading: "Servicio y cartas", body: "Atendió a los enfermos y sirvió a los pobres. Escribió cartas a personas de toda condición, incluidos príncipes y papas. Trabajó para que el papa volviera de Aviñón a Roma." },
@@ -832,7 +832,7 @@ export const SAINT_EDITORIAL: Record<string, SaintEditorial> = {
     search: ["fatima", "fátima", "fatima", "our lady", "virgen", "lucia", "portugal"],
     en: {
       lived: "Apparitions in 1917",
-      hook: "Mary's visit to three children at Fatima, calling the Church to prayer and penance.",
+      hook: "Mary's visit to three children at Fatima, asking for prayer and penance.",
       beats: [
         { heading: "The children of Fatima", body: "In 1917 the shepherd children of Fatima saw, heard, and remembered. Lucia, the surviving witness, wrote the account when the Bishop of Leiria ordered her to do so. The apparitions began on May 13, 1917." },
         { heading: "A call to conversion", body: "The Church presents the message of Fatima as a call to conversion and penance, with its focus on the Gospel. The message includes Our Lady's request that the children pray the Rosary every day. The message is not a new Gospel. It calls people back to the Gospel." },
@@ -843,7 +843,7 @@ export const SAINT_EDITORIAL: Record<string, SaintEditorial> = {
     },
     es: {
       lived: "Apariciones en 1917",
-      hook: "La visita de María a tres niños en Fátima, llamando a la Iglesia a la oración y a la penitencia.",
+      hook: "La visita de María a tres niños en Fátima, pidiendo oración y penitencia.",
       beats: [
         { heading: "Los niños de Fátima", body: "En 1917 los pastorcitos de Fátima vieron, oyeron y recordaron. Lucía, la testigo que sobrevivió, escribió el relato cuando el obispo de Leiría se lo mandó. Las apariciones comenzaron el 13 de mayo de 1917." },
         { heading: "Una llamada a la conversión", body: "La Iglesia presenta el mensaje de Fátima como una llamada a la conversión y a la penitencia, con el centro en el Evangelio. El mensaje incluye la petición de Nuestra Señora de que los niños rezaran el Rosario todos los días. El mensaje no es un Evangelio nuevo. Llama a volver al Evangelio." },

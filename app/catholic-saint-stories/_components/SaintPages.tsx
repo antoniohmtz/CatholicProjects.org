@@ -171,13 +171,44 @@ function saintNameLines(name: string) {
   return [name];
 }
 
+type SaintVoice = "male" | "female" | "marian" | "pair";
+
+function saintVoice(saint: Saint): SaintVoice {
+  const esName = saint.es.name;
+  const enName = saint.en.name;
+  if (enName.startsWith("Saints ") || esName.startsWith("Santos ") || esName.includes(" y San ") || esName.includes(" y Santa ")) return "pair";
+  if (enName.startsWith("Our Lady") || enName.startsWith("Holy Mary") || esName.startsWith("Nuestra Señora") || esName.startsWith("Santa María")) return "marian";
+  if (esName.startsWith("Santa ")) return "female";
+  return "male";
+}
+
+function saintPageLabels(lang: Lang, saint: Saint) {
+  const voice = saintVoice(saint);
+  if (lang === "es") {
+    if (voice === "female") {
+      return { share: "Comparte esta santa", quote: "Palabras de la santa", whyToday: "Por qué esta santa importa hoy", teach: "Enseñar a esta santa" };
+    }
+    if (voice === "marian") {
+      return { share: "Comparte a Nuestra Señora", quote: "Palabras de Nuestra Señora", whyToday: "Por qué Nuestra Señora importa hoy", teach: "Enseñar sobre Nuestra Señora" };
+    }
+    if (voice === "pair") {
+      return { share: "Comparte a estos santos", quote: "Palabras de estos santos", whyToday: "Por qué estos santos importan hoy", teach: "Enseñar a estos santos" };
+    }
+    return { share: "Comparte este santo", quote: "Palabras del santo", whyToday: "Por qué este santo importa hoy", teach: "Enseñar a este santo" };
+  }
+  if (voice === "pair") {
+    return { share: "Share these saints", quote: "Words of these saints", whyToday: "Why these saints matter today", teach: "Teach these saints" };
+  }
+  return { share: "Share this saint", quote: "Words of the Saint", whyToday: "Why this saint matters today", teach: "Teach this saint" };
+}
+
 const FACT_LABELS = {
   en: { feast: "Feast day", born: "Born", died: "Died", canonized: "Canonized", beatified: "Beatified", patron_of: "Patron of", symbols: "Symbols" },
   es: { feast: "Fiesta", born: "Nacimiento", died: "Muerte", canonized: "Canonización", beatified: "Beatificación", patron_of: "Patrocinio", symbols: "Símbolos" },
 } as const;
 
 export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: LoadedSaint | Saint }) {
-  const t = COPY[lang];
+  const t = { ...COPY[lang], ...saintPageLabels(lang, saint) };
   const other: Lang = lang === "en" ? "es" : "en";
   const c = saint[lang];
   const view = saintStoryView(saint, lang);

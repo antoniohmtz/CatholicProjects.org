@@ -1220,7 +1220,7 @@ export const SAINTS: Saint[] = [
       summary: "A Dominican tertiary of Siena, Doctor of the Church, who served the sick and wrote to popes.",
       prayer: "Saint Catherine of Siena, Doctor of the Church, pray for us.",
       seoTitle: "Saint Catherine of Siena, Doctor of the Church | Memorial 29 April",
-      seoDescription: "Saint Catherine of Siena was a Dominican tertiary and Doctor of the Church. Her memorial is April 29.",
+      seoDescription: "Saint Catherine of Siena nursed the sick and urged Pope Gregory XI to return from Avignon to Rome.",
       bio: [
         "The Catholic Encyclopedia records that Catherine was born at Siena on March 25, 1347 and died at Rome on April 29, 1380. Her father was a dyer. In her sixteenth year she took the habit of the Dominican tertiaries. She later tended the sick, served the poor, and labored for the conversion of sinners.",
         "She wrote letters to people in every condition of life, including princes and popes. She implored Pope Gregory XI to leave Avignon. In 1376 she went to Avignon, and the pope returned to Rome on January 17, 1377. In the Great Schism she adhered to Urban VI and spent her last years in Rome.",
@@ -1235,7 +1235,7 @@ export const SAINTS: Saint[] = [
       summary: "Terciaria dominica de Siena, Doctora de la Iglesia, que sirvió a los enfermos y escribió a los papas.",
       prayer: "Santa Catalina de Siena, Doctora de la Iglesia, ruega por nosotros.",
       seoTitle: "Santa Catalina de Siena, Doctora de la Iglesia | Memoria 29 de abril",
-      seoDescription: "Santa Catalina de Siena fue terciaria dominica y Doctora de la Iglesia. Su memoria es el 29 de abril.",
+      seoDescription: "Santa Catalina de Siena cuidó a los enfermos y pidió al papa Gregorio XI volver de Aviñón a Roma.",
       bio: [
         "La Enciclopedia Católica recoge que Catalina nació en Siena el 25 de marzo de 1347 y murió en Roma el 29 de abril de 1380. Su padre era tintorero. A los dieciséis años tomó el hábito de las terciarias dominicas. Más tarde atendió a los enfermos, sirvió a los pobres y trabajó por la conversión de los pecadores.",
         "Escribió cartas a personas de toda condición, incluidos príncipes y papas. Rogó al papa Gregorio XI que dejara Aviñón. En 1376 fue a Aviñón, y el papa volvió a Roma el 17 de enero de 1377. En el Gran Cisma se adhirió a Urbano VI y pasó sus últimos años en Roma.",
