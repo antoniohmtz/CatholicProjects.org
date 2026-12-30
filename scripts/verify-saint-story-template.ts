@@ -156,14 +156,14 @@ assert(saintStoryView(loadSaint("therese-of-lisieux")!, "en").showSources, "Ther
 assert(!saintStoryView(loadSaint("therese-of-lisieux")!, "en").showImage, "Therese stays without an image");
 assert(francisHtml.includes("Go, Francis, and repair my Church in ruins.") || francis.quote_en === "Go, Francis, and repair my Church in ruins.", "Francis quote is present in data");
 
-assert(saintStoryView(francis, "en").title === "Saint Francis of Assisi | Feast Day: October 4", "Francis English title uses the feast template");
-assert(saintStoryView(francis, "es").title === "San Francisco de Asís | Fiesta: 4 de octubre", "Francis Spanish title uses the feast template");
+assert(saintStoryView(francis, "en").title === "Saint Francis of Assisi | Memorial: October 4", "Francis English title uses the memorial template");
+assert(saintStoryView(francis, "es").title === "San Francisco de Asís | Memoria: 4 de octubre", "Francis Spanish title uses the memorial template");
 
 const francisLd = buildSaintJsonLd("en", francis);
 const francisGraph = francisLd["@graph"] as Array<Record<string, unknown>>;
 const francisArticle = francisGraph.find((node) => node["@type"] === "Article");
 assert(francisArticle, "Article schema required");
-assert(francisArticle.headline === "Saint Francis of Assisi | Feast Day: October 4", "Article headline matches the page title");
+assert(francisArticle.headline === "Saint Francis of Assisi | Memorial: October 4", "Article headline matches the page title");
 assert(francisArticle.mainEntityOfPage === "https://www.catholicprojects.org/catholic-saint-stories/saints/francis-of-assisi", "Article mainEntityOfPage is the canonical URL");
 assert(typeof francisArticle.image === "string" && String(francisArticle.image).includes("/saints/art/francis-of-assisi.jpg"), "Francis Article includes the licensed image");
 assert(francisGraph.some((node) => node["@type"] === "BreadcrumbList"), "BreadcrumbList required");

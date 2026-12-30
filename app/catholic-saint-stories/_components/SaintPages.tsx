@@ -202,6 +202,13 @@ function saintPageLabels(lang: Lang, saint: Saint) {
   return { share: "Share this saint", quote: "Words of the Saint", whyToday: "Why this saint matters today", teach: "Teach this saint" };
 }
 
+function patronFactLabel(slug: string, lang: Lang) {
+  if (slug === "faustina") return lang === "es" ? "Conocida como" : "Known as";
+  if (slug === "teresa-of-calcutta") return lang === "es" ? "Conocida por" : "Known for";
+  if (slug === "our-lady-of-fatima") return lang === "es" ? "Mensaje" : "Message";
+  return FACT_LABELS[lang].patron_of;
+}
+
 const FACT_LABELS = {
   en: { feast: "Feast day", born: "Born", died: "Died", canonized: "Canonized", beatified: "Beatified", patron_of: "Patron of", symbols: "Symbols" },
   es: { feast: "Fiesta", born: "Nacimiento", died: "Muerte", canonized: "Canonización", beatified: "Beatificación", patron_of: "Patrocinio", symbols: "Símbolos" },
@@ -282,7 +289,7 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
           <dl>
             {view.facts.map((fact, index) => (
               <div key={fact.key} className={index === view.facts.length - 1 && view.facts.length % 2 === 1 ? "cst-factSpan" : undefined}>
-                <dt>{FACT_LABELS[lang][fact.key]}</dt>
+                <dt>{fact.key === "patron_of" ? patronFactLabel(saint.slug, lang) : FACT_LABELS[lang][fact.key]}</dt>
                 <dd>
                   {"lines" in fact && fact.lines?.length ? (
                     <ul className="cst-patronList">

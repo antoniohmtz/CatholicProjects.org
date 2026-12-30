@@ -625,7 +625,7 @@ export const SAINT_EDITORIAL: Record<string, SaintEditorial> = {
       lived: "1225–1274",
       hook: "The Dominican doctor who joined faith and reason in the service of the Church.",
       beats: [
-        { heading: "From Roccasecca to the Dominicans", body: "Thomas was born between 1224 and 1225 at Roccasecca, near the abbey of Monte Cassino. His family sent him there for his first schooling, and later he studied in Naples. He was drawn to the Order of Saint Dominic, and his family opposed that choice for a time." },
+        { heading: "From Roccasecca to the Dominicans", body: "Thomas was born at Roccasecca, between 1224 and 1225 (some sources give 1227), near the abbey of Monte Cassino. His family sent him there for his first schooling, and later he studied in Naples. He was drawn to the Order of Saint Dominic, and his family opposed that choice for a time." },
         { heading: "A student of Albert the Great", body: "In 1245 he was able to continue his path and was sent to Paris to study under Saint Albert the Great. A deep friendship grew between them, and Thomas followed Albert to Cologne. There he studied Aristotle carefully and showed that faith and reason belong together." },
         { heading: "Teacher, preacher, and the Summa", body: "Thomas taught and wrote for the Church. His Summa Theologiae was left unfinished, yet it holds 512 questions and 2,669 articles. He died at Fossanova on March 7, 1274, on his way to the Council of Lyons." },
         { heading: "Doctor of the Church", body: "The Church calls him the Common Doctor and the Angelic Doctor. Leo XIII declared him patron of Catholic schools. His memorial is January 28." },
@@ -637,7 +637,7 @@ export const SAINT_EDITORIAL: Record<string, SaintEditorial> = {
       lived: "1225–1274",
       hook: "El doctor dominico que unió la fe y la razón al servicio de la Iglesia.",
       beats: [
-        { heading: "De Roccasecca a los dominicos", body: "Tomás nació entre 1224 y 1225 en Roccasecca, cerca de la abadía de Montecasino. Su familia lo envió allí a estudiar, y más tarde estudió en Nápoles. Se sintió atraído por la Orden de Santo Domingo, y su familia se opuso un tiempo a esa decisión." },
+        { heading: "De Roccasecca a los dominicos", body: "Tomás nació en Roccasecca, entre 1224 y 1225 (algunas fuentes dan 1227), cerca de la abadía de Montecasino. Su familia lo envió allí a estudiar, y más tarde estudió en Nápoles. Se sintió atraído por la Orden de Santo Domingo, y su familia se opuso un tiempo a esa decisión." },
         { heading: "Discípulo de San Alberto Magno", body: "En 1245 pudo seguir su camino y fue enviado a París a estudiar con San Alberto Magno. Entre ellos creció una amistad profunda, y Tomás siguió a Alberto hasta Colonia. Allí estudió con cuidado a Aristóteles y mostró que la fe y la razón van juntas." },
         { heading: "Maestro, predicador y la Suma", body: "Tomás enseñó y escribió para la Iglesia. Su Suma teológica quedó incompleta, y contiene 512 cuestiones y 2.669 artículos. Murió en Fossanova el 7 de marzo de 1274, camino del Concilio de Lyon." },
         { heading: "Doctor de la Iglesia", body: "La Iglesia lo llama Doctor Común y Doctor Angélico. León XIII lo declaró patrono de las escuelas católicas. Su memoria es el 28 de enero." },
@@ -687,7 +687,7 @@ export const SAINT_EDITORIAL: Record<string, SaintEditorial> = {
       lived: "Rome or Terni, third century",
       hook: "A martyr of February 14, whose later legends must be told as tradition.",
       beats: [
-        { heading: "A name in the martyrologies", body: "At least three Saint Valentines are mentioned in the early martyrologies, all martyrs. One is described as a priest of Rome, another as bishop of Terni. The historical details of their lives are uncertain, Later legends should not be treated as history." },
+        { heading: "A name in the martyrologies", body: "At least three Saint Valentines are mentioned in the early martyrologies, all martyrs. One is described as a priest of Rome, another as bishop of Terni. The historical details of their lives are uncertain. Later legends should not be treated as history." },
         { heading: "February 14", body: "The Roman Martyrology keeps February 14 for Saint Valentine. On the present liturgical calendar of the United States that day is the memorial of Saints Cyril and Methodius. Valentine is remembered in popular devotion, especially around that date." },
         { heading: "What can be said with care", body: "The customs of lovers on February 14 come from medieval belief, not from a proved fact about the martyr. A catechist can honor the martyr without repeating every later story. The Church's memory of him is older than those customs." },
         { heading: "Why we remember him", body: "Valentine reminds us that a martyr's name can outlive the loss of many details. Children can learn that the saints are real people, even when some stories about them grew later. Fidelity to Christ is the heart of his memory." },
@@ -698,7 +698,7 @@ export const SAINT_EDITORIAL: Record<string, SaintEditorial> = {
       lived: "Roma o Terni, siglo III",
       hook: "Un mártir del 14 de febrero, cuyas leyendas posteriores hay que contar como tradición.",
       beats: [
-        { heading: "Un nombre en los martirologios", body: "Los martirologios antiguos mencionan al menos a tres santos Valentín, todos mártires. A uno lo describe como sacerdote de Roma, y a otro como obispo de Terni. Los detalles históricos de sus vidas son inciertos, Las leyendas posteriores no deben tomarse como historia." },
+        { heading: "Un nombre en los martirologios", body: "Los martirologios antiguos mencionan al menos a tres santos Valentín, todos mártires. A uno lo describe como sacerdote de Roma, y a otro como obispo de Terni. Los detalles históricos de sus vidas son inciertos. Las leyendas posteriores no deben tomarse como historia." },
         { heading: "El 14 de febrero", body: "El Martirologio Romano guarda el 14 de febrero para San Valentín. En el calendario litúrgico actual de Estados Unidos ese día es la memoria de los santos Cirilo y Metodio. A Valentín se le recuerda en la devoción popular, sobre todo en esa fecha." },
         { heading: "Lo que se puede decir con cuidado", body: "Las costumbres de los enamorados del 14 de febrero vienen de una creencia medieval, no de un hecho comprobado sobre el mártir. Un catequista puede honrar al mártir sin repetir cada relato posterior. La memoria de la Iglesia sobre él es más antigua que esas costumbres." },
         { heading: "Por qué lo recordamos", body: "Valentín nos recuerda que el nombre de un mártir puede sobrevivir aunque se pierdan muchos detalles. Los niños pueden aprender que los santos son personas reales, aunque algunos relatos hayan crecido después. La fidelidad a Cristo es el centro de su memoria." },
@@ -806,7 +806,7 @@ export const SAINT_EDITORIAL: Record<string, SaintEditorial> = {
         { heading: "A daughter of Siena", body: "Catherine was born at Siena on March 25, 1347. Her father was a dyer, and she was one of many children in the Benincasa household. From girlhood she wanted to belong wholly to Christ, and she later took the habit of the Dominican tertiaries." },
         { heading: "Service and letters", body: "She tended the sick and served the poor. She wrote letters to people in every condition of life, including princes and popes. She worked for the return of the pope from Avignon to Rome." },
         { heading: "Avignon, Rome, and the schism", body: "She implored Gregory XI to leave Avignon, and the pope returned to Rome in 1377. In the Great Schism she adhered to Urban VI and spent her last years in Rome. She died there on April 29, 1380." },
-        { heading: "Doctor and patroness", body: "Pius II canonized her in 1461. Paul VI named her a Doctor of the Church in 1970. Pius XII declared her co-patroness of Italy in 1939, and John Paul II declared her co-patroness of Europe in 1999. Her memorial is April 29." },
+        { heading: "Doctor and patroness", body: "Pius II canonized her in 1461. Paul VI named her a Doctor of the Church in 1970. Pope Pius XII declared her primary patroness of Italy on June 18, 1939, together with St. Francis of Assisi, and John Paul II declared her co-patroness of Europe in 1999. Her memorial is April 29." },
         { heading: "Why we remember her", body: "Catherine shows that a laywoman can speak to the Church with courage and love. Catechists can tell children that prayer and action belonged together in her life. She still calls the Church back to unity and to Christ." },
       ],
       whyToday: "Catherine loved the Church enough to tell the truth to popes. That courage is still needed.",
@@ -818,7 +818,7 @@ export const SAINT_EDITORIAL: Record<string, SaintEditorial> = {
         { heading: "Una hija de Siena", body: "Catalina nació en Siena el 25 de marzo de 1347. Su padre era tintorero, y ella fue una de muchos hijos en la casa de los Benincasa. Desde niña quiso pertenecer del todo a Cristo, y más tarde tomó el hábito de las terciarias dominicas." },
         { heading: "Servicio y cartas", body: "Atendió a los enfermos y sirvió a los pobres. Escribió cartas a personas de toda condición, incluidos príncipes y papas. Trabajó para que el papa volviera de Aviñón a Roma." },
         { heading: "Aviñón, Roma y el cisma", body: "Rogó a Gregorio XI que dejara Aviñón, y el papa volvió a Roma en 1377. En el Gran Cisma se mantuvo fiel a Urbano VI y pasó sus últimos años en Roma. Murió allí el 29 de abril de 1380." },
-        { heading: "Doctora y patrona", body: "Pío II la canonizó en 1461. Pablo VI la nombró Doctora de la Iglesia en 1970. Pío XII la declaró copatrona de Italia en 1939, y Juan Pablo II la declaró copatrona de Europa en 1999. Su memoria es el 29 de abril." },
+        { heading: "Doctora y patrona", body: "Pío II la canonizó en 1461. Pablo VI la nombró Doctora de la Iglesia en 1970. El papa Pío XII la declaró patrona principal de Italia el 18 de junio de 1939, junto con San Francisco de Asís, y Juan Pablo II la declaró copatrona de Europa en 1999. Su memoria es el 29 de abril." },
         { heading: "Por qué la recordamos", body: "Catalina muestra que una laica puede hablar a la Iglesia con valor y amor. Los catequistas pueden decir a los niños que en su vida la oración y la acción iban juntas. Ella sigue llamando a la Iglesia a la unidad y a Cristo." },
       ],
       whyToday: "Catalina amó a la Iglesia lo bastante como para decir la verdad a los papas. Ese valor todavía hace falta.",
@@ -1010,7 +1010,7 @@ export const SAINT_EDITORIAL: Record<string, SaintEditorial> = {
       lived: "354–430",
       hook: "The bishop of Hippo who sought God and then served the Church as a pastor.",
       beats: [
-        { heading: "Tagaste and a restless youth", body: "Augustine was born at Tagaste on November 13, 354. His mother was Monica. As a young man he left the Catholic faith he had learned as a child, because he wanted a truth that reason could also seek." },
+        { heading: "Tagaste and a restless youth", body: "Augustine was born at Tagaste on November 13, 354. His mother was Monica. As a young man he drifted away from the Catholic faith he had learned as a child, because he wanted a truth that reason could also seek." },
         { heading: "Milan and baptism", body: "He taught rhetoric, lived with a Manichaean circle, and later came to Milan, where he heard Saint Ambrose. His conversion was a journey, not a single moment. Ambrose baptized him at the Easter Vigil in 387." },
         { heading: "Bishop of Hippo", body: "He returned to Africa, was ordained, and became bishop of Hippo in 395. He preached, cared for the poor, and defended the faith against the errors of his time. He wrote the Confessions and The City of God. He died in 430, while Hippo was under siege." },
         { heading: "Doctor of the Church", body: "The Church honors him as a Doctor. His memorial is August 28. He is honored as a patron of theologians and of converts." },
@@ -1022,7 +1022,7 @@ export const SAINT_EDITORIAL: Record<string, SaintEditorial> = {
       lived: "354–430",
       hook: "El obispo de Hipona que buscó a Dios y luego sirvió a la Iglesia como pastor.",
       beats: [
-        { heading: "Tagaste y una juventud inquieta", body: "Agustín nació en Tagaste el 13 de noviembre de 354. Su madre fue Mónica. De joven dejó la fe católica que había aprendido de niño, porque quería una verdad que la razón también pudiera buscar." },
+        { heading: "Tagaste y una juventud inquieta", body: "Agustín nació en Tagaste el 13 de noviembre de 354. Su madre fue Mónica. De joven se alejó de la fe católica que había aprendido de niño, porque quería una verdad que la razón también pudiera buscar." },
         { heading: "Milán y el bautismo", body: "Enseñó retórica, vivió en un círculo maniqueo y más tarde llegó a Milán, donde escuchó a San Ambrosio. Su conversión fue un camino, no un solo momento. Ambrosio lo bautizó en la Vigilia Pascual de 387." },
         { heading: "Obispo de Hipona", body: "Volvió a África, fue ordenado y llegó a ser obispo de Hipona en 395. Predicó, cuidó a los pobres y defendió la fe frente a los errores de su tiempo. Escribió las Confesiones y La ciudad de Dios. Murió en 430, mientras Hipona estaba sitiada." },
         { heading: "Doctor de la Iglesia", body: "La Iglesia lo honra como Doctor. Su memoria es el 28 de agosto. Se le honra como patrono de los teólogos y de los conversos." },
@@ -1217,7 +1217,7 @@ export const SAINT_EDITORIAL: Record<string, SaintEditorial> = {
       lived: "Syracuse, early fourth century",
       hook: "The martyr of Syracuse whose name is kept in the Roman Canon.",
       beats: [
-        { heading: "A martyr of Syracuse", body: "Lucy was a virgin and martyr of Syracuse in Sicily. Her name appears in the early martyrologies, and her cult spread widely. The details of her passion come from later Acts, Those Acts should be told with caution." },
+        { heading: "A martyr of Syracuse", body: "Lucy was a virgin and martyr of Syracuse in Sicily. Her name appears in the early martyrologies, and her cult spread widely. The details of her passion come from later Acts. Those Acts should be told with caution." },
         { heading: "Light and sight", body: "Her name is linked with light. Popular devotion invokes her for people with afflictions of the eyes. The later legend of her eyes is not proved history. Her feast is December 13." },
         { heading: "Honored in the Roman Canon", body: "Lucy is named in the Roman Canon of the Mass, among the virgin martyrs. That place in the liturgy shows how early and how widely the Church kept her memory. She is often shown with a lamp." },
         { heading: "Why we remember her", body: "Lucy teaches that a Christian can keep faith when the world wants silence. Catechists can tell children that her name means light, and that Christ is the light she served. Her feast falls near the darkest days of the year, and the Church still lights a lamp for her." },

@@ -58,9 +58,9 @@
     "faq": [
       {
         "q_en": "When is St. Sebastian's feast day?",
-        "a_en": "St. Sebastian's feast day is January 20. It is an optional memorial on the General Roman Calendar.",
+        "a_en": "St. Sebastian is kept on January 20 as an optional memorial.",
         "q_es": "¿Qué día se celebra a San Sebastián?",
-        "a_es": "La fiesta de San Sebastián es el 20 de enero. Es una memoria libre en el Calendario Romano General.",
+        "a_es": "A San Sebastián se le celebra el 20 de enero como memoria libre.",
         "source": "cal"
       },
       {
@@ -214,9 +214,9 @@
     "faq": [
       {
         "q_en": "When is St. Vincent de Paul's feast day?",
-        "a_en": "St. Vincent de Paul's feast day is September 27, the day he died in 1660.",
+        "a_en": "St. Vincent de Paul is kept on September 27 as a memorial, the day he died in 1660.",
         "q_es": "¿Qué día se celebra a San Vicente de Paúl?",
-        "a_es": "La fiesta de San Vicente de Paúl es el 27 de septiembre, día en que murió en 1660.",
+        "a_es": "A San Vicente de Paúl se le celebra el 27 de septiembre como memoria, día en que murió en 1660.",
         "source": "dcs"
       },
       {
@@ -371,9 +371,9 @@
     "faq": [
       {
         "q_en": "When is St. Margaret Mary Alacoque's feast day?",
-        "a_en": "Her feast day is October 16. She died on October 17, 1690, at Paray-le-Monial.",
+        "a_en": "St. Margaret Mary Alacoque is kept on October 16 as an optional memorial. She died on October 17, 1690, at Paray-le-Monial.",
         "q_es": "¿Qué día se celebra a Santa Margarita María Alacoque?",
-        "a_es": "Su fiesta es el 16 de octubre. Murió el 17 de octubre de 1690 en Paray-le-Monial.",
+        "a_es": "A Santa Margarita María Alacoque se le celebra el 16 de octubre como memoria libre. Murió el 17 de octubre de 1690 en Paray-le-Monial.",
         "source": "dcs"
       },
       {
@@ -563,9 +563,9 @@
     "faq": [
       {
         "q_en": "When is St. Damien of Molokai's feast day?",
-        "a_en": "In the United States, his memorial is May 10. April 15, the day he died, is the date on the universal calendar.",
+        "a_en": "In the United States, his optional memorial is May 10. April 15, the day he died, is the date on the universal calendar.",
         "q_es": "¿Qué día se celebra a San Damián de Molokai?",
-        "a_es": "En Estados Unidos, su memoria es el 10 de mayo. El 15 de abril, día de su muerte, es la fecha del calendario universal.",
+        "a_es": "En Estados Unidos, su memoria libre es el 10 de mayo. El 15 de abril, día de su muerte, es la fecha del calendario universal.",
         "source": "dcs"
       },
       {
@@ -1089,9 +1089,9 @@
     "faq": [
       {
         "q_en": "When is St. Joseph's feast day?",
-        "a_en": "The Solemnity of St. Joseph, Spouse of the Blessed Virgin Mary, is March 19. St. Joseph the Worker is also remembered on May 1.",
+        "a_en": "St. Joseph is kept on March 19 as a solemnity.",
         "q_es": "¿Qué día se celebra a San José?",
-        "a_es": "La Solemnidad de San José, Esposo de la Bienaventurada Virgen María, es el 19 de marzo. San José Obrero se recuerda también el 1 de mayo.",
+        "a_es": "A San José se le celebra el 19 de marzo como solemnidad.",
         "source": "cal"
       },
       {
@@ -1263,9 +1263,9 @@
     "faq": [
       {
         "q_en": "When is St. Genesius's feast day?",
-        "a_en": "The feast day of St. Genesius of Rome is August 25.",
+        "a_en": "St. Genesius of Rome is remembered on August 25. He is not listed on the current U.S. liturgical calendar.",
         "q_es": "¿Qué día se celebra a San Ginés?",
-        "a_es": "La fiesta de San Ginés de Roma es el 25 de agosto.",
+        "a_es": "A San Ginés de Roma se le recuerda el 25 de agosto. No figura en el calendario litúrgico actual de Estados Unidos.",
         "source": "ce"
       },
       {
@@ -1410,9 +1410,9 @@
     "faq": [
       {
         "q_en": "When is St. Pier Giorgio Frassati's feast day?",
-        "a_en": "His feast day is July 4, the anniversary of his death.",
+        "a_en": "St. Pier Giorgio Frassati is remembered on July 4, the anniversary of his death. He is not listed on the current U.S. liturgical calendar.",
         "q_es": "¿Qué día se celebra a San Pier Giorgio Frassati?",
-        "a_es": "Su fiesta es el 4 de julio, aniversario de su muerte.",
+        "a_es": "A San Pier Giorgio Frassati se le recuerda el 4 de julio, aniversario de su muerte. No figura en el calendario litúrgico actual de Estados Unidos.",
         "source": "dcs"
       },
       {
@@ -1598,9 +1598,9 @@
     "faq": [
       {
         "q_en": "When is St. Carlo Acutis's feast day?",
-        "a_en": "His feast day is October 12, the anniversary of his death.",
+        "a_en": "St. Carlo Acutis is remembered on October 12, the anniversary of his death. He is not listed on the current U.S. liturgical calendar.",
         "q_es": "¿Qué día se celebra a San Carlo Acutis?",
-        "a_es": "Su fiesta es el 12 de octubre, aniversario de su muerte.",
+        "a_es": "A San Carlo Acutis se le recuerda el 12 de octubre, aniversario de su muerte. No figura en el calendario litúrgico actual de Estados Unidos.",
         "source": "dcs"
       },
       {
@@ -1795,9 +1795,9 @@
     "faq": [
       {
         "q_en": "When is St. Padre Pio's feast day?",
-        "a_en": "His feast day is September 23, the day he died in 1968.",
+        "a_en": "St. Padre Pio is kept on September 23 as a memorial, the day he died in 1968.",
         "q_es": "¿Qué día se celebra a San Pío de Pietrelcina?",
-        "a_es": "Su fiesta es el 23 de septiembre, día en que murió en 1968.",
+        "a_es": "A San Pío de Pietrelcina se le celebra el 23 de septiembre como memoria, día en que murió en 1968.",
         "source": "dcs"
       },
       {
@@ -2001,9 +2001,9 @@
     "faq": [
       {
         "q_en": "When is St. Anthony of Padua's feast day?",
-        "a_en": "His feast day is June 13, the day he died in 1231.",
+        "a_en": "In 2026, St. Anthony of Padua is kept on June 13 as an optional memorial.",
         "q_es": "¿Qué día se celebra a San Antonio de Padua?",
-        "a_es": "Su fiesta es el 13 de junio, día en que murió en 1231.",
+        "a_es": "En 2026, a San Antonio de Padua se le celebra el 13 de junio como memoria libre.",
         "source": "vn"
       },
       {
@@ -2174,9 +2174,9 @@
     "faq": [
       {
         "q_en": "When is St. Maximilian Kolbe's feast day?",
-        "a_en": "His feast day is August 14, the day he died in 1941.",
+        "a_en": "St. Maximilian Kolbe is kept on August 14 as a memorial, the day he died in 1941.",
         "q_es": "¿Qué día se celebra a San Maximiliano Kolbe?",
-        "a_es": "Su fiesta es el 14 de agosto, día en que murió en 1941.",
+        "a_es": "A San Maximiliano Kolbe se le celebra el 14 de agosto como memoria, día en que murió en 1941.",
         "source": "dcs"
       },
       {
@@ -2355,9 +2355,9 @@
     "faq": [
       {
         "q_en": "When is St. Thérèse of Lisieux's feast day?",
-        "a_en": "Her feast day is October 1.",
+        "a_en": "St. Thérèse of Lisieux is kept on October 1 as a memorial.",
         "q_es": "¿Qué día se celebra a Santa Teresita del Niño Jesús?",
-        "a_es": "Su fiesta es el 1 de octubre.",
+        "a_es": "A Santa Teresita del Niño Jesús se le celebra el 1 de octubre como memoria.",
         "source": "cal"
       },
       {
@@ -3195,9 +3195,9 @@
     "faq": [
       {
         "q_en": "When is St. Francis of Assisi's feast day?",
-        "a_en": "His feast day is October 4.",
+        "a_en": "St. Francis of Assisi is kept on October 4 as a memorial.",
         "q_es": "¿Qué día se celebra a San Francisco de Asís?",
-        "a_es": "Su fiesta es el 4 de octubre.",
+        "a_es": "A San Francisco de Asís se le celebra el 4 de octubre como memoria.",
         "source": "cal"
       },
       {
@@ -3431,9 +3431,9 @@
     "faq": [
       {
         "q_en": "When is St. Rita's feast day?",
-        "a_en": "St. Rita of Cascia's feast day is May 22.",
+        "a_en": "St. Rita of Cascia is kept on May 22 as an optional memorial.",
         "q_es": "¿Qué día se celebra a Santa Rita de Casia?",
-        "a_es": "La fiesta de Santa Rita de Casia es el 22 de mayo.",
+        "a_es": "A Santa Rita de Casia se le celebra el 22 de mayo como memoria libre.",
         "source": "dcs"
       },
       {
@@ -3602,9 +3602,9 @@
     "faq": [
       {
         "q_en": "When is St. John Paul II's feast day?",
-        "a_en": "His feast day is October 22, an optional memorial on the General Roman Calendar.",
+        "a_en": "St. John Paul II is kept on October 22 as an optional memorial.",
         "q_es": "¿Qué día se celebra a San Juan Pablo II?",
-        "a_es": "Su fiesta es el 22 de octubre, memoria libre en el Calendario Romano General.",
+        "a_es": "A San Juan Pablo II se le celebra el 22 de octubre como memoria libre.",
         "source": "usccb"
       },
       {
@@ -3729,7 +3729,8 @@
       "feast_day": {
         "en": "January 21",
         "es": "21 de enero",
-        "note_es": "Memoria en el calendario litúrgico de Estados Unidos."
+        "note_es": "Memoria en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Memorial on the U.S. liturgical calendar."
       },
       "born": {
         "en": "Unknown",
@@ -3833,11 +3834,12 @@
       "feast_day": {
         "en": "January 28",
         "es": "28 de enero",
-        "note_es": "Memoria en el calendario litúrgico de Estados Unidos."
+        "note_es": "Memoria en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Memorial on the U.S. liturgical calendar."
       },
       "born": {
-        "en": "Roccasecca, Kingdom of Naples, 1225 or 1227",
-        "es": "Roccasecca, Reino de Nápoles, 1225 o 1227"
+        "en": "Roccasecca, between 1224 and 1225 (some sources give 1227)",
+        "es": "Roccasecca, entre 1224 y 1225 (algunas fuentes dan 1227)"
       },
       "died": {
         "en": "Fossanova, March 7, 1274",
@@ -3941,7 +3943,8 @@
       "feast_day": {
         "en": "January 31",
         "es": "31 de enero",
-        "note_es": "Memoria en el calendario litúrgico de Estados Unidos."
+        "note_es": "Memoria en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Memorial on the U.S. liturgical calendar."
       },
       "born": {
         "en": "Becchi, near Castelnuovo, August 16, 1815",
@@ -4063,13 +4066,7 @@
       "died": {
         "en": "As a martyr; details uncertain",
         "es": "Como mártir; detalles inciertos"
-      },
-      "patron_of": [
-        {
-          "en": "The day is kept in popular custom",
-          "es": "El día se guarda en la costumbre popular"
-        }
-      ]
+      }
     },
     "quote": null,
     "prayer": {
@@ -4152,7 +4149,8 @@
       "feast_day": {
         "en": "March 17",
         "es": "17 de marzo",
-        "note_es": "Memoria libre en el calendario litúrgico de Estados Unidos."
+        "note_es": "Memoria libre en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Optional memorial on the U.S. liturgical calendar."
       },
       "born": {
         "en": "Britain, traditionally 387; the Encyclopedia notes other dates",
@@ -4256,7 +4254,8 @@
       "feast_day": {
         "en": "July 11",
         "es": "11 de julio",
-        "note_es": "Memoria en el calendario litúrgico de Estados Unidos."
+        "note_es": "Memoria en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Memorial on the U.S. liturgical calendar."
       },
       "born": {
         "en": "Nursia, about 480",
@@ -4371,8 +4370,8 @@
       },
       "patron_of": [
         {
-          "en": "The Divine Mercy devotion",
-          "es": "La devoción a la Divina Misericordia"
+          "en": "Apostle of Divine Mercy",
+          "es": "Apóstol de la Divina Misericordia"
         }
       ],
       "symbols": [
@@ -4455,12 +4454,6 @@
         "url": "https://www.usccb.org/resources/2026cal.pdf"
       },
       {
-        "key": "usccb",
-        "name_en": "USCCB, Liturgical Calendar 2026",
-        "name_es": "USCCB, Calendario litúrgico 2026",
-        "url": "https://www.usccb.org/resources/2026cal.pdf"
-      },
-      {
         "key": "prayer",
         "name_en": "Traditional invocation",
         "name_es": "Invocación tradicional"
@@ -4509,8 +4502,8 @@
         {
           "en": "Italy",
           "es": "Italia",
-          "note_en": "Declared co-patroness of Italy by Pope Pius XII on June 18, 1939, together with St. Francis of Assisi.",
-          "note_es": "Declarada copatrona de Italia por el papa Pío XII el 18 de junio de 1939, junto con San Francisco de Asís."
+          "note_en": "Declared primary patroness of Italy by Pope Pius XII on June 18, 1939, together with St. Francis of Assisi.",
+          "note_es": "Declarada patrona principal de Italia por el papa Pío XII el 18 de junio de 1939, junto con San Francisco de Asís."
         }
       ]
     },
@@ -4607,7 +4600,8 @@
       "feast_day": {
         "en": "May 13",
         "es": "13 de mayo",
-        "note_es": "Memoria libre en el calendario litúrgico de Estados Unidos."
+        "note_es": "Memoria libre en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Optional memorial on the U.S. liturgical calendar."
       },
       "born": {
         "en": "The apparitions began on May 13, 1917",
@@ -4625,8 +4619,8 @@
       ],
       "patron_of": [
         {
-          "en": "The daily Rosary, asked in the Fatima message",
-          "es": "El Rosario diario, pedido en el mensaje de Fátima"
+          "en": "The daily Rosary, prayer and penance",
+          "es": "El Rosario diario, la oración y la penitencia"
         }
       ]
     },
@@ -4937,7 +4931,8 @@
       "feast_day": {
         "en": "July 31",
         "es": "31 de julio",
-        "note_es": "Memoria en el calendario litúrgico de Estados Unidos."
+        "note_es": "Memoria en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Memorial on the U.S. liturgical calendar."
       },
       "born": {
         "en": "Loyola, 1491",
@@ -5039,7 +5034,8 @@
       "feast_day": {
         "en": "August 11",
         "es": "11 de agosto",
-        "note_es": "Memoria en el calendario litúrgico de Estados Unidos."
+        "note_es": "Memoria en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Memorial on the U.S. liturgical calendar."
       },
       "born": {
         "en": "Assisi, July 16, 1194",
@@ -5162,7 +5158,8 @@
       "feast_day": {
         "en": "August 27",
         "es": "27 de agosto",
-        "note_es": "Memoria en el calendario litúrgico de Estados Unidos."
+        "note_es": "Memoria en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Memorial on the U.S. liturgical calendar."
       },
       "born": {
         "en": "Tagaste, 333",
@@ -5183,7 +5180,7 @@
           "en": "Mothers",
           "es": "Las madres",
           "note_en": "Popular devotion.",
-          "note_es": "Popular devotion."
+          "note_es": "Devoción popular."
         }
       ]
     },
@@ -5274,7 +5271,8 @@
       "feast_day": {
         "en": "August 28",
         "es": "28 de agosto",
-        "note_es": "Memoria en el calendario litúrgico de Estados Unidos."
+        "note_es": "Memoria en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Memorial on the U.S. liturgical calendar."
       },
       "born": {
         "en": "Tagaste, November 13, 354",
@@ -5398,8 +5396,8 @@
         "es": "Lima, 20 de abril de 1586"
       },
       "died": {
-        "en": "Lima, 1617",
-        "es": "Lima, 1617"
+        "en": "Lima, August 24, 1617",
+        "es": "Lima, 24 de agosto de 1617"
       },
       "patron_of": [
         {
@@ -5514,8 +5512,8 @@
       },
       "patron_of": [
         {
-          "en": "The poorest of the poor",
-          "es": "Los más pobres de los pobres"
+          "en": "Her service to the poorest of the poor",
+          "es": "Su servicio a los más pobres de los pobres"
         }
       ],
       "symbols": [
@@ -5623,7 +5621,8 @@
       "feast_day": {
         "en": "November 3",
         "es": "3 de noviembre",
-        "note_es": "Memoria libre en el calendario litúrgico de Estados Unidos."
+        "note_es": "Memoria libre en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Optional memorial on the U.S. liturgical calendar."
       },
       "born": {
         "en": "Lima, December 9, 1579",
@@ -5752,10 +5751,6 @@
         {
           "en": "Altar servers",
           "es": "Los monaguillos"
-        },
-        {
-          "en": "Youth",
-          "es": "Los jóvenes"
         }
       ]
     },
@@ -5844,7 +5839,8 @@
       "feast_day": {
         "en": "December 9",
         "es": "9 de diciembre",
-        "note_es": "Memoria libre en el calendario litúrgico de Estados Unidos."
+        "note_es": "Memoria libre en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Optional memorial on the U.S. liturgical calendar."
       },
       "born": {
         "en": "Cuauhtitlan, 1474",
@@ -5962,7 +5958,8 @@
       "feast_day": {
         "en": "December 6",
         "es": "6 de diciembre",
-        "note_es": "Memoria libre en el calendario litúrgico de Estados Unidos."
+        "note_es": "Memoria libre en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Optional memorial on the U.S. liturgical calendar."
       },
       "born": {
         "en": "Unknown; the Encyclopedia says little is historically certain",
@@ -6066,7 +6063,8 @@
       "feast_day": {
         "en": "December 13",
         "es": "13 de diciembre",
-        "note_es": "Memoria en el calendario litúrgico de Estados Unidos."
+        "note_es": "Memoria en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Memorial on the U.S. liturgical calendar."
       },
       "born": {
         "en": "Syracuse; the traditional year is about 283",
@@ -6172,7 +6170,8 @@
       "feast_day": {
         "en": "June 29",
         "es": "29 de junio",
-        "note_es": "Solemnidad en el calendario litúrgico de Estados Unidos."
+        "note_es": "Solemnidad en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Solemnity on the U.S. liturgical calendar."
       },
       "born": {
         "en": "Peter at Bethsaida; Paul at Tarsus",
@@ -6225,8 +6224,8 @@
         "source": "ce"
       }
     ],
-    "kids_summary_en": "Saint Peter and Saint Paul were friends of Jesus who preached the Gospel. They died as martyrs in Rome. Their feast is June 29.",
-    "kids_summary_es": "San Pedro y San Pablo fueron amigos de Jesús que predicaron el Evangelio. Murieron mártires en Roma. Su fiesta es el 29 de junio.",
+    "kids_summary_en": "Saint Peter and Saint Paul were Apostles who preached the Gospel. They died as martyrs in Rome. Their feast is June 29.",
+    "kids_summary_es": "San Pedro y San Pablo fueron Apóstoles que predicaron el Evangelio. Murieron mártires en Roma. Su fiesta es el 29 de junio.",
     "reel": null,
     "related_saints": [
       "jude-thaddeus",

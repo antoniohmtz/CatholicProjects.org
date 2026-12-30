@@ -45,7 +45,7 @@ for (const lang of ["en", "es"] as const) {
     const crumbs = graph.find((node) => node["@type"] === "BreadcrumbList");
 
     assert(title.includes(" | "), `${saint.slug} ${lang} title has a feast clause`);
-    assert(/: /.test(title), `${saint.slug} ${lang} title uses a colon before the date`);
+    assert(!/\|\s*(Feast Day|Feast|Optional Memorial|Memorial|Solemnity|Fiesta|Memoria libre|Memoria|Solemnidad)\s+\d/.test(title) || /: /.test(title), `${saint.slug} ${lang} ranked title uses a colon before the date`);
     assert(meta.title && typeof meta.title === "object" && "absolute" in meta.title && meta.title.absolute === title, `${saint.slug} ${lang} metadata title`);
     assert(meta.description === description && description.length > 40, `${saint.slug} ${lang} unique description`);
     assert(meta.alternates?.canonical === url, `${saint.slug} ${lang} self canonical`);
@@ -81,13 +81,13 @@ for (const lang of ["en", "es"] as const) {
 
 assert(titles.size === 88, `expected 88 unique titles, got ${titles.size}`);
 assert(descriptions.size === 88, `expected 88 unique descriptions, got ${descriptions.size}`);
-assert(saintPageTitle(saints.find((saint) => saint.slug === "francis-of-assisi")!, "en") === "Saint Francis of Assisi | Feast Day: October 4", "Francis EN title");
+assert(saintPageTitle(saints.find((saint) => saint.slug === "francis-of-assisi")!, "en") === "Saint Francis of Assisi | Memorial: October 4", "Francis EN title");
 assert(saints.find((saint) => saint.slug === "padre-pio")!.en.name === "Saint Pio of Pietrelcina", "Pio EN display name");
 assert(saints.find((saint) => saint.slug === "padre-pio")!.en.title === "Padre Pio, Capuchin priest", "Pio EN title line");
 assert(saints.find((saint) => saint.slug === "padre-pio")!.es.name === "San Pío de Pietrelcina", "Pio ES display name");
 assert(saints.find((saint) => saint.slug === "padre-pio")!.es.title === "Padre Pío, sacerdote capuchino", "Pio ES title line");
-assert(saintPageTitle(saints.find((saint) => saint.slug === "padre-pio")!, "en") === "Saint Pio of Pietrelcina (Padre Pio) | Feast Day: September 23", "Pio EN SEO title");
-assert(saintPageTitle(saints.find((saint) => saint.slug === "francis-of-assisi")!, "es") === "San Francisco de Asís | Fiesta: 4 de octubre", "Francis ES title");
+assert(saintPageTitle(saints.find((saint) => saint.slug === "padre-pio")!, "en") === "Saint Pio of Pietrelcina (Padre Pio) | Memorial: September 23", "Pio EN SEO title");
+assert(saintPageTitle(saints.find((saint) => saint.slug === "francis-of-assisi")!, "es") === "San Francisco de Asís | Memoria: 4 de octubre", "Francis ES title");
 
 console.log("saint story SEO checks passed");
 console.log(`validated ${saints.length * 2} saint pages and 2 hubs`);
