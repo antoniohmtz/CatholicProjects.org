@@ -15,9 +15,14 @@ const NO_IMAGE = new Set([
   "therese-of-lisieux",
   "faustina",
   "teresa-of-calcutta",
+  "stephen",
+  "john-vianney",
+  "maria-goretti",
+  "dominic-savio",
+  "toribio-romo",
 ]);
 const saints = loadAllSaints();
-assert(saints.length === 44, "expected 44 saints");
+assert(saints.length === 60, "expected 60 saints");
 
 const titles = new Set<string>();
 const descriptions = new Set<string>();
@@ -109,10 +114,17 @@ assert(hubHits("mother teresa").includes("teresa-of-calcutta") && hubHits("madre
 const maryHits = hubHits("virgin mary");
 assert(maryHits.includes("mary-mother-of-god") && maryHits.includes("our-lady-of-guadalupe") && maryHits.includes("our-lady-of-fatima"), "virgin mary finds Holy Mary and the Marian pages");
 assert(hubHits("virgen maria").includes("mary-mother-of-god") && hubHits("mary").includes("our-lady-of-fatima"), "virgen maria and mary find the Marian pages");
+assert(hubHits("lourdes").includes("our-lady-of-lourdes"), "lourdes finds Our Lady of Lourdes");
+assert(hubHits("bernadette").includes("bernadette-soubirous"), "bernadette finds Saint Bernadette");
+assert(hubHits("mother seton").includes("elizabeth-ann-seton"), "mother seton finds Saint Elizabeth Ann Seton");
+assert(hubHits("padre toribio").includes("toribio-romo") && hubHits("santo toribio romo").includes("toribio-romo"), "Padre Toribio aliases match");
+assert(hubHits("juan bautista").includes("john-the-baptist"), "juan bautista finds Saint John the Baptist");
+assert(hubHits("charbel").includes("charbel-makhlouf") && hubHits("charbel").includes("charbel-makhlouf"), "charbel matches");
+assert(hubHits("cura de ars").includes("john-vianney"), "cura de ars finds Saint John Vianney");
 assert(hubHits("zzzz-no-saint").length === 0, "an unknown name matches no saint");
 
-assert(titles.size === 88, `expected 88 unique titles, got ${titles.size}`);
-assert(descriptions.size === 88, `expected 88 unique descriptions, got ${descriptions.size}`);
+assert(titles.size === 120, `expected 120 unique titles, got ${titles.size}`);
+assert(descriptions.size === 120, `expected 120 unique descriptions, got ${descriptions.size}`);
 assert(saintPageTitle(saints.find((saint) => saint.slug === "francis-of-assisi")!, "en") === "Saint Francis of Assisi | Memorial: October 4", "Francis EN title");
 assert(saints.find((saint) => saint.slug === "padre-pio")!.en.name === "Saint Pio of Pietrelcina", "Pio EN display name");
 assert(saints.find((saint) => saint.slug === "padre-pio")!.en.title === "Padre Pio, Capuchin priest", "Pio EN title line");

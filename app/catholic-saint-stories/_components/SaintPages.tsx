@@ -210,8 +210,8 @@ function patronFactLabel(slug: string, lang: Lang) {
 }
 
 const FACT_LABELS = {
-  en: { feast: "Feast day", born: "Born", died: "Died", canonized: "Canonized", beatified: "Beatified", patron_of: "Patron of", symbols: "Symbols" },
-  es: { feast: "Fiesta", born: "Nacimiento", died: "Muerte", canonized: "Canonización", beatified: "Beatificación", patron_of: "Patrocinio", symbols: "Símbolos" },
+  en: { feast: "Feast day", apparitions: "Apparitions", nature: "Nature", born: "Born", died: "Died", canonized: "Canonized", beatified: "Beatified", patron_of: "Patron of", symbols: "Symbols" },
+  es: { feast: "Fiesta", apparitions: "Apariciones", nature: "Naturaleza", born: "Nacimiento", died: "Muerte", canonized: "Canonización", beatified: "Beatificación", patron_of: "Patrocinio", symbols: "Símbolos" },
 } as const;
 
 export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: LoadedSaint | Saint }) {
@@ -257,7 +257,13 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
             <figure
               className="cst-saintImage"
               data-saint-section="image"
-              style={view.image.aspect_ratio === "1 / 2" ? { width: "min(250px, 100%)" } : undefined}
+              style={
+                view.image.max_width_px
+                  ? { width: `min(${view.image.max_width_px}px, 100%)` }
+                  : view.image.aspect_ratio === "1 / 2"
+                    ? { width: "min(250px, 100%)" }
+                    : undefined
+              }
             >
               <div
                 className="cst-saintFrame"
@@ -267,7 +273,7 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
                   src={view.image.src}
                   alt={imageAlt}
                   fill
-                  sizes="(max-width: 900px) 78vw, 360px"
+                  sizes={view.image.max_width_px ? `${view.image.max_width_px}px` : "(max-width: 900px) 78vw, 360px"}
                   style={{
                     objectFit: view.image.object_fit ?? "cover",
                     objectPosition: view.imageObjectPosition,

@@ -854,8 +854,8 @@
     "name_es": "Santa María, Madre de Dios",
     "title_en": "Holy Mary, Mother of God: Feast Day, Life & Meaning",
     "title_es": "Santa María, Madre de Dios: fiesta, vida y significado",
-    "answer_en": "The Church begins the year by confessing what Mary said yes to: the Son of God truly took flesh.",
-    "answer_es": "La Iglesia comienza el año confesando aquello a lo que María dijo sí: el Hijo de Dios tomó carne de verdad.",
+    "answer_en": "The Church begins the year by honoring Mary as Mother of God, and by confessing that the Son of God truly took flesh.",
+    "answer_es": "La Iglesia comienza el año honrando a María como Madre de Dios, y confesando que el Hijo de Dios tomó carne de verdad.",
     "quick_facts": {
       "feast_day": {
         "en": "January 1",
@@ -877,7 +877,7 @@
       "title_en": "The Hail Mary",
       "title_es": "El Ave María",
       "text_en": "Hail, Mary, full of grace,\nthe Lord is with thee.\nBlessed art thou amongst women\nand blessed is the fruit of thy womb, Jesus.\nHoly Mary, Mother of God,\npray for us sinners,\nnow and at the hour of our death.\nAmen.",
-      "text_es": "Dios te salve, María,\nllena eres de gracia;\nel Señor es contigo.\nBendita Tú eres\nentre todas las mujeres,\ny bendito es el fruto de tu vientre, Jesús.\nSanta María, Madre de Dios,\nruega por nosotros, pecadores,\nahora y en la hora de nuestra muerte. Amén",
+      "text_es": "Dios te salve, María,\nllena eres de gracia;\nel Señor es contigo.\nBendita Tú eres\nentre todas las mujeres,\ny bendito es el fruto de tu vientre, Jesús.\nSanta María, Madre de Dios,\nruega por nosotros, pecadores,\nahora y en la hora de nuestra muerte. Amén.",
       "source": "prayer"
     },
     "faq": [
@@ -896,11 +896,11 @@
         "source": "ccc495"
       },
       {
-        "q_en": "Is Mary considered a saint in the Catholic Church?",
-        "a_en": "Yes. The Church teaches that Mary has a unique holiness, given wholly by Christ, and honors her as the Mother of God.",
-        "q_es": "¿Es María una santa para la Iglesia católica?",
-        "a_es": "Sí. La Iglesia enseña que María posee una santidad única, que le viene totalmente de Cristo, y la honra como Madre de Dios.",
-        "source": "ccc492"
+        "q_en": "Do Catholics adore Mary?",
+        "a_en": "No. Catholics honor and venerate Mary as the Mother of God. Adoration belongs to God alone. Mary's intercession always points to Christ.",
+        "q_es": "¿Los católicos adoran a María?",
+        "a_es": "No. Los católicos honran y veneran a María como Madre de Dios. La adoración pertenece solo a Dios. La intercesión de María señala siempre a Cristo.",
+        "source": "ccc971"
       },
       {
         "q_en": "What did Mary say to the angel Gabriel?",
@@ -908,10 +908,17 @@
         "q_es": "¿Qué le respondió María al ángel Gabriel?",
         "a_es": "Respondió: «He aquí la esclava del Señor. Hágase en mí según tu palabra» (Lucas 1,38).",
         "source": "lk"
+      },
+      {
+        "q_en": "What does the Church teach about Mary?",
+        "a_en": "The Church confesses that Mary is Mother of God, ever-virgin, conceived without original sin, and assumed body and soul into heavenly glory. She is also honored as Mother of the Church.",
+        "q_es": "¿Qué enseña la Iglesia sobre María?",
+        "a_es": "La Iglesia confiesa que María es Madre de Dios, siempre virgen, concebida sin pecado original y asunta en cuerpo y alma a la gloria del cielo. También se la honra como Madre de la Iglesia.",
+        "source": "ccc495"
       }
     ],
-    "kids_summary_en": "Mary is the Mother of Jesus. When the angel Gabriel brought her God's message, she said yes. On January 1 the Church honors her as the Mother of God.",
-    "kids_summary_es": "María es la Madre de Jesús. Cuando el ángel Gabriel le trajo el mensaje de Dios, ella dijo que sí. El 1 de enero la Iglesia la honra como Madre de Dios.",
+    "kids_summary_en": "Mary is the Mother of Jesus, and so she is the Mother of God. She said yes to God. Catholics honor her and ask her to pray for them. She always leads us to Jesus. On January 1 the Church honors her as the Mother of God.",
+    "kids_summary_es": "María es la Madre de Jesús, y por eso es la Madre de Dios. Ella dijo sí a Dios. Los católicos la honran y le piden que ruegue por ellos. Ella siempre nos lleva a Jesús. El 1 de enero la Iglesia la honra como Madre de Dios.",
     "reel": {
       "url": "https://www.youtube.com/shorts/6AwTGma1bso",
       "url_en": "https://www.youtube.com/shorts/6AwTGma1bso",
@@ -969,8 +976,44 @@
         "ref_es": "CIC 971",
         "url": "https://www.vatican.va/archive/ENG0015/__P2C.HTM",
         "url_es": "https://www.vatican.va/archive/catechism_sp/p123a9p6_sp.html",
-        "why_en": "The Church's devotion to the Blessed Virgin.",
-        "why_es": "La piedad de la Iglesia hacia la Santísima Virgen."
+        "why_en": "The Church honors Mary with a devotion that differs from the adoration given to God.",
+        "why_es": "La Iglesia honra a María con una devoción distinta de la adoración que se da a Dios."
+      },
+      {
+        "paragraph": 966,
+        "ref_en": "CCC 966",
+        "ref_es": "CIC 966",
+        "url": "https://www.vatican.va/archive/ENG0015/__P2C.HTM",
+        "url_es": "https://www.vatican.va/archive/catechism_sp/p123a9p6_sp.html",
+        "why_en": "The Assumption of the Blessed Virgin.",
+        "why_es": "La Asunción de la Bienaventurada Virgen."
+      },
+      {
+        "paragraph": 491,
+        "ref_en": "CCC 491",
+        "ref_es": "CIC 491",
+        "url": "https://www.vatican.va/archive/ENG0015/__P1K.HTM",
+        "url_es": "https://www.vatican.va/archive/catechism_sp/p1s2a3p2_sp.html",
+        "why_en": "The Immaculate Conception.",
+        "why_es": "La Inmaculada Concepción."
+      },
+      {
+        "paragraph": 499,
+        "ref_en": "CCC 499",
+        "ref_es": "CIC 499",
+        "url": "https://www.vatican.va/archive/ENG0015/__P1K.HTM",
+        "url_es": "https://www.vatican.va/archive/catechism_sp/p1s2a3p2_sp.html",
+        "why_en": "Mary remained ever-virgin.",
+        "why_es": "María permaneció siempre virgen."
+      },
+      {
+        "paragraph": 963,
+        "ref_en": "CCC 963",
+        "ref_es": "CIC 963",
+        "url": "https://www.vatican.va/archive/ENG0015/__P2C.HTM",
+        "url_es": "https://www.vatican.va/archive/catechism_sp/p123a9p6_sp.html",
+        "why_en": "Mary is Mother of Christ and Mother of the Church.",
+        "why_es": "María es Madre de Cristo y Madre de la Iglesia."
       }
     ],
     "image": {
@@ -1003,9 +1046,9 @@
       },
       {
         "key": "cal",
-        "name_en": "USCCB, Liturgical Calendar for the Dioceses of the United States of America (2027)",
-        "name_es": "USCCB, Calendario litúrgico para las diócesis de los Estados Unidos de América (2027)",
-        "url": "https://www.usccb.org/resources/2027cal.pdf"
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
       },
       {
         "key": "ccc492",
@@ -1013,6 +1056,27 @@
         "name_es": "Catecismo de la Iglesia Católica, 492",
         "url": "https://www.vatican.va/archive/ENG0015/__P1K.HTM",
         "url_es": "https://www.vatican.va/archive/catechism_sp/p1s2a3p2_sp.html"
+      },
+      {
+        "key": "ccc971",
+        "name_en": "Catechism of the Catholic Church, 971",
+        "name_es": "Catecismo de la Iglesia Católica, 971",
+        "url": "https://www.vatican.va/archive/ENG0015/__P2C.HTM",
+        "url_es": "https://www.vatican.va/archive/catechism_sp/p123a9p6_sp.html"
+      },
+      {
+        "key": "ineffabilis",
+        "name_en": "Pius IX, Ineffabilis Deus, December 8, 1854",
+        "name_es": "Pío IX, Ineffabilis Deus, 8 de diciembre de 1854",
+        "url": "https://www.vatican.va/content/pius-ix/en/documents/18541208-costituzione-apostolica-ineffabilis-deus.html",
+        "url_es": "https://www.vatican.va/content/pius-ix/es/documents/18541208-costituzione-apostolica-ineffabilis-deus.html"
+      },
+      {
+        "key": "munificentissimus",
+        "name_en": "Pius XII, Munificentissimus Deus, November 1, 1950",
+        "name_es": "Pío XII, Munificentissimus Deus, 1 de noviembre de 1950",
+        "url": "https://www.vatican.va/content/pius-xii/en/apost_constitutions/documents/hf_p-xii_apc_19501101_munificentissimus-deus.html",
+        "url_es": "https://www.vatican.va/content/pius-xii/es/apost_constitutions/documents/hf_p-xii_apc_19501101_munificentissimus-deus.html"
       }
     ]
   },
@@ -2503,8 +2567,8 @@
     "name_es": "Nuestra Señora de Guadalupe",
     "title_en": "Our Lady of Guadalupe: Feast Day, Life & Patroness",
     "title_es": "Nuestra Señora de Guadalupe: fiesta, vida y patrona",
-    "answer_en": "At Tepeyac, Mary came as a mother to a people who needed to know they were not forgotten.",
-    "answer_es": "En el Tepeyac, María vino como madre a un pueblo que necesitaba saber que no estaba olvidado.",
+    "answer_en": "At Tepeyac, Mary came as a mother, and the image she left still leads the faithful to her Son.",
+    "answer_es": "En el Tepeyac, María vino como madre, y la imagen que dejó todavía conduce a los fieles hacia su Hijo.",
     "quick_facts": {
       "feast_day": {
         "en": "December 12",
@@ -2599,6 +2663,13 @@
         "q_es": "¿De qué es patrona la Virgen de Guadalupe?",
         "a_es": "Se la invoca como Patrona de toda América y Estrella de la primera y de la nueva evangelización.",
         "source": "eia"
+      },
+      {
+        "q_en": "Do the Guadalupe apparitions add to the faith?",
+        "a_en": "No. They are a private revelation. They do not add to the deposit of faith. They help the faithful live the Gospel more fully. Catholics honor Mary as Mother of God. They do not adore her.",
+        "q_es": "¿Las apariciones de Guadalupe añaden algo a la fe?",
+        "a_es": "No. Son una revelación privada. No añaden nada al depósito de la fe. Ayudan a los fieles a vivir más plenamente el Evangelio. Los católicos honran a María como Madre de Dios. No la adoran.",
+        "source": "ccc67"
       }
     ],
     "kids_summary_en": "Our Lady of Guadalupe is the Virgin Mary. Tradition says she appeared to a humble man named Juan Diego in Mexico. Her image is still on his cloak, called a tilma.",
@@ -2659,6 +2730,15 @@
         "url_es": "https://www.vatican.va/archive/catechism_sp/p2s2c4a1_sp.html",
         "why_en": "Popular piety, sanctuaries and pilgrimages.",
         "why_es": "La piedad popular, los santuarios y las peregrinaciones."
+      },
+      {
+        "paragraph": 67,
+        "ref_en": "CCC 67",
+        "ref_es": "CIC 67",
+        "url": "https://www.vatican.va/content/catechism/en/part_one/section_one/chapter_two/article_1/iii_christ_jesus_mediator_and_fullness_of_all_revelation.index.html",
+        "url_es": "https://www.vatican.va/archive/catechism_sp/p1s1c2a1_sp.html",
+        "why_en": "Private revelation does not belong to the deposit of faith.",
+        "why_es": "La revelación privada no pertenece al depósito de la fe."
       }
     ],
     "image": null,
@@ -2678,14 +2758,14 @@
       },
       {
         "key": "decree",
-        "name_en": "Congregation for Divine Worship, decree on the Feast of Our Lady of Guadalupe in the Americas (1999) (in Spanish)",
-        "name_es": "Congregación para el Culto Divino, decreto sobre la Fiesta de Nuestra Señora de Guadalupe en América (1999)",
+        "name_en": "Holy See, decree Prot. 803/99/L on the Feast of Our Lady of Guadalupe in the Americas (1999)",
+        "name_es": "Santa Sede, decreto sobre la Fiesta de Nuestra Señora de Guadalupe en América (1999)",
         "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_sp.html"
       },
       {
         "key": "notitiae",
-        "name_en": "Congregation for Divine Worship, Notitiae 451–452 (2004)",
-        "name_es": "Congregación para el Culto Divino, Notitiae 451–452 (2004)",
+        "name_en": "Holy See, Notitiae 451–452 (2004)",
+        "name_es": "Santa Sede, Notitiae 451–452 (2004)",
         "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/2000/notitiae-40-(2004)/Notitiae-451-452-2004.pdf"
       },
       {
@@ -2726,6 +2806,13 @@
         "name_en": "Basilica of Our Lady of Guadalupe, Nican Mopohua 119",
         "name_es": "Basílica de Santa María de Guadalupe, Nican Mopohua 119 (trad. Mons. José Luis Guerrero Rosado)",
         "url": "https://virgendeguadalupe.org.mx/el-relato/"
+      },
+      {
+        "key": "ccc67",
+        "name_en": "Catechism of the Catholic Church, 67",
+        "name_es": "Catecismo de la Iglesia Católica, 67",
+        "url": "https://www.vatican.va/content/catechism/en/part_one/section_one/chapter_two/article_1/iii_christ_jesus_mediator_and_fullness_of_all_revelation.index.html",
+        "url_es": "https://www.vatican.va/archive/catechism_sp/p1s1c2a1_sp.html"
       }
     ]
   },
@@ -4594,22 +4681,14 @@
     "name_es": "Nuestra Señora de Fátima",
     "title_en": "Our Lady of Fatima: Memorial and the 1917 Apparitions",
     "title_es": "Nuestra Señora de Fátima: memoria y las apariciones de 1917",
-    "answer_en": "At Fatima, Mary asked three shepherd children to pray, to do penance, and to turn back to God.",
-    "answer_es": "En Fátima, María pidió a tres pastorcitos que rezaran, hicieran penitencia y volvieran a Dios.",
+    "answer_en": "At Fatima, Mary asked three shepherd children to pray, to do penance, and to turn back to God. The bishop approved the apparitions in 1930.",
+    "answer_es": "En Fátima, María pidió a tres pastorcitos que rezaran, hicieran penitencia y volvieran a Dios. El obispo aprobó las apariciones en 1930.",
     "quick_facts": {
       "feast_day": {
         "en": "May 13",
         "es": "13 de mayo",
         "note_es": "Memoria libre en el calendario litúrgico de Estados Unidos.",
         "note_en": "Optional memorial on the U.S. liturgical calendar."
-      },
-      "born": {
-        "en": "The apparitions began on May 13, 1917",
-        "es": "Las apariciones comenzaron el 13 de mayo de 1917"
-      },
-      "died": {
-        "en": "Not a mortal life; a title of the Blessed Virgin Mary",
-        "es": "No es una vida mortal; es un título de la Bienaventurada Virgen María"
       },
       "symbols": [
         {
@@ -4622,7 +4701,11 @@
           "en": "The daily Rosary, prayer and penance",
           "es": "El Rosario diario, la oración y la penitencia"
         }
-      ]
+      ],
+      "apparitions": {
+        "en": "May 13 – October 13, 1917",
+        "es": "13 de mayo – 13 de octubre de 1917"
+      }
     },
     "quote": null,
     "prayer": {
@@ -4652,10 +4735,17 @@
         "q_es": "¿Qué pidió Nuestra Señora en Fátima?",
         "a_es": "El mensaje es una llamada a la conversión, la penitencia y la oración.",
         "source": "cdf"
+      },
+      {
+        "q_en": "When were the Fatima apparitions approved?",
+        "a_en": "On October 13, 1930, the Bishop of Leiria declared the visions worthy of belief and permitted public devotion to Our Lady of Fatima. This private revelation does not add to the deposit of faith.",
+        "q_es": "¿Cuándo se aprobaron las apariciones de Fátima?",
+        "a_es": "El 13 de octubre de 1930, el obispo de Leiría declaró dignas de crédito las visiones y autorizó la devoción pública a Nuestra Señora de Fátima. Esta revelación privada no añade nada al depósito de la fe.",
+        "source": "pastoral"
       }
     ],
-    "kids_summary_en": "In 1917 the Mother of God appeared to three children at Fatima. Her message is a call to conversion and penance. The Church remembers this on May 13.",
-    "kids_summary_es": "En 1917 la Madre de Dios se apareció a tres niños en Fátima. Su mensaje es una llamada a la conversión y a la penitencia. La Iglesia lo recuerda el 13 de mayo.",
+    "kids_summary_en": "In 1917 the Mother of God appeared to three children at Fatima. She asked them to pray and to turn back to God. The bishop approved the apparitions in 1930. Mary always leads us to Jesus. The Church remembers this on May 13.",
+    "kids_summary_es": "En 1917 la Madre de Dios se apareció a tres niños en Fátima. Les pidió que rezaran y volvieran a Dios. El obispo aprobó las apariciones en 1930. María siempre nos lleva a Jesús. La Iglesia lo recuerda el 13 de mayo.",
     "reel": null,
     "related_saints": [
       "our-lady-of-guadalupe",
@@ -4664,7 +4754,26 @@
     ],
     "printables": [],
     "scripture_refs": [],
-    "catechism_refs": [],
+    "catechism_refs": [
+      {
+        "paragraph": 67,
+        "ref_en": "CCC 67",
+        "ref_es": "CIC 67",
+        "url": "https://www.vatican.va/content/catechism/en/part_one/section_one/chapter_two/article_1/iii_christ_jesus_mediator_and_fullness_of_all_revelation.index.html",
+        "url_es": "https://www.vatican.va/archive/catechism_sp/p1s1c2a1_sp.html",
+        "why_en": "Private revelation does not belong to the deposit of faith.",
+        "why_es": "La revelación privada no pertenece al depósito de la fe."
+      },
+      {
+        "paragraph": 971,
+        "ref_en": "CCC 971",
+        "ref_es": "CIC 971",
+        "url": "https://www.vatican.va/archive/ENG0015/__P2C.HTM",
+        "url_es": "https://www.vatican.va/archive/catechism_sp/p123a9p6_sp.html",
+        "why_en": "The Church honors Mary with a devotion that differs from the adoration given to God.",
+        "why_es": "La Iglesia honra a María con una devoción distinta de la adoración que se da a Dios."
+      }
+    ],
     "image": null,
     "sources": [
       {
@@ -4695,6 +4804,19 @@
         "name_en": "Sanctuary of Fatima",
         "name_es": "Santuario de Fátima",
         "url": "https://www.fatima.pt/en/"
+      },
+      {
+        "key": "pastoral",
+        "name_en": "Bishop of Leiria, pastoral letter approving the Fatima apparitions, October 13, 1930",
+        "name_es": "Obispo de Leiría, carta pastoral que aprueba las apariciones de Fátima, 13 de octubre de 1930",
+        "url": "https://www.fatima.pt/files/upload/voz_da_fatima/VF0097_1930-10-13.pdf"
+      },
+      {
+        "key": "ccc67",
+        "name_en": "Catechism of the Catholic Church, 67",
+        "name_es": "Catecismo de la Iglesia Católica, 67",
+        "url": "https://www.vatican.va/content/catechism/en/part_one/section_one/chapter_two/article_1/iii_christ_jesus_mediator_and_fullness_of_all_revelation.index.html",
+        "url_es": "https://www.vatican.va/archive/catechism_sp/p1s1c2a1_sp.html"
       }
     ]
   },
@@ -6399,6 +6521,1941 @@
         "name_en": "Franciscan Media, Saint Kateri Tekakwitha",
         "name_es": "Franciscan Media, Santa Kateri Tekakwitha",
         "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-kateri-tekakwitha/"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      }
+    ]
+  },
+  {
+    "slug_en": "elizabeth-ann-seton",
+    "slug_es": "santa-isabel-ana-seton",
+    "name_en": "Saint Elizabeth Ann Seton",
+    "name_es": "Santa Isabel Ana Seton",
+    "title_en": "St. Elizabeth Ann Seton: Memorial, Life, and Schools",
+    "title_es": "Santa Isabel Ana Seton: memoria, vida y escuelas",
+    "answer_en": "Mother Seton carried her children, her losses, and her Catholic faith into a life of teaching and charity.",
+    "answer_es": "La Madre Seton llevó a sus hijos, sus pérdidas y su fe católica a una vida de enseñanza y caridad.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "January 4",
+        "es": "4 de enero",
+        "note_en": "Memorial on the U.S. liturgical calendar.",
+        "note_es": "Memoria en el calendario litúrgico de Estados Unidos."
+      },
+      "born": {
+        "en": "New York City, August 28, 1774",
+        "es": "Nueva York, 28 de agosto de 1774"
+      },
+      "died": {
+        "en": "Emmitsburg, Maryland, January 4, 1821",
+        "es": "Emmitsburg, Maryland, 4 de enero de 1821"
+      },
+      "canonized": {
+        "en": "1975",
+        "es": "1975"
+      },
+      "patron_of": [
+        {
+          "en": "Catholic schools",
+          "es": "Las escuelas católicas"
+        },
+        {
+          "en": "Widows",
+          "es": "Las viudas"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "A school, and the habit of the Sisters of Charity",
+          "es": "Una escuela y el hábito de las Hermanas de la Caridad"
+        }
+      ]
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Elizabeth Ann Seton, pray for us.",
+      "text_es": "Santa Isabel Ana Seton, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Elizabeth Ann Seton's feast day?",
+        "a_en": "Her memorial in the United States is January 4.",
+        "q_es": "¿Qué día se celebra a Santa Isabel Ana Seton?",
+        "a_es": "Su memoria en Estados Unidos es el 4 de enero.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Elizabeth Ann Seton?",
+        "a_en": "She was a wife, mother, convert, and foundress of the Sisters of Charity.",
+        "q_es": "¿Quién fue Santa Isabel Ana Seton?",
+        "a_es": "Fue esposa, madre, conversa y fundadora de las Hermanas de la Caridad.",
+        "source": "shrine"
+      },
+      {
+        "q_en": "Why is she called Mother Seton?",
+        "a_en": "She was the first superior of the Sisters of Charity at Emmitsburg.",
+        "q_es": "¿Por qué se la llama Madre Seton?",
+        "a_es": "Fue la primera superiora de las Hermanas de la Caridad en Emmitsburg.",
+        "source": "fm"
+      }
+    ],
+    "kids_summary_en": "Saint Elizabeth Ann Seton was a mother who loved Jesus in the Eucharist. She began a community of sisters and opened schools. The Church remembers her on January 4.",
+    "kids_summary_es": "Santa Isabel Ana Seton fue una madre que amó a Jesús en la Eucaristía. Comenzó una comunidad de hermanas y abrió escuelas. La Iglesia la recuerda el 4 de enero.",
+    "reel": null,
+    "related_saints": [
+      "mary-mother-of-god",
+      "joseph",
+      "francis-xavier"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "shrine",
+        "name_en": "National Shrine of Saint Elizabeth Ann Seton",
+        "name_es": "Santuario Nacional de Santa Isabel Ana Seton",
+        "url": "https://www.setonshrine.org/elizabeth-ann-seton/"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Elizabeth Ann Seton",
+        "name_es": "Franciscan Media, Santa Isabel Ana Seton",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-elizabeth-ann-seton/"
+      },
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. Elizabeth Ann Seton",
+        "name_es": "Enciclopedia Católica, Santa Isabel Ana Seton",
+        "url": "https://www.newadvent.org/cathen/13739a.htm"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      }
+    ]
+  },
+  {
+    "slug_en": "our-lady-of-lourdes",
+    "slug_es": "nuestra-senora-de-lourdes",
+    "name_en": "Our Lady of Lourdes",
+    "name_es": "Nuestra Señora de Lourdes",
+    "title_en": "Our Lady of Lourdes: Apparitions, Approval, and Prayer",
+    "title_es": "Nuestra Señora de Lourdes: apariciones, aprobación y oración",
+    "answer_en": "At Lourdes, Mary came to a poor girl, named herself the Immaculate Conception, and asked for prayer.",
+    "answer_es": "En Lourdes, María vino a una niña pobre, se nombró la Inmaculada Concepción y pidió oración.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "February 11",
+        "es": "11 de febrero",
+        "note_en": "Optional memorial on the U.S. liturgical calendar.",
+        "note_es": "Memoria libre en el calendario litúrgico de Estados Unidos."
+      },
+      "patron_of": [
+        {
+          "en": "The sick",
+          "es": "Los enfermos"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "The grotto, the spring, and the rosary",
+          "es": "La gruta, la fuente y el rosario"
+        }
+      ],
+      "apparitions": {
+        "en": "February 11 – July 16, 1858",
+        "es": "11 de febrero – 16 de julio de 1858"
+      }
+    },
+    "quote": {
+      "text_en": "I am the Immaculate Conception.",
+      "text_es": "Yo soy la Inmaculada Concepción.",
+      "speaker": "Our Lady of Lourdes",
+      "label_en": "Words of Our Lady at Lourdes, as handed down by the Church",
+      "label_es": "Palabras de Nuestra Señora en Lourdes, según las guarda la Iglesia",
+      "source": "fm"
+    },
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Our Lady of Lourdes, pray for us.",
+      "text_es": "Nuestra Señora de Lourdes, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is the feast of Our Lady of Lourdes?",
+        "a_en": "Her optional memorial is February 11.",
+        "q_es": "¿Qué día se celebra a Nuestra Señora de Lourdes?",
+        "a_es": "Su memoria libre es el 11 de febrero.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who saw Our Lady at Lourdes?",
+        "a_en": "Bernadette Soubirous, a poor girl of Lourdes.",
+        "q_es": "¿Quién vio a Nuestra Señora en Lourdes?",
+        "a_es": "Bernardita Soubirous, una niña pobre de Lourdes.",
+        "source": "fm"
+      },
+      {
+        "q_en": "When were the Lourdes apparitions approved?",
+        "a_en": "Bishop Laurence of Tarbes approved them on January 18, 1862.",
+        "q_es": "¿Cuándo se aprobaron las apariciones de Lourdes?",
+        "a_es": "El obispo Laurence, de Tarbes, las aprobó el 18 de enero de 1862.",
+        "source": "decree"
+      },
+      {
+        "q_en": "Do the Lourdes apparitions add to the faith?",
+        "a_en": "No. They are a private revelation. They do not add to the deposit of faith. Catholics honor Mary as Mother of God. They do not adore her.",
+        "q_es": "¿Las apariciones de Lourdes añaden algo a la fe?",
+        "a_es": "No. Son una revelación privada. No añaden nada al depósito de la fe. Los católicos honran a María como Madre de Dios. No la adoran.",
+        "source": "ccc67"
+      }
+    ],
+    "kids_summary_en": "In 1858 Mary appeared to Bernadette at Lourdes. She said she was the Immaculate Conception. The bishop later said the apparitions could be believed. Mary always leads us to Jesus.",
+    "kids_summary_es": "En 1858 María se apareció a Bernardita en Lourdes. Dijo que era la Inmaculada Concepción. Más tarde el obispo dijo que se podía creer en las apariciones. María siempre nos lleva a Jesús.",
+    "reel": null,
+    "related_saints": [
+      "bernadette-soubirous",
+      "mary-mother-of-god",
+      "our-lady-of-fatima"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [
+      {
+        "paragraph": 67,
+        "ref_en": "CCC 67",
+        "ref_es": "CIC 67",
+        "url": "https://www.vatican.va/content/catechism/en/part_one/section_one/chapter_two/article_1/iii_christ_jesus_mediator_and_fullness_of_all_revelation.index.html",
+        "url_es": "https://www.vatican.va/archive/catechism_sp/p1s1c2a1_sp.html",
+        "why_en": "Private revelation does not belong to the deposit of faith.",
+        "why_es": "La revelación privada no pertenece al depósito de la fe."
+      },
+      {
+        "paragraph": 491,
+        "ref_en": "CCC 491",
+        "ref_es": "CIC 491",
+        "url": "https://www.vatican.va/archive/ENG0015/__P1K.HTM",
+        "url_es": "https://www.vatican.va/archive/catechism_sp/p1s2a3p2_sp.html",
+        "why_en": "Mary was preserved from original sin.",
+        "why_es": "María fue preservada del pecado original."
+      }
+    ],
+    "image": null,
+    "sources": [
+      {
+        "key": "decree",
+        "name_en": "Sanctuary of Our Lady of Lourdes, The Decree",
+        "name_es": "Santuario de Nuestra Señora de Lourdes, El decreto",
+        "url": "https://www.lourdes-france.org/en/the-decree/",
+        "url_es": "https://www.lourdes-france.org/le-mandement/"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Our Lady of Lourdes",
+        "name_es": "Franciscan Media, Nuestra Señora de Lourdes",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/our-lady-of-lourdes/"
+      },
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, Lourdes",
+        "name_es": "Enciclopedia Católica, Lourdes",
+        "url": "https://www.newadvent.org/cathen/09389b.htm"
+      },
+      {
+        "key": "ccc67",
+        "name_en": "Catechism of the Catholic Church, 67",
+        "name_es": "Catecismo de la Iglesia Católica, 67",
+        "url": "https://www.vatican.va/content/catechism/en/part_one/section_one/chapter_two/article_1/iii_christ_jesus_mediator_and_fullness_of_all_revelation.index.html",
+        "url_es": "https://www.vatican.va/archive/catechism_sp/p1s1c2a1_sp.html"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      }
+    ]
+  },
+  {
+    "slug_en": "dominic-savio",
+    "slug_es": "santo-domingo-savio",
+    "name_en": "Saint Dominic Savio",
+    "name_es": "Santo Domingo Savio",
+    "title_en": "St. Dominic Savio: Life, Oratory, and Prayer",
+    "title_es": "Santo Domingo Savio: vida, oratorio y oración",
+    "answer_en": "Dominic Savio was a young pupil of Don Bosco who sought holiness in ordinary duties.",
+    "answer_es": "Domingo Savio fue un joven alumno de Don Bosco que buscó la santidad en los deberes ordinarios.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "March 9",
+        "es": "9 de marzo",
+        "note_en": "The day of his death. The Salesians also keep May 6. He is not listed on the 2026 U.S. liturgical calendar.",
+        "note_es": "El día de su muerte. Los salesianos también celebran el 6 de mayo. No aparece en el calendario litúrgico de Estados Unidos de 2026."
+      },
+      "born": {
+        "en": "Riva, Italy, April 2, 1842",
+        "es": "Riva, Italia, 2 de abril de 1842"
+      },
+      "died": {
+        "en": "March 9, 1857",
+        "es": "9 de marzo de 1857"
+      },
+      "canonized": {
+        "en": "1954",
+        "es": "1954"
+      },
+      "patron_of": [
+        {
+          "en": "Choirboys",
+          "es": "Los niños cantores"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "The Oratory, and the Company of the Immaculate Conception",
+          "es": "El Oratorio y la Compañía de la Inmaculada Concepción"
+        }
+      ]
+    },
+    "quote": {
+      "text_en": "I can't do big things. But I want all I do, even the smallest thing, to be for the greater glory of God.",
+      "text_es": "No puedo hacer cosas grandes. Pero quiero que todo lo que haga, incluso lo más pequeño, sea para la mayor gloria de Dios.",
+      "speaker": "Saint Dominic Savio",
+      "label_en": "Words of Saint Dominic Savio, as quoted by Franciscan Media",
+      "label_es": "Palabras de Santo Domingo Savio, citadas por Franciscan Media",
+      "source": "fm"
+    },
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Dominic Savio, pray for us.",
+      "text_es": "Santo Domingo Savio, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Dominic Savio remembered?",
+        "a_en": "He died on March 9, 1857, and is remembered on that day. He is not on the 2026 U.S. liturgical calendar.",
+        "q_es": "¿Qué día se recuerda a Santo Domingo Savio?",
+        "a_es": "Murió el 9 de marzo de 1857 y se le recuerda ese día. No está en el calendario litúrgico de Estados Unidos de 2026.",
+        "source": "fm"
+      },
+      {
+        "q_en": "Who was Saint Dominic Savio?",
+        "a_en": "He was a pupil of Saint John Bosco at the Oratory in Turin.",
+        "q_es": "¿Quién fue Santo Domingo Savio?",
+        "a_es": "Fue alumno de San Juan Bosco en el Oratorio de Turín.",
+        "source": "fm"
+      },
+      {
+        "q_en": "When was Saint Dominic Savio canonized?",
+        "a_en": "He was canonized in 1954.",
+        "q_es": "¿Cuándo fue canonizado Santo Domingo Savio?",
+        "a_es": "Fue canonizado en 1954.",
+        "source": "fm"
+      }
+    ],
+    "kids_summary_en": "Saint Dominic Savio was a boy who studied with Saint John Bosco. He wanted everything he did to be for God. He died in 1857. The Church remembers him on March 9.",
+    "kids_summary_es": "Santo Domingo Savio fue un muchacho que estudió con San Juan Bosco. Quería que todo lo que hacía fuera para Dios. Murió en 1857. La Iglesia lo recuerda el 9 de marzo.",
+    "reel": null,
+    "related_saints": [
+      "john-bosco",
+      "mary-mother-of-god",
+      "tarcisius"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "sdb",
+        "name_en": "Salesians of Don Bosco, Saint Dominic Savio",
+        "name_es": "Salesianos de Don Bosco, Santo Domingo Savio",
+        "url": "https://www.sdb.org/en/Salesian_Holiness/Saints/Dominic_Savio"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Dominic Savio",
+        "name_es": "Franciscan Media, Santo Domingo Savio",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-dominic-savio/"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      }
+    ]
+  },
+  {
+    "slug_en": "bernadette-soubirous",
+    "slug_es": "santa-bernardita-soubirous",
+    "name_en": "Saint Bernadette Soubirous",
+    "name_es": "Santa Bernardita Soubirous",
+    "title_en": "St. Bernadette Soubirous: Lourdes, Nevers, and Prayer",
+    "title_es": "Santa Bernardita Soubirous: Lourdes, Nevers y oración",
+    "answer_en": "Bernadette saw Our Lady at Lourdes, kept that trust, and later gave her life to God in religious life.",
+    "answer_es": "Bernardita vio a Nuestra Señora en Lourdes, guardó esa confianza y más tarde entregó su vida a Dios en la vida religiosa.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "April 16",
+        "es": "16 de abril",
+        "note_en": "The day of her death. She is not listed on the 2026 U.S. liturgical calendar.",
+        "note_es": "El día de su muerte. No aparece en el calendario litúrgico de Estados Unidos de 2026."
+      },
+      "born": {
+        "en": "Lourdes, 1844",
+        "es": "Lourdes, 1844"
+      },
+      "died": {
+        "en": "Nevers, April 16, 1879",
+        "es": "Nevers, 16 de abril de 1879"
+      },
+      "canonized": {
+        "en": "1933",
+        "es": "1933"
+      },
+      "patron_of": [
+        {
+          "en": "The sick",
+          "es": "Los enfermos"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "The grotto, and the habit of Nevers",
+          "es": "La gruta y el hábito de Nevers"
+        }
+      ]
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Bernadette Soubirous, pray for us.",
+      "text_es": "Santa Bernardita Soubirous, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Bernadette remembered?",
+        "a_en": "She died on April 16, 1879, and is remembered on that day. She is not on the 2026 U.S. liturgical calendar.",
+        "q_es": "¿Qué día se recuerda a Santa Bernardita?",
+        "a_es": "Murió el 16 de abril de 1879 y se la recuerda ese día. No está en el calendario litúrgico de Estados Unidos de 2026.",
+        "source": "fm"
+      },
+      {
+        "q_en": "Who was Saint Bernadette?",
+        "a_en": "She was the poor girl of Lourdes who saw the Blessed Virgin Mary in 1858.",
+        "q_es": "¿Quién fue Santa Bernardita?",
+        "a_es": "Fue la niña pobre de Lourdes que vio a la Bienaventurada Virgen María en 1858.",
+        "source": "fm"
+      },
+      {
+        "q_en": "When was Saint Bernadette canonized?",
+        "a_en": "She was canonized in 1933.",
+        "q_es": "¿Cuándo fue canonizada Santa Bernardita?",
+        "a_es": "Fue canonizada en 1933.",
+        "source": "fm"
+      }
+    ],
+    "kids_summary_en": "Saint Bernadette was a poor girl of Lourdes. In 1858 Mary appeared to her. Later Bernadette became a sister. The Church remembers her on April 16.",
+    "kids_summary_es": "Santa Bernardita fue una niña pobre de Lourdes. En 1858 María se le apareció. Más tarde Bernardita se hizo hermana. La Iglesia la recuerda el 16 de abril.",
+    "reel": null,
+    "related_saints": [
+      "our-lady-of-lourdes",
+      "mary-mother-of-god",
+      "therese-of-lisieux"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Bernadette Soubirous",
+        "name_es": "Franciscan Media, Santa Bernardita Soubirous",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-bernadette-soubirous/"
+      },
+      {
+        "key": "decree",
+        "name_en": "Sanctuary of Our Lady of Lourdes, The Decree",
+        "name_es": "Santuario de Nuestra Señora de Lourdes, El decreto",
+        "url": "https://www.lourdes-france.org/en/the-decree/"
+      },
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, Lourdes",
+        "name_es": "Enciclopedia Católica, Lourdes",
+        "url": "https://www.newadvent.org/cathen/09389b.htm"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      }
+    ]
+  },
+  {
+    "slug_en": "toribio-romo",
+    "slug_es": "santo-toribio-romo",
+    "name_en": "Saint Toribio Romo",
+    "name_es": "Santo Toribio Romo",
+    "title_en": "St. Toribio Romo: Martyr, Priest, and May 21",
+    "title_es": "Santo Toribio Romo: mártir, sacerdote y 21 de mayo",
+    "answer_en": "Padre Toribio kept the Mass during persecution and died a martyr with the companions of Saint Cristóbal Magallanes.",
+    "answer_es": "El Padre Toribio guardó la Misa durante la persecución y murió mártir con los compañeros de San Cristóbal Magallanes.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "May 21",
+        "es": "21 de mayo",
+        "note_en": "Optional memorial with Saint Cristóbal Magallanes and companions on the U.S. liturgical calendar.",
+        "note_es": "Memoria libre con San Cristóbal Magallanes y compañeros en el calendario litúrgico de Estados Unidos."
+      },
+      "born": {
+        "en": "Santa Ana de Guadalupe, Jalisco, April 16, 1900",
+        "es": "Santa Ana de Guadalupe, Jalisco, 16 de abril de 1900"
+      },
+      "died": {
+        "en": "Tequila, Jalisco, February 25, 1928",
+        "es": "Tequila, Jalisco, 25 de febrero de 1928"
+      },
+      "canonized": {
+        "en": "May 21, 2000, by Pope John Paul II",
+        "es": "21 de mayo de 2000, por el papa Juan Pablo II"
+      },
+      "patron_of": [
+        {
+          "en": "Migrants, in popular devotion",
+          "es": "Los migrantes, en la devoción popular"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "The chalice, and the palm of martyrdom",
+          "es": "El cáliz y la palma del martirio"
+        }
+      ]
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Toribio Romo, pray for us.",
+      "text_es": "Santo Toribio Romo, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Toribio Romo celebrated?",
+        "a_en": "In the United States he is kept with Saint Cristóbal Magallanes and companions on May 21, an optional memorial.",
+        "q_es": "¿Qué día se celebra a Santo Toribio Romo?",
+        "a_es": "En Estados Unidos se le celebra con San Cristóbal Magallanes y compañeros el 21 de mayo, memoria libre.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Toribio Romo?",
+        "a_en": "He was a Mexican priest martyred in 1928 during the religious persecution.",
+        "q_es": "¿Quién fue Santo Toribio Romo?",
+        "a_es": "Fue un sacerdote mexicano martirizado en 1928 durante la persecución religiosa.",
+        "source": "gdl"
+      },
+      {
+        "q_en": "When was Saint Toribio Romo canonized?",
+        "a_en": "Pope John Paul II canonized the Mexican martyrs on May 21, 2000.",
+        "q_es": "¿Cuándo fue canonizado Santo Toribio Romo?",
+        "a_es": "El papa Juan Pablo II canonizó a los mártires mexicanos el 21 de mayo de 2000.",
+        "source": "jp2"
+      }
+    ],
+    "kids_summary_en": "Saint Toribio Romo was a priest in Mexico. He kept saying Mass even when it was dangerous. He died in 1928. The Church remembers him with the Mexican martyrs on May 21.",
+    "kids_summary_es": "Santo Toribio Romo fue un sacerdote en México. Siguió diciendo Misa aunque era peligroso. Murió en 1928. La Iglesia lo recuerda con los mártires mexicanos el 21 de mayo.",
+    "reel": null,
+    "related_saints": [
+      "juan-diego",
+      "our-lady-of-guadalupe",
+      "joseph"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "gdl",
+        "name_en": "Archdiocese of Guadalajara, Saint Toribio Romo González",
+        "name_es": "Arquidiócesis de Guadalajara, Santo Toribio Romo González",
+        "url": "https://www.arquidiocesisgdl.org/beatos.php?id=57"
+      },
+      {
+        "key": "jp2",
+        "name_en": "John Paul II, canonization homily, May 21, 2000",
+        "name_es": "Juan Pablo II, homilía de canonización, 21 de mayo de 2000",
+        "url": "https://www.vatican.va/content/john-paul-ii/en/homilies/2000/documents/hf_jp-ii_hom_20000521_canonizations.html",
+        "url_es": "https://www.vatican.va/content/john-paul-ii/es/homilies/2000/documents/hf_jp-ii_hom_20000521_canonizations.html"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Cristóbal Magallanes and Companions",
+        "name_es": "Franciscan Media, San Cristóbal Magallanes y compañeros",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-cristobal-magallanes-and-companions/"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      }
+    ]
+  },
+  {
+    "slug_en": "francis-xavier",
+    "slug_es": "san-francisco-javier",
+    "name_en": "Saint Francis Xavier",
+    "name_es": "San Francisco Javier",
+    "title_en": "St. Francis Xavier: Memorial, Missions, and Prayer",
+    "title_es": "San Francisco Javier: memoria, misiones y oración",
+    "answer_en": "Francis Xavier left a promising career to preach Christ in Asia, and he died on the way to China.",
+    "answer_es": "Francisco Javier dejó una carrera prometedora para predicar a Cristo en Asia, y murió camino de China.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "December 3",
+        "es": "3 de diciembre",
+        "note_en": "Memorial on the U.S. liturgical calendar.",
+        "note_es": "Memoria en el calendario litúrgico de Estados Unidos."
+      },
+      "born": {
+        "en": "Castle of Xavier, Navarre, April 7, 1506",
+        "es": "Castillo de Javier, Navarra, 7 de abril de 1506"
+      },
+      "died": {
+        "en": "Sancian, December 2, 1552",
+        "es": "Sancián, 2 de diciembre de 1552"
+      },
+      "canonized": {
+        "en": "1622",
+        "es": "1622"
+      },
+      "patron_of": [
+        {
+          "en": "The missions",
+          "es": "Las misiones"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "A crucifix, and a missionary staff",
+          "es": "Un crucifijo y un bastón de misionero"
+        }
+      ]
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Francis Xavier, pray for us.",
+      "text_es": "San Francisco Javier, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Francis Xavier celebrated?",
+        "a_en": "His memorial is December 3.",
+        "q_es": "¿Qué día se celebra a San Francisco Javier?",
+        "a_es": "Su memoria es el 3 de diciembre.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Francis Xavier?",
+        "a_en": "He was a Jesuit missionary who preached in India, the Malay islands, and Japan.",
+        "q_es": "¿Quién fue San Francisco Javier?",
+        "a_es": "Fue un misionero jesuita que predicó en India, las islas malayas y Japón.",
+        "source": "ce"
+      },
+      {
+        "q_en": "Where did Saint Francis Xavier die?",
+        "a_en": "He died on the island of Sancian, near China, on December 2, 1552.",
+        "q_es": "¿Dónde murió San Francisco Javier?",
+        "a_es": "Murió en la isla de Sancián, cerca de China, el 2 de diciembre de 1552.",
+        "source": "ce"
+      }
+    ],
+    "kids_summary_en": "Saint Francis Xavier was a friend of Saint Ignatius. He traveled far to tell people about Jesus. He died in 1552. The Church remembers him on December 3.",
+    "kids_summary_es": "San Francisco Javier fue amigo de San Ignacio. Viajó lejos para hablar de Jesús. Murió en 1552. La Iglesia lo recuerda el 3 de diciembre.",
+    "reel": null,
+    "related_saints": [
+      "ignatius-of-loyola",
+      "therese-of-lisieux",
+      "elizabeth-ann-seton"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. Francis Xavier",
+        "name_es": "Enciclopedia Católica, San Francisco Javier",
+        "url": "https://www.newadvent.org/cathen/06233b.htm"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Francis Xavier",
+        "name_es": "Franciscan Media, San Francisco Javier",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-francis-xavier/"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      }
+    ]
+  },
+  {
+    "slug_en": "dominic",
+    "slug_es": "santo-domingo-de-guzman",
+    "name_en": "Saint Dominic",
+    "name_es": "Santo Domingo de Guzmán",
+    "title_en": "St. Dominic: Memorial, Preaching, and Prayer",
+    "title_es": "Santo Domingo de Guzmán: memoria, predicación y oración",
+    "answer_en": "Dominic founded the Order of Preachers so that the Gospel could be taught with study, prayer, and a poor life.",
+    "answer_es": "Domingo fundó la Orden de Predicadores para que el Evangelio se enseñara con estudio, oración y una vida pobre.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "August 8",
+        "es": "8 de agosto",
+        "note_en": "Memorial on the U.S. liturgical calendar.",
+        "note_es": "Memoria en el calendario litúrgico de Estados Unidos."
+      },
+      "born": {
+        "en": "Caleruega, Castile, about 1170",
+        "es": "Caleruega, Castilla, hacia 1170"
+      },
+      "died": {
+        "en": "August 6, 1221",
+        "es": "6 de agosto de 1221"
+      },
+      "patron_of": [
+        {
+          "en": "The Dominican Order",
+          "es": "La Orden dominicana"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "A star, a lily, and the Dominican habit",
+          "es": "Una estrella, un lirio y el hábito dominicano"
+        }
+      ]
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Dominic, pray for us.",
+      "text_es": "Santo Domingo de Guzmán, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Dominic celebrated?",
+        "a_en": "His memorial is August 8.",
+        "q_es": "¿Qué día se celebra a Santo Domingo?",
+        "a_es": "Su memoria es el 8 de agosto.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Dominic?",
+        "a_en": "He founded the Order of Preachers.",
+        "q_es": "¿Quién fue Santo Domingo?",
+        "a_es": "Fundó la Orden de Predicadores.",
+        "source": "ce"
+      },
+      {
+        "q_en": "When did Saint Dominic die?",
+        "a_en": "He died on August 6, 1221.",
+        "q_es": "¿Cuándo murió Santo Domingo?",
+        "a_es": "Murió el 6 de agosto de 1221.",
+        "source": "ce"
+      }
+    ],
+    "kids_summary_en": "Saint Dominic loved to preach about Jesus. He began the Dominican friars. The Church remembers him on August 8.",
+    "kids_summary_es": "Santo Domingo amaba predicar sobre Jesús. Fundó la Orden de los frailes dominicos. La Iglesia lo recuerda el 8 de agosto.",
+    "reel": null,
+    "related_saints": [
+      "thomas-aquinas",
+      "catherine-of-siena",
+      "martin-de-porres"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. Dominic",
+        "name_es": "Enciclopedia Católica, Santo Domingo",
+        "url": "https://www.newadvent.org/cathen/05106a.htm"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Dominic",
+        "name_es": "Franciscan Media, Santo Domingo",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-dominic/"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      }
+    ]
+  },
+  {
+    "slug_en": "charbel-makhlouf",
+    "slug_es": "san-charbel-makhlouf",
+    "name_en": "Saint Charbel Makhlouf",
+    "name_es": "San Chárbel Makhlouf",
+    "title_en": "St. Charbel Makhlouf: Hermit, Lebanon, and Prayer",
+    "title_es": "San Chárbel Makhlouf: ermitaño, Líbano y oración",
+    "answer_en": "Charbel left ordinary life for the monastery and the hermitage, and the Church still honors his prayer.",
+    "answer_es": "Chárbel dejó la vida ordinaria por el monasterio y la ermita, y la Iglesia todavía honra su oración.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "July 24",
+        "es": "24 de julio",
+        "note_en": "Optional memorial on the U.S. liturgical calendar, listed as Saint Sharbel Makhluf.",
+        "note_es": "Memoria libre en el calendario litúrgico de Estados Unidos."
+      },
+      "born": {
+        "en": "Bekaa Kafra, Lebanon, May 8, 1828",
+        "es": "Bekaa Kafra, Líbano, 8 de mayo de 1828"
+      },
+      "died": {
+        "en": "Annaya, December 24, 1898",
+        "es": "Annaya, 24 de diciembre de 1898"
+      },
+      "canonized": {
+        "en": "1977, by Pope Paul VI",
+        "es": "1977, por el papa Pablo VI"
+      },
+      "patron_of": [
+        {
+          "en": "Lebanon",
+          "es": "El Líbano"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "The Maronite habit, and the hermitage",
+          "es": "El hábito maronita y la ermita"
+        }
+      ]
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Charbel Makhlouf, pray for us.",
+      "text_es": "San Chárbel Makhlouf, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Charbel Makhlouf celebrated?",
+        "a_en": "His optional memorial is July 24.",
+        "q_es": "¿Qué día se celebra a San Chárbel Makhlouf?",
+        "a_es": "Su memoria libre es el 24 de julio.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Charbel Makhlouf?",
+        "a_en": "He was a Maronite monk and hermit of Lebanon.",
+        "q_es": "¿Quién fue San Chárbel Makhlouf?",
+        "a_es": "Fue un monje y ermitaño maronita del Líbano.",
+        "source": "fm"
+      },
+      {
+        "q_en": "Is he also called Sharbel?",
+        "a_en": "Yes. The U.S. liturgical calendar lists him as Saint Sharbel Makhluf.",
+        "q_es": "¿También se le llama Sharbel?",
+        "a_es": "Sí. El calendario litúrgico de Estados Unidos lo nombra San Chárbel.",
+        "source": "cal"
+      }
+    ],
+    "kids_summary_en": "Saint Charbel was a monk of Lebanon. He lived as a hermit and prayed very much. He died in 1898. The Church remembers him on July 24.",
+    "kids_summary_es": "San Chárbel fue un monje del Líbano. Vivió como ermitaño y rezaba mucho. Murió en 1898. La Iglesia lo recuerda el 24 de julio.",
+    "reel": null,
+    "related_saints": [
+      "benedict",
+      "padre-pio",
+      "francis-of-assisi"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "vn",
+        "name_en": "Vatican News, Saint Charbel Makhlouf",
+        "name_es": "Vatican News, San Chárbel Makhlouf",
+        "url": "https://www.vaticannews.va/en/saints/07/24/st--charbel-makhlouf--priest.html"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Sharbel Makhlouf",
+        "name_es": "Franciscan Media, San Chárbel Makhlouf",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-sharbel-makhlouf/"
+      },
+      {
+        "key": "olm",
+        "name_en": "Lebanese Maronite Order, Saint Charbel",
+        "name_es": "Orden Maronita Libanesa, San Chárbel",
+        "url": "https://olm.org.lb/en/saints/1/%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D8%B3-%D8%B4%D8%B1%D8%A8%D9%84"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      }
+    ]
+  },
+  {
+    "slug_en": "gabriel-the-archangel",
+    "slug_es": "san-gabriel-arcangel",
+    "name_en": "Saint Gabriel the Archangel",
+    "name_es": "San Gabriel Arcángel",
+    "title_en": "St. Gabriel the Archangel: Messenger, Scripture, and Feast",
+    "title_es": "San Gabriel Arcángel: mensajero, Escritura y fiesta",
+    "answer_en": "Gabriel is the archangel who announced God's saving plan to Zechariah and to Mary.",
+    "answer_es": "Gabriel es el arcángel que anunció el plan salvador de Dios a Zacarías y a María.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "September 29",
+        "es": "29 de septiembre",
+        "note_en": "Feast of Saints Michael, Gabriel, and Raphael, Archangels.",
+        "note_es": "Fiesta de los santos Miguel, Gabriel y Rafael, arcángeles."
+      },
+      "patron_of": [
+        {
+          "en": "Messengers",
+          "es": "Los mensajeros"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "A lily, and the greeting to Mary",
+          "es": "Un lirio y el saludo a María"
+        }
+      ],
+      "nature": {
+        "en": "A spiritual creature named in Scripture",
+        "es": "Una criatura espiritual nombrada en la Escritura"
+      }
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Gabriel the Archangel, pray for us.",
+      "text_es": "San Gabriel Arcángel, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Gabriel celebrated?",
+        "a_en": "He is kept with Saints Michael and Raphael on September 29.",
+        "q_es": "¿Qué día se celebra a San Gabriel?",
+        "a_es": "Se le celebra con San Miguel y San Rafael el 29 de septiembre.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who is Saint Gabriel?",
+        "a_en": "He is an archangel named in Scripture, the messenger of the Annunciation.",
+        "q_es": "¿Quién es San Gabriel?",
+        "a_es": "Es un arcángel nombrado en la Escritura, el mensajero de la Anunciación.",
+        "source": "ce"
+      },
+      {
+        "q_en": "Is Gabriel a human saint?",
+        "a_en": "No. Angels are spiritual creatures. The Church does not invent a human life for Gabriel.",
+        "q_es": "¿Gabriel es un santo humano?",
+        "a_es": "No. Los ángeles son criaturas espirituales. La Iglesia no inventa una vida humana para Gabriel.",
+        "source": "ccc328"
+      }
+    ],
+    "kids_summary_en": "Saint Gabriel is an angel. God sent him to tell Mary that she would be the Mother of Jesus. The Church remembers the archangels on September 29.",
+    "kids_summary_es": "San Gabriel es un ángel. Dios lo envió a decir a María que sería la Madre de Jesús. La Iglesia recuerda a los arcángeles el 29 de septiembre.",
+    "reel": null,
+    "related_saints": [
+      "michael-the-archangel",
+      "raphael-the-archangel",
+      "mary-mother-of-god"
+    ],
+    "printables": [],
+    "scripture_refs": [
+      {
+        "ref_en": "Luke 1:26-38",
+        "ref_es": "Lucas 1,26-38",
+        "url": "https://bible.usccb.org/bible/luke/1",
+        "url_es": "https://bible.usccb.org/es/bible/luke/1",
+        "why_en": "The Annunciation.",
+        "why_es": "La Anunciación."
+      }
+    ],
+    "catechism_refs": [
+      {
+        "paragraph": 332,
+        "ref_en": "CCC 332",
+        "ref_es": "CIC 332",
+        "url": "https://www.vatican.va/archive/ENG0015/__P1A.HTM",
+        "url_es": "https://www.vatican.va/archive/catechism_sp/p1s2c1p5_sp.html",
+        "why_en": "Gabriel announced the birth of the Precursor and of Jesus.",
+        "why_es": "Gabriel anunció el nacimiento del Precursor y de Jesús."
+      }
+    ],
+    "image": null,
+    "sources": [
+      {
+        "key": "lk",
+        "name_en": "Luke 1, USCCB Bible",
+        "name_es": "Lucas 1, Biblia de la USCCB",
+        "url": "https://bible.usccb.org/bible/luke/1",
+        "url_es": "https://bible.usccb.org/es/bible/luke/1"
+      },
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, Gabriel the Archangel",
+        "name_es": "Enciclopedia Católica, San Gabriel Arcángel",
+        "url": "https://www.newadvent.org/cathen/06330a.htm"
+      },
+      {
+        "key": "ccc328",
+        "name_en": "Catechism of the Catholic Church, 328-336",
+        "name_es": "Catecismo de la Iglesia Católica, 328-336",
+        "url": "https://www.vatican.va/archive/ENG0015/__P1A.HTM",
+        "url_es": "https://www.vatican.va/archive/catechism_sp/p1s2c1p5_sp.html"
+      },
+      {
+        "key": "vn",
+        "name_en": "Vatican News, Saint Gabriel, Archangel",
+        "name_es": "Vatican News, San Gabriel Arcángel",
+        "url": "https://www.vaticannews.va/en/saints/09/29/st--gabriel--archangel.html"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      }
+    ]
+  },
+  {
+    "slug_en": "raphael-the-archangel",
+    "slug_es": "san-rafael-arcangel",
+    "name_en": "Saint Raphael the Archangel",
+    "name_es": "San Rafael Arcángel",
+    "title_en": "St. Raphael the Archangel: Tobit, Healing, and Feast",
+    "title_es": "San Rafael Arcángel: Tobías, sanación y fiesta",
+    "answer_en": "Raphael is the archangel of Tobit, a companion on the road and a servant of God's healing.",
+    "answer_es": "Rafael es el arcángel de Tobías, compañero en el camino y servidor de la sanación de Dios.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "September 29",
+        "es": "29 de septiembre",
+        "note_en": "Feast of Saints Michael, Gabriel, and Raphael, Archangels.",
+        "note_es": "Fiesta de los santos Miguel, Gabriel y Rafael, arcángeles."
+      },
+      "patron_of": [
+        {
+          "en": "Travelers",
+          "es": "Los viajeros"
+        },
+        {
+          "en": "The sick",
+          "es": "Los enfermos"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "A staff, a fish, and a traveler's cloak",
+          "es": "Un bastón, un pez y un manto de viajero"
+        }
+      ],
+      "nature": {
+        "en": "A spiritual creature named in Scripture",
+        "es": "Una criatura espiritual nombrada en la Escritura"
+      }
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Raphael the Archangel, pray for us.",
+      "text_es": "San Rafael Arcángel, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Raphael celebrated?",
+        "a_en": "He is kept with Saints Michael and Gabriel on September 29.",
+        "q_es": "¿Qué día se celebra a San Rafael?",
+        "a_es": "Se le celebra con San Miguel y San Gabriel el 29 de septiembre.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who is Saint Raphael?",
+        "a_en": "He is an archangel named in the Book of Tobit.",
+        "q_es": "¿Quién es San Rafael?",
+        "a_es": "Es un arcángel nombrado en el libro de Tobías.",
+        "source": "ce"
+      },
+      {
+        "q_en": "Is Raphael a human saint?",
+        "a_en": "No. Angels are spiritual creatures. The Church does not invent a human life for Raphael.",
+        "q_es": "¿Rafael es un santo humano?",
+        "a_es": "No. Los ángeles son criaturas espirituales. La Iglesia no inventa una vida humana para Rafael.",
+        "source": "ccc328"
+      }
+    ],
+    "kids_summary_en": "Saint Raphael is an angel. In the Bible he helped Tobias on a long journey and helped Tobit see again. The Church remembers the archangels on September 29.",
+    "kids_summary_es": "San Rafael es un ángel. En la Biblia ayudó a Tobías en un largo viaje y ayudó a Tobit a ver de nuevo. La Iglesia recuerda a los arcángeles el 29 de septiembre.",
+    "reel": null,
+    "related_saints": [
+      "gabriel-the-archangel",
+      "michael-the-archangel",
+      "joseph"
+    ],
+    "printables": [],
+    "scripture_refs": [
+      {
+        "ref_en": "Tobit 12:15",
+        "ref_es": "Tobías 12,15",
+        "url": "https://bible.usccb.org/bible/tobit/12",
+        "url_es": "https://www.vatican.va/content/bibbia/es/antico-testamento/libri-storici/tobi/capitolo-12.index.html",
+        "why_en": "Raphael stands before the glory of the Lord.",
+        "why_es": "Rafael está ante la gloria del Señor."
+      }
+    ],
+    "catechism_refs": [
+      {
+        "paragraph": 336,
+        "ref_en": "CCC 336",
+        "ref_es": "CIC 336",
+        "url": "https://www.vatican.va/archive/ENG0015/__P1A.HTM",
+        "url_es": "https://www.vatican.va/archive/catechism_sp/p1s2c1p5_sp.html",
+        "why_en": "Human life is surrounded by the care of angels.",
+        "why_es": "La vida humana está rodeada del cuidado de los ángeles."
+      }
+    ],
+    "image": null,
+    "sources": [
+      {
+        "key": "tob",
+        "name_en": "Tobit 12, USCCB Bible",
+        "name_es": "Tobías 12, Sagrada Biblia",
+        "url": "https://bible.usccb.org/bible/tobit/12",
+        "url_es": "https://www.vatican.va/content/bibbia/es/antico-testamento/libri-storici/tobi/capitolo-12.index.html"
+      },
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, Raphael the Archangel",
+        "name_es": "Enciclopedia Católica, San Rafael Arcángel",
+        "url": "https://www.newadvent.org/cathen/12640a.htm"
+      },
+      {
+        "key": "ccc328",
+        "name_en": "Catechism of the Catholic Church, 328-336",
+        "name_es": "Catecismo de la Iglesia Católica, 328-336",
+        "url": "https://www.vatican.va/archive/ENG0015/__P1A.HTM",
+        "url_es": "https://www.vatican.va/archive/catechism_sp/p1s2c1p5_sp.html"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      }
+    ]
+  },
+  {
+    "slug_en": "john-the-baptist",
+    "slug_es": "san-juan-bautista",
+    "name_en": "Saint John the Baptist",
+    "name_es": "San Juan Bautista",
+    "title_en": "St. John the Baptist: Solemnity, Precursor, and Prayer",
+    "title_es": "San Juan Bautista: solemnidad, precursor y oración",
+    "answer_en": "John prepared the way for Jesus, baptized him, and asked that Christ increase while he decreased.",
+    "answer_es": "Juan preparó el camino de Jesús, lo bautizó y pidió que Cristo creciera mientras él disminuía.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "June 24",
+        "es": "24 de junio",
+        "note_en": "Solemnity of the Nativity of Saint John the Baptist. His Passion is kept on August 29.",
+        "note_es": "Solemnidad de la Natividad de San Juan Bautista. Su Pasión se celebra el 29 de agosto."
+      },
+      "born": {
+        "en": "Announced by the angel Gabriel; kept on June 24",
+        "es": "Anunciado por el ángel Gabriel; se celebra el 24 de junio"
+      },
+      "died": {
+        "en": "Martyred under Herod; Passion kept on August 29",
+        "es": "Martirizado bajo Herodes; la Pasión se celebra el 29 de agosto"
+      },
+      "patron_of": [
+        {
+          "en": "Baptism",
+          "es": "El Bautismo"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "A reed cross, a lamb, and the Jordan",
+          "es": "Una cruz de caña, un cordero y el Jordán"
+        }
+      ]
+    },
+    "quote": {
+      "text_en": "He must increase; I must decrease.",
+      "text_es": "Él debe crecer; yo debo disminuir.",
+      "speaker": "Saint John the Baptist",
+      "label_en": "Words of Saint John the Baptist, John 3:30, as quoted by Franciscan Media",
+      "label_es": "Palabras de San Juan Bautista, Juan 3,30",
+      "source": "fm"
+    },
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint John the Baptist, pray for us.",
+      "text_es": "San Juan Bautista, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint John the Baptist celebrated?",
+        "a_en": "His Nativity is a solemnity on June 24. His Passion is kept on August 29.",
+        "q_es": "¿Qué día se celebra a San Juan Bautista?",
+        "a_es": "Su Natividad es solemnidad el 24 de junio. Su Pasión se celebra el 29 de agosto.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint John the Baptist?",
+        "a_en": "He was the son of Zechariah and Elizabeth, the Precursor who prepared the way for Jesus.",
+        "q_es": "¿Quién fue San Juan Bautista?",
+        "a_es": "Fue el hijo de Zacarías e Isabel, el Precursor que preparó el camino de Jesús.",
+        "source": "fm"
+      },
+      {
+        "q_en": "What did John say about Jesus?",
+        "a_en": "He said, \"He must increase; I must decrease.\"",
+        "q_es": "¿Qué dijo Juan sobre Jesús?",
+        "a_es": "Dijo: \"Él debe crecer; yo debo disminuir.\"",
+        "source": "fm"
+      }
+    ],
+    "kids_summary_en": "Saint John the Baptist told people to get ready for Jesus. He baptized Jesus in the Jordan. The Church celebrates his birth on June 24.",
+    "kids_summary_es": "San Juan Bautista dijo a la gente que se preparara para Jesús. Bautizó a Jesús en el Jordán. La Iglesia celebra su nacimiento el 24 de junio.",
+    "reel": null,
+    "related_saints": [
+      "mary-mother-of-god",
+      "joseph",
+      "gabriel-the-archangel"
+    ],
+    "printables": [],
+    "scripture_refs": [
+      {
+        "ref_en": "John 1:29",
+        "ref_es": "Juan 1,29",
+        "url": "https://bible.usccb.org/bible/john/1",
+        "url_es": "https://bible.usccb.org/es/bible/john/1",
+        "why_en": "John points to Jesus, the Lamb of God.",
+        "why_es": "Juan señala a Jesús, el Cordero de Dios."
+      }
+    ],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "lk",
+        "name_en": "Luke 1, USCCB Bible",
+        "name_es": "Lucas 1, Biblia de la USCCB",
+        "url": "https://bible.usccb.org/bible/luke/1",
+        "url_es": "https://bible.usccb.org/es/bible/luke/1"
+      },
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. John the Baptist",
+        "name_es": "Enciclopedia Católica, San Juan Bautista",
+        "url": "https://www.newadvent.org/cathen/08486b.htm"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Nativity of Saint John the Baptist",
+        "name_es": "Franciscan Media, Natividad de San Juan Bautista",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/nativity-of-saint-john-the-baptist/"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      }
+    ]
+  },
+  {
+    "slug_en": "stephen",
+    "slug_es": "san-esteban",
+    "name_en": "Saint Stephen",
+    "name_es": "San Esteban",
+    "title_en": "St. Stephen: Feast, First Martyr, and Prayer",
+    "title_es": "San Esteban: fiesta, primer mártir y oración",
+    "answer_en": "Stephen served the Church, witnessed to Jesus, and died forgiving those who stoned him.",
+    "answer_es": "Esteban sirvió a la Iglesia, dio testimonio de Jesús y murió perdonando a quienes lo apedreaban.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "December 26",
+        "es": "26 de diciembre",
+        "note_en": "Feast on the U.S. liturgical calendar.",
+        "note_es": "Fiesta en el calendario litúrgico de Estados Unidos."
+      },
+      "born": {
+        "en": "Named in the Acts of the Apostles",
+        "es": "Nombrado en los Hechos de los Apóstoles"
+      },
+      "died": {
+        "en": "Jerusalem, as the first martyr",
+        "es": "Jerusalén, como primer mártir"
+      },
+      "patron_of": [
+        {
+          "en": "Deacons",
+          "es": "Los diáconos"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "Stones, and the open heavens",
+          "es": "Las piedras y los cielos abiertos"
+        }
+      ]
+    },
+    "quote": {
+      "text_en": "Lord Jesus, receive my spirit.",
+      "text_es": "Señor Jesús, recibe mi espíritu.",
+      "speaker": "Saint Stephen",
+      "label_en": "Words of Saint Stephen, Acts 7:59",
+      "label_es": "Palabras de San Esteban, Hechos 7,59",
+      "source": "fm"
+    },
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Stephen, first martyr, pray for us.",
+      "text_es": "San Esteban, primer mártir, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Stephen celebrated?",
+        "a_en": "His feast is December 26.",
+        "q_es": "¿Qué día se celebra a San Esteban?",
+        "a_es": "Su fiesta es el 26 de diciembre.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Stephen?",
+        "a_en": "He was one of the seven deacons and the first martyr of the Church.",
+        "q_es": "¿Quién fue San Esteban?",
+        "a_es": "Fue uno de los siete diáconos y el primer mártir de la Iglesia.",
+        "source": "fm"
+      },
+      {
+        "q_en": "What did Saint Stephen pray as he died?",
+        "a_en": "He prayed, \"Lord Jesus, receive my spirit.\"",
+        "q_es": "¿Qué oró San Esteban al morir?",
+        "a_es": "Oró: \"Señor Jesús, recibe mi espíritu.\"",
+        "source": "fm"
+      }
+    ],
+    "kids_summary_en": "Saint Stephen was the first martyr. He saw Jesus in heaven and asked God to forgive the people who hurt him. The Church remembers him on December 26.",
+    "kids_summary_es": "San Esteban fue el primer mártir. Vio a Jesús en el cielo y pidió a Dios que perdonara a quienes le hacían daño. La Iglesia lo recuerda el 26 de diciembre.",
+    "reel": null,
+    "related_saints": [
+      "peter-and-paul",
+      "sebastian",
+      "tarcisius"
+    ],
+    "printables": [],
+    "scripture_refs": [
+      {
+        "ref_en": "Acts 7:55-60",
+        "ref_es": "Hechos 7,55-60",
+        "url": "https://bible.usccb.org/bible/acts/7",
+        "url_es": "https://bible.usccb.org/es/bible/acts/7",
+        "why_en": "The martyrdom of Stephen.",
+        "why_es": "El martirio de Esteban."
+      }
+    ],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "acts",
+        "name_en": "Acts 6-7, USCCB Bible",
+        "name_es": "Hechos 6-7, Biblia de la USCCB",
+        "url": "https://bible.usccb.org/bible/acts/7",
+        "url_es": "https://bible.usccb.org/es/bible/acts/7"
+      },
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. Stephen",
+        "name_es": "Enciclopedia Católica, San Esteban",
+        "url": "https://www.newadvent.org/cathen/14286b.htm"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Stephen",
+        "name_es": "Franciscan Media, San Esteban",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-stephen/"
+      },
+      {
+        "key": "vn",
+        "name_en": "Vatican News, Saint Stephen, first martyr",
+        "name_es": "Vatican News, San Esteban, primer mártir",
+        "url": "https://www.vaticannews.va/en/saints/12/26/st--stephen--first-martyr.html"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      }
+    ]
+  },
+  {
+    "slug_en": "teresa-of-avila",
+    "slug_es": "santa-teresa-de-jesus",
+    "name_en": "Saint Teresa of Ávila",
+    "name_es": "Santa Teresa de Jesús",
+    "title_en": "St. Teresa of Ávila: Memorial, Prayer, and Reform",
+    "title_es": "Santa Teresa de Jesús: memoria, oración y reforma",
+    "answer_en": "Teresa reformed Carmel, wrote on prayer, and was named a Doctor of the Church.",
+    "answer_es": "Teresa reformó el Carmelo, escribió sobre la oración y fue nombrada doctora de la Iglesia.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "October 15",
+        "es": "15 de octubre",
+        "note_en": "Memorial on the U.S. liturgical calendar, listed as Saint Teresa of Jesus.",
+        "note_es": "Memoria en el calendario litúrgico de Estados Unidos."
+      },
+      "born": {
+        "en": "Ávila, March 28, 1515",
+        "es": "Ávila, 28 de marzo de 1515"
+      },
+      "died": {
+        "en": "Alba de Tormes, 1582",
+        "es": "Alba de Tormes, 1582"
+      },
+      "canonized": {
+        "en": "1622; named a Doctor of the Church in 1970",
+        "es": "1622; nombrada doctora de la Iglesia en 1970"
+      },
+      "patron_of": [
+        {
+          "en": "Those who seek a life of prayer",
+          "es": "Quienes buscan una vida de oración"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "A book, a quill, and the Carmelite habit",
+          "es": "Un libro, una pluma y el hábito carmelita"
+        }
+      ]
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Teresa of Ávila, pray for us.",
+      "text_es": "Santa Teresa de Jesús, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Teresa of Ávila celebrated?",
+        "a_en": "Her memorial is October 15.",
+        "q_es": "¿Qué día se celebra a Santa Teresa de Jesús?",
+        "a_es": "Su memoria es el 15 de octubre.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Teresa of Ávila?",
+        "a_en": "She was a Carmelite reformer and a Doctor of the Church.",
+        "q_es": "¿Quién fue Santa Teresa de Jesús?",
+        "a_es": "Fue reformadora del Carmelo y doctora de la Iglesia.",
+        "source": "fm"
+      },
+      {
+        "q_en": "Is she also called Teresa of Jesus?",
+        "a_en": "Yes. The U.S. liturgical calendar lists her as Saint Teresa of Jesus.",
+        "q_es": "¿También se la llama Teresa de Jesús?",
+        "a_es": "Sí. El calendario litúrgico de Estados Unidos la nombra Santa Teresa de Jesús.",
+        "source": "cal"
+      }
+    ],
+    "kids_summary_en": "Saint Teresa of Ávila was a nun who loved to pray and write about God. She helped renew her order. The Church remembers her on October 15.",
+    "kids_summary_es": "Santa Teresa de Jesús fue una monja que amaba rezar y escribir sobre Dios. Ayudó a renovar su orden. La Iglesia la recuerda el 15 de octubre.",
+    "reel": null,
+    "related_saints": [
+      "therese-of-lisieux",
+      "catherine-of-siena",
+      "faustina"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. Teresa of Avila",
+        "name_es": "Enciclopedia Católica, Santa Teresa de Ávila",
+        "url": "https://www.newadvent.org/cathen/14515b.htm"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Teresa of Avila",
+        "name_es": "Franciscan Media, Santa Teresa de Ávila",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-teresa-of-avila/"
+      },
+      {
+        "key": "vn",
+        "name_en": "Vatican News, Saint Teresa of Jesus",
+        "name_es": "Vatican News, Santa Teresa de Jesús",
+        "url": "https://www.vaticannews.va/en/saints/10/15/st--theresa-of-jesus--virgin--doctor-of-the-church--discalced-ca.html"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      }
+    ]
+  },
+  {
+    "slug_en": "christopher",
+    "slug_es": "san-cristobal",
+    "name_en": "Saint Christopher",
+    "name_es": "San Cristóbal",
+    "title_en": "St. Christopher: Martyr, Tradition, and Travelers",
+    "title_es": "San Cristóbal: mártir, tradición y viajeros",
+    "answer_en": "Christopher was an early martyr whose name means Christ-bearer. The river story is tradition.",
+    "answer_es": "Cristóbal fue un mártir antiguo cuyo nombre significa el que lleva a Cristo. El relato del río es tradición.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "July 25",
+        "es": "25 de julio",
+        "note_en": "The traditional date. He is not listed on the 2026 U.S. liturgical calendar.",
+        "note_es": "La fecha tradicional. No aparece en el calendario litúrgico de Estados Unidos de 2026."
+      },
+      "born": {
+        "en": "Unknown",
+        "es": "Desconocido"
+      },
+      "died": {
+        "en": "A martyr, probably in the third century",
+        "es": "Mártir, probablemente en el siglo III"
+      },
+      "patron_of": [
+        {
+          "en": "Travelers, in popular devotion",
+          "es": "Los viajeros, en la devoción popular"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "The Christ Child, a staff, and a river",
+          "es": "El Niño Jesús, un bastón y un río"
+        }
+      ]
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Christopher, pray for us.",
+      "text_es": "San Cristóbal, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Christopher remembered?",
+        "a_en": "He is remembered on July 25. He is not on the 2026 U.S. liturgical calendar.",
+        "q_es": "¿Qué día se recuerda a San Cristóbal?",
+        "a_es": "Se le recuerda el 25 de julio. No está en el calendario litúrgico de Estados Unidos de 2026.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Christopher?",
+        "a_en": "He was an early martyr. Almost nothing certain is known about his life.",
+        "q_es": "¿Quién fue San Cristóbal?",
+        "a_es": "Fue un mártir antiguo. Casi nada seguro se sabe de su vida.",
+        "source": "ce"
+      },
+      {
+        "q_en": "Is the river story history?",
+        "a_en": "No. The story of Christopher carrying the Christ Child across a river is tradition.",
+        "q_es": "¿El relato del río es historia?",
+        "a_es": "No. El relato de Cristóbal llevando al Niño Jesús a través de un río es tradición.",
+        "source": "ce"
+      }
+    ],
+    "kids_summary_en": "Saint Christopher was a martyr. People ask him to watch over travelers. The story of carrying the Child Jesus across a river is a tradition. The Church remembers him on July 25.",
+    "kids_summary_es": "San Cristóbal fue un mártir. La gente le pide que cuide a los viajeros. El relato de llevar al Niño Jesús a través de un río es una tradición. La Iglesia lo recuerda el 25 de julio.",
+    "reel": null,
+    "related_saints": [
+      "joseph",
+      "nicholas",
+      "raphael-the-archangel"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. Christopher",
+        "name_es": "Enciclopedia Católica, San Cristóbal",
+        "url": "https://www.newadvent.org/cathen/03728a.htm"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Christopher",
+        "name_es": "Franciscan Media, San Cristóbal",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-christopher/"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      }
+    ]
+  },
+  {
+    "slug_en": "john-vianney",
+    "slug_es": "san-juan-maria-vianney",
+    "name_en": "Saint John Vianney",
+    "name_es": "San Juan María Vianney",
+    "title_en": "St. John Vianney: Memorial, Ars, and the Priesthood",
+    "title_es": "San Juan María Vianney: memoria, Ars y el sacerdocio",
+    "answer_en": "John Vianney was the Curé of Ars, a parish priest given to confession, the Eucharist, and the care of souls.",
+    "answer_es": "Juan Vianney fue el Cura de Ars, un párroco entregado a la confesión, a la Eucaristía y al cuidado de las almas.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "August 4",
+        "es": "4 de agosto",
+        "note_en": "Memorial on the U.S. liturgical calendar.",
+        "note_es": "Memoria en el calendario litúrgico de Estados Unidos."
+      },
+      "born": {
+        "en": "Dardilly, May 8, 1786",
+        "es": "Dardilly, 8 de mayo de 1786"
+      },
+      "died": {
+        "en": "Ars, August 4, 1859",
+        "es": "Ars, 4 de agosto de 1859"
+      },
+      "canonized": {
+        "en": "1925",
+        "es": "1925"
+      },
+      "patron_of": [
+        {
+          "en": "Parish priests",
+          "es": "Los párrocos"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "The confessional, and the tabernacle",
+          "es": "El confesonario y el sagrario"
+        }
+      ]
+    },
+    "quote": {
+      "text_en": "The priesthood is the love of the heart of Jesus.",
+      "text_es": "El sacerdocio es el amor del corazón de Jesús.",
+      "speaker": "Saint John Vianney",
+      "label_en": "Words of the Curé of Ars, as quoted by Benedict XVI",
+      "label_es": "Palabras del Cura de Ars, citadas por Benedicto XVI",
+      "source": "b16"
+    },
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint John Vianney, pray for us.",
+      "text_es": "San Juan María Vianney, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint John Vianney celebrated?",
+        "a_en": "His memorial is August 4.",
+        "q_es": "¿Qué día se celebra a San Juan María Vianney?",
+        "a_es": "Su memoria es el 4 de agosto.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint John Vianney?",
+        "a_en": "He was the Curé of Ars and the patron of parish priests.",
+        "q_es": "¿Quién fue San Juan María Vianney?",
+        "a_es": "Fue el Cura de Ars y el patrono de los párrocos.",
+        "source": "fm"
+      },
+      {
+        "q_en": "Why is he called the Curé of Ars?",
+        "a_en": "He was the parish priest of Ars for more than forty years.",
+        "q_es": "¿Por qué se le llama el Cura de Ars?",
+        "a_es": "Fue el párroco de Ars durante más de cuarenta años.",
+        "source": "fm"
+      }
+    ],
+    "kids_summary_en": "Saint John Vianney was the priest of a little village called Ars. He helped people come back to God. The Church remembers him on August 4.",
+    "kids_summary_es": "San Juan María Vianney fue el sacerdote de una aldea pequeña llamada Ars. Ayudaba a la gente a volver a Dios. La Iglesia lo recuerda el 4 de agosto.",
+    "reel": null,
+    "related_saints": [
+      "padre-pio",
+      "joseph",
+      "john-bosco"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. John Vianney",
+        "name_es": "Enciclopedia Católica, San Juan María Vianney",
+        "url": "https://www.newadvent.org/cathen/08326c.htm"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint John Vianney",
+        "name_es": "Franciscan Media, San Juan María Vianney",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-john-vianney/"
+      },
+      {
+        "key": "b16",
+        "name_en": "Benedict XVI, letter for the Year for Priests, June 16, 2009",
+        "name_es": "Benedicto XVI, carta para el Año Sacerdotal, 16 de junio de 2009",
+        "url": "https://www.vatican.va/content/benedict-xvi/en/letters/2009/documents/hf_ben-xvi_let_20090616_anno-sacerdotale.html"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "ars",
+        "name_en": "Sanctuary of Ars, La Providence",
+        "name_es": "Santuario de Ars, La Providence",
+        "url": "https://www.arsnet.org/en/sanctuary-map/",
+        "url_es": "https://www.arsnet.org/plan-du-sanctuaire/"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      }
+    ]
+  },
+  {
+    "slug_en": "maria-goretti",
+    "slug_es": "santa-maria-goretti",
+    "name_en": "Saint Maria Goretti",
+    "name_es": "Santa María Goretti",
+    "title_en": "St. Maria Goretti: Martyr, Forgiveness, and Prayer",
+    "title_es": "Santa María Goretti: mártir, perdón y oración",
+    "answer_en": "Maria Goretti died a martyr, forgave her attacker, and is honored as a patron of youth.",
+    "answer_es": "María Goretti murió mártir, perdonó a su agresor y es honrada como patrona de la juventud.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "July 6",
+        "es": "6 de julio",
+        "note_en": "Optional memorial on the U.S. liturgical calendar.",
+        "note_es": "Memoria libre en el calendario litúrgico de Estados Unidos."
+      },
+      "born": {
+        "en": "October 16, 1890",
+        "es": "16 de octubre de 1890"
+      },
+      "died": {
+        "en": "July 6, 1902",
+        "es": "6 de julio de 1902"
+      },
+      "canonized": {
+        "en": "June 24, 1950, by Pope Pius XII",
+        "es": "24 de junio de 1950, por el papa Pío XII"
+      },
+      "patron_of": [
+        {
+          "en": "Catholic youth",
+          "es": "La juventud católica"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "The palm of martyrdom",
+          "es": "La palma del martirio"
+        }
+      ]
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Maria Goretti, pray for us.",
+      "text_es": "Santa María Goretti, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Maria Goretti celebrated?",
+        "a_en": "Her optional memorial is July 6.",
+        "q_es": "¿Qué día se celebra a Santa María Goretti?",
+        "a_es": "Su memoria libre es el 6 de julio.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Maria Goretti?",
+        "a_en": "She was a young Italian girl who died a martyr in 1902.",
+        "q_es": "¿Quién fue Santa María Goretti?",
+        "a_es": "Fue una joven italiana que murió mártir en 1902.",
+        "source": "fm"
+      },
+      {
+        "q_en": "When was Saint Maria Goretti canonized?",
+        "a_en": "Pope Pius XII canonized her on June 24, 1950.",
+        "q_es": "¿Cuándo fue canonizada Santa María Goretti?",
+        "a_es": "El papa Pío XII la canonizó el 24 de junio de 1950.",
+        "source": "causes"
+      }
+    ],
+    "kids_summary_en": "Saint Maria Goretti was a young girl who loved Jesus. She died in 1902 and forgave the person who hurt her. The Church remembers her on July 6.",
+    "kids_summary_es": "Santa María Goretti fue una niña que amaba a Jesús. Murió en 1902 y perdonó a quien le hizo daño. La Iglesia la recuerda el 6 de julio.",
+    "reel": null,
+    "related_saints": [
+      "agnes",
+      "tarcisius",
+      "lucy"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "vn",
+        "name_en": "Vatican News, Saint Maria Goretti",
+        "name_es": "Vatican News, Santa María Goretti",
+        "url": "https://www.vaticannews.va/en/saints/07/06/st--maria-goretti--virgin-and-martyr.html"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Maria Goretti",
+        "name_es": "Franciscan Media, Santa María Goretti",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-maria-goretti/"
+      },
+      {
+        "key": "causes",
+        "name_en": "Dicastery for the Causes of Saints, Maria Goretti (in Italian)",
+        "name_es": "Dicasterio de las Causas de los Santos, María Goretti",
+        "url": "https://www.causesanti.va/it/santi-e-beati/maria-goretti.html"
       },
       {
         "key": "cal",

@@ -26,8 +26,8 @@ function assert(condition: unknown, message: string): asserts condition {
 resetSaintLoaderCache();
 const loaded = loadAllSaints();
 assert(loaded.length === SAINTS.length, `loader should keep all ${SAINTS.length} saints, got ${loaded.length}`);
-assert(loaded.length === 44, `expected 44 saints, got ${loaded.length}`);
-assert(content.length === 44, "verified content must cover 44 saints");
+assert(loaded.length === 60, `expected 60 saints, got ${loaded.length}`);
+assert(content.length === 60, "verified content must cover 60 saints");
 
 for (const saint of SAINTS) {
   const live = loadSaint(saint.slug);
@@ -78,6 +78,11 @@ const noImage = new Set([
   "therese-of-lisieux",
   "faustina",
   "teresa-of-calcutta",
+  "stephen",
+  "john-vianney",
+  "maria-goretti",
+  "dominic-savio",
+  "toribio-romo",
 ]);
 for (const saint of loadAllSaints()) {
   const en = saintStoryView(saint, "en");
@@ -124,16 +129,16 @@ const sorted = [...names].sort((a, b) => a.localeCompare(b, "en"));
 assert(names.join("|") === sorted.join("|"), "name sort helper must stay alphabetical");
 const feastOrder = saintsSortedByFeast().map((saint) => saint.slug);
 assert(feastOrder[0] === "mary-mother-of-god", "hub list must start with Mary, Mother of God on January 1");
-assert(feastOrder[1] === "sebastian", "hub list must follow the liturgical calendar");
-assert(feastOrder.at(-1) === "lucy", "hub list must end with Saint Lucy on December 13");
+assert(feastOrder[1] === "elizabeth-ann-seton", "hub list must follow the liturgical calendar");
+assert(feastOrder.at(-1) === "stephen", "hub list must end with Saint Stephen on December 26");
 assert(calendarHasFeastData(), "existing feast dates should fill the calendar");
-assert(saintsWithFeastDates().length === 44, "every current saint already has a feast date");
+assert(saintsWithFeastDates().length === 60, "every current saint already has a feast date");
 assert(
-  upcomingSaints(3, new Date(2026, 11, 29)).map((saint) => saint.slug).join("|") === "mary-mother-of-god|sebastian|agnes",
-  "on December 29 the next feasts wrap to Mary, Sebastian, and Agnes",
+  upcomingSaints(3, new Date(2026, 11, 29)).map((saint) => saint.slug).join("|") === "mary-mother-of-god|elizabeth-ann-seton|sebastian",
+  "on December 29 the next feasts wrap to Mary, Seton, and Sebastian",
 );
 assert(
-  upcomingSaints(3, new Date(2026, 0, 1)).map((saint) => saint.slug).join("|") === "mary-mother-of-god|sebastian|agnes",
+  upcomingSaints(3, new Date(2026, 0, 1)).map((saint) => saint.slug).join("|") === "mary-mother-of-god|elizabeth-ann-seton|sebastian",
   "a feast today stays first among the upcoming saints",
 );
 
