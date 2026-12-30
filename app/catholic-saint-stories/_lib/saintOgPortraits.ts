@@ -70,6 +70,17 @@ export const SAINT_OG_PORTRAITS: Record<string, SaintOgPortrait> = {
   "juan-diego": { file: "juan-diego.jpg", credit: "Miguel Cabrera, 18th century" },
   "peter-and-paul": { file: "peter-and-paul.jpg", credit: "El Greco, c. 1590-1600" },
   kateri: { file: "kateri.jpg", credit: "Claude Chauchetière, c. 1690" },
+  "elizabeth-ann-seton": { file: "elizabeth-ann-seton.jpg", credit: "Saint-Mémin, 1797" },
+  "our-lady-of-lourdes": { file: "our-lady-of-lourdes.jpg", credit: "Virgilio Tojetti, 1877" },
+  "bernadette-soubirous": { file: "bernadette-soubirous.jpg", credit: "Abbé P. Bernadou, c. 1861-1862" },
+  "francis-xavier": { file: "francis-xavier.jpg", credit: "Joaquín Sorolla, 1891" },
+  "dominic": { file: "dominic.jpg", credit: "VPDigital, CC BY-SA" },
+  "charbel-makhlouf": { file: "charbel-makhlouf.jpg", credit: "Unknown photographer, before 1898" },
+  "gabriel-the-archangel": { file: "gabriel-the-archangel.jpg", credit: "Fra Angelico, 15th century" },
+  "raphael-the-archangel": { file: "raphael-the-archangel.jpg", credit: "Filippino Lippi, c. 1472-1482" },
+  "john-the-baptist": { file: "john-the-baptist.jpg", credit: "Anonymous Russian icon, 15th century" },
+  "teresa-of-avila": { file: "teresa-of-avila.jpg", credit: "Juan de la Miseria, 1576" },
+  "christopher": { file: "christopher.jpg", credit: "Anonymous, 1423" },
 };
 
 export function saintOgPageCredit(slug: string, lang: "en" | "es") {
