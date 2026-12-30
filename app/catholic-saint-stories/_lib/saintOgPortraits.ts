@@ -74,11 +74,11 @@ export const SAINT_OG_PORTRAITS: Record<string, SaintOgPortrait> = {
   "our-lady-of-lourdes": { file: "our-lady-of-lourdes.jpg", credit: "Virgilio Tojetti, 1877" },
   "bernadette-soubirous": { file: "bernadette-soubirous.jpg", credit: "Abbé P. Bernadou, c. 1861-1862" },
   "francis-xavier": { file: "francis-xavier.jpg", credit: "Joaquín Sorolla, 1891" },
-  "dominic": { file: "dominic.jpg", credit: "VPDigital, CC BY-SA" },
+  "dominic": { file: "dominic.jpg", credit: "Fra Angelico, public domain" },
   "charbel-makhlouf": { file: "charbel-makhlouf.jpg", credit: "Unknown photographer, before 1898" },
   "gabriel-the-archangel": { file: "gabriel-the-archangel.jpg", credit: "Fra Angelico, 15th century" },
   "raphael-the-archangel": { file: "raphael-the-archangel.jpg", credit: "Filippino Lippi, c. 1472-1482" },
-  "john-the-baptist": { file: "john-the-baptist.jpg", credit: "Anonymous Russian icon, 15th century" },
+  "john-the-baptist": { file: "john-the-baptist.jpg", credit: "Anonymous Russian icon, 1420s; photo Ola74, CC0" },
   "teresa-of-avila": { file: "teresa-of-avila.jpg", credit: "Juan de la Miseria, 1576" },
   "christopher": { file: "christopher.jpg", credit: "Anonymous, 1423" },
 };

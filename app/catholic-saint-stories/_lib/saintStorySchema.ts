@@ -11,6 +11,8 @@ export type SaintLocalizedText = {
 
 export type SaintQuickFacts = {
   feast?: SaintLocalizedText;
+  apparitions?: SaintLocalizedText;
+  nature?: SaintLocalizedText;
   born?: SaintLocalizedText;
   died?: SaintLocalizedText;
   canonized?: SaintLocalizedText;
@@ -59,6 +61,7 @@ export type SaintImage = {
   object_position?: string;
   object_fit?: "cover" | "contain";
   aspect_ratio?: string;
+  max_width_px?: number;
 };
 
 export type SaintStorySource = {
@@ -124,6 +127,8 @@ export const SAINT_STORY_JSON_SCHEMA = {
       additionalProperties: false,
       properties: {
         feast: { $ref: "#/$defs/localized" },
+        apparitions: { $ref: "#/$defs/localized" },
+        nature: { $ref: "#/$defs/localized" },
         born: { $ref: "#/$defs/localized" },
         died: { $ref: "#/$defs/localized" },
         canonized: { $ref: "#/$defs/localized" },
@@ -194,6 +199,7 @@ export const SAINT_STORY_JSON_SCHEMA = {
         object_position: { type: "string", minLength: 1 },
         object_fit: { type: "string", enum: ["cover", "contain"] },
         aspect_ratio: { type: "string", minLength: 1 },
+        max_width_px: { type: "number" },
       },
     },
     sources: {
@@ -237,7 +243,7 @@ export const SAINT_STORY_JSON_SCHEMA = {
   },
 } as const;
 
-export const QUICK_FACT_KEYS = ["feast", "born", "died", "canonized", "beatified", "patron_of", "symbols"] as const;
+export const QUICK_FACT_KEYS = ["feast", "apparitions", "nature", "born", "died", "canonized", "beatified", "patron_of", "symbols"] as const;
 export type QuickFactKey = (typeof QUICK_FACT_KEYS)[number];
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}(?:[Tt ][\d:.+-Z]+)?$/;
@@ -444,6 +450,12 @@ export function parseSaintStoryFields(input: unknown, path = "fields"): SaintSto
       fields.image.object_fit = fit;
     }
     if (image.aspect_ratio != null) fields.image.aspect_ratio = expectString(image.aspect_ratio, `${path}.image.aspect_ratio`);
+    if (image.max_width_px != null) {
+      if (typeof image.max_width_px !== "number" || !Number.isFinite(image.max_width_px) || image.max_width_px <= 0) {
+        fail(`${path}.image.max_width_px`, "must be a positive number");
+      }
+      fields.image.max_width_px = image.max_width_px;
+    }
   }
 
   if (raw.sources != null) {

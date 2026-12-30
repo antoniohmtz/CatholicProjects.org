@@ -145,6 +145,14 @@ function approvedImage(slug: string): SaintImage | undefined {
     image.object_fit = "contain";
     image.aspect_ratio = "1 / 2";
   }
+  // The only public-domain photograph of Saint Charbel is 419px wide.
+  // Keep the portrait at or below that width so the browser never enlarges it.
+  if (slug === "charbel-makhlouf") image.max_width_px = 209;
+  if (slug === "dominic") {
+    image.object_fit = "contain";
+    image.aspect_ratio = "538 / 1119";
+    image.max_width_px = 240;
+  }
   return image;
 }
 
@@ -181,7 +189,7 @@ export function saintContentExtras(): Record<string, SaintStoryFields> {
       const facts: NonNullable<SaintStoryFields["quick_facts"]> = {};
       const feast = saint.quick_facts.feast_day;
       if (feast && !Array.isArray(feast)) facts.feast = factValue(feast);
-      for (const key of ["born", "died", "canonized", "beatified"] as const) {
+      for (const key of ["apparitions", "nature", "born", "died", "canonized", "beatified"] as const) {
         const fact = saint.quick_facts[key];
         if (fact && !Array.isArray(fact)) facts[key] = factValue(fact);
       }

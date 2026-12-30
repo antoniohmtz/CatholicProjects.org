@@ -687,7 +687,7 @@ export const SAINTS: Saint[] = [
       { name: "Catholic Encyclopedia, Shrine of Guadalupe", href: "https://www.newadvent.org/cathen/07043a.htm" },
       { name: "Vatican News, Blessed Virgin Mary of Guadalupe, December 12", href: "https://www.vaticannews.va/en/saints/12/12/b--mary-virgin-of--guadalupe.html" },
       { name: "Holy See, biography of Saint Juan Diego", href: "https://www.vatican.va/content/dam/wss/news_services/liturgy/saints/ns_lit_doc_20020731_juan-diego_en.html" },
-      { name: "Holy See, decree on the feast of Our Lady of Guadalupe in the Americas, March 25, 1999", href: "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_sp.html" },
+      { name: "Holy See, decree Prot. 803/99/L on the Feast of Our Lady of Guadalupe in the Americas (1999)", href: "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_sp.html" },
     ],
     en: {
       name: "Our Lady of Guadalupe",
@@ -704,7 +704,7 @@ export const SAINTS: Saint[] = [
       quote: "What road is this thou takest, son?",
       prayer: "Our Lady of Guadalupe, Mother of the true God, pray for us.",
       seoTitle: "Our Lady of Guadalupe | Feast Day: December 12",
-      seoDescription: "Our Lady of Guadalupe appeared at Tepeyac in 1531 and left her image on the tilma of Saint Juan Diego. Feast day December 12. A short account from Catholic sources.",
+      seoDescription: "According to tradition, Our Lady of Guadalupe appeared at Tepeyac in 1531 and left her image on the tilma of Saint Juan Diego. Feast day December 12.",
     },
     es: {
       name: "Nuestra Señora de Guadalupe",
@@ -721,7 +721,7 @@ export const SAINTS: Saint[] = [
       quote: "¿Qué camino es este que tomas, hijo?",
       prayer: "Nuestra Señora de Guadalupe, Madre del Dios verdadero, ruega por nosotros.",
       seoTitle: "Nuestra Señora de Guadalupe | Fiesta 12 de diciembre",
-      seoDescription: "Nuestra Señora de Guadalupe se apareció en el Tepeyac en 1531 y dejó su imagen en la tilma de San Juan Diego. Fiesta el 12 de diciembre. Un relato breve desde fuentes católicas.",
+      seoDescription: "Según la tradición, Nuestra Señora de Guadalupe se apareció en el Tepeyac en 1531 y dejó su imagen en la tilma de San Juan Diego. Fiesta el 12 de diciembre.",
     },
   },
   {
@@ -1969,16 +1969,16 @@ export const SAINTS: Saint[] = [
       title: "Madre de Dios, venerada en Lourdes",
       feast: "11 de febrero",
       patronage: "Los enfermos y quienes buscan la sanación del cuerpo y del alma",
-      summary: "La Bienaventurada Virgen María, que se apareció a Bernadette Soubirous en Lourdes en 1858 y se nombró la Inmaculada Concepción.",
+      summary: "La Bienaventurada Virgen María, que se apareció a Bernardita Soubirous en Lourdes en 1858 y se nombró la Inmaculada Concepción.",
       bio: [
-        "El 11 de febrero de 1858, la Bienaventurada Virgen María se apareció a Bernadette Soubirous en la gruta de Massabielle, cerca de Lourdes. Hubo dieciocho apariciones, del 11 de febrero al 16 de julio. El 25 de marzo la Señora dijo: \"Yo soy la Inmaculada Concepción.\"",
-        "El 18 de enero de 1862, el obispo Bertrand-Sévère Laurence, de Tarbes, juzgó que María Inmaculada, Madre de Dios, se había aparecido verdaderamente a Bernadette, y autorizó su culto en la diócesis. La fiesta se extendió a toda la Iglesia en 1907.",
+        "El 11 de febrero de 1858, la Bienaventurada Virgen María se apareció a Bernardita Soubirous en la gruta de Massabielle, cerca de Lourdes. Hubo dieciocho apariciones, del 11 de febrero al 16 de julio. El 25 de marzo la Señora dijo: \"Yo soy la Inmaculada Concepción.\"",
+        "El 18 de enero de 1862, el obispo Bertrand-Sévère Laurence, de Tarbes, juzgó que María Inmaculada, Madre de Dios, se había aparecido verdaderamente a Bernardita, y autorizó su culto en la diócesis. La fiesta se extendió a toda la Iglesia en 1907.",
         "Las apariciones de Lourdes son una revelación privada. No añaden nada al depósito de la fe. Los católicos honran a María como Madre de Dios y piden su intercesión. No la adoran. Su intercesión señala siempre a Cristo. Su memoria libre es el 11 de febrero."
       ],
       quote: "Yo soy la Inmaculada Concepción.",
       prayer: "Nuestra Señora de Lourdes, ruega por nosotros.",
       seoTitle: "Nuestra Señora de Lourdes | Memoria libre: 11 de febrero",
-      seoDescription: "Nuestra Señora de Lourdes se apareció a Bernadette Soubirous en 1858. El obispo Laurence aprobó las apariciones en 1862. Memoria libre el 11 de febrero.",
+      seoDescription: "Nuestra Señora de Lourdes se apareció a Bernardita Soubirous en 1858. El obispo Laurence aprobó las apariciones en 1862. Memoria libre el 11 de febrero.",
     },
   },
   {
@@ -2012,7 +2012,7 @@ export const SAINTS: Saint[] = [
       name: "Santo Domingo Savio",
       title: "Alumno de San Juan Bosco",
       feast: "9 de marzo",
-      patronage: "Los monaguillos y los jóvenes que buscan la santidad",
+      patronage: "Los niños cantores y los jóvenes que buscan la santidad",
       summary: "Un alumno de San Juan Bosco que murió en 1857 y fue canonizado en 1954.",
       bio: [
         "Domingo Savio nació el 2 de abril de 1842, en una familia campesina de Riva, en Italia. A los doce años se unió a San Juan Bosco como alumno del Oratorio de Turín. Quería ser sacerdote y ayudar a los muchachos.",
@@ -2427,7 +2427,7 @@ export const SAINTS: Saint[] = [
       patronage: "Those who seek a deeper life of prayer",
       summary: "A Carmelite reformer, mystic, and Doctor of the Church, who died in 1582.",
       bio: [
-        "Teresa was born at Ávila on March 28, 1515. In 1536 she entered the Carmelite monastery of the Incarnation. After years of illness and struggle, she gave herself more fully to prayer.",
+        "Teresa was born at Ávila on March 28, 1515. In 1535 she entered the Carmelite monastery of the Incarnation. After years of illness and struggle, she gave herself more fully to prayer.",
         "She reformed Carmel and founded monasteries of Discalced Carmelites. With Saint John of the Cross she renewed the order. Her books, including The Way of Perfection and The Interior Castle, still teach the Church how to pray.",
         "She died at Alba de Tormes in 1582. In 1970 Pope Paul VI named her a Doctor of the Church. Her memorial is October 15. The U.S. calendar calls her Saint Teresa of Jesus."
       ],
@@ -2442,7 +2442,7 @@ export const SAINTS: Saint[] = [
       patronage: "Quienes buscan una vida más honda de oración",
       summary: "Reformadora del Carmelo, mística y doctora de la Iglesia, que murió en 1582.",
       bio: [
-        "Teresa nació en Ávila el 28 de marzo de 1515. En 1536 entró en el monasterio carmelita de la Encarnación. Después de años de enfermedad y lucha, se entregó más plenamente a la oración.",
+        "Teresa nació en Ávila el 28 de marzo de 1515. En 1535 entró en el monasterio carmelita de la Encarnación. Después de años de enfermedad y lucha, se entregó más plenamente a la oración.",
         "Reformó el Carmelo y fundó monasterios de carmelitas descalzas. Con San Juan de la Cruz renovó la orden. Sus libros, entre ellos Camino de perfección y Las moradas, todavía enseñan a la Iglesia a orar.",
         "Murió en Alba de Tormes en 1582. En 1970 el papa Pablo VI la nombró doctora de la Iglesia. Su memoria es el 15 de octubre."
       ],
@@ -2482,7 +2482,7 @@ export const SAINTS: Saint[] = [
       title: "Mártir, el que lleva a Cristo",
       feast: "25 de julio",
       patronage: "Los viajeros, en la devoción popular",
-      summary: "Un mártir de la Iglesia primera, de cuya vida queda poca historia segura, invocado como protector de los viajeros.",
+      summary: "Un mártir de la Iglesia primitiva, de cuya vida queda poca historia segura, invocado como protector de los viajeros.",
       bio: [
         "San Cristóbal es uno de los santos más populares en Oriente y Occidente, pero casi nada seguro se sabe de su vida o de su muerte. Fue mártir, probablemente del siglo III. El nombre significa el que lleva a Cristo.",
         "Una leyenda posterior habla de un gigante que llevaba viajeros a través de un río y una noche llevó al Niño Jesús, que se volvió más pesado que el mundo. Ese relato es tradición, no historia. La Enciclopedia Católica trata la leyenda del río como un desarrollo posterior de su nombre.",
@@ -2503,6 +2503,7 @@ export const SAINTS: Saint[] = [
       { name: "Catholic Encyclopedia, St. John Vianney", href: "https://www.newadvent.org/cathen/08326c.htm" },
       { name: "Franciscan Media, Saint John Vianney", href: "https://www.franciscanmedia.org/saint-of-the-day/saint-john-vianney/" },
       { name: "Benedict XVI, letter for the Year for Priests, 2009", href: "https://www.vatican.va/content/benedict-xvi/en/letters/2009/documents/hf_ben-xvi_let_20090616_anno-sacerdotale.html" },
+      { name: "Sanctuary of Ars, La Providence", href: "https://www.arsnet.org/en/sanctuary-map/" },
     ],
     en: {
       name: "Saint John Vianney",
@@ -2512,7 +2513,7 @@ export const SAINTS: Saint[] = [
       summary: "The parish priest of Ars, patron of parish priests, who died in 1859.",
       bio: [
         "John Mary Vianney was born on May 8, 1786, at Dardilly, near Lyon. He struggled with studies and was ordained after private tutoring. In 1818 he was sent to Ars, a small village.",
-        "He gave himself to the conversion of the parish. He spent long hours in the confessional and taught his people to pray before the tabernacle. With Catherine Lassagne and Benedicta Lardet he founded La Providence, a home for girls.",
+        "He gave himself to the conversion of the parish. He spent long hours in the confessional and taught his people to pray before the tabernacle. He founded La Providence, a home for girls, which Catherine Lassagne and Benoîte Lardet directed.",
         "He died on August 4, 1859, and was canonized in 1925. He is the patron of parish priests. His memorial is August 4."
       ],
       quote: "The priesthood is the love of the heart of Jesus.",
@@ -2528,7 +2529,7 @@ export const SAINTS: Saint[] = [
       summary: "El párroco de Ars, patrono de los párrocos, que murió en 1859.",
       bio: [
         "Juan María Vianney nació el 8 de mayo de 1786 en Dardilly, cerca de Lyon. Le costaron los estudios y fue ordenado después de clases particulares. En 1818 fue enviado a Ars, una aldea pequeña.",
-        "Se entregó a la conversión de la parroquia. Pasaba largas horas en el confesonario y enseñó a su pueblo a rezar ante el sagrario. Con Catalina Lassagne y Benedicta Lardet fundó La Providence, una casa para niñas.",
+        "Se entregó a la conversión de la parroquia. Pasaba largas horas en el confesonario y enseñó a su pueblo a rezar ante el sagrario. Fundó La Providence, una casa para niñas, que dirigieron Catherine Lassagne y Benoîte Lardet.",
         "Murió el 4 de agosto de 1859 y fue canonizado en 1925. Es el patrono de los párrocos. Su memoria es el 4 de agosto."
       ],
       quote: "El sacerdocio es el amor del corazón de Jesús.",
@@ -2570,8 +2571,8 @@ export const SAINTS: Saint[] = [
       patronage: "La juventud católica y los adolescentes",
       summary: "Una joven italiana que murió mártir en 1902 y fue canonizada en 1950.",
       bio: [
-        "María Goretti nació el 16 de octubre de 1890, hija de un pobre aparcero italiano. Tuvo poca escuela. Poco antes de morir hizo su Primera Comunión.",
-        "En julio de 1902, cuando aún no tenía doce años, un vecino la atacó. Ella resistió y fue herida de muerte. Murió cerca de un día después, después de recibir el Viático y de perdonar a su agresor.",
+        "María Goretti nació el 16 de octubre de 1890, hija de un pobre aparcero italiano. No pudo ir a la escuela. Poco antes de morir hizo su Primera Comunión.",
+        "En julio de 1902, cuando aún no tenía doce años, un vecino la atacó. Ella resistió y fue herida de muerte. Murió aproximadamente un día después, tras recibir el Viático y perdonar a su agresor.",
         "El papa Pío XII la canonizó el 24 de junio de 1950. En Estados Unidos su memoria libre es el 6 de julio."
       ],
       prayer: "Santa María Goretti, ruega por nosotros.",

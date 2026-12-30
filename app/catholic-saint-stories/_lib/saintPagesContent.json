@@ -877,7 +877,7 @@
       "title_en": "The Hail Mary",
       "title_es": "El Ave María",
       "text_en": "Hail, Mary, full of grace,\nthe Lord is with thee.\nBlessed art thou amongst women\nand blessed is the fruit of thy womb, Jesus.\nHoly Mary, Mother of God,\npray for us sinners,\nnow and at the hour of our death.\nAmen.",
-      "text_es": "Dios te salve, María,\nllena eres de gracia;\nel Señor es contigo.\nBendita Tú eres\nentre todas las mujeres,\ny bendito es el fruto de tu vientre, Jesús.\nSanta María, Madre de Dios,\nruega por nosotros, pecadores,\nahora y en la hora de nuestra muerte. Amén",
+      "text_es": "Dios te salve, María,\nllena eres de gracia;\nel Señor es contigo.\nBendita Tú eres\nentre todas las mujeres,\ny bendito es el fruto de tu vientre, Jesús.\nSanta María, Madre de Dios,\nruega por nosotros, pecadores,\nahora y en la hora de nuestra muerte. Amén.",
       "source": "prayer"
     },
     "faq": [
@@ -900,7 +900,7 @@
         "a_en": "No. Catholics honor and venerate Mary as the Mother of God. Adoration belongs to God alone. Mary's intercession always points to Christ.",
         "q_es": "¿Los católicos adoran a María?",
         "a_es": "No. Los católicos honran y veneran a María como Madre de Dios. La adoración pertenece solo a Dios. La intercesión de María señala siempre a Cristo.",
-        "source": "ccc492"
+        "source": "ccc971"
       },
       {
         "q_en": "What did Mary say to the angel Gabriel?",
@@ -2758,7 +2758,7 @@
       },
       {
         "key": "decree",
-        "name_en": "Holy See, decree on the Feast of Our Lady of Guadalupe in the Americas (1999) (in Spanish)",
+        "name_en": "Holy See, decree Prot. 803/99/L on the Feast of Our Lady of Guadalupe in the Americas (1999)",
         "name_es": "Santa Sede, decreto sobre la Fiesta de Nuestra Señora de Guadalupe en América (1999)",
         "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_sp.html"
       },
@@ -4690,14 +4690,6 @@
         "note_es": "Memoria libre en el calendario litúrgico de Estados Unidos.",
         "note_en": "Optional memorial on the U.S. liturgical calendar."
       },
-      "born": {
-        "en": "The apparitions began on May 13, 1917",
-        "es": "Las apariciones comenzaron el 13 de mayo de 1917"
-      },
-      "died": {
-        "en": "Not a mortal life; a title of the Blessed Virgin Mary",
-        "es": "No es una vida mortal; es un título de la Bienaventurada Virgen María"
-      },
       "symbols": [
         {
           "en": "The call to conversion and penance",
@@ -4709,7 +4701,11 @@
           "en": "The daily Rosary, prayer and penance",
           "es": "El Rosario diario, la oración y la penitencia"
         }
-      ]
+      ],
+      "apparitions": {
+        "en": "May 13 – October 13, 1917",
+        "es": "13 de mayo – 13 de octubre de 1917"
+      }
     },
     "quote": null,
     "prayer": {
@@ -6674,14 +6670,6 @@
         "note_en": "Optional memorial on the U.S. liturgical calendar.",
         "note_es": "Memoria libre en el calendario litúrgico de Estados Unidos."
       },
-      "born": {
-        "en": "The apparitions began on February 11, 1858",
-        "es": "Las apariciones comenzaron el 11 de febrero de 1858"
-      },
-      "died": {
-        "en": "Not a mortal life; a title of the Blessed Virgin Mary",
-        "es": "No es una vida mortal; es un título de la Bienaventurada Virgen María"
-      },
       "patron_of": [
         {
           "en": "The sick",
@@ -6693,7 +6681,11 @@
           "en": "The grotto, the spring, and the rosary",
           "es": "La gruta, la fuente y el rosario"
         }
-      ]
+      ],
+      "apparitions": {
+        "en": "February 11 – July 16, 1858",
+        "es": "11 de febrero – 16 de julio de 1858"
+      }
     },
     "quote": {
       "text_en": "I am the Immaculate Conception.",
@@ -6721,7 +6713,7 @@
         "q_en": "Who saw Our Lady at Lourdes?",
         "a_en": "Bernadette Soubirous, a poor girl of Lourdes.",
         "q_es": "¿Quién vio a Nuestra Señora en Lourdes?",
-        "a_es": "Bernadette Soubirous, una niña pobre de Lourdes.",
+        "a_es": "Bernardita Soubirous, una niña pobre de Lourdes.",
         "source": "fm"
       },
       {
@@ -6740,7 +6732,7 @@
       }
     ],
     "kids_summary_en": "In 1858 Mary appeared to Bernadette at Lourdes. She said she was the Immaculate Conception. The bishop later said the apparitions could be believed. Mary always leads us to Jesus.",
-    "kids_summary_es": "En 1858 María se apareció a Bernadette en Lourdes. Dijo que era la Inmaculada Concepción. Más tarde el obispo dijo que se podía creer en las apariciones. María siempre nos lleva a Jesús.",
+    "kids_summary_es": "En 1858 María se apareció a Bernardita en Lourdes. Dijo que era la Inmaculada Concepción. Más tarde el obispo dijo que se podía creer en las apariciones. María siempre nos lleva a Jesús.",
     "reel": null,
     "related_saints": [
       "bernadette-soubirous",
@@ -6841,7 +6833,7 @@
       "patron_of": [
         {
           "en": "Choirboys",
-          "es": "Los monaguillos"
+          "es": "Los niños cantores"
         }
       ],
       "symbols": [
@@ -7334,7 +7326,7 @@
       }
     ],
     "kids_summary_en": "Saint Dominic loved to preach about Jesus. He began the Dominican friars. The Church remembers him on August 8.",
-    "kids_summary_es": "Santo Domingo amaba predicar sobre Jesús. Comenzó a los frailes dominicos. La Iglesia lo recuerda el 8 de agosto.",
+    "kids_summary_es": "Santo Domingo amaba predicar sobre Jesús. Fundó la Orden de los frailes dominicos. La Iglesia lo recuerda el 8 de agosto.",
     "reel": null,
     "related_saints": [
       "thomas-aquinas",
@@ -7502,14 +7494,6 @@
         "note_en": "Feast of Saints Michael, Gabriel, and Raphael, Archangels.",
         "note_es": "Fiesta de los santos Miguel, Gabriel y Rafael, arcángeles."
       },
-      "born": {
-        "en": "Not a mortal life; a spiritual creature named in Scripture",
-        "es": "No es una vida mortal; una criatura espiritual nombrada en la Escritura"
-      },
-      "died": {
-        "en": "Not a mortal death",
-        "es": "No tiene muerte mortal"
-      },
       "patron_of": [
         {
           "en": "Messengers",
@@ -7521,7 +7505,11 @@
           "en": "A lily, and the greeting to Mary",
           "es": "Un lirio y el saludo a María"
         }
-      ]
+      ],
+      "nature": {
+        "en": "A spiritual creature named in Scripture",
+        "es": "Una criatura espiritual nombrada en la Escritura"
+      }
     },
     "quote": null,
     "prayer": {
@@ -7640,14 +7628,6 @@
         "note_en": "Feast of Saints Michael, Gabriel, and Raphael, Archangels.",
         "note_es": "Fiesta de los santos Miguel, Gabriel y Rafael, arcángeles."
       },
-      "born": {
-        "en": "Not a mortal life; a spiritual creature named in Scripture",
-        "es": "No es una vida mortal; una criatura espiritual nombrada en la Escritura"
-      },
-      "died": {
-        "en": "Not a mortal death",
-        "es": "No tiene muerte mortal"
-      },
       "patron_of": [
         {
           "en": "Travelers",
@@ -7663,7 +7643,11 @@
           "en": "A staff, a fish, and a traveler's cloak",
           "es": "Un bastón, un pez y un manto de viajero"
         }
-      ]
+      ],
+      "nature": {
+        "en": "A spiritual creature named in Scripture",
+        "es": "Una criatura espiritual nombrada en la Escritura"
+      }
     },
     "quote": null,
     "prayer": {
@@ -7709,7 +7693,7 @@
         "ref_en": "Tobit 12:15",
         "ref_es": "Tobías 12,15",
         "url": "https://bible.usccb.org/bible/tobit/12",
-        "url_es": "https://bible.usccb.org/es/bible/lecturas/060527.cfm",
+        "url_es": "https://www.vatican.va/content/bibbia/es/antico-testamento/libri-storici/tobi/capitolo-12.index.html",
         "why_en": "Raphael stands before the glory of the Lord.",
         "why_es": "Rafael está ante la gloria del Señor."
       }
@@ -7730,9 +7714,9 @@
       {
         "key": "tob",
         "name_en": "Tobit 12, USCCB Bible",
-        "name_es": "Tobías 12, Biblia de la USCCB",
+        "name_es": "Tobías 12, Sagrada Biblia",
         "url": "https://bible.usccb.org/bible/tobit/12",
-        "url_es": "https://bible.usccb.org/es/bible/lecturas/060527.cfm"
+        "url_es": "https://www.vatican.va/content/bibbia/es/antico-testamento/libri-storici/tobi/capitolo-12.index.html"
       },
       {
         "key": "ce",
@@ -8047,8 +8031,8 @@
         "es": "Alba de Tormes, 1582"
       },
       "canonized": {
-        "en": "Doctor of the Church, 1970",
-        "es": "Doctora de la Iglesia, 1970"
+        "en": "1622; named a Doctor of the Church in 1970",
+        "es": "1622; nombrada doctora de la Iglesia en 1970"
       },
       "patron_of": [
         {
@@ -8356,6 +8340,13 @@
         "name_en": "USCCB, Liturgical Calendar 2026",
         "name_es": "USCCB, Calendario litúrgico 2026",
         "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "ars",
+        "name_en": "Sanctuary of Ars, La Providence",
+        "name_es": "Santuario de Ars, La Providence",
+        "url": "https://www.arsnet.org/en/sanctuary-map/",
+        "url_es": "https://www.arsnet.org/plan-du-sanctuaire/"
       },
       {
         "key": "prayer",
