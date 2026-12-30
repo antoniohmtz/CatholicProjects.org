@@ -148,7 +148,7 @@ function firstUrl(...urls: Array<string | undefined>) {
 
 function printableSheetSizes(size: "hero" | "card" | "feature" | "lead") {
   if (size === "hero") return "(max-width: 980px) 86vw, 400px";
-  if (size === "lead") return "(max-width: 767px) 92vw, (max-width: 980px) 88vw, 420px";
+  if (size === "lead") return "(max-width: 767px) 92vw, (max-width: 980px) 86vw, 720px";
   if (size === "feature") return "(max-width: 767px) 90vw, 380px";
   return "(max-width: 767px) 90vw, 420px";
 }
@@ -317,7 +317,7 @@ function PrintableSheet({
           </button>
         </div>
       ) : null}
-      {canFlip ? <p className={styles.previewTrust}>{t.libraryIncludes}</p> : null}
+      {canFlip && size !== "lead" ? <p className={styles.previewTrust}>{t.libraryIncludes}</p> : null}
     </div>
   );
 }
@@ -1042,7 +1042,7 @@ export default function LandingPage({
                         </div>
                         <h3>{printableTitle(featuredWorksheet, lang)}</h3>
                         <p>{featuredWorksheetCopy.description}</p>
-                        <span className={styles.libraryLeadCta}>{t.libraryFree} →</span>
+                        <span className={styles.libraryLeadCta}>{featuredWorksheetCopy.open}</span>
                       </div>
                     </article>
                   </li>

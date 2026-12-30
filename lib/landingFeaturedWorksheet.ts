@@ -12,11 +12,13 @@ export const LANDING_FEATURED_WORKSHEET = {
       badge: "New",
       description:
         "Fold it, open the great fish, and find Jonah inside. Includes a one-page Story of Jonah.",
+      open: "Open the free printable",
     },
     es: {
       badge: "Nuevo",
       description:
         "Dóblalo, abre el gran pez y encuentra a Jonás dentro. Incluye una página con la Historia de Jonás.",
+      open: "Abrir la hoja gratis",
     },
   },
 } as const;

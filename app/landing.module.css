@@ -935,17 +935,19 @@
 }
 
 .libraryGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-.libraryLeadItem { grid-column: span 2; min-width: 0; }
+.libraryLeadItem { grid-column: 1 / -1; min-width: 0; }
 .libraryLead {
   display: grid;
-  grid-template-columns: minmax(220px, 0.92fr) minmax(0, 1.08fr);
-  gap: 28px;
-  align-items: center;
-  height: 100%;
-  padding: 22px;
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+  gap: 0;
+  align-items: stretch;
+  min-height: 460px;
+  padding: 0;
+  overflow: hidden;
   border: 1px solid #d8cbb8;
+  border-top: 2px solid #c4a15a;
   background: #ffffff;
-  box-shadow: 0 22px 40px -26px rgba(26, 20, 16, 0.34);
+  box-shadow: 0 28px 48px -28px rgba(26, 20, 16, 0.42);
 }
 .libraryLeadInteractive {
   position: relative;
@@ -954,7 +956,7 @@
 }
 .libraryLeadInteractive:hover {
   border-color: #cbbba6;
-  box-shadow: 0 26px 42px -24px rgba(26, 20, 16, 0.4);
+  box-shadow: 0 32px 52px -26px rgba(26, 20, 16, 0.48);
   transform: translateY(-2px);
 }
 .libraryLeadInteractive:has(.sheetHitStretch:focus-visible) {
@@ -962,9 +964,17 @@
   outline-offset: 3px;
 }
 .libraryLeadArt {
-  padding: 14px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 24px 20px 18px;
   background: linear-gradient(180deg, #f8f4ed 0%, #f1ebe1 100%);
-  border: 1px solid #e4dccf;
+  border-right: 1px solid #e4dccf;
+}
+.libraryLeadArt .sheetBlock_lead,
+.libraryLeadArt .studioSheet {
+  width: 100%;
 }
 .libraryLeadBadges {
   display: flex;
@@ -988,30 +998,43 @@
   line-height: 1.35;
   text-transform: uppercase;
 }
+.libraryLeadCopy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 40px 42px;
+}
 .libraryLeadCopy h3 {
-  margin: 12px 0 0;
+  margin: 14px 0 0;
   color: var(--charcoal);
   font-family: var(--lp-serif), Georgia, serif;
-  font-size: clamp(1.7rem, 2.5vw, 2.2rem);
+  font-size: clamp(2rem, 3.1vw, 2.65rem);
   font-weight: 600;
-  line-height: 1.12;
+  line-height: 1.1;
 }
-.libraryLeadCopy p {
-  margin: 12px 0 0;
+.libraryLeadCopy > p {
+  margin: 14px 0 0;
   color: var(--sub);
-  font-size: 1.02rem;
+  font-size: 1.08rem;
   line-height: 1.6;
 }
 .libraryLeadCta {
   display: inline-flex;
   align-items: center;
-  margin-top: 20px;
-  color: var(--crimson);
-  font-size: 13px;
+  justify-content: center;
+  align-self: flex-start;
+  min-height: 48px;
+  margin-top: 26px;
+  padding: 0 20px;
+  border: 1px solid #6e1926;
+  background: #6e1926;
+  color: #ffffff;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
 }
-.libraryLeadInteractive:hover .libraryLeadCta { text-decoration: underline; text-underline-offset: 3px; }
+.libraryLeadInteractive:hover .libraryLeadCta { background: #5c1520; }
 .libraryGrid[data-count="4"],
 .libraryGrid[data-count="5"],
 .libraryGrid[data-count="6"] {
@@ -1832,7 +1855,7 @@
   .libraryGrid[data-count="2"],
   .libraryGridTwo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .libraryFeature { grid-template-columns: 1fr; gap: 24px; }
-  .libraryLead { grid-template-columns: 1fr; gap: 20px; }
+  .libraryLead { min-height: 0; }
   .sectionHead, .weekHead, .gallerySocial { flex-direction: column; align-items: flex-start; }
   .footerBase { flex-direction: column; }
   .heroInner { padding: 36px 20px 28px; gap: 32px; width: 100%; }
@@ -1847,6 +1870,18 @@
   .libraryGridTwo,
   .saintGrid { grid-template-columns: 1fr; }
   .libraryLeadItem { grid-column: auto; }
+  .libraryLead {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .libraryLeadArt {
+    padding: 18px 16px 16px;
+    border-right: 0;
+    border-bottom: 1px solid #e4dccf;
+  }
+  .libraryLeadCopy { padding: 22px 20px 24px; }
+  .libraryLeadCopy h3 { font-size: clamp(1.85rem, 7vw, 2.2rem); }
+  .libraryLeadCta { width: 100%; }
 }
 
 @media (max-width: 620px) {
@@ -1863,7 +1898,7 @@
   .libraryLeadItem { grid-column: auto; }
   .libraryFeature { padding: 18px; }
   .libraryFeatureCta { width: 100%; }
-  .libraryLead { padding: 16px; }
+  .libraryLeadCopy { padding: 20px 18px 22px; }
   .libraryInner, .galleryInner, .projectsInner, .storiesInner, .missionInner, .weekInner, .footerInner, .footerPrayer, .footerBase, .directionGrid, .directionKicker, .heroInner, .categoriesInner, .antonioInner, .needTodayInner {
     padding-left: 18px;
     padding-right: 18px;
