@@ -24,7 +24,7 @@ export default async function SpanishHomePage() {
 
   return (
     <>
-      <LcpImagePreload src={lcpSrc} sizes="(max-width: 980px) 86vw, 400px" />
+      <LcpImagePreload src={lcpSrc} sizes="(max-width: 980px) 86vw, 400px" quality={85} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(buildHomeJsonLd("es")) }} />
       <LandingPage
         printables={printables}

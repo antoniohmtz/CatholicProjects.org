@@ -36,7 +36,7 @@ export default async function HomePage({
 
   return (
     <>
-      <LcpImagePreload src={lcpSrc} sizes="(max-width: 980px) 86vw, 400px" />
+      <LcpImagePreload src={lcpSrc} sizes="(max-width: 980px) 86vw, 400px" quality={85} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(buildHomeJsonLd()) }} />
       <LandingPage
         printables={printables}

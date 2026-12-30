@@ -226,6 +226,7 @@ function PrintableSheet({
                 alt={showBw ? "" : colorAlt}
                 fill
                 sizes={size === "hero" ? "(max-width: 980px) 86vw, 400px" : "(max-width: 767px) 90vw, 420px"}
+                quality={85}
                 draggable={false}
                 className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerHidden : styles.sheetLayerVisible}`}
                 priority={priority}
@@ -241,6 +242,7 @@ function PrintableSheet({
                 alt={showBw ? bwAlt : ""}
                 fill
                 sizes={size === "hero" ? "(max-width: 980px) 86vw, 400px" : "(max-width: 767px) 90vw, 420px"}
+                quality={85}
                 draggable={false}
                 className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerVisible : styles.sheetLayerHidden}`}
                 loading="lazy"

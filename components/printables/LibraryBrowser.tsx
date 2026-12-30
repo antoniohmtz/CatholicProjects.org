@@ -59,7 +59,7 @@ export function LibraryHubGrid({ lang, printables, openLabel, lcpOrientation = "
                       lang={lang}
                       priority={index === 0}
                       initialOrientation={index === 0 ? lcpOrientation : "pending"}
-                      sizes="(max-width: 640px) 92vw, (max-width: 900px) 46vw, 320px"
+                      sizes="(max-width: 640px) 92vw, (max-width: 900px) 46vw, 400px"
                     />
                   ) : (
                     <div className={styles.cardArt}>

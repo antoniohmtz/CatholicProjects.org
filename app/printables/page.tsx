@@ -26,7 +26,7 @@ export default async function PrintablesHubPage({
 
   return (
     <>
-      <LcpImagePreload src={lcpSrc} sizes="(max-width: 640px) 92vw, (max-width: 900px) 46vw, 320px" />
+      <LcpImagePreload src={lcpSrc} sizes="(max-width: 640px) 92vw, (max-width: 900px) 46vw, 400px" quality={85} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />
       <PrintablesHubView
         lang="en"
