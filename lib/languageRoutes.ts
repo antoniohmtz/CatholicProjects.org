@@ -1,13 +1,22 @@
 import { PATHS } from "../app/catholic-saint-stories/_lib/seo";
-import { getSaint, SAINT_PATHS, saintPath } from "../app/catholic-saint-stories/_lib/saints";
-import { CALENDAR_PATHS } from "../app/catholic-saint-stories/_lib/saintCalendar";
+import { saintLanguageSwitchPath } from "./saintRouteSlugs";
 import {
   categoryFromEsSlug,
   isResourceCategorySlug,
   printableCategoryPath,
   printableDetailPath,
   printableHubPath,
-} from "./publicPrintables";
+} from "./printablePaths";
+
+const SAINT_PATHS = {
+  en: "/catholic-saint-stories/saints",
+  es: "/catholic-saint-stories/santos",
+} as const;
+
+const CALENDAR_PATHS = {
+  en: "/catholic-saint-stories/calendar",
+  es: "/catholic-saint-stories/calendario",
+} as const;
 
 export type SiteLang = "en" | "es";
 
@@ -49,8 +58,8 @@ export function languageSwitchHref(pathname: string, next: SiteLang): string {
 
   const saintMatch = path.match(/^\/catholic-saint-stories\/(saints|santos)\/([^/]+)$/);
   if (saintMatch) {
-    const saint = getSaint(decodeURIComponent(saintMatch[2]));
-    if (saint) return saintPath(next, saint.slug);
+    const switched = saintLanguageSwitchPath(decodeURIComponent(saintMatch[2]), next);
+    if (switched) return switched;
   }
 
   if (path === "/printables" || path === "/es/imprimibles") {

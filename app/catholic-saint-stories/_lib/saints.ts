@@ -817,7 +817,7 @@ export const SAINTS: Saint[] = [
       summary: "The poor man of Assisi who rebuilt the Church by the Gospel, founded the Friars Minor, and died in 1226.",
       bio: [
         "The Catholic Encyclopedia records that Francis was born at Assisi in 1181 or 1182, the son of the merchant Pietro Bernardone, and died there on 3 October 1226. In youth he loved pleasure and display. After captivity in Perugia and a failed military venture, he began to seek God in prayer.",
-        "While praying before the crucifix in the ruined chapel of Saint Damian, he heard Christ speaking from the San Damiano crucifix: \"Go, Francis, and repair my Church in ruins.\" He later understood that call as a mission to the Church. In 1208, hearing the Gospel of the sending of the disciples, he took poverty as his rule of life and began to preach penance.",
+        "While praying before the crucifix in the ruined chapel of San Damiano, he heard Christ speaking from the San Damiano crucifix: \"Go, Francis, and repair my Church in ruins.\" He later understood that call as a mission to the Church. In 1208, hearing the Gospel of the sending of the disciples, he took poverty as his rule of life and began to preach penance.",
         "Pope Innocent III gave verbal approval to his way of life. Francis founded the Friars Minor, received Saint Clare at the Porziuncola, and later formed the Brothers and Sisters of Penance. The Encyclopedia notes that the legend of his birth in a stable dates only from the fifteenth century.",
         "He died at the Porziuncola on 3 October 1226. His feast is 4 October.",
       ],
@@ -834,7 +834,7 @@ export const SAINTS: Saint[] = [
       summary: "El pobre de Asís que reparó la Iglesia por el Evangelio, fundó a los Frailes Menores y murió en 1226.",
       bio: [
         "La Enciclopedia Católica recoge que Francisco nació en Asís en 1181 o 1182, hijo del mercader Pietro Bernardone, y murió allí el 3 de octubre de 1226. En su juventud amó el placer y el lucimiento. Después del cautiverio en Perugia y de un intento militar fallido, comenzó a buscar a Dios en la oración.",
-        "Mientras rezaba ante el crucifijo de la capilla en ruinas de San Damián, oyó a Cristo hablar desde el crucifijo de San Damián: «Ve, Francisco, y repara mi Iglesia en ruinas». Más tarde entendió esa llamada como una misión hacia la Iglesia. En 1208, al oír el Evangelio del envío de los discípulos, tomó la pobreza como regla de vida y comenzó a predicar la penitencia.",
+        "Mientras rezaba ante el crucifijo de la capilla en ruinas de San Damiano, oyó a Cristo hablar desde el crucifijo de San Damiano: «Ve, Francisco, y repara mi Iglesia en ruinas». Más tarde entendió esa llamada como una misión hacia la Iglesia. En 1208, al oír el Evangelio del envío de los discípulos, tomó la pobreza como regla de vida y comenzó a predicar la penitencia.",
         "El Papa Inocencio III aprobó de viva voz su forma de vida. Francisco fundó a los Frailes Menores, recibió a Santa Clara en la Porciúncula y más tarde formó a los Hermanos y Hermanas de la Penitencia. La Enciclopedia señala que la leyenda de su nacimiento en un establo data solo del siglo XV.",
         "Murió en la Porciúncula el 3 de octubre de 1226. Su fiesta es el 4 de octubre.",
       ],

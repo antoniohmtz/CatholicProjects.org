@@ -237,9 +237,19 @@ export type SaintStoryBackLink = {
   label: string;
 };
 
+const EXTRA_PRINTABLE_STORY_LINKS: Record<string, SaintPrintableMapEntry> = {
+  "st-joseph-stand-up-wks": {
+    storySlug: "joseph",
+    printableStem: "st-joseph-stand-up",
+    esHeading: "santo",
+    watchName: { en: "St. Joseph", es: "San José" },
+  },
+};
+
 /** Back-link from a printable to the saint story, only when that story page exists. */
 export function saintStoryBackLinkForPrintable(printableSlug: string, lang: ResourceLang): SaintStoryBackLink | null {
-  const entry = mapEntryForPrintableSlug(printableSlug);
+  const clean = printableSlug.trim().toLowerCase();
+  const entry = mapEntryForPrintableSlug(clean) ?? EXTRA_PRINTABLE_STORY_LINKS[clean] ?? null;
   if (!entry) return null;
   const saint = getSaint(entry.storySlug);
   if (!saint) return null;

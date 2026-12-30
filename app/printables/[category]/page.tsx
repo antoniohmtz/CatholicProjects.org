@@ -13,6 +13,8 @@ import {
   isResourceCategorySlug,
 } from "../../../lib/publicPrintables";
 import { RESOURCE_CATEGORIES } from "../../../lib/resources";
+import { printablePreviewUrls } from "../../../lib/publicPrintables";
+import { previewOrientationFromSrc } from "../../../lib/previewOrientation.server";
 
 export const revalidate = 60;
 
@@ -38,6 +40,8 @@ export default async function PrintablesCategoryPage({ params }: { params: Param
   ]);
   const populatedCategories = categoriesWithPrintables(all);
   const jsonLd = buildPrintablesCategoryJsonLd("en", params.category, printables);
+  const lcpSrc = printables[0] ? printablePreviewUrls(printables[0], "en").color : "";
+  const lcpOrientation = await previewOrientationFromSrc(lcpSrc);
 
   return (
     <>
@@ -47,6 +51,7 @@ export default async function PrintablesCategoryPage({ params }: { params: Param
         category={params.category}
         printables={printables}
         populatedCategories={populatedCategories}
+        lcpOrientation={lcpOrientation}
       />
     </>
   );

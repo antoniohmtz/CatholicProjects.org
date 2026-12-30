@@ -1,9 +1,12 @@
 import LandingPage from "../LandingPage";
+import LcpImagePreload from "../../components/LcpImagePreload";
 import { getLandingCarouselPrintables, getLandingPrintables, mapLandingPrintablePreviews } from "../../lib/landingPrintables";
 import { categoriesWithPrintables, getPublishedPrintables } from "../../lib/publicPrintables";
 import { availableLibraryNeeds } from "../../lib/printableKind";
 import { buildHomeJsonLd, homeEsMetadata, jsonLdScript } from "../../lib/siteSeo";
 import { upcomingSaints } from "../catholic-saint-stories/_lib/saintCalendar";
+import { previewOrientationFromSrc } from "../../lib/previewOrientation.server";
+import { featuredSaintCards } from "../../lib/featuredSaintCards";
 
 export const revalidate = 60;
 export const metadata = homeEsMetadata;
@@ -16,17 +19,21 @@ export default async function SpanishHomePage() {
   ]);
   const printables = published.slice(0, 6).map(mapLandingPrintablePreviews);
   const carouselPrintables = carousel.map(mapLandingPrintablePreviews);
+  const lcpSrc = carouselPrintables[0]?.preview_es_color_path || printables[0]?.preview_es_color_path || "";
+  const heroOrientation = await previewOrientationFromSrc(lcpSrc);
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(buildHomeJsonLd()) }} />
+      <LcpImagePreload src={lcpSrc} sizes="(max-width: 980px) 86vw, 400px" />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(buildHomeJsonLd("es")) }} />
       <LandingPage
         printables={printables}
         carouselPrintables={carouselPrintables}
         lang="es"
         populatedCategories={categoriesWithPrintables(allPrintables)}
         availableNeeds={availableLibraryNeeds(allPrintables).map((need) => need.id)}
-        featuredSaintSlugs={upcomingSaints(3).map((saint) => saint.slug)}
+        featuredSaints={featuredSaintCards("es", upcomingSaints(3).map((saint) => saint.slug))}
+        heroOrientation={heroOrientation}
       />
     </>
   );

@@ -4,6 +4,7 @@ import Image from "next/image";
 import ProtectedWorksheetPreview from "./ProtectedWorksheetPreview";
 import StudioPreviewFrame from "./StudioPreviewFrame";
 import { usePreviewOrientation } from "./usePreviewOrientation";
+import type { PreviewOrientation } from "../../lib/previewOrientation";
 import styles from "./printables.module.css";
 
 type Props = {
@@ -11,6 +12,8 @@ type Props = {
   alt: string;
   lang: "en" | "es";
   sizes?: string;
+  priority?: boolean;
+  initialOrientation?: PreviewOrientation;
 };
 
 export default function PrintableCardArt({
@@ -18,8 +21,10 @@ export default function PrintableCardArt({
   alt,
   lang,
   sizes = "(max-width: 900px) 92vw, 320px",
+  priority = false,
+  initialOrientation = "pending",
 }: Props) {
-  const { orientation, setImageNode, onLoad } = usePreviewOrientation(src);
+  const { orientation, setImageNode, onLoad } = usePreviewOrientation(src, priority ? initialOrientation : "pending");
 
   return (
     <StudioPreviewFrame orientation={orientation} variant="card">
@@ -29,6 +34,9 @@ export default function PrintableCardArt({
           alt={alt}
           fill
           sizes={sizes}
+          priority={priority}
+          fetchPriority={priority ? "high" : "auto"}
+          loading={priority ? "eager" : "lazy"}
           draggable={false}
           className={styles.sheetProtected}
           ref={setImageNode}

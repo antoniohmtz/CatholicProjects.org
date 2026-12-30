@@ -175,6 +175,10 @@ assert(backEn?.label === "Read the story of St. Francis of Assisi", "EN back-lin
 assert(backEs?.href === "/catholic-saint-stories/santos/san-francisco-de-asis", "ES back-link path");
 assert(backEs?.label === "Lee la historia de San Francisco de Asís", "ES back-link label");
 assert(saintStoryBackLinkForPrintable("st-juan-diego-ref", "en") === null, "no back-link without a story page");
+assert(
+  saintStoryBackLinkForPrintable("st-joseph-stand-up-wks", "en")?.href === "/catholic-saint-stories/saints/joseph",
+  "Joseph stand-up printable should link to the Joseph story page",
+);
 assert(saintStoryBackLinkForPrintable("sts-francisco-and-jacinta-marto-ref", "en") === null, "Fátima printables have no story page yet");
 assert(
   saintStoryBackLinkForPrintable("st-francis-of-assisi-ref", "en")?.href !==

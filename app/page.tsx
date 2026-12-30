@@ -1,10 +1,13 @@
 import { redirect } from "next/navigation";
 import LandingPage from "./LandingPage";
+import LcpImagePreload from "../components/LcpImagePreload";
 import { getLandingCarouselPrintables, getLandingPrintables, mapLandingPrintablePreviews } from "../lib/landingPrintables";
 import { categoriesWithPrintables, getPublishedPrintables } from "../lib/publicPrintables";
 import { availableLibraryNeeds } from "../lib/printableKind";
 import { buildHomeJsonLd, homeMetadata, jsonLdScript } from "../lib/siteSeo";
 import { upcomingSaints } from "./catholic-saint-stories/_lib/saintCalendar";
+import { previewOrientationFromSrc } from "../lib/previewOrientation.server";
+import { featuredSaintCards } from "../lib/featuredSaintCards";
 
 export const revalidate = 60;
 export const metadata = homeMetadata;
@@ -18,7 +21,7 @@ export default async function HomePage({
     const params = new URLSearchParams();
     if (searchParams.category) params.set("category", searchParams.category);
     if (searchParams.grade) params.set("grade", searchParams.grade);
-    redirect(`/resources?${params.toString()}`);
+    redirect(`/printables?${params.toString()}`);
   }
 
   const [published, carousel, allPrintables] = await Promise.all([
@@ -28,9 +31,12 @@ export default async function HomePage({
   ]);
   const printables = published.slice(0, 6).map(mapLandingPrintablePreviews);
   const carouselPrintables = carousel.map(mapLandingPrintablePreviews);
+  const lcpSrc = carouselPrintables[0]?.preview_en_color_path || printables[0]?.preview_en_color_path || "";
+  const heroOrientation = await previewOrientationFromSrc(lcpSrc);
 
   return (
     <>
+      <LcpImagePreload src={lcpSrc} sizes="(max-width: 980px) 86vw, 400px" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(buildHomeJsonLd()) }} />
       <LandingPage
         printables={printables}
@@ -38,7 +44,8 @@ export default async function HomePage({
         lang="en"
         populatedCategories={categoriesWithPrintables(allPrintables)}
         availableNeeds={availableLibraryNeeds(allPrintables).map((need) => need.id)}
-        featuredSaintSlugs={upcomingSaints(3).map((saint) => saint.slug)}
+        featuredSaints={featuredSaintCards("en", upcomingSaints(3).map((saint) => saint.slug))}
+        heroOrientation={heroOrientation}
       />
     </>
   );

@@ -15,7 +15,7 @@ export type SaintQuickFacts = {
   died?: SaintLocalizedText;
   canonized?: SaintLocalizedText;
   beatified?: SaintLocalizedText;
-  patron_of?: SaintLocalizedText;
+  patron_of?: SaintLocalizedText | SaintLocalizedText[];
   symbols?: SaintLocalizedText;
 };
 
@@ -127,7 +127,12 @@ export const SAINT_STORY_JSON_SCHEMA = {
         born: { $ref: "#/$defs/localized" },
         died: { $ref: "#/$defs/localized" },
         canonized: { $ref: "#/$defs/localized" },
-        patron_of: { $ref: "#/$defs/localized" },
+        patron_of: {
+          oneOf: [
+            { $ref: "#/$defs/localized" },
+            { type: "array", minItems: 1, items: { $ref: "#/$defs/localized" } },
+          ],
+        },
         symbols: { $ref: "#/$defs/localized" },
       },
     },
@@ -337,6 +342,13 @@ export function parseSaintStoryFields(input: unknown, path = "fields"): SaintSto
     }
     const facts: SaintQuickFacts = {};
     for (const key of QUICK_FACT_KEYS) {
+      if (key === "patron_of" && Array.isArray(factsRaw[key])) {
+        const items = factsRaw[key].map((item, index) =>
+          expectLocalized(item, `${path}.quick_facts.patron_of[${index}]`),
+        );
+        if (items.length) facts.patron_of = items;
+        continue;
+      }
       const parsed = expectOptionalLocalized(factsRaw[key], `${path}.quick_facts.${key}`);
       if (parsed) facts[key] = parsed;
     }
@@ -543,11 +555,41 @@ export function youtubeIdFromUrl(url: string): string | null {
   return null;
 }
 
-export function visibleQuickFacts(facts: SaintQuickFacts | undefined, lang: "en" | "es") {
+function patronagePhrase(item: string, note: string | null) {
+  if (!note) return item;
+  const cleaned = note.replace(/\.$/, "").trim();
+  if (!cleaned) return item;
+  const phrase = cleaned.charAt(0).toLocaleLowerCase() + cleaned.slice(1);
+  return `${item}: ${phrase}`;
+}
+
+export function patronageLines(patron: SaintQuickFacts["patron_of"], lang: "en" | "es") {
+  const items = Array.isArray(patron) ? patron : patron ? [patron] : [];
+  return items.flatMap((item) => {
+    const value = localizedText(item, lang);
+    if (!value) return [];
+    const note = lang === "es" ? item.note_es : item.note_en;
+    return [patronagePhrase(value, isNonEmptyString(note) ? note.trim() : null)];
+  });
+}
+
+export type VisibleQuickFact = {
+  key: (typeof QUICK_FACT_KEYS)[number];
+  value: string;
+  note: string | null;
+  lines?: string[];
+};
+
+export function visibleQuickFacts(facts: SaintQuickFacts | undefined, lang: "en" | "es"): VisibleQuickFact[] {
   if (!facts) return [];
-  return QUICK_FACT_KEYS.flatMap((key) => {
-    const value = localizedText(facts[key], lang);
-    const note = lang === "es" ? facts[key]?.note_es : facts[key]?.note_en;
+  return QUICK_FACT_KEYS.flatMap((key): VisibleQuickFact[] => {
+    if (key === "patron_of") {
+      const lines = patronageLines(facts.patron_of, lang);
+      return lines.length ? [{ key, value: lines.join(" "), note: null, lines }] : [];
+    }
+    const fact = facts[key];
+    const value = localizedText(fact, lang);
+    const note = lang === "es" ? fact?.note_es : fact?.note_en;
     return value ? [{ key, value, note: isNonEmptyString(note) ? note.trim() : null }] : [];
   });
 }

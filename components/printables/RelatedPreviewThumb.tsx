@@ -23,6 +23,8 @@ export default function RelatedPreviewThumb({ src, lang, alt }: Props) {
           alt={alt}
           fill
           sizes="88px"
+          loading="lazy"
+          fetchPriority="low"
           draggable={false}
           className={styles.sheetProtected}
           ref={setImageNode}

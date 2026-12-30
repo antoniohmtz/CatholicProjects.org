@@ -16,15 +16,17 @@ import {
   type Lang,
 } from "./landingCopy";
 import { formatLongDate, getWeekInTheChurch, type WeekInTheChurch } from "../lib/liturgicalCalendar";
-import { SAINTS, saintCardFeastLabel, saintPath } from "./catholic-saint-stories/_lib/saints";
 import ReachStrip from "./catholic-saint-stories/_components/ReachStrip";
 import type { LandingPrintable } from "../lib/landingPrintables";
-import { printableCategoryPath, printableDetailPath, printableHubPath } from "../lib/publicPrintables";
+import { printableCategoryPath, printableDetailPath, printableHubPath } from "../lib/printablePaths";
 import type { ResourceCategory } from "../lib/resources";
-import { LIBRARY_NEEDS, firstSentence, type LibraryNeedId } from "../lib/printableKind";
+import { LIBRARY_NEEDS, type LibraryNeedId } from "../lib/libraryNeeds";
+import { firstQuotedSentence } from "../lib/sheetCopy";
 import ProtectedWorksheetPreview from "../components/printables/ProtectedWorksheetPreview";
 import StudioPreviewFrame from "../components/printables/StudioPreviewFrame";
 import { usePreviewOrientation } from "../components/printables/usePreviewOrientation";
+import type { PreviewOrientation } from "../lib/previewOrientation";
+import type { FeaturedSaintCard } from "../lib/featuredSaintCards";
 
 function discoverHref(item: LandingPrintable, lang: Lang) {
   return printableDetailPath(lang, item.category, item.slug);
@@ -101,7 +103,7 @@ function printableTitle(item: LandingPrintable, lang: Lang) {
 }
 
 function printableDescription(item: LandingPrintable, lang: Lang) {
-  const sentence = firstSentence(lang === "es" ? item.descriptionEs : item.descriptionEn);
+  const sentence = firstQuotedSentence(lang === "es" ? item.descriptionEs : item.descriptionEn);
   return sentence;
 }
 
@@ -160,6 +162,7 @@ function PrintableSheet({
   size = "card",
   href,
   stretch = false,
+  initialOrientation = "pending",
 }: {
   lang: Lang;
   title: string;
@@ -169,6 +172,7 @@ function PrintableSheet({
   size?: "hero" | "card" | "feature";
   href?: string;
   stretch?: boolean;
+  initialOrientation?: PreviewOrientation;
 }) {
   const t = LANDING_COPY[lang];
   const canFlip = Boolean(colorSrc && bwSrc && colorSrc !== bwSrc);
@@ -176,7 +180,7 @@ function PrintableSheet({
   const [pinned, setPinned] = useState<"color" | "bw" | null>(null);
   const [hovering, setHovering] = useState(false);
   const [canHover, setCanHover] = useState(false);
-  const colorOrient = usePreviewOrientation(`${colorSrc}-${lang}`);
+  const colorOrient = usePreviewOrientation(`${colorSrc}-${lang}`, priority ? initialOrientation : "pending");
   const bwOrient = usePreviewOrientation(`${bwSrc}-${lang}`);
 
   useEffect(() => {
@@ -221,10 +225,12 @@ function PrintableSheet({
                 src={colorSrc}
                 alt={showBw ? "" : colorAlt}
                 fill
-                sizes={size === "hero" ? "(max-width: 980px) 88vw, 400px" : "(max-width: 767px) 90vw, 420px"}
+                sizes={size === "hero" ? "(max-width: 980px) 86vw, 400px" : "(max-width: 767px) 90vw, 420px"}
                 draggable={false}
                 className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerHidden : styles.sheetLayerVisible}`}
                 priority={priority}
+                fetchPriority={priority ? "high" : "auto"}
+                loading={priority ? "eager" : "lazy"}
                 ref={colorOrient.setImageNode}
                 onLoad={colorOrient.onLoad}
               />
@@ -234,10 +240,10 @@ function PrintableSheet({
                 src={bwSrc}
                 alt={showBw ? bwAlt : ""}
                 fill
-                sizes={size === "hero" ? "(max-width: 980px) 88vw, 400px" : "(max-width: 767px) 90vw, 420px"}
+                sizes={size === "hero" ? "(max-width: 980px) 86vw, 400px" : "(max-width: 767px) 90vw, 420px"}
                 draggable={false}
                 className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerVisible : styles.sheetLayerHidden}`}
-                priority={priority}
+                loading="lazy"
                 ref={bwOrient.setImageNode}
                 onLoad={bwOrient.onLoad}
               />
@@ -300,10 +306,12 @@ function PrintablePreview({
   lang,
   printable,
   href,
+  initialOrientation = "pending",
 }: {
   lang: Lang;
   printable: LandingPrintable | null;
   href?: string;
+  initialOrientation?: PreviewOrientation;
 }) {
   const t = LANDING_COPY[lang];
   const title = printable ? printableTitle(printable, lang) : t.libraryPreviewSoon;
@@ -318,6 +326,7 @@ function PrintablePreview({
       priority
       size="hero"
       href={href}
+      initialOrientation={initialOrientation}
     />
   );
 }
@@ -327,11 +336,13 @@ function HeroPrintableStack({
   printables,
   activeIndex,
   onSelect,
+  initialOrientation = "pending",
 }: {
   lang: Lang;
   printables: LandingPrintable[];
   activeIndex: number;
   onSelect: (index: number) => void;
+  initialOrientation?: PreviewOrientation;
 }) {
   const t = LANDING_COPY[lang];
   const sheets = printables;
@@ -403,7 +414,12 @@ function HeroPrintableStack({
             swiped.current = false;
           }}
         >
-          <PrintablePreview lang={lang} printable={featured} href={featuredHref} />
+          <PrintablePreview
+            lang={lang}
+            printable={featured}
+            href={featuredHref}
+            initialOrientation={activeIndex === 0 ? initialOrientation : "pending"}
+          />
         </div>
         {showNav ? (
           <button
@@ -468,6 +484,7 @@ function StoriesReel({ lang }: { lang: Lang }) {
   const [reduceMotion, setReduceMotion] = useState(false);
   const [storyOpen, setStoryOpen] = useState(false);
   const [reelNear, setReelNear] = useState(false);
+  const [reelReady, setReelReady] = useState(false);
   const storySrc = lang === "es" ? STORIES_STORY_ES : STORIES_STORY_EN;
 
   const closeStory = useCallback(() => {
@@ -502,9 +519,21 @@ function StoriesReel({ lang }: { lang: Lang }) {
   }, []);
 
   useEffect(() => {
+    if (!reelNear) return;
+    let idle = 0;
+    const start = () => setReelReady(true);
+    if (window.requestIdleCallback) idle = window.requestIdleCallback(start, { timeout: 1500 });
+    else idle = window.setTimeout(start, 200);
+    return () => {
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
+    };
+  }, [reelNear]);
+
+  useEffect(() => {
     const video = videoRef.current;
     const root = mediaRef.current;
-    if (!video || !root || !reelNear) return;
+    if (!video || !root || !reelReady) return;
 
     video.muted = true;
     video.defaultMuted = true;
@@ -527,7 +556,7 @@ function StoriesReel({ lang }: { lang: Lang }) {
     );
     observer.observe(root);
     return () => observer.disconnect();
-  }, [reelNear, reduceMotion, storyOpen]);
+  }, [reelReady, reduceMotion, storyOpen]);
 
   useEffect(() => {
     if (!storyOpen) return;
@@ -596,10 +625,10 @@ function StoriesReel({ lang }: { lang: Lang }) {
         aria-label={t.storiesWatch}
         onClick={() => openStory(reelButtonRef.current)}
       >
-        {reduceMotion || !reelNear ? (
+        {reduceMotion || !reelReady ? (
           <Image
             src={STORIES_REEL_POSTER}
-            alt=""
+            alt={lang === "es" ? "Vista previa de la historia de San Tarsicio" : "St. Tarcisius saint story preview"}
             width={720}
             height={1280}
             sizes="(max-width: 620px) 66vw, (max-width: 980px) 340px, (max-width: 1023px) 360px, 472px"
@@ -697,19 +726,20 @@ export default function LandingPage({
   lang,
   populatedCategories,
   availableNeeds,
-  featuredSaintSlugs,
+  featuredSaints,
+  heroOrientation = "pending",
 }: {
   printables: LandingPrintable[];
   carouselPrintables?: LandingPrintable[];
   lang: Lang;
   populatedCategories: ResourceCategory[];
   availableNeeds: LibraryNeedId[];
-  featuredSaintSlugs: string[];
+  featuredSaints: FeaturedSaintCard[];
+  heroOrientation?: PreviewOrientation;
 }) {
   const [week, setWeek] = useState<WeekInTheChurch | null>(null);
   const [activeSheet, setActiveSheet] = useState(0);
   const t = LANDING_COPY[lang];
-  const featuredSaints = featuredSaintSlugs.map((slug) => SAINTS.find((saint) => saint.slug === slug)).filter(Boolean);
   const showcasePrintables =
     carouselPrintables && carouselPrintables.length > 0 ? carouselPrintables : printables.slice(0, 3);
   const familyHref = lang === "es" ? "/es#library" : "/#library";
@@ -764,6 +794,7 @@ export default function LandingPage({
                   printables={showcasePrintables}
                   activeIndex={Math.min(activeSheet, Math.max(showcasePrintables.length - 1, 0))}
                   onSelect={setActiveSheet}
+                  initialOrientation={heroOrientation}
                 />
               </div>
               {featuredKind ? <p className={styles.showcaseMeta}>{featuredKind}</p> : null}
@@ -1033,24 +1064,20 @@ export default function LandingPage({
               <Link href={t.saintsHref} className={styles.textLink}>{t.saintsAll}</Link>
             </div>
             <ul className={styles.saintGrid}>
-              {featuredSaints.map((saint) => {
-                if (!saint) return null;
-                const copy = saint[lang];
-                return (
+              {featuredSaints.map((saint) => (
                   <li key={saint.slug}>
-                    <Link href={saintPath(lang, saint.slug)} className={styles.saintCard}>
+                    <Link href={saint.href} className={styles.saintCard}>
                       <div className={styles.saintPlate}>
-                        <p className={styles.saintFeast}>{saintCardFeastLabel(saint, lang)}</p>
-                        <h3>{copy.name}</h3>
-                        <p className={styles.saintTitle}>{copy.title}</p>
+                        <p className={styles.saintFeast}>{saint.feastLabel}</p>
+                        <h3>{saint.name}</h3>
+                        <p className={styles.saintTitle}>{saint.title}</p>
                       </div>
-                      <p className={styles.saintHook}>{copy.summary}</p>
-                      <p className={styles.saintPatron}>{t.patronageLabel}: {copy.patronage}</p>
+                      <p className={styles.saintHook}>{saint.summary}</p>
+                      <p className={styles.saintPatron}>{t.patronageLabel}: {saint.patronage}</p>
                       <em>{t.saintRead}</em>
                     </Link>
                   </li>
-                );
-              })}
+              ))}
             </ul>
           </div>
         </section>

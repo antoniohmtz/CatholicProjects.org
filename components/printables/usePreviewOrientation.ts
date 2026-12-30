@@ -3,8 +3,8 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { readPreviewOrientation, type PreviewOrientation } from "../../lib/previewOrientation";
 
-export function usePreviewOrientation(resetKey?: string) {
-  const [orientation, setOrientation] = useState<PreviewOrientation>("pending");
+export function usePreviewOrientation(resetKey?: string, initial: PreviewOrientation = "pending") {
+  const [orientation, setOrientation] = useState<PreviewOrientation>(initial);
   const imageRef = useRef<HTMLImageElement | null>(null);
 
   const applyFromImage = useCallback((image: HTMLImageElement | null) => {
@@ -35,8 +35,8 @@ export function usePreviewOrientation(resetKey?: string) {
       applyFromImage(image);
       return;
     }
-    setOrientation("pending");
-  }, [applyFromImage, resetKey]);
+    setOrientation(initial);
+  }, [applyFromImage, initial, resetKey]);
 
   return { orientation, setImageNode, onLoad, imageRef };
 }

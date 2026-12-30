@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CATALOG } from "./resourcesCatalog";
 import { SAINT_PATHS } from "../app/catholic-saint-stories/_lib/saints";
 
-/* Canonical host used by sitemap.ts, robots.ts, and saint-story SEO. */
+/* Canonical host used by sitemap XML, robots.ts, and saint-story SEO. */
 export const SITE = "https://www.catholicprojects.org";
 export const BRAND = "CatholicProjects.org";
 export const ORG_NAME = "CatholicProjects";
@@ -172,11 +172,22 @@ function learningResource({
   };
 }
 
+export const ORGANIZATION_SAME_AS = [
+  "https://www.facebook.com/profile.php?id=61592672761916",
+  "https://www.instagram.com/catholicsaintstories",
+  "https://www.youtube.com/@catholicsaintstories2",
+  "https://www.tiktok.com/@catholicsaintstories2",
+] as const;
+
 export function jsonLdScript(data: unknown) {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
-export function buildHomeJsonLd() {
+export function buildHomeJsonLd(lang: "en" | "es" = "en") {
+  const isEs = lang === "es";
+  const pageUrl = isEs ? `${SITE}/es` : `${SITE}/`;
+  const title = isEs ? HOME_TITLE_ES : HOME_TITLE;
+  const description = isEs ? HOME_DESCRIPTION_ES : HOME_DESCRIPTION;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -188,6 +199,7 @@ export function buildHomeJsonLd() {
         logo: { "@type": "ImageObject", url: LOGO },
         email: CONTACT,
         description: HOME_DESCRIPTION,
+        sameAs: [...ORGANIZATION_SAME_AS],
       },
       {
         "@type": "WebSite",
@@ -197,24 +209,16 @@ export function buildHomeJsonLd() {
         publisher: { "@id": `${SITE}/#organization` },
         description: HOME_DESCRIPTION,
         inLanguage: ["en", "es"],
-        potentialAction: {
-          "@type": "SearchAction",
-          target: {
-            "@type": "EntryPoint",
-            urlTemplate: `${SITE}${SAINT_PATHS.en}?q={search_term_string}`,
-          },
-          "query-input": "required name=search_term_string",
-        },
       },
       {
         "@type": "WebPage",
-        "@id": `${SITE}/#webpage`,
-        url: `${SITE}/`,
-        name: HOME_TITLE,
-        description: HOME_DESCRIPTION,
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: title,
+        description,
         isPartOf: { "@id": `${SITE}/#website` },
         about: { "@id": `${SITE}/#organization` },
-        inLanguage: ["en", "es"],
+        inLanguage: lang,
         audience: educationalAudience,
         isAccessibleForFree: true,
       },

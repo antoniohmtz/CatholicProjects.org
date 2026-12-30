@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import type { PrintablePreviewView } from "../../lib/printablePreviewGallery";
+import type { PreviewOrientation } from "../../lib/previewOrientation";
 import type { ResourceLang } from "../../lib/resources";
 import ProtectedWorksheetPreview from "./ProtectedWorksheetPreview";
 import StudioPreviewFrame from "./StudioPreviewFrame";
@@ -14,6 +15,7 @@ type Props = {
   views: PrintablePreviewView[];
   lang: ResourceLang;
   priority?: boolean;
+  initialOrientation?: PreviewOrientation;
 };
 
 function GalleryThumb({
@@ -51,6 +53,8 @@ function GalleryThumb({
             alt={alt}
             fill
             sizes="88px"
+            loading="lazy"
+            fetchPriority="low"
             draggable={false}
             className={`${styles.sheetProtected} ${styles.previewTabImage}`}
             ref={setImageNode}
@@ -63,13 +67,23 @@ function GalleryThumb({
   );
 }
 
-export default function PrintablePreviewGallery({ title, views, lang, priority = false }: Props) {
+export default function PrintablePreviewGallery({
+  title,
+  views,
+  lang,
+  priority = false,
+  initialOrientation = "pending",
+}: Props) {
   const usable = useMemo(() => views.filter((view) => Boolean(view.src)), [views]);
   const [activeId, setActiveId] = useState(usable[0]?.id || "");
   const [failedIds, setFailedIds] = useState<Record<string, boolean>>({});
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const thumbRailRef = useRef<HTMLDivElement | null>(null);
-  const { orientation, setImageNode, onLoad } = usePreviewOrientation(activeId);
+  const firstId = usable[0]?.id || "";
+  const { orientation, setImageNode, onLoad } = usePreviewOrientation(
+    activeId,
+    priority && activeId === firstId ? initialOrientation : "pending",
+  );
   const [stageOrientation, setStageOrientation] = useState(orientation);
 
   useEffect(() => {
@@ -208,6 +222,8 @@ export default function PrintablePreviewGallery({ title, views, lang, priority =
               draggable={false}
               className={`${styles.sheetLayer} ${styles.sheetProtected} ${styles.sheetLayerVisible}`}
               priority={priority}
+              fetchPriority={priority ? "high" : "auto"}
+              loading={priority ? "eager" : "lazy"}
               ref={setImageNode}
               onLoad={onLoad}
               onError={() => {

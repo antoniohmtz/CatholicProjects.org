@@ -52,6 +52,17 @@ for (const saint of SAINTS) {
 
 const francis = loadSaint("francis-of-assisi")!;
 assert(francis.en.bio.some((line) => line.includes("Go, Francis, and repair my Church in ruins.")), "Francis English story uses the approved line");
+assert(francis.en.bio.some((line) => line.includes("ruined chapel of San Damiano")), "Francis English life uses San Damiano");
+assert(francis.es.bio.some((line) => line.includes("capilla en ruinas de San Damiano")), "Francis Spanish life uses San Damiano");
+assert(!francis.en.bio.join(" ").includes("Saint Damian"), "Francis English life does not call the chapel Saint Damian");
+assert(!francis.es.bio.join(" ").includes("San Damián"), "Francis Spanish life does not call the chapel San Damián");
+const francisFacts = saintStoryView(francis, "en").facts.find((fact) => fact.key === "patron_of");
+assert(francisFacts && "lines" in francisFacts && francisFacts.lines?.includes("Those who promote ecology: declared by Pope John Paul II on November 29, 1979 (Inter sanctos)"), "Francis patronage pairs ecology with its own note");
+assert(francisFacts && "lines" in francisFacts && francisFacts.lines?.includes("Italy: declared by Pope Pius XII on June 18, 1939, together with St. Catherine of Siena"), "Francis patronage pairs Italy with its own note");
+assert(francisFacts && "lines" in francisFacts && francisFacts.lines?.includes("Animals: popular devotion"), "Francis patronage pairs animals with its own note");
+const francisFactsEs = saintStoryView(francis, "es").facts.find((fact) => fact.key === "patron_of");
+assert(francisFactsEs && "lines" in francisFactsEs && francisFactsEs.lines?.includes("Italia: declarado por el papa Pío XII el 18 de junio de 1939, junto con Santa Catalina de Siena"), "Francis Spanish patronage pairs Italy with its own note");
+assert(saintStoryView(loadSaint("pier-giorgio-frassati")!, "en").facts.find((fact) => fact.key === "patron_of" && "lines" in fact)?.lines?.includes("Young adults"), "patronage without a note stays on its own");
 assert(francis.es.bio.some((line) => line.includes("«Ve, Francisco, y repara mi Iglesia en ruinas»")), "Francis Spanish story uses the approved line");
 assert(francis.quote_en === "Go, Francis, and repair my Church in ruins.", "Francis quote field stays the Benedict XVI wording");
 assert(!francis.en.bio.join(" ").includes("repair my house"), "old San Damiano wording must be gone from the English story");

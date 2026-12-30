@@ -35,29 +35,6 @@ const TOPIC_NAMES: Record<string, { en: string; es: string }> = {
   "reconciliation-ref": { en: "Confession", es: "Confesión" },
 };
 
-const DESCRIPTION_FALLBACKS: Record<string, { en: string; es: string }> = {
-  coloring: {
-    en: "Free Catholic coloring page for catechism class and home. Print the Color Version and the Coloring Page in English and Spanish for your class.",
-    es: "Dibujo católico gratis para colorear en el catecismo y en casa. Incluye la versión a color y para colorear, en español e inglés, para niños.",
-  },
-  reference: {
-    en: "Free Catholic fact sheet for kids, ready for catechism class and home. Color Version and Coloring Page in English and Spanish, for families.",
-    es: "Hoja informativa católica gratis para niños, lista para el catecismo y el hogar. A color y para colorear, en español e inglés, para la clase.",
-  },
-  storybook: {
-    en: "Free fold-and-color Catholic printable for kids. Print one sheet, color it, and fold it into a little book for class or for use at home now.",
-    es: "Librito católico gratis para doblar y colorear. Imprime una hoja, coloréala y dóblala para el catecismo o la casa, en español e inglés, hoy.",
-  },
-  prayer: {
-    en: "Free Catholic prayer worksheet for catechism class and home. Color Version and Coloring Page PDFs in English and Spanish, for families today.",
-    es: "Hoja de oración católica gratis para el catecismo y el hogar. PDF a color y para colorear, en español e inglés, para los niños y sus familias.",
-  },
-  other: {
-    en: "Free Catholic printable for catechism class and home. Color Version and Coloring Page PDFs in English and Spanish, for kids and families today.",
-    es: "Hoja católica gratis para el catecismo y el hogar. PDF a color y para colorear, en español e inglés, para niños, familias y catequistas hoy.",
-  },
-};
-
 export function printableSeoName(resource: ResourceRecord, lang: ResourceLang) {
   const kind = librarySheetKind(resource);
   if (kind === "other" && resource.slug !== "lent-words-wks") {
@@ -206,9 +183,36 @@ export function splitSeoSentences(text: string) {
 }
 
 function descriptionFallback(resource: ResourceRecord, lang: ResourceLang) {
+  const name = printableSeoName(resource, lang);
   const kind = librarySheetKind(resource);
-  const key = kind === "coloring" || kind === "reference" || kind === "storybook" || kind === "prayer" ? kind : "other";
-  return DESCRIPTION_FALLBACKS[key][lang];
+  if (lang === "es") {
+    if (kind === "coloring") {
+      return `${name} para colorear, dibujo católico gratis para el catecismo y el hogar. Versión a color y para colorear, en español e inglés.`;
+    }
+    if (kind === "reference") {
+      return `${name}: hoja informativa católica gratis para niños, lista para el catecismo y el hogar. A color y para colorear, en español e inglés.`;
+    }
+    if (kind === "storybook") {
+      return `${name}: librito católico gratis para doblar y colorear. Imprime una hoja, coloréala y dóblala para el catecismo o la casa.`;
+    }
+    if (kind === "prayer") {
+      return `${name}: hoja de oración católica gratis para el catecismo y el hogar. PDF a color y para colorear, en español e inglés.`;
+    }
+    return `${name}: hoja católica gratis para el catecismo y el hogar. PDF a color y para colorear, en español e inglés.`;
+  }
+  if (kind === "coloring") {
+    return `${name} coloring page for catechism class and home. Color Version and Coloring Page PDFs in English and Spanish.`;
+  }
+  if (kind === "reference") {
+    return `${name} fact sheet for kids, ready for catechism class and home. Color Version and Coloring Page in English and Spanish.`;
+  }
+  if (kind === "storybook") {
+    return `${name} fold-and-color printable for kids. Print one sheet, color it, and fold it into a little book for class or home.`;
+  }
+  if (kind === "prayer") {
+    return `${name} prayer worksheet for catechism class and home. Color Version and Coloring Page PDFs in English and Spanish.`;
+  }
+  return `${name} Catholic printable for catechism class and home. Color Version and Coloring Page PDFs in English and Spanish.`;
 }
 
 function isCompleteSentence(sentence: string) {
