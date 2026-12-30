@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import BusyLabel from "../BusyLabel";
 import GoogleMark from "../GoogleMark";
 import { isGoogleAuthEnabled } from "../../lib/googleAuth";
@@ -16,13 +16,18 @@ import { portalCallbackUrl, rememberPortalNext } from "../../lib/portal";
 import { writePortalAccessCookie } from "../../lib/portalAuth";
 import { saveWeeklyEmailOptIn } from "../../lib/weeklyEmail";
 import { getSupabaseBrowser } from "../../lib/supabaseBrowser";
-import type { ResourceLang } from "../../lib/resources";
+import type { ResourceLang, ResourceVariant } from "../../lib/resources";
 import styles from "./printables.module.css";
 
 const COPY = {
   en: {
-    title: "Free account",
-    lead: "Every worksheet, English and Spanish, color and coloring versions.",
+    back: "← Back",
+    colorEyebrow: "Color Version PDF",
+    bwEyebrow: "Coloring Page PDF",
+    title: "Create your free account to download",
+    signInTitle: "Sign in to download",
+    lead: "Every worksheet, in English and Spanish.",
+    alwaysFree: "Always free.",
     google: "Continue with Google",
     or: "or",
     email: "Email",
@@ -40,7 +45,6 @@ const COPY = {
     optIn: "Send me a weekly note on the Church year. Optional.",
     working: "Please wait…",
     confirm: "Check your email to confirm your free account. After you confirm, this worksheet will be ready to download.",
-    close: "Not now",
     missing: "Sign-in is being connected. Please try again shortly.",
     invalidEmail: "Please enter a valid email address.",
     shortPassword: "Please use a password of at least 8 characters.",
@@ -49,8 +53,13 @@ const COPY = {
     generic: "Something went quiet on our side. Please try again.",
   },
   es: {
-    title: "Cuenta gratis",
-    lead: "Todas las hojas, en español e inglés, a color y para colorear.",
+    back: "← Volver",
+    colorEyebrow: "PDF a color",
+    bwEyebrow: "PDF para colorear",
+    title: "Crea tu cuenta gratis para descargar",
+    signInTitle: "Inicia sesión para descargar",
+    lead: "Todas las hojas, en español e inglés.",
+    alwaysFree: "Siempre gratis.",
     google: "Continuar con Google",
     or: "o",
     email: "Correo electrónico",
@@ -68,7 +77,6 @@ const COPY = {
     optIn: "Envíenme una nota semanal sobre el año de la Iglesia. Opcional.",
     working: "Espera un momento…",
     confirm: "Revisa tu correo para confirmar tu cuenta gratuita. Al confirmar, esta hoja quedará lista para descargar.",
-    close: "Ahora no",
     missing: "El inicio de sesión se está conectando. Inténtalo de nuevo en un momento.",
     invalidEmail: "Escribe un correo electrónico válido.",
     shortPassword: "Usa una contraseña de al menos 8 caracteres.",
@@ -87,9 +95,15 @@ type Props = {
   onSignedIn: () => void;
 };
 
+function eyebrowFor(lang: ResourceLang, variant: ResourceVariant) {
+  const t = COPY[lang];
+  return variant === "bw" ? t.bwEyebrow : t.colorEyebrow;
+}
+
 export default function DownloadAuthPanel({ lang, pending, onClose, onSignedIn }: Props) {
   const t = COPY[lang];
   const googleEnabled = isGoogleAuthEnabled();
+  const headingRef = useRef<HTMLHeadingElement | null>(null);
   const [mode, setMode] = useState<Mode>("create");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -101,6 +115,10 @@ export default function DownloadAuthPanel({ lang, pending, onClose, onSignedIn }
   const [notice, setNotice] = useState("");
 
   const returnPath = downloadReturnPath(pending.path, pending.variant);
+
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, []);
 
   const persistIntent = () => {
     rememberPendingDownload(pending);
@@ -239,9 +257,16 @@ export default function DownloadAuthPanel({ lang, pending, onClose, onSignedIn }
   }
 
   return (
-    <div className={styles.authPanel} role="dialog" aria-labelledby="download-auth-title" aria-modal="false">
-      <h2 id="download-auth-title">{t.title}</h2>
+    <div className={styles.authPanel} role="region" aria-labelledby="download-auth-title">
+      <button type="button" className={styles.authBack} data-auth-back="" onClick={onClose}>
+        {t.back}
+      </button>
+      <p className={styles.authEyebrow}>{eyebrowFor(lang, pending.variant)}</p>
+      <h2 id="download-auth-title" ref={headingRef} tabIndex={-1}>
+        {mode === "signin" ? t.signInTitle : t.title}
+      </h2>
       <p className={styles.authLead}>{t.lead}</p>
+      <p className={styles.authFree}>{t.alwaysFree}</p>
 
       {googleEnabled ? (
         <button
@@ -322,31 +347,31 @@ export default function DownloadAuthPanel({ lang, pending, onClose, onSignedIn }
         </form>
       )}
 
-      <button
-        type="button"
-        className={styles.authSwitch}
-        onClick={() => {
-          setUsePassword((value) => !value);
-          setError("");
-          setNotice("");
-        }}
-      >
-        {usePassword ? t.hidePasswordForm : t.passwordToggle}
-      </button>
-
-      {usePassword ? (
+      <div className={styles.authQuietRow}>
+        <button
+          type="button"
+          className={styles.authSwitch}
+          onClick={() => {
+            setUsePassword((value) => !value);
+            setError("");
+            setNotice("");
+          }}
+        >
+          {usePassword ? t.hidePasswordForm : t.passwordToggle}
+        </button>
         <button
           type="button"
           className={styles.authSwitch}
           onClick={() => {
             setMode((value) => (value === "create" ? "signin" : "create"));
+            setUsePassword(true);
             setError("");
             setNotice("");
           }}
         >
           {mode === "create" ? t.haveAccount : t.needAccount}
         </button>
-      ) : null}
+      </div>
 
       {notice ? (
         <p className={styles.authNotice} role="status">
@@ -367,10 +392,6 @@ export default function DownloadAuthPanel({ lang, pending, onClose, onSignedIn }
         />
         <span>{t.optIn}</span>
       </label>
-
-      <button type="button" className={styles.authClose} onClick={onClose}>
-        {t.close}
-      </button>
     </div>
   );
 }

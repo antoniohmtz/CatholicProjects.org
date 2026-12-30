@@ -345,6 +345,13 @@
   box-shadow: var(--shadow);
 }
 
+@media (min-width: 901px) {
+  .convertCard {
+    position: sticky;
+    top: 24px;
+  }
+}
+
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -509,44 +516,86 @@
 }
 
 .authPanel {
-  margin-top: 18px;
-  padding: 20px 18px 18px;
-  border: 1px solid var(--line);
-  border-top: 2px solid var(--crimson);
-  background: #fff;
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  scroll-margin-top: 120px;
+  animation: authSwap 180ms ease;
+}
+
+@keyframes authSwap {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.authBack {
+  justify-self: start;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--crimson);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 650;
+  cursor: pointer;
+  scroll-margin-top: 120px;
+}
+
+.authEyebrow {
+  margin: 0;
+  color: var(--crimson);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .authPanel h2 {
-  margin: 0 0 8px;
+  margin: 0;
   color: var(--charcoal);
   font-family: var(--lp-serif), var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: 1.7rem;
   font-weight: 600;
   line-height: 1.15;
+  outline: none;
 }
 
 .authLead {
-  margin: 0 0 14px;
+  margin: 0;
   color: var(--sub);
   font-size: 0.98rem;
   line-height: 1.55;
+}
+
+.authFree {
+  margin: -8px 0 0;
+  color: var(--sub);
+  font-size: 0.88rem;
+  line-height: 1.4;
 }
 
 .optIn {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  margin: 16px 0 0;
+  margin: 0;
   color: var(--sub);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 500;
   line-height: 1.4;
 }
 
 .optIn input {
   margin-top: 2px;
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
   flex-shrink: 0;
 }
 
@@ -556,18 +605,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  border: 1px solid #ddd4c8;
-  background: #fff;
-  color: var(--charcoal);
+  gap: 8px;
+  border: 1px solid var(--crimson-deep);
+  background: var(--crimson);
+  color: #fff;
   font: inherit;
   font-size: 0.95rem;
-  font-weight: 650;
+  font-weight: 700;
   cursor: pointer;
 }
 
 .googleBtn:hover {
-  border-color: var(--crimson);
+  background: var(--crimson-deep);
 }
 
 .googleBtn:disabled {
@@ -580,7 +629,7 @@
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 12px;
-  margin: 16px 0 14px;
+  margin: 0;
   color: #8a7d70;
   font-size: 12px;
   letter-spacing: 0.08em;
@@ -596,7 +645,7 @@
 
 .authForm {
   display: grid;
-  gap: 12px;
+  gap: 16px;
 }
 
 .authField {
@@ -666,25 +715,29 @@
   cursor: wait;
 }
 
-.authSwitch,
-.authClose {
-  display: block;
-  width: 100%;
-  margin-top: 12px;
+.authQuietRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.authSwitch {
+  margin: 0;
+  padding: 0;
   border: 0;
   background: none;
-  padding: 0;
   color: var(--crimson);
   font: inherit;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 650;
-  text-align: center;
+  text-align: left;
   cursor: pointer;
 }
 
 .authNotice,
 .authError {
-  margin: 14px 0 0;
+  margin: 0;
   padding: 11px 12px;
   font-size: 0.92rem;
   line-height: 1.5;
@@ -716,7 +769,7 @@
   justify-content: center;
   width: 100%;
   min-height: 50px;
-  margin-top: 12px;
+  margin-top: 16px;
   padding: 0 18px;
   border: 1px solid var(--gold);
   background: transparent;
@@ -724,6 +777,11 @@
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+}
+
+.convertCard:has(.authPanel) .shareBtn {
+  margin-top: 24px;
+  padding-top: 0;
 }
 
 .page button.shareBtn:hover {

@@ -171,7 +171,14 @@ export default function DiscoverDownloadCta({ lang, resource, returnPath }: Prop
     setAuthOpen(true);
     trackFunnel({ event: "auth_prompt_shown", path, lang, label: variant });
     window.setTimeout(() => {
-      document.getElementById("download-auth-title")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.querySelector("[data-auth-back]")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 40);
+  };
+
+  const closeAuth = () => {
+    setAuthOpen(false);
+    window.setTimeout(() => {
+      document.getElementById("download-actions")?.querySelector("button")?.focus();
     }, 40);
   };
 
@@ -190,8 +197,25 @@ export default function DiscoverDownloadCta({ lang, resource, returnPath }: Prop
     return <p className={styles.reassure}>{t.checking}</p>;
   }
 
+  if (authOpen && pending && !signedIn) {
+    return (
+      <div className={styles.downloadStack}>
+        <DownloadAuthPanel
+          lang={lang}
+          pending={pending}
+          onClose={closeAuth}
+          onSignedIn={() => {
+            setSignedIn(true);
+            setAuthOpen(false);
+            void runDownload(pending.variant, true);
+          }}
+        />
+      </div>
+    );
+  }
+
   return (
-    <div className={styles.downloadStack}>
+    <div className={styles.downloadStack} id="download-actions">
       {readyVariant ? (
         <div className={styles.readyBox}>
           <p id="download-ready-title" className={styles.readyLead}>{t.readyLead}</p>
@@ -236,19 +260,6 @@ export default function DiscoverDownloadCta({ lang, resource, returnPath }: Prop
         <p className={styles.downloadError} role="alert">
           {downloadError}
         </p>
-      ) : null}
-
-      {authOpen && pending ? (
-        <DownloadAuthPanel
-          lang={lang}
-          pending={pending}
-          onClose={() => setAuthOpen(false)}
-          onSignedIn={() => {
-            setSignedIn(true);
-            setAuthOpen(false);
-            void runDownload(pending.variant, true);
-          }}
-        />
       ) : null}
 
       {!signedIn && !readyVariant ? <p className={styles.reassure}>{t.reassure}</p> : null}
