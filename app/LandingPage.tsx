@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { createPortal } from "react-dom";
+import { Cinzel } from "next/font/google";
 import { useCallback, useEffect, useMemo, useRef, useState, type TouchEvent } from "react";
 import SiteNav from "../components/SiteNav";
 import SiteFooter from "../components/SiteFooter";
@@ -43,6 +43,8 @@ function createAccountHref(lang: Lang) {
 function categoryHref(category: ResourceCategory, lang: Lang) {
   return printableCategoryPath(lang, category);
 }
+
+const cinzel = Cinzel({ subsets: ["latin"], weight: "400", display: "swap" });
 
 const CRUCIFIX = "/brand/catholicprojects-crucifix.png";
 
@@ -469,250 +471,117 @@ function HeroPrintableStack({
   );
 }
 
-const STORIES_REEL_POSTER = "/media/saint-stories/st-tarcisius-poster.jpg";
-const STORIES_REEL_WEBM = "/media/saint-stories/st-tarcisius-loop.webm";
-const STORIES_REEL_MP4 = "/media/saint-stories/st-tarcisius-loop.mp4";
-const STORIES_STORY_EN = "/media/saint-stories/st-tarcisius-story.mp4";
-const STORIES_STORY_ES = "/media/saint-stories/st-tarcisius-story_es.mp4";
-
-function storyFocusable(root: HTMLElement) {
-  return Array.from(
-    root.querySelectorAll<HTMLElement>(
-      'button:not([disabled]), [href], video[controls], [tabindex]:not([tabindex="-1"])',
-    ),
-  ).filter((node) => node.tabIndex !== -1 && !node.hasAttribute("disabled"));
+const SAINT_STORIES_CARD_CSS = `
+.cssCard {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 472px;
+  aspect-ratio: 4 / 5;
+  margin-inline: auto;
+  background:
+    radial-gradient(48% 58% at 50% -6%, rgba(214, 180, 108, 0.36) 0%, rgba(190, 150, 82, 0.2) 32%, rgba(150, 112, 56, 0.07) 66%, transparent 100%),
+    radial-gradient(95% 78% at 50% 0%, rgba(120, 88, 44, 0.16), transparent 100%),
+    #070605;
+  text-align: center;
+  text-decoration: none;
 }
 
-function StoriesReel({ lang }: { lang: Lang }) {
-  const t = LANDING_COPY[lang];
-  const mediaRef = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const watchRef = useRef<HTMLButtonElement>(null);
-  const reelButtonRef = useRef<HTMLButtonElement>(null);
-  const storyOpenerRef = useRef<HTMLElement | null>(null);
-  const dialogRef = useRef<HTMLDivElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const storyRef = useRef<HTMLVideoElement>(null);
-  const [reduceMotion, setReduceMotion] = useState(false);
-  const [storyOpen, setStoryOpen] = useState(false);
-  const [reelNear, setReelNear] = useState(false);
-  const [reelReady, setReelReady] = useState(false);
-  const storySrc = lang === "es" ? STORIES_STORY_ES : STORIES_STORY_EN;
+.cssCard_frame {
+  position: absolute;
+  inset: 4%;
+  z-index: -1;
+  border: 1px solid rgba(201, 164, 92, 0.38);
+  transition: border-color 220ms ease;
+}
 
-  const closeStory = useCallback(() => {
-    const story = storyRef.current;
-    if (story) {
-      story.pause();
-      story.removeAttribute("src");
-      story.load();
-    }
-    setStoryOpen(false);
-  }, []);
+.cssCard_name {
+  display: grid;
+  justify-items: center;
+  gap: 1.6cqw;
+  text-transform: uppercase;
+}
 
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReduceMotion(media.matches);
-    sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
-  }, []);
+.cssCard_catholic {
+  padding-left: 0.5em;
+  font-size: 4.1cqw;
+  line-height: 1.1;
+  letter-spacing: 0.5em;
+  color: #f7f1e4;
+}
 
-  useEffect(() => {
-    const root = mediaRef.current;
-    if (!root) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) setReelNear(true);
-      },
-      { rootMargin: "200px 0px", threshold: 0.01 },
-    );
-    observer.observe(root);
-    return () => observer.disconnect();
-  }, []);
+.cssCard_stories {
+  padding-left: 0.08em;
+  font-size: 8.6cqw;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: #ecd6a0;
+  background: linear-gradient(180deg, #fffaf0 12%, #f3e1b6 52%, #d3ad61 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 
-  useEffect(() => {
-    if (!reelNear) return;
-    let idle = 0;
-    const start = () => setReelReady(true);
-    if (window.requestIdleCallback) idle = window.requestIdleCallback(start, { timeout: 1500 });
-    else idle = window.setTimeout(start, 200);
-    return () => {
-      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
-      else window.clearTimeout(idle);
-    };
-  }, [reelNear]);
+.cssCard_handle {
+  margin-top: 9cqw;
+  font-size: max(13px, 3cqw);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #c9a45c;
+  transition: color 220ms ease;
+}
 
-  useEffect(() => {
-    const video = videoRef.current;
-    const root = mediaRef.current;
-    if (!video || !root || !reelReady) return;
+.cssCard:hover .cssCard_frame {
+  border-color: rgba(236, 214, 160, 0.8);
+}
 
-    video.muted = true;
-    video.defaultMuted = true;
+.cssCard:hover .cssCard_handle {
+  color: #f3e1b6;
+}
 
-    if (reduceMotion || storyOpen) {
-      video.pause();
-      video.removeAttribute("autoplay");
-      return;
-    }
+.cssCard:focus-visible {
+  outline: 2px solid #c9a45c;
+  outline-offset: 4px;
+}
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          void video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      },
-      { rootMargin: "160px 0px", threshold: 0.15 },
-    );
-    observer.observe(root);
-    return () => observer.disconnect();
-  }, [reelReady, reduceMotion, storyOpen]);
+@media (prefers-reduced-motion: reduce) {
+  .cssCard_frame,
+  .cssCard_handle { transition: none; }
+}
+`;
 
-  useEffect(() => {
-    if (!storyOpen) return;
-
-    const previousOverflow = document.body.style.overflow;
-    const previousPadding = document.body.style.paddingRight;
-    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
-    document.body.style.overflow = "hidden";
-    if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`;
-
-    const story = storyRef.current;
-    if (story) {
-      story.muted = false;
-      story.defaultMuted = false;
-      void story.play().catch(() => {});
-    }
-
-    closeRef.current?.focus();
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        closeStory();
-        return;
-      }
-      if (event.key !== "Tab") return;
-      const dialog = dialogRef.current;
-      if (!dialog) return;
-      const nodes = storyFocusable(dialog);
-      if (!nodes.length) {
-        event.preventDefault();
-        return;
-      }
-      const first = nodes[0];
-      const last = nodes[nodes.length - 1];
-      const active = document.activeElement;
-      if (event.shiftKey && active === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && active === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = previousOverflow;
-      document.body.style.paddingRight = previousPadding;
-      (storyOpenerRef.current ?? watchRef.current)?.focus();
-    };
-  }, [storyOpen, closeStory]);
-
-  const openStory = (opener: HTMLElement | null) => {
-    storyOpenerRef.current = opener;
-    setStoryOpen(true);
-  };
-
+function SaintStoriesCard({ lang }: { lang: Lang }) {
   return (
-    <figure ref={mediaRef} className={styles.storiesMedia}>
-      <button
-        ref={reelButtonRef}
-        type="button"
-        className={styles.storiesReelFrame}
-        aria-label={t.storiesWatch}
-        onClick={() => openStory(reelButtonRef.current)}
+    <>
+      <style dangerouslySetInnerHTML={{ __html: SAINT_STORIES_CARD_CSS }} />
+      <a
+        href="https://www.instagram.com/catholicsaintstories/"
+        target="_blank"
+        rel="noreferrer"
+        className="cssCard"
+        aria-label={
+          lang === "es"
+            ? "Catholic Saint Stories en Instagram, se abre en una pestaña nueva"
+            : "Catholic Saint Stories on Instagram, opens in a new tab"
+        }
+        data-track="cta:Saint Stories Card"
       >
-        {reduceMotion || !reelReady ? (
-          <Image
-            src={STORIES_REEL_POSTER}
-            alt={lang === "es" ? "Vista previa de la historia de San Tarsicio" : "St. Tarcisius saint story preview"}
-            width={720}
-            height={1280}
-            sizes="(max-width: 620px) 66vw, (max-width: 980px) 340px, (max-width: 1023px) 360px, 472px"
-          />
-        ) : (
-          <video
-            ref={videoRef}
-            muted
-            loop
-            playsInline
-            preload="none"
-            poster={STORIES_REEL_POSTER}
-            aria-hidden="true"
-            disablePictureInPicture
-          >
-            <source src={STORIES_REEL_WEBM} type="video/webm" />
-            <source src={STORIES_REEL_MP4} type="video/mp4" />
-          </video>
-        )}
-      </button>
-      <figcaption className={styles.storiesReelMeta}>
-        <span className={styles.storiesReelCaption}>{t.storiesReelCaption}</span>
-        <button
-          ref={watchRef}
-          type="button"
-          className={styles.storiesWatch}
-          onClick={() => openStory(watchRef.current)}
-        >
-          <svg className={styles.storiesWatchGlyph} viewBox="0 0 12 12" aria-hidden="true">
-            <path d="M3.1 1.7v8.6L10.4 6 3.1 1.7z" />
-          </svg>
-          {t.storiesWatch}
-        </button>
-      </figcaption>
-      {storyOpen
-        ? createPortal(
-            <div className={styles.storyLightbox}>
-              <div className={styles.storyLightboxBackdrop} onClick={closeStory} />
-              <div
-                ref={dialogRef}
-                className={styles.storyLightboxDialog}
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="saint-story-title"
-              >
-                <h2 id="saint-story-title" className={styles.storyLightboxTitle}>
-                  {t.storiesStoryTitle}
-                </h2>
-                <button
-                  ref={closeRef}
-                  type="button"
-                  className={styles.storyLightboxClose}
-                  onClick={closeStory}
-                >
-                  {t.storiesWatchClose}
-                </button>
-                <video
-                  ref={storyRef}
-                  className={styles.storyLightboxVideo}
-                  src={storySrc}
-                  controls
-                  playsInline
-                  preload="none"
-                  poster={STORIES_REEL_POSTER}
-                  aria-label={t.storiesStoryTitle}
-                />
-              </div>
-            </div>,
-            document.body,
-          )
-        : null}
-    </figure>
+        <span className="cssCard_frame" aria-hidden="true" />
+        <span className={`cssCard_name ${cinzel.className}`}>
+          <span className="cssCard_catholic">Catholic</span>
+          <span className="cssCard_stories">Saint Stories</span>
+        </span>
+        <span className="cssCard_handle">@catholicsaintstories</span>
+      </a>
+    </>
   );
 }
 
@@ -1044,7 +913,7 @@ export default function LandingPage({
         <section className={styles.stories} id="saint-stories" aria-labelledby="saint-stories-title">
           <div className={styles.storiesInner}>
             <div className={styles.storiesMediaCol}>
-              <StoriesReel lang={lang} />
+              <SaintStoriesCard lang={lang} />
             </div>
             <div className={styles.storiesCopy}>
               <p className={styles.eyebrow}>{t.storiesEyebrow}</p>
