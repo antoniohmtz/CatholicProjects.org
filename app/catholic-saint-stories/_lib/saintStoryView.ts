@@ -34,11 +34,16 @@ const EN_MONTHS: Record<string, string> = {
 export function formatSaintSeoTitle(title: string, lang: Lang) {
   const value = title.trim();
   if (lang === "es") {
-    return value.replace(/\|\s*(Fiesta|Memoria|Solemnidad)\s+(\d{1,2}\s+de\s+\S+)\s*$/i, "| $1: $2");
+    return value.replace(/\|\s*(Fiesta|Memoria libre|Memoria|Solemnidad)\s*:?\s*(\d{1,2}\s+de\s+\S+)\s*$/i, "| $1: $2");
   }
-  return value.replace(
-    /\|\s*(Feast Day|Feast|Memorial|Solemnity)\s+(\d{1,2})\s+([A-Za-z]+)\s*$/i,
+  const uk = value.replace(
+    /\|\s*(Feast Day|Feast|Optional Memorial|Memorial|Solemnity)\s+(\d{1,2})\s+([A-Za-z]+)\s*$/i,
     (_match, rank: string, day: string, month: string) => `| ${rank}: ${EN_MONTHS[month] ?? month} ${day}`,
+  );
+  if (uk !== value) return uk;
+  return value.replace(
+    /\|\s*(Feast Day|Feast|Optional Memorial|Memorial|Solemnity)\s+([A-Za-z]+)\s+(\d{1,2})\s*$/i,
+    (_match, rank: string, month: string, day: string) => `| ${rank}: ${EN_MONTHS[month] ?? month} ${day}`,
   );
 }
 

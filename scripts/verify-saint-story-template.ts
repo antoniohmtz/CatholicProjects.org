@@ -26,8 +26,8 @@ function assert(condition: unknown, message: string): asserts condition {
 resetSaintLoaderCache();
 const loaded = loadAllSaints();
 assert(loaded.length === SAINTS.length, `loader should keep all ${SAINTS.length} saints, got ${loaded.length}`);
-assert(loaded.length === 20, `expected 20 saints, got ${loaded.length}`);
-assert(content.length === 20, "verified content must cover 20 saints");
+assert(loaded.length === 44, `expected 44 saints, got ${loaded.length}`);
+assert(content.length === 44, "verified content must cover 44 saints");
 
 for (const saint of SAINTS) {
   const live = loadSaint(saint.slug);
@@ -72,7 +72,13 @@ const guadalupeView = saintStoryView(guadalupe, "en");
 assert(guadalupeView.quoteLabel === "Words of Mary, from tradition", "Guadalupe quote label");
 assert(saintStoryView(guadalupe, "es").quoteLabel === "Palabras de María, según la tradición", "Guadalupe Spanish quote label");
 assert(guadalupeView.reelCaption === "The account of the apparitions, as handed down by tradition", "Guadalupe reel caption");
-const noImage = new Set(["carlo-acutis", "padre-pio", "therese-of-lisieux"]);
+const noImage = new Set([
+  "carlo-acutis",
+  "padre-pio",
+  "therese-of-lisieux",
+  "faustina",
+  "teresa-of-calcutta",
+]);
 for (const saint of loadAllSaints()) {
   const en = saintStoryView(saint, "en");
   const es = saintStoryView(saint, "es");
@@ -95,7 +101,7 @@ assert(loadSaint("margaret-mary-alacoque")?.image?.credit_en?.includes("CC BY-SA
 assert(loadSaint("sebastian")?.image?.credit_es?.includes("Camelia.boban"), "Sebastian Spanish credit names the photographer");
 assert(loadSaint("sebastian")?.image?.license_url === "https://creativecommons.org/licenses/by-sa/3.0", "Sebastian license URL");
 assert(loadSaint("margaret-mary-alacoque")?.es.name === "Santa Margarita María Alacoque", "Spanish name has no de");
-assert(loadSaint("damien-of-molokai")?.en.feast === "10 May", "Damien hub feast matches the US memorial");
+assert(loadSaint("damien-of-molokai")?.en.feast === "May 10", "Damien hub feast matches the US memorial");
 assert(loadSaint("damien-of-molokai")?.es.feast === "10 de mayo", "Damien Spanish feast matches the US memorial");
 
 const frassatiEn = saintStoryView(loadSaint("pier-giorgio-frassati")!, "en");
@@ -119,15 +125,15 @@ assert(names.join("|") === sorted.join("|"), "name sort helper must stay alphabe
 const feastOrder = saintsSortedByFeast().map((saint) => saint.slug);
 assert(feastOrder[0] === "mary-mother-of-god", "hub list must start with Mary, Mother of God on January 1");
 assert(feastOrder[1] === "sebastian", "hub list must follow the liturgical calendar");
-assert(feastOrder.at(-1) === "our-lady-of-guadalupe", "hub list must end with Our Lady of Guadalupe on December 12");
+assert(feastOrder.at(-1) === "lucy", "hub list must end with Saint Lucy on December 13");
 assert(calendarHasFeastData(), "existing feast dates should fill the calendar");
-assert(saintsWithFeastDates().length === 20, "every current saint already has a feast date");
+assert(saintsWithFeastDates().length === 44, "every current saint already has a feast date");
 assert(
-  upcomingSaints(3, new Date(2026, 11, 29)).map((saint) => saint.slug).join("|") === "mary-mother-of-god|sebastian|joseph",
-  "on December 29 the next feasts wrap to Mary, Sebastian, and Joseph",
+  upcomingSaints(3, new Date(2026, 11, 29)).map((saint) => saint.slug).join("|") === "mary-mother-of-god|sebastian|agnes",
+  "on December 29 the next feasts wrap to Mary, Sebastian, and Agnes",
 );
 assert(
-  upcomingSaints(3, new Date(2026, 0, 1)).map((saint) => saint.slug).join("|") === "mary-mother-of-god|sebastian|joseph",
+  upcomingSaints(3, new Date(2026, 0, 1)).map((saint) => saint.slug).join("|") === "mary-mother-of-god|sebastian|agnes",
   "a feast today stays first among the upcoming saints",
 );
 
@@ -150,14 +156,14 @@ assert(saintStoryView(loadSaint("therese-of-lisieux")!, "en").showSources, "Ther
 assert(!saintStoryView(loadSaint("therese-of-lisieux")!, "en").showImage, "Therese stays without an image");
 assert(francisHtml.includes("Go, Francis, and repair my Church in ruins.") || francis.quote_en === "Go, Francis, and repair my Church in ruins.", "Francis quote is present in data");
 
-assert(saintStoryView(francis, "en").title === "Saint Francis of Assisi | Feast Day: October 4", "Francis English title uses the feast template");
-assert(saintStoryView(francis, "es").title === "San Francisco de Asís | Fiesta: 4 de octubre", "Francis Spanish title uses the feast template");
+assert(saintStoryView(francis, "en").title === "Saint Francis of Assisi | Memorial: October 4", "Francis English title uses the memorial template");
+assert(saintStoryView(francis, "es").title === "San Francisco de Asís | Memoria: 4 de octubre", "Francis Spanish title uses the memorial template");
 
 const francisLd = buildSaintJsonLd("en", francis);
 const francisGraph = francisLd["@graph"] as Array<Record<string, unknown>>;
 const francisArticle = francisGraph.find((node) => node["@type"] === "Article");
 assert(francisArticle, "Article schema required");
-assert(francisArticle.headline === "Saint Francis of Assisi | Feast Day: October 4", "Article headline matches the page title");
+assert(francisArticle.headline === "Saint Francis of Assisi | Memorial: October 4", "Article headline matches the page title");
 assert(francisArticle.mainEntityOfPage === "https://www.catholicprojects.org/catholic-saint-stories/saints/francis-of-assisi", "Article mainEntityOfPage is the canonical URL");
 assert(typeof francisArticle.image === "string" && String(francisArticle.image).includes("/saints/art/francis-of-assisi.jpg"), "Francis Article includes the licensed image");
 assert(francisGraph.some((node) => node["@type"] === "BreadcrumbList"), "BreadcrumbList required");

@@ -83,23 +83,23 @@ export const SAINTS: Saint[] = [
       { kind: "facebook", href: "https://fb.watch/v/79fkexHl-/" },
     ],
     sources: [
-      { name: "Roman Martyrology, 20 January" },
+      { name: "Roman Martyrology, January 20" },
       { name: "Catholic Encyclopedia, St. Sebastian", href: "https://www.newadvent.org/cathen/13668a.htm" },
     ],
     en: {
       name: "Saint Sebastian",
       title: "Martyr of Rome",
-      feast: "20 January",
+      feast: "January 20",
       patronage: "Invoked as a protector against plague",
-      summary: "A Roman martyr, buried on the Via Appia, remembered by the Church on 20 January.",
+      summary: "A Roman martyr, buried on the Via Appia, remembered by the Church on January 20.",
       prayer: "Saint Sebastian, martyr of Christ, pray for us.",
-      seoTitle: "Saint Sebastian, Martyr of Rome | Feast Day 20 January",
-      seoDescription: "Who was Saint Sebastian? A Roman martyr buried on the Via Appia, invoked against plague. Feast day January 20. A short life from Catholic sources.",
+      seoTitle: "Saint Sebastian, Martyr of Rome | Optional Memorial: January 20",
+      seoDescription: "Who was Saint Sebastian? A Roman martyr buried on the Via Appia, invoked against plague. Optional memorial January 20. A short life from Catholic sources.",
       bio: [
         "The Roman Martyrology remembers Saint Sebastian as a martyr who, according to Saint Ambrose, was born at Milan, went to Rome while the persecutions were raging, and suffered martyrdom there. He was buried at Rome on the same day.",
         "The Catholic Encyclopedia states that little more than the fact of his martyrdom can be proved. The Depositio martyrum of 354 records that he was buried on the Via Appia. Saint Ambrose also says that Sebastian came from Milan and was already venerated there in his time.",
         "Later Acts, written about the beginning of the fifth century, tell a fuller account: that he was an officer in the imperial bodyguard, helped Christians in secret, was shot with arrows, and was later beaten to death. The Catholic Encyclopedia judged those later details unhistorical. The earliest known image of him, a mosaic from about 682, shows a grown, bearded man in court dress and does not show arrows.",
-        "In 367 a basilica was built over his grave. He is invoked as a protector against plague. His feast is 20 January.",
+        "In 367 a basilica was built over his grave. He is invoked as a protector against plague. His feast is January 20.",
       ],
     },
     es: {
@@ -109,8 +109,8 @@ export const SAINTS: Saint[] = [
       patronage: "Invocado como protector contra la peste",
       summary: "Mártir romano, sepultado en la Vía Apia, recordado por la Iglesia el 20 de enero.",
       prayer: "San Sebastián, mártir de Cristo, ruega por nosotros.",
-      seoTitle: "San Sebastián, mártir de Roma | Fiesta 20 de enero",
-      seoDescription: "¿Quién fue San Sebastián? Mártir romano sepultado en la Vía Apia, invocado contra la peste. Fiesta el 20 de enero. Una vida breve desde fuentes católicas.",
+      seoTitle: "San Sebastián, mártir de Roma | Memoria libre 20 de enero",
+      seoDescription: "¿Quién fue San Sebastián? Mártir romano sepultado en la Vía Apia, invocado contra la peste. Memoria libre el 20 de enero. Una vida breve desde fuentes católicas.",
       bio: [
         "El Martirologio Romano recuerda a San Sebastián como mártir que, según San Ambrosio, nació en Milán, fue a Roma cuando arreciaban las persecuciones y allí padeció el martirio. Fue sepultado en Roma ese mismo día.",
         "La Enciclopedia Católica afirma que poco más puede probarse, fuera del hecho de su martirio. El Depositio martyrum del año 354 registra que fue sepultado en la Vía Apia. San Ambrosio dice también que Sebastián venía de Milán y que ya era venerado allí en su tiempo.",
@@ -126,23 +126,23 @@ export const SAINTS: Saint[] = [
       { kind: "facebook", href: "https://fb.watch/v/8TdVcu_P_/" },
     ],
     sources: [
-      { name: "Roman Martyrology, 27 September" },
+      { name: "Roman Martyrology, September 27" },
       { name: "Catholic Encyclopedia, St. Vincent de Paul", href: "https://www.newadvent.org/cathen/15434c.htm" },
     ],
     en: {
       name: "Saint Vincent de Paul",
       title: "Priest, servant of the poor",
-      feast: "27 September",
+      feast: "September 27",
       patronage: "The poor, and works of charity",
       summary: "A priest who served the poor in Paris, formed the clergy, and founded works of charity that still bear his name.",
       prayer: "Saint Vincent de Paul, servant of the poor, pray for us.",
-      seoTitle: "Saint Vincent de Paul, Patron of Charity | Feast 27 September",
-      seoDescription: "Saint Vincent de Paul served the poor in Paris and founded the Congregation of the Mission and the Daughters of Charity. Feast day September 27.",
+      seoTitle: "Saint Vincent de Paul, Patron of Charity | Memorial: September 27",
+      seoDescription: "Saint Vincent de Paul served the poor in Paris and founded the Congregation of the Mission and the Daughters of Charity. Memorial September 27.",
       bio: [
         "The Roman Martyrology remembers Saint Vincent de Paul as a priest who, full of priestly spirit, devoted himself to the poor in Paris. In anyone who suffered, he recognized the countenance of his Lord. To restore the pattern of the early Church, to form the clergy in holiness, and to assist the poor, he founded the Congregation of the Mission and, with Saint Louise de Marillac, the Daughters of Charity.",
-        "The Catholic Encyclopedia records that he was born at Pouy in Gascony in 1580, though some authorities have said 1576, and that he died in Paris on 27 September 1660. He came from a peasant family, studied at Dax and Toulouse, and was ordained in 1600. In 1605 he was captured by pirates and sold as a slave in Tunis. He escaped in 1607.",
+        "The Catholic Encyclopedia records that he was born at Pouy in Gascony in 1580, though some authorities have said 1576, and that he died in Paris on September 27, 1660. He came from a peasant family, studied at Dax and Toulouse, and was ordained in 1600. In 1605 he was captured by pirates and sold as a slave in Tunis. He escaped in 1607.",
         "In France he served as a parish priest, including at Clichy and Châtillon-les-Dombes, where he founded the first conference of charity for the poor. He preached missions in the countryside, cared for galley convicts, and later founded the Congregation of the Mission. He also helped form priests through retreats and seminaries, and with Saint Louise de Marillac gathered the Daughters of Charity for the service of the sick poor.",
-        "He was declared Blessed by Benedict XIII in 1729 and canonized by Clement XII on 16 June 1737. His feast is 27 September.",
+        "He was declared Blessed by Benedict XIII in 1729 and canonized by Clement XII on June 16, 1737. His feast is September 27.",
       ],
     },
     es: {
@@ -152,8 +152,8 @@ export const SAINTS: Saint[] = [
       patronage: "Los pobres y las obras de caridad",
       summary: "Sacerdote que sirvió a los pobres en París, formó al clero y fundó obras de caridad que aún llevan su nombre.",
       prayer: "San Vicente de Paúl, siervo de los pobres, ruega por nosotros.",
-      seoTitle: "San Vicente de Paúl, patrono de la caridad | Fiesta 27 de septiembre",
-      seoDescription: "San Vicente de Paúl sirvió a los pobres en París y fundó la Congregación de la Misión y las Hijas de la Caridad. Fiesta el 27 de septiembre.",
+      seoTitle: "San Vicente de Paúl, patrono de la caridad | Memoria 27 de septiembre",
+      seoDescription: "San Vicente de Paúl sirvió a los pobres en París y fundó la Congregación de la Misión y las Hijas de la Caridad. Memoria el 27 de septiembre.",
       bio: [
         "El Martirologio Romano recuerda a San Vicente de Paúl como sacerdote que, lleno de espíritu sacerdotal, se entregó a los pobres en París. En cualquiera que sufría reconocía el rostro de su Señor. Para restaurar el modelo de la Iglesia primera, formar al clero en la santidad y socorrer a los pobres, fundó la Congregación de la Misión y, con Santa Luisa de Marillac, las Hijas de la Caridad.",
         "La Enciclopedia Católica recoge que nació en Pouy, en Gascuña, en 1580, aunque algunos autores han dicho 1576, y que murió en París el 27 de septiembre de 1660. Venía de una familia campesina, estudió en Dax y Toulouse, y fue ordenado en 1600. En 1605 lo capturaron unos piratas y fue vendido como esclavo en Túnez. Escapó en 1607.",
@@ -170,23 +170,23 @@ export const SAINTS: Saint[] = [
       { kind: "facebook", href: "https://fb.watch/v/84XezVsW2/" },
     ],
     sources: [
-      { name: "Roman Martyrology, 16 October" },
+      { name: "Roman Martyrology, October 16" },
       { name: "Catholic Encyclopedia, St. Margaret Mary Alacoque", href: "https://www.newadvent.org/cathen/09653a.htm" },
     ],
     en: {
       name: "Saint Margaret Mary Alacoque",
       title: "Visitation nun, apostle of the Sacred Heart",
-      feast: "16 October",
+      feast: "October 16",
       patronage: "Devotion to the Sacred Heart of Jesus",
       summary: "A Visitation nun of Paray-le-Monial whose life was given to the love of the Sacred Heart of Jesus.",
       quote: "What have I in heaven and what do I desire on earth, but Thee alone, O my God",
       prayer: "Saint Margaret Mary, apostle of the Sacred Heart, pray for us.",
-      seoTitle: "Saint Margaret Mary Alacoque and the Sacred Heart | Feast 16 October",
-      seoDescription: "Saint Margaret Mary Alacoque was a Visitation nun of Paray-le-Monial, entrusted with making known devotion to the Sacred Heart of Jesus. Feast October 16.",
+      seoTitle: "Saint Margaret Mary Alacoque and the Sacred Heart | Optional Memorial: October 16",
+      seoDescription: "Saint Margaret Mary Alacoque was a Visitation nun of Paray-le-Monial, entrusted with making known devotion to the Sacred Heart of Jesus. Optional memorial October 16.",
       bio: [
-        "The Roman Martyrology remembers Saint Margaret Mary Alacoque as a virgin who entered the Order of the Visitation of the Blessed Virgin Mary, advanced in holiness, and, endowed with mystical gifts, was especially devoted to the Most Sacred Heart of Jesus. She died at Paray-le-Monial on 17 October. Her memorial is kept on 16 October.",
-        "The Catholic Encyclopedia records that she was born at Lhautecour, France, on 22 July 1647, and died at Paray-le-Monial on 17 October 1690. From childhood she loved the Blessed Sacrament. After her first Communion she practiced severe penance until paralysis confined her to bed for four years. She vowed to the Blessed Virgin that she would enter religious life, and she recovered.",
-        "On 25 May 1671 she entered the Visitation convent at Paray, and in November 1672 she made her final vows. The Encyclopedia recounts that Christ entrusted her with the mission of making known the devotion to His Sacred Heart. She was told to establish the Holy Hour and to receive Holy Communion on the first Friday of each month. The Friday after the octave of Corpus Christi was appointed as the feast of the Sacred Heart.",
+        "The Roman Martyrology remembers Saint Margaret Mary Alacoque as a virgin who entered the Order of the Visitation of the Blessed Virgin Mary, advanced in holiness, and, endowed with mystical gifts, was especially devoted to the Most Sacred Heart of Jesus. She died at Paray-le-Monial on October 17. Her memorial is kept on October 16.",
+        "The Catholic Encyclopedia records that she was born at Lhautecour, France, on July 22, 1647, and died at Paray-le-Monial on October 17, 1690. From childhood she loved the Blessed Sacrament. After her first Communion she practiced severe penance until paralysis confined her to bed for four years. She vowed to the Blessed Virgin that she would enter religious life, and she recovered.",
+        "On May 25, 1671 she entered the Visitation convent at Paray, and in November 1672 she made her final vows. The Encyclopedia recounts that Christ entrusted her with the mission of making known the devotion to His Sacred Heart. She was told to establish the Holy Hour and to receive Holy Communion on the first Friday of each month. The Friday after the octave of Corpus Christi was appointed as the feast of the Sacred Heart.",
         "Her community at first treated her as a visionary. Her obedience, humility, and charity toward those who opposed her eventually prevailed. Leo XII declared her Venerable in 1824, Pius IX declared her Blessed in 1864, and Benedict XV canonized her in 1920.",
       ],
     },
@@ -198,8 +198,8 @@ export const SAINTS: Saint[] = [
       summary: "Religiosa de la Visitación en Paray-le-Monial, cuya vida se entregó al amor del Sagrado Corazón de Jesús.",
       quote: "¿Qué tengo yo en el cielo y qué deseo en la tierra, sino a Ti solo, Dios mío?",
       prayer: "Santa Margarita María, apóstol del Sagrado Corazón, ruega por nosotros.",
-      seoTitle: "Santa Margarita María Alacoque y el Sagrado Corazón | Fiesta 16 de octubre",
-      seoDescription: "Santa Margarita María Alacoque fue religiosa de la Visitación en Paray-le-Monial, llamada a dar a conocer la devoción al Sagrado Corazón. Fiesta el 16 de octubre.",
+      seoTitle: "Santa Margarita María Alacoque y el Sagrado Corazón | Memoria libre 16 de octubre",
+      seoDescription: "Santa Margarita María Alacoque fue religiosa de la Visitación en Paray-le-Monial, llamada a dar a conocer la devoción al Sagrado Corazón. Memoria libre el 16 de octubre.",
       bio: [
         "El Martirologio Romano recuerda a Santa Margarita María Alacoque como virgen que entró en la Orden de la Visitación de la Bienaventurada Virgen María, avanzó en la santidad y, adornada con dones místicos, se dedicó de modo especial al Sacratísimo Corazón de Jesús. Murió en Paray-le-Monial el 17 de octubre. Su memoria se celebra el 16 de octubre.",
         "La Enciclopedia Católica recoge que nació en Lhautecour, Francia, el 22 de julio de 1647, y murió en Paray-le-Monial el 17 de octubre de 1690. Desde niña amó el Santísimo Sacramento. Después de su primera Comunión practicó una penitencia severa, hasta que una parálisis la tuvo en cama cuatro años. Hizo voto a la Santísima Virgen de entrar en la vida religiosa, y sanó.",
@@ -217,23 +217,23 @@ export const SAINTS: Saint[] = [
     ],
     sources: [
       { name: "Holy See, biography of St Jozef Damien De Veuster", href: "https://www.vatican.va/news_services/liturgy/saints/2009/ns_lit_doc_20091011_de-veuster_en.html" },
-      { name: "Benedict XVI, canonization homily, 11 October 2009", href: "https://www.vatican.va/content/benedict-xvi/en/homilies/2009/documents/hf_ben-xvi_hom_20091011_canonizzazioni.html" },
+      { name: "Benedict XVI, canonization homily, October 11, 2009", href: "https://www.vatican.va/content/benedict-xvi/en/homilies/2009/documents/hf_ben-xvi_hom_20091011_canonizzazioni.html" },
       { name: "Dicastery for the Causes of Saints", href: "https://www.causesanti.va/it/santi-e-beati/josef-daamian-de-veuster.html" },
     ],
     en: {
       name: "Saint Damien of Molokai",
       title: "Priest of the Sacred Hearts, missionary to the lepers",
-      feast: "10 May",
+      feast: "May 10",
       patronage: "People with leprosy, and missionaries",
       summary: "A Belgian priest who went to Molokai and remained with the people quarantined there with leprosy.",
       prayer: "Saint Damien of Molokai, servant of the abandoned, pray for us.",
-      seoTitle: "Saint Damien of Molokai, Missionary to the Lepers | Memorial 10 May",
-      seoDescription: "Saint Damien de Veuster went to Molokai in 1873 and remained with people quarantined with leprosy. Memorial May 10 in the United States. A short life from Holy See sources.",
+      seoTitle: "Saint Damien of Molokai, Missionary to the Lepers | Optional Memorial: May 10",
+      seoDescription: "Saint Damien de Veuster went to Molokai in 1873 and remained with people quarantined with leprosy. Optional memorial May 10 in the United States. A short life from Holy See sources.",
       bio: [
-        "The Holy See's biography records that Jozef Damien De Veuster was born at Tremelo, Belgium, on 3 January 1840. He entered the Congregation of the Sacred Hearts of Jesus and Mary in 1859 and took the name Damien. In 1863 his brother, who was to leave for the Hawaiian Islands, fell ill, and Damien received permission to take his place. He landed in Honolulu on 19 March 1864 and was ordained a priest on 21 May.",
-        "The Hawaiian government had ordered that people with leprosy be sent to Molokai. Bishop Louis Maigret did not want to send anyone under obedience, because the assignment could mean death. Four brothers volunteered. Damien was the first to leave, on 10 May 1873, for Kalaupapa. At his own request and that of the people there, he remained on Molokai.",
-        "He contracted leprosy himself and died on 15 April 1889, at the age of 49, after sixteen years among the lepers. He was buried under the same pandanus tree where he had first slept on arriving. In 1936 his remains were taken to Louvain. The Holy See describes him above all as a Catholic missionary who identified closely with those abandoned on the island.",
-        "Pope John Paul II beatified him in Brussels on 4 June 1995. Pope Benedict XVI canonized him on 11 October 2009. In the canonization homily, Benedict XVI said that Damien chose to go to Molokai, not without fear, and became a leper with the lepers in the last four years of his life.",
+        "The Holy See's biography records that Jozef Damien De Veuster was born at Tremelo, Belgium, on January 3, 1840. He entered the Congregation of the Sacred Hearts of Jesus and Mary in 1859 and took the name Damien. In 1863 his brother, who was to leave for the Hawaiian Islands, fell ill, and Damien received permission to take his place. He landed in Honolulu on March 19, 1864 and was ordained a priest on May 21.",
+        "The Hawaiian government had ordered that people with leprosy be sent to Molokai. Bishop Louis Maigret did not want to send anyone under obedience, because the assignment could mean death. Four brothers volunteered. Damien was the first to leave, on May 10, 1873, for Kalaupapa. At his own request and that of the people there, he remained on Molokai.",
+        "He contracted leprosy himself and died on April 15, 1889, at the age of 49, after sixteen years among the lepers. He was buried under the same pandanus tree where he had first slept on arriving. In 1936 his remains were taken to Louvain. The Holy See describes him above all as a Catholic missionary who identified closely with those abandoned on the island.",
+        "Pope John Paul II beatified him in Brussels on June 4, 1995. Pope Benedict XVI canonized him on October 11, 2009. In the canonization homily, Benedict XVI said that Damien chose to go to Molokai, not without fear, and became a leper with the lepers in the last four years of his life.",
       ],
     },
     es: {
@@ -243,8 +243,8 @@ export const SAINTS: Saint[] = [
       patronage: "Las personas con lepra y los misioneros",
       summary: "Sacerdote belga que fue a Molokai y permaneció con las personas allí recluidas por la lepra.",
       prayer: "San Damián de Molokai, servidor de los abandonados, ruega por nosotros.",
-      seoTitle: "San Damián de Molokai, misionero de los leprosos | Memoria 10 de mayo",
-      seoDescription: "San Damián de Veuster fue a Molokai en 1873 y permaneció con las personas recluidas por la lepra. Memoria el 10 de mayo en Estados Unidos. Una vida breve desde fuentes de la Santa Sede.",
+      seoTitle: "San Damián de Molokai, misionero de los leprosos | Memoria libre 10 de mayo",
+      seoDescription: "San Damián de Veuster fue a Molokai en 1873 y permaneció con las personas recluidas por la lepra. Memoria libre el 10 de mayo en Estados Unidos. Una vida breve desde fuentes de la Santa Sede.",
       bio: [
         "La biografía de la Santa Sede recoge que Jozef Damien De Veuster nació en Tremelo, Bélgica, el 3 de enero de 1840. Entró en la Congregación de los Sagrados Corazones de Jesús y de María en 1859 y tomó el nombre de Damián. En 1863 su hermano, que debía partir hacia las islas Hawái, enfermó, y Damián obtuvo permiso para ocupar su lugar. Llegó a Honolulu el 19 de marzo de 1864 y fue ordenado sacerdote el 21 de mayo.",
         "El gobierno hawaiano había ordenado enviar a Molokai a las personas con lepra. El obispo Louis Maigret no quiso enviar a nadie por obediencia, porque aquel encargo podía significar la muerte. Cuatro hermanos se ofrecieron. Damián fue el primero en partir, el 10 de mayo de 1873, hacia Kalaupapa. A petición suya y de las personas de allí, permaneció en Molokai.",
@@ -268,16 +268,16 @@ export const SAINTS: Saint[] = [
     en: {
       name: "Blessed Fulton Sheen",
       title: "Archbishop, preacher of the Gospel",
-      feast: "9 December",
+      feast: "December 9",
       patronage: "Preaching the Gospel through modern media",
       summary: "An American bishop who preached the Gospel by radio and television, and who kept a daily Holy Hour before the Blessed Sacrament.",
       prayer: "Blessed Fulton Sheen, preacher of the Gospel, pray for us.",
-      seoTitle: "Blessed Fulton Sheen, Preacher of the Gospel | Memorial 9 December",
+      seoTitle: "Blessed Fulton Sheen, Preacher of the Gospel | Memorial: December 9",
       seoDescription: "Blessed Fulton Sheen was an American bishop who preached by radio and television and kept a daily Holy Hour. Memorial December 9. Beatified September 24, 2026.",
       bio: [
-        "The Dicastery for the Causes of Saints records that Fulton John Sheen was born on 8 May 1895 in El Paso, Illinois, and died in New York on 9 December 1979. He was ordained a priest for the Diocese of Peoria on 20 September 1919. He later earned a doctorate in philosophy at the University of Louvain and taught at the Catholic University of America.",
+        "The Dicastery for the Causes of Saints records that Fulton John Sheen was born on May 8, 1895 in El Paso, Illinois, and died in New York on December 9, 1979. He was ordained a priest for the Diocese of Peoria on September 20, 1919. He later earned a doctorate in philosophy at the University of Louvain and taught at the Catholic University of America.",
         "From 1930 he hosted the radio program The Catholic Hour. In 1950 he became National Director of the Society for the Propagation of the Faith. In 1951 he was named auxiliary bishop of New York and began the television program Life Is Worth Living. The Dicastery notes that the program reached about thirty million viewers a week. In 1966 he was appointed Bishop of Rochester. In 1969 he retired and was named titular Archbishop of Newport.",
-        "Vatican News records that a daily Holy Hour before the Eucharist marked his priesthood from the day of his ordination. Pope Benedict XVI declared him Venerable on 28 June 2012. The Dicastery records his beatification on 24 September 2026 in St. Louis, under Pope Leo XIV. His liturgical memorial is 9 December.",
+        "Vatican News records that a daily Holy Hour before the Eucharist marked his priesthood from the day of his ordination. Pope Benedict XVI declared him Venerable on June 28, 2012. The Dicastery records his beatification on September 24, 2026 in St. Louis, under Pope Leo XIV. His liturgical memorial is December 9.",
       ],
     },
     es: {
@@ -307,17 +307,17 @@ export const SAINTS: Saint[] = [
     en: {
       name: "Holy Mary, Mother of God",
       title: "Mother of Jesus Christ",
-      feast: "1 January",
+      feast: "January 1",
       patronage: "Mother of God, and mother of the faithful",
       summary: "The Virgin Mary, Mother of Jesus Christ, whom the Church confesses as Mother of God.",
       bio: [
         "The Catholic Encyclopedia states that the Blessed Virgin Mary is the mother of Jesus Christ, the mother of God. The chief sources for her life are the Gospels.",
         "Luke records that the angel Gabriel was sent to Mary at Nazareth, and that she answered, \"Behold the handmaid of the Lord.\" She conceived by the Holy Spirit, gave birth to Jesus, and pondered these things in her heart. At the wedding at Cana she told the servants, \"Do whatever he tells you.\" At the Cross, Jesus entrusted her to the beloved disciple.",
-        "The Council of Ephesus in 431 confessed her as Theotokos, Mother of God. The Church keeps the Solemnity of Mary, Mother of God, on 1 January.",
+        "The Council of Ephesus in 431 confessed her as Theotokos, Mother of God. The Church keeps the Solemnity of Mary, Mother of God, on January 1.",
       ],
       quote: "Behold the handmaid of the Lord; be it done to me according to thy word.",
       prayer: "Holy Mary, Mother of God, pray for us sinners.",
-      seoTitle: "Holy Mary, Mother of God | Solemnity 1 January",
+      seoTitle: "Holy Mary, Mother of God | Solemnity: January 1",
       seoDescription: "Holy Mary, Mother of God: the Virgin Mary, Mother of Jesus Christ. Solemnity on January 1. A short life from Scripture and Catholic sources.",
     },
     es: {
@@ -348,18 +348,18 @@ export const SAINTS: Saint[] = [
     en: {
       name: "Saint Joseph",
       title: "Spouse of the Blessed Virgin Mary",
-      feast: "19 March",
+      feast: "March 19",
       patronage: "Patron of the Catholic Church",
       summary: "The spouse of the Blessed Virgin Mary and foster-father of Jesus, a just man and a workman.",
       bio: [
         "The Catholic Encyclopedia calls Saint Joseph the spouse of the Blessed Virgin Mary and the foster-father of Our Lord Jesus Christ. The chief sources for his life are the first chapters of Matthew and Luke. Apocryphal stories about him are not reliable.",
         "Matthew calls Joseph a just man. When he learned that Mary was with child, he resolved to put her away privately, until an angel told him not to fear to take Mary as his wife. He took Mary into his home, went to Bethlehem, and later fled with the Child and his mother into Egypt. After Herod's death the family settled at Nazareth.",
         "The Gospels call him a tekton, a craftsman. The Encyclopedia notes that tradition, following Saint Justin, understands this as carpenter. Joseph is not mentioned during the public life of Jesus, and the Encyclopedia judges it likely that he died before that ministry began.",
-        "In December 1870 Pope Pius IX declared Saint Joseph patron of the Catholic Church. His feast is 19 March.",
+        "In December 1870 Pope Pius IX declared Saint Joseph patron of the Catholic Church. His feast is March 19.",
       ],
       prayer: "Saint Joseph, guardian of the Redeemer, pray for us.",
-      seoTitle: "Saint Joseph, Patron of the Catholic Church | Feast 19 March",
-      seoDescription: "Saint Joseph, spouse of Mary and foster-father of Jesus. Patron of the Catholic Church. Feast day March 19. A short life from Scripture and Catholic sources.",
+      seoTitle: "Saint Joseph, Patron of the Catholic Church | Solemnity: March 19",
+      seoDescription: "Saint Joseph, spouse of Mary and foster-father of Jesus. Patron of the Catholic Church. Solemnity March 19. A short life from Scripture and Catholic sources.",
     },
     es: {
       name: "San José",
@@ -374,8 +374,8 @@ export const SAINTS: Saint[] = [
         "En diciembre de 1870 el Papa Pío IX declaró a San José patrono de la Iglesia católica. Su fiesta es el 19 de marzo.",
       ],
       prayer: "San José, custodio del Redentor, ruega por nosotros.",
-      seoTitle: "San José, patrono de la Iglesia católica | Fiesta 19 de marzo",
-      seoDescription: "San José, esposo de María y padre nutricio de Jesús. Patrono de la Iglesia católica. Fiesta el 19 de marzo. Una vida breve desde la Escritura y fuentes católicas.",
+      seoTitle: "San José, patrono de la Iglesia católica | Solemnidad 19 de marzo",
+      seoDescription: "San José, esposo de María y padre nutricio de Jesús. Patrono de la Iglesia católica. Solemnidad el 19 de marzo. Una vida breve desde la Escritura y fuentes católicas.",
     },
   },
   {
@@ -388,16 +388,16 @@ export const SAINTS: Saint[] = [
     en: {
       name: "Saint Genesius of Rome",
       title: "Martyr",
-      feast: "25 August",
+      feast: "August 25",
       patronage: "Theatrical performers and musicians",
-      summary: "A Roman martyr whose feast is 25 August, honored as patron of actors and musicians.",
+      summary: "A Roman martyr whose feast is August 25, honored as patron of actors and musicians.",
       bio: [
-        "The Catholic Encyclopedia records that Genesius of Rome was a comedian, martyred under Diocletian in 286 or 303. His feast is 25 August. He is invoked against epilepsy and honored as patron of theatrical performers and of musicians.",
+        "The Catholic Encyclopedia records that Genesius of Rome was a comedian, martyred under Diocletian in 286 or 303. His feast is August 25. He is invoked against epilepsy and honored as patron of theatrical performers and of musicians.",
         "A later legend says that while performing before Diocletian he pretended to receive Baptism in order to mock Christian rites, then declared himself a Christian, and was tortured and beheaded. The Encyclopedia says the historic value of those Acts, dating from the seventh century, is very doubtful, and that even his existence has been questioned. He was nevertheless venerated at Rome in the fourth century, and a church in his honor was repaired by Gregory III in 741.",
       ],
       prayer: "Saint Genesius, martyr, pray for us.",
-      seoTitle: "Saint Genesius of Rome, Patron of Actors | Feast 25 August",
-      seoDescription: "Saint Genesius of Rome, martyr, feast day August 25, honored as patron of theatrical performers and musicians. What Catholic sources can and cannot prove.",
+      seoTitle: "Saint Genesius of Rome, Patron of Actors | August 25",
+      seoDescription: "Saint Genesius of Rome, martyr, remembered on August 25, honored as patron of theatrical performers and musicians. What Catholic sources can and cannot prove.",
     },
     es: {
       name: "San Ginés de Roma",
@@ -410,8 +410,8 @@ export const SAINTS: Saint[] = [
         "Una leyenda posterior dice que, actuando ante Diocleciano, fingió recibir el Bautismo para burlarse de los ritos cristianos, luego se declaró cristiano, y fue torturado y decapitado. La Enciclopedia dice que el valor histórico de esas Actas, del siglo VII, es muy dudoso, y que incluso se ha puesto en duda su existencia. Aun así, fue venerado en Roma en el siglo IV, y Gregorio III restauró en 741 una iglesia en su honor.",
       ],
       prayer: "San Ginés, mártir, ruega por nosotros.",
-      seoTitle: "San Ginés de Roma, patrono de los actores | Fiesta 25 de agosto",
-      seoDescription: "San Ginés de Roma, mártir, fiesta el 25 de agosto, honrado como patrono de actores y músicos. Lo que las fuentes católicas pueden y no pueden probar.",
+      seoTitle: "San Ginés de Roma, patrono de los actores | 25 de agosto",
+      seoDescription: "San Ginés de Roma, mártir, recordado el 25 de agosto, honrado como patrono de actores y músicos. Lo que las fuentes católicas pueden y no pueden probar.",
     },
   },
   {
@@ -420,22 +420,22 @@ export const SAINTS: Saint[] = [
     videos: [],
     sources: [
       { name: "Dicastery for the Causes of Saints, Pier Giorgio Frassati", href: "https://www.causesanti.va/it/santi-e-beati/pier-giorgio-frassati.html" },
-      { name: "Leo XIV, canonization homily, 7 September 2025", href: "https://www.vatican.va/content/leo-xiv/en/homilies/2025/documents/20250907-omelia-frassati-acutis.html" },
+      { name: "Leo XIV, canonization homily, September 7, 2025", href: "https://www.vatican.va/content/leo-xiv/en/homilies/2025/documents/20250907-omelia-frassati-acutis.html" },
     ],
     en: {
       name: "Saint Pier Giorgio Frassati",
       title: "Lay Dominican, servant of the poor",
-      feast: "4 July",
+      feast: "July 4",
       patronage: "Young lay Catholics",
       summary: "A young man of Turin who served the poor, loved the mountains, and died in 1925.",
       bio: [
-        "The Dicastery for the Causes of Saints records that Pier Giorgio Frassati was born in Turin on 6 April 1901 and died there on 4 July 1925. He was a layman, active in Catholic associations, who gave himself to social work and to charity toward the poor and the sick, until a sudden paralysis took his life.",
+        "The Dicastery for the Causes of Saints records that Pier Giorgio Frassati was born in Turin on April 6, 1901 and died there on July 4, 1925. He was a layman, active in Catholic associations, who gave himself to social work and to charity toward the poor and the sick, until a sudden paralysis took his life.",
         "The Holy See's canonization booklet records that he received First Communion as a child, studied mining engineering at the Polytechnic of Turin, and joined the Saint Vincent de Paul conferences. He spent much of his free time visiting poor families. In 1922 he entered the Dominican Third Order. He loved the mountains and belonged to the Italian Alpine Club.",
-        "Pope John Paul II beatified him on 20 May 1990. Pope Leo XIV canonized him on 7 September 2025, together with Saint Carlo Acutis. In that homily, Leo XIV said Pier Giorgio met the Lord through school and church groups and witnessed to God by prayer, friendship, and charity. His liturgical memorial is 4 July.",
+        "Pope John Paul II beatified him on May 20, 1990. Pope Leo XIV canonized him on September 7, 2025, together with Saint Carlo Acutis. In that homily, Leo XIV said Pier Giorgio met the Lord through school and church groups and witnessed to God by prayer, friendship, and charity. His liturgical memorial is July 4.",
       ],
       prayer: "Saint Pier Giorgio Frassati, friend of the poor, pray for us.",
-      seoTitle: "Saint Pier Giorgio Frassati | Feast Day 4 July",
-      seoDescription: "Saint Pier Giorgio Frassati of Turin served the poor and died in 1925. Canonized September 7, 2025. Feast day July 4. A short life from Holy See sources.",
+      seoTitle: "Saint Pier Giorgio Frassati | July 4",
+      seoDescription: "Saint Pier Giorgio Frassati of Turin served the poor and died in 1925. Canonized September 7, 2025. Remembered on July 4. A short life from Holy See sources.",
     },
     es: {
       name: "San Pier Giorgio Frassati",
@@ -449,8 +449,8 @@ export const SAINTS: Saint[] = [
         "El Papa Juan Pablo II lo beatificó el 20 de mayo de 1990. El Papa León XIV lo canonizó el 7 de septiembre de 2025, junto con San Carlo Acutis. En esa homilía, León XIV dijo que Pier Giorgio encontró al Señor en la escuela y en los grupos eclesiales, y dio testimonio de Dios con la oración, la amistad y la caridad. Su memoria litúrgica es el 4 de julio.",
       ],
       prayer: "San Pier Giorgio Frassati, amigo de los pobres, ruega por nosotros.",
-      seoTitle: "San Pier Giorgio Frassati | Fiesta 4 de julio",
-      seoDescription: "San Pier Giorgio Frassati, de Turín, sirvió a los pobres y murió en 1925. Canonizado el 7 de septiembre de 2025. Fiesta el 4 de julio. Una vida breve desde fuentes de la Santa Sede.",
+      seoTitle: "San Pier Giorgio Frassati | 4 de julio",
+      seoDescription: "San Pier Giorgio Frassati, de Turín, sirvió a los pobres y murió en 1925. Canonizado el 7 de septiembre de 2025. Se le recuerda el 4 de julio. Una vida breve desde fuentes de la Santa Sede.",
     },
   },
   {
@@ -459,23 +459,23 @@ export const SAINTS: Saint[] = [
     videos: [],
     sources: [
       { name: "Dicastery for the Causes of Saints, Carlo Acutis", href: "https://www.causesanti.va/it/santi-e-beati/carlo-acutis.html" },
-      { name: "Leo XIV, canonization homily, 7 September 2025", href: "https://www.vatican.va/content/leo-xiv/en/homilies/2025/documents/20250907-omelia-frassati-acutis.html" },
+      { name: "Leo XIV, canonization homily, September 7, 2025", href: "https://www.vatican.va/content/leo-xiv/en/homilies/2025/documents/20250907-omelia-frassati-acutis.html" },
     ],
     en: {
       name: "Saint Carlo Acutis",
       title: "Young apostle of the Eucharist",
-      feast: "12 October",
+      feast: "October 12",
       patronage: "Young people drawn to the Eucharist",
       summary: "A teenager of Milan who loved the Eucharist and died of leukemia in 2006.",
       bio: [
-        "The Dicastery for the Causes of Saints records that Carlo Acutis was born in London on 3 May 1991 and died on 12 October 2006, at the age of fifteen. He was devoted to the Virgin Mary and the Eucharist, used computers for works of faith, and served the homeless and the poor.",
-        "The family returned to Milan in 1991. He received First Communion on 16 June 1998 and Confirmation in 2003. The Dicastery records that the center of his life was daily encounter with the Lord in the Eucharist, and that he often repeated that the Eucharist was his highway to heaven. He created a traveling exhibition on Eucharistic miracles recognized by the Church, taught catechism, and helped with parish websites.",
-        "In October 2006 he fell ill with leukemia and offered his life for the Pope and the Church. Pope Francis declared him Venerable in 2018 and beatified him in Assisi on 10 October 2020. Pope Leo XIV canonized him on 7 September 2025. His liturgical memorial is 12 October.",
+        "The Dicastery for the Causes of Saints records that Carlo Acutis was born in London on May 3, 1991 and died on October 12, 2006, at the age of fifteen. He was devoted to the Virgin Mary and the Eucharist, used computers for works of faith, and served the homeless and the poor.",
+        "The family returned to Milan in 1991. He received First Communion on June 16, 1998 and Confirmation in 2003. The Dicastery records that the center of his life was daily encounter with the Lord in the Eucharist, and that he often repeated that the Eucharist was his highway to heaven. He created a traveling exhibition on Eucharistic miracles recognized by the Church, taught catechism, and helped with parish websites.",
+        "In October 2006 he fell ill with leukemia and offered his life for the Pope and the Church. Pope Francis declared him Venerable in 2018 and beatified him in Assisi on October 10, 2020. Pope Leo XIV canonized him on September 7, 2025. His liturgical memorial is October 12.",
       ],
       quote: "The Eucharist is my highway to heaven.",
       prayer: "Saint Carlo Acutis, friend of the Eucharist, pray for us.",
-      seoTitle: "Saint Carlo Acutis, Apostle of the Eucharist | Feast 12 October",
-      seoDescription: "Saint Carlo Acutis loved the Eucharist and died in 2006 at age 15. Canonized September 7, 2025. Feast day October 12. A short life from Holy See sources.",
+      seoTitle: "Saint Carlo Acutis, Apostle of the Eucharist | October 12",
+      seoDescription: "Saint Carlo Acutis loved the Eucharist and died in 2006 at age 15. Canonized September 7, 2025. Remembered on October 12. A short life from Holy See sources.",
     },
     es: {
       name: "San Carlo Acutis",
@@ -490,8 +490,8 @@ export const SAINTS: Saint[] = [
       ],
       quote: "La Eucaristía es mi autopista al cielo.",
       prayer: "San Carlo Acutis, amigo de la Eucaristía, ruega por nosotros.",
-      seoTitle: "San Carlo Acutis, apóstol de la Eucaristía | Fiesta 12 de octubre",
-      seoDescription: "San Carlo Acutis amó la Eucaristía y murió en 2006 a los 15 años. Canonizado el 7 de septiembre de 2025. Fiesta el 12 de octubre. Una vida breve desde fuentes de la Santa Sede.",
+      seoTitle: "San Carlo Acutis, apóstol de la Eucaristía | 12 de octubre",
+      seoDescription: "San Carlo Acutis amó la Eucaristía y murió en 2006 a los 15 años. Canonizado el 7 de septiembre de 2025. Se le recuerda el 12 de octubre. Una vida breve desde fuentes de la Santa Sede.",
     },
   },
   {
@@ -501,24 +501,24 @@ export const SAINTS: Saint[] = [
     videos: [],
     sources: [
       { name: "Holy See, biography of Padre Pio", href: "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20020616_padre-pio_en.html" },
-      { name: "Roman Martyrology, 23 September" },
+      { name: "Roman Martyrology, September 23" },
     ],
     en: {
       name: "Saint Pio of Pietrelcina",
       title: "Padre Pio, Capuchin priest",
-      feast: "23 September",
+      feast: "September 23",
       patronage: "The sick, and those who seek confession",
       summary: "A Capuchin priest who spent his life at San Giovanni Rotondo, hearing confessions and celebrating Mass.",
       bio: [
-        "The Holy See's biography records that Padre Pio was born Francesco Forgione on 25 May 1887 at Pietrelcina, in the Archdiocese of Benevento, the son of Grazio Forgione and Maria Giuseppa De Nunzio. He was baptized the next day. At twelve he received Confirmation and made his First Holy Communion.",
-        "On 6 January 1903 he entered the Capuchin novitiate at Morcone, took the name Brother Pio, and made solemn profession on 27 January 1907. He was ordained a priest on 10 August 1910 at Benevento. From September 1916 he lived at the friary of San Giovanni Rotondo until his death.",
-        "His ministry was the spiritual direction of the faithful, the hearing of confessions, and the celebration of the Eucharist. The Holy See says the pinnacle of his apostolic activity was Holy Mass. In 1956 he opened the Casa Sollievo della Sofferenza, a house for the relief of suffering. For many years he bore the wounds of the stigmata. He died on 23 September 1968.",
-        "Amid the admiration around him, the Holy See records that he would say: \"I only want to be a poor friar who prays.\" Pope John Paul II beatified him on 2 May 1999 and canonized him on 16 June 2002. His feast is 23 September.",
+        "The Holy See's biography records that Padre Pio was born Francesco Forgione on May 25, 1887 at Pietrelcina, in the Archdiocese of Benevento, the son of Grazio Forgione and Maria Giuseppa De Nunzio. He was baptized the next day. At twelve he received Confirmation and made his First Holy Communion.",
+        "On January 6, 1903 he entered the Capuchin novitiate at Morcone, took the name Brother Pio, and made solemn profession on January 27, 1907. He was ordained a priest on August 10, 1910 at Benevento. From September 1916 he lived at the friary of San Giovanni Rotondo until his death.",
+        "His ministry was the spiritual direction of the faithful, the hearing of confessions, and the celebration of the Eucharist. The Holy See says the pinnacle of his apostolic activity was Holy Mass. In 1956 he opened the Casa Sollievo della Sofferenza, a house for the relief of suffering. For many years he bore the wounds of the stigmata. He died on September 23, 1968.",
+        "Amid the admiration around him, the Holy See records that he would say: \"I only want to be a poor friar who prays.\" Pope John Paul II beatified him on May 2, 1999 and canonized him on June 16, 2002. His feast is September 23.",
       ],
       quote: "I only want to be a poor friar who prays.",
       prayer: "Saint Pio of Pietrelcina, pray for us.",
-      seoTitle: "Saint Pio of Pietrelcina (Padre Pio) | Feast Day 23 September",
-      seoDescription: "Saint Pio of Pietrelcina, Padre Pio, was a Capuchin priest of San Giovanni Rotondo, known for confession, the Mass, and care for the sick. Feast day September 23.",
+      seoTitle: "Saint Pio of Pietrelcina (Padre Pio) | Memorial: September 23",
+      seoDescription: "Saint Pio of Pietrelcina, Padre Pio, was a Capuchin priest of San Giovanni Rotondo, known for confession, the Mass, and care for the sick. Memorial September 23.",
     },
     es: {
       name: "San Pío de Pietrelcina",
@@ -534,8 +534,8 @@ export const SAINTS: Saint[] = [
       ],
       quote: "Solo quiero ser un pobre fraile que reza.",
       prayer: "San Pío de Pietrelcina, ruega por nosotros.",
-      seoTitle: "San Pío de Pietrelcina | Fiesta 23 de septiembre",
-      seoDescription: "San Pío de Pietrelcina fue un sacerdote capuchino de San Giovanni Rotondo, conocido por la confesión, la Misa y el cuidado de los enfermos. Fiesta el 23 de septiembre.",
+      seoTitle: "San Pío de Pietrelcina | Memoria 23 de septiembre",
+      seoDescription: "San Pío de Pietrelcina fue un sacerdote capuchino de San Giovanni Rotondo, conocido por la confesión, la Misa y el cuidado de los enfermos. Memoria el 23 de septiembre.",
     },
   },
   {
@@ -545,24 +545,24 @@ export const SAINTS: Saint[] = [
     videos: [],
     sources: [
       { name: "Catholic Encyclopedia, St. Anthony of Padua", href: "https://www.newadvent.org/cathen/01556a.htm" },
-      { name: "Pius XII, Exulta, Lusitania felix, 16 January 1946", href: "https://www.vatican.va/content/pius-xii/la/apost_letters/documents/hf_p-xii_apl_19460116_antonio-di-padova.html" },
-      { name: "Roman Martyrology, 13 June" },
+      { name: "Pius XII, Exulta, Lusitania felix, January 16, 1946", href: "https://www.vatican.va/content/pius-xii/la/apost_letters/documents/hf_p-xii_apl_19460116_antonio-di-padova.html" },
+      { name: "Roman Martyrology, June 13" },
     ],
     en: {
       name: "Saint Anthony of Padua",
       title: "Franciscan preacher, Doctor of the Church",
-      feast: "13 June",
+      feast: "June 13",
       patronage: "Invoked for the recovery of things lost",
       summary: "A Franciscan preacher born in Lisbon, Doctor of the Church, who taught, preached, and died near Padua in 1231.",
       bio: [
         "The Catholic Encyclopedia records that Anthony was born at Lisbon in 1195 and baptized Ferdinand. He joined the Canons Regular of Saint Augustine, then in 1220 became a Friar Minor and took the name Anthony, desiring to preach to the Saracens.",
         "While living retired at Montepaolo, he was asked to preach when no one else was prepared. His learning astonished the friars, and his public preaching began. Saint Francis directed him to teach theology to the brethren. He taught at Bologna, Montpellier, and Toulouse, and became known as a preacher against the vices of his time.",
-        "He died on 13 June 1231, at the age of thirty-six. The Encyclopedia notes the editor's correction that he died at Arcella, near Padua. Gregory IX inscribed him among the saints on 30 May 1232. Pope Pius XII declared him a Doctor of the Church on 16 January 1946.",
-        "The Encyclopedia says he is especially invoked for the recovery of things lost, as the responsory of Friar Julian of Speyer already expressed: lost things are restored through his prayer. His feast is 13 June.",
+        "He died on June 13, 1231, at the age of thirty-six. The Encyclopedia notes the editor's correction that he died at Arcella, near Padua. Gregory IX inscribed him among the saints on May 30, 1232. Pope Pius XII declared him a Doctor of the Church on January 16, 1946.",
+        "The Encyclopedia says he is especially invoked for the recovery of things lost, as the responsory of Friar Julian of Speyer already expressed: lost things are restored through his prayer. His feast is June 13.",
       ],
       prayer: "Saint Anthony of Padua, pray for us.",
-      seoTitle: "Saint Anthony of Padua, Finder of the Lost | Feast 13 June",
-      seoDescription: "Saint Anthony of Padua was a Franciscan preacher and Doctor of the Church, invoked for things lost. Feast day June 13. A short life from Catholic sources.",
+      seoTitle: "Saint Anthony of Padua, Finder of the Lost | Optional Memorial: June 13",
+      seoDescription: "Saint Anthony of Padua was a Franciscan preacher and Doctor of the Church, invoked for things lost. Optional memorial June 13. A short life from Catholic sources.",
     },
     es: {
       name: "San Antonio de Padua",
@@ -577,8 +577,8 @@ export const SAINTS: Saint[] = [
         "La Enciclopedia dice que se le invoca de modo especial para recuperar lo perdido, como ya expresaba el responsorio de fray Julián de Espira: por su oración se recobran las cosas perdidas. Su fiesta es el 13 de junio.",
       ],
       prayer: "San Antonio de Padua, ruega por nosotros.",
-      seoTitle: "San Antonio de Padua, hallador de lo perdido | Fiesta 13 de junio",
-      seoDescription: "San Antonio de Padua fue un predicador franciscano y Doctor de la Iglesia, invocado para hallar lo perdido. Fiesta el 13 de junio. Una vida breve desde fuentes católicas.",
+      seoTitle: "San Antonio de Padua, hallador de lo perdido | Memoria libre 13 de junio",
+      seoDescription: "San Antonio de Padua fue un predicador franciscano y Doctor de la Iglesia, invocado para hallar lo perdido. Memoria libre el 13 de junio. Una vida breve desde fuentes católicas.",
     },
   },
   {
@@ -587,22 +587,22 @@ export const SAINTS: Saint[] = [
     videos: [],
     sources: [
       { name: "Holy See, biography of Maximilian Kolbe", href: "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_19821010_massimiliano_kolbe_it.html" },
-      { name: "John Paul II, canonization homily, 10 October 1982", href: "https://www.causesanti.va/it/santi-e-beati/massimiliano-maria-kolbe.html" },
+      { name: "John Paul II, canonization homily, October 10, 1982", href: "https://www.causesanti.va/it/santi-e-beati/massimiliano-maria-kolbe.html" },
     ],
     en: {
       name: "Saint Maximilian Kolbe",
       title: "Franciscan priest and martyr of charity",
-      feast: "14 August",
+      feast: "August 14",
       patronage: "Prisoners, and those devoted to the Immaculata",
       summary: "A Polish Franciscan priest who gave his life at Auschwitz in place of another prisoner.",
       bio: [
-        "The Holy See's biography records that Maximilian Maria Kolbe was born at Zdunska Wola, Poland, on 8 January 1894, and baptized Raymond. He entered the Conventual Franciscans, was ordained a priest on 28 April 1918, and founded the Militia of the Immaculata on 16 October 1917.",
-        "He founded the friary of Niepokalanow near Warsaw and, in 1930, a mission at Nagasaki. After the invasion of Poland he sheltered refugees at Niepokalanow. He was arrested on 17 February 1941 and later sent to Auschwitz.",
-        "When prisoners were chosen to die of hunger, he offered himself in place of another man. After more than two weeks in the starvation bunker he was killed by injection on 14 August 1941. Pope Paul VI beatified him on 17 October 1971. Pope John Paul II canonized him as a martyr on 10 October 1982. His feast is 14 August.",
+        "The Holy See's biography records that Maximilian Maria Kolbe was born at Zdunska Wola, Poland, on January 8, 1894, and baptized Raymond. He entered the Conventual Franciscans, was ordained a priest on April 28, 1918, and founded the Militia of the Immaculata on October 16, 1917.",
+        "He founded the friary of Niepokalanow near Warsaw and, in 1930, a mission at Nagasaki. After the invasion of Poland he sheltered refugees at Niepokalanow. He was arrested on February 17, 1941 and later sent to Auschwitz.",
+        "When prisoners were chosen to die of hunger, he offered himself in place of another man. After more than two weeks in the starvation bunker he was killed by injection on August 14, 1941. Pope Paul VI beatified him on October 17, 1971. Pope John Paul II canonized him as a martyr on October 10, 1982. His feast is August 14.",
       ],
       prayer: "Saint Maximilian Kolbe, martyr of charity, pray for us.",
-      seoTitle: "Saint Maximilian Kolbe, Martyr of Auschwitz | Feast 14 August",
-      seoDescription: "Saint Maximilian Kolbe was a Polish Franciscan priest who died at Auschwitz in 1941 after offering his life for another prisoner. Feast day August 14.",
+      seoTitle: "Saint Maximilian Kolbe, Martyr of Auschwitz | Memorial: August 14",
+      seoDescription: "Saint Maximilian Kolbe was a Polish Franciscan priest who died at Auschwitz in 1941 after offering his life for another prisoner. Memorial August 14.",
     },
     es: {
       name: "San Maximiliano Kolbe",
@@ -616,8 +616,8 @@ export const SAINTS: Saint[] = [
         "Cuando eligieron a unos prisioneros para morir de hambre, se ofreció en lugar de otro hombre. Después de más de dos semanas en el búnker del hambre, fue muerto con una inyección el 14 de agosto de 1941. El Papa Pablo VI lo beatificó el 17 de octubre de 1971. El Papa Juan Pablo II lo canonizó como mártir el 10 de octubre de 1982. Su fiesta es el 14 de agosto.",
       ],
       prayer: "San Maximiliano Kolbe, mártir de la caridad, ruega por nosotros.",
-      seoTitle: "San Maximiliano Kolbe, mártir de Auschwitz | Fiesta 14 de agosto",
-      seoDescription: "San Maximiliano Kolbe fue un sacerdote franciscano polaco que murió en Auschwitz en 1941 después de ofrecer su vida por otro prisionero. Fiesta el 14 de agosto.",
+      seoTitle: "San Maximiliano Kolbe, mártir de Auschwitz | Memoria 14 de agosto",
+      seoDescription: "San Maximiliano Kolbe fue un sacerdote franciscano polaco que murió en Auschwitz en 1941 después de ofrecer su vida por otro prisionero. Memoria el 14 de agosto.",
     },
   },
   {
@@ -627,25 +627,25 @@ export const SAINTS: Saint[] = [
     videos: [],
     sources: [
       { name: "Catholic Encyclopedia, St. Therese of Lisieux", href: "https://www.newadvent.org/cathen/17721a.htm" },
-      { name: "John Paul II, apostolic letter Divini Amoris Scientia, 19 October 1997", href: "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1997/documents/hf_jp-ii_apl_19101997_divini-amoris.html" },
-      { name: "John Paul II, homily proclaiming St. Therese a Doctor of the Church, 19 October 1997", href: "https://www.vatican.va/content/john-paul-ii/en/homilies/1997/documents/hf_jp-ii_hom_19101997.html" },
+      { name: "John Paul II, apostolic letter Divini Amoris Scientia, October 19, 1997", href: "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1997/documents/hf_jp-ii_apl_19101997_divini-amoris.html" },
+      { name: "John Paul II, homily proclaiming St. Therese a Doctor of the Church, October 19, 1997", href: "https://www.vatican.va/content/john-paul-ii/en/homilies/1997/documents/hf_jp-ii_hom_19101997.html" },
     ],
     en: {
       name: "Saint Thérèse of Lisieux",
       title: "Carmelite, Doctor of the Church",
-      feast: "1 October",
+      feast: "October 1",
       patronage: "The missions",
       summary: "A Carmelite of Lisieux, known as the Little Flower, who died in 1897 and was later named a Doctor of the Church.",
       bio: [
-        "The Catholic Encyclopedia records that Therese Martin was born at Alencon, France, on 2 January 1873, and died at Lisieux on 30 September 1897. She was the ninth child of Louis and Zelie Martin. Five of their children entered religious life.",
+        "The Catholic Encyclopedia records that Therese Martin was born at Alencon, France, on January 2, 1873, and died at Lisieux on September 30, 1897. She was the ninth child of Louis and Zelie Martin. Five of their children entered religious life.",
         "At fifteen she entered the Carmel of Lisieux, where two of her sisters had gone before her. The account of her religious life is given in her autobiography, written in obedience to her superior and published after her death. The Encyclopedia says the book spread devotion to this saint of simplicity and of the perfect accomplishment of small duties.",
-        "Pope Pius XI beatified her on 29 April 1923 and canonized her on 17 May 1925. On 14 December 1927 he proclaimed her patron of the missions, with Saint Francis Xavier. Pope John Paul II proclaimed her a Doctor of the Church on 19 October 1997.",
-        "In that proclamation, John Paul II quoted her manuscript: \"at last I have found my vocation; my vocation is Love.\" He also recalled her desire to \"spend her heaven doing good on earth.\" Her feast is 1 October.",
+        "Pope Pius XI beatified her on April 29, 1923 and canonized her on May 17, 1925. On December 14, 1927 he proclaimed her patron of the missions, with Saint Francis Xavier. Pope John Paul II proclaimed her a Doctor of the Church on October 19, 1997.",
+        "In that proclamation, John Paul II quoted her manuscript: \"at last I have found my vocation; my vocation is Love.\" He also recalled her desire to \"spend her heaven doing good on earth.\" Her feast is October 1.",
       ],
       quote: "My vocation is Love.",
       prayer: "Saint Therese of the Child Jesus, pray for us.",
-      seoTitle: "Saint Therese of Lisieux, the Little Flower | Feast 1 October",
-      seoDescription: "Saint Therese of Lisieux was a Carmelite nun, the Little Flower, and a Doctor of the Church. Feast day October 1. A short life from Catholic sources.",
+      seoTitle: "Saint Therese of Lisieux, the Little Flower | Memorial: October 1",
+      seoDescription: "Saint Therese of Lisieux was a Carmelite nun, the Little Flower, and a Doctor of the Church. Memorial October 1. A short life from Catholic sources.",
     },
     es: {
       name: "Santa Teresita del Niño Jesús",
@@ -661,36 +661,36 @@ export const SAINTS: Saint[] = [
       ],
       quote: "Mi vocación es el Amor.",
       prayer: "Santa Teresita del Niño Jesús, ruega por nosotros.",
-      seoTitle: "Santa Teresita del Niño Jesús, la Florecita | Fiesta 1 de octubre",
-      seoDescription: "Santa Teresita del Niño Jesús, de Lisieux, fue carmelita, la Florecita y Doctora de la Iglesia. Fiesta el 1 de octubre. Una vida breve desde fuentes católicas.",
+      seoTitle: "Santa Teresita del Niño Jesús, la Florecita | Memoria 1 de octubre",
+      seoDescription: "Santa Teresita del Niño Jesús, de Lisieux, fue carmelita, la Florecita y Doctora de la Iglesia. Memoria el 1 de octubre. Una vida breve desde fuentes católicas.",
     },
   },
   {
     slug: "our-lady-of-guadalupe",
     slugEs: "nuestra-senora-de-guadalupe",
-    related: ["mary-mother-of-god", "joseph", "jude-thaddeus"],
+    related: ["juan-diego", "mary-mother-of-god", "joseph"],
     videos: [],
     sources: [
       { name: "Catholic Encyclopedia, Shrine of Guadalupe", href: "https://www.newadvent.org/cathen/07043a.htm" },
-      { name: "Vatican News, Blessed Virgin Mary of Guadalupe, 12 December", href: "https://www.vaticannews.va/en/saints/12/12/b--mary-virgin-of--guadalupe.html" },
+      { name: "Vatican News, Blessed Virgin Mary of Guadalupe, December 12", href: "https://www.vaticannews.va/en/saints/12/12/b--mary-virgin-of--guadalupe.html" },
       { name: "Holy See, biography of Saint Juan Diego", href: "https://www.vatican.va/content/dam/wss/news_services/liturgy/saints/ns_lit_doc_20020731_juan-diego_en.html" },
-      { name: "Congregation for Divine Worship, decree on the feast of Our Lady of Guadalupe in the Americas, 25 March 1999", href: "https://press.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_sp.html" },
+      { name: "Congregation for Divine Worship, decree on the feast of Our Lady of Guadalupe in the Americas, March 25, 1999", href: "https://press.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_sp.html" },
     ],
     en: {
       name: "Our Lady of Guadalupe",
       title: "Mother of the true God",
-      feast: "12 December",
+      feast: "December 12",
       patronage: "Mexico, and the Americas",
       summary: "The Blessed Virgin Mary, who appeared at Tepeyac in 1531 and left her image on the tilma of Saint Juan Diego.",
       bio: [
         "Vatican News records that in 1531 the Blessed Virgin Mary appeared to Juan Diego, an indigenous convert, on Tepeyac Hill near what is now Mexico City. She presented herself as the Mother of the true God and asked that a sanctuary be built where he had seen her. The bishop did not at first believe him.",
-        "The Catholic Encyclopedia recounts the same tradition, which it calls long-standing and constant. On 12 December 1531, Juan Diego found roses blooming on the hill in winter. When he opened his tilma before Bishop Zumarraga, the roses fell, and the image of the Virgin Mother appeared on the cloak. The Encyclopedia notes that Benedict XIV decreed Our Lady of Guadalupe the national patron and made 12 December a feast.",
-        "The Holy See's biography of Saint Juan Diego records that the Blessed Mother told him to take the flowers to the bishop as proof, and that the image remained impressed on his mantle. Juan Diego was canonized by Pope John Paul II on 31 July 2002.",
-        "In 1999 the Holy See established 12 December as a feast of Our Lady of Guadalupe throughout the Americas. In 2002 the celebration was inscribed in the General Roman Calendar. Her feast is 12 December.",
+        "The Catholic Encyclopedia recounts the same tradition, which it calls long-standing and constant. On December 12, 1531, Juan Diego found roses blooming on the hill in winter. When he opened his tilma before Bishop Zumarraga, the roses fell, and the image of the Virgin Mother appeared on the cloak. The Encyclopedia notes that Benedict XIV decreed Our Lady of Guadalupe the national patron and made December 12 a feast.",
+        "The Holy See's biography of Saint Juan Diego records that the Blessed Mother told him to take the flowers to the bishop as proof, and that the image remained impressed on his mantle. Juan Diego was canonized by Pope John Paul II on July 31, 2002.",
+        "In 1999 the Holy See established December 12 as a feast of Our Lady of Guadalupe throughout the Americas. In 2002 the celebration was inscribed in the General Roman Calendar. Her feast is December 12.",
       ],
       quote: "What road is this thou takest, son?",
       prayer: "Our Lady of Guadalupe, Mother of the true God, pray for us.",
-      seoTitle: "Our Lady of Guadalupe | Feast Day 12 December",
+      seoTitle: "Our Lady of Guadalupe | Feast Day: December 12",
       seoDescription: "Our Lady of Guadalupe appeared at Tepeyac in 1531 and left her image on the tilma of Saint Juan Diego. Feast day December 12. A short account from Catholic sources.",
     },
     es: {
@@ -718,25 +718,25 @@ export const SAINTS: Saint[] = [
     videos: [],
     sources: [
       { name: "Sacred Scripture, Luke 6:16, Acts 1:13, John 14:22, and the Epistle of Jude" },
-      { name: "Roman Martyrology, 28 October" },
+      { name: "Roman Martyrology, October 28" },
       { name: "Catholic Encyclopedia, Epistle of St. Jude", href: "https://www.newadvent.org/cathen/08542b.htm" },
       { name: "Catholic Encyclopedia, The Brethren of the Lord", href: "https://www.newadvent.org/cathen/02767a.htm" },
     ],
     en: {
       name: "Saint Jude Thaddeus",
       title: "Apostle",
-      feast: "28 October",
+      feast: "October 28",
       patronage: "Widely invoked in desperate and difficult causes",
       summary: "One of the Twelve Apostles, called Thaddeus in Matthew and Mark, and Jude in Luke and Acts.",
       bio: [
         "The Gospels name this apostle among the Twelve. Matthew and Mark call him Thaddeus. Luke and Acts call him Jude of James. John calls him Judas, not the Iscariot. The Catholic Encyclopedia judges it most highly probable that this Jude is the author of the Epistle of Jude, who styles himself the servant of Jesus Christ and the brother of James.",
         "The Encyclopedia notes that most Catholic commentators identify him with the Jude named among the brethren of the Lord. Beyond the apostolic lists and the Epistle, the New Testament gives little further detail about his life.",
-        "The Roman Martyrology keeps his feast with Saint Simon on 28 October. It records that Thaddeus, who is called Jude, preached the Gospel in Mesopotamia, and that the two apostles later entered Persia, converted a great multitude, and underwent martyrdom. The Encyclopedia treats later traditional details of his preaching with caution, while affirming his place among the Apostles and the canonicity of his Epistle.",
-        "The faithful widely invoke Saint Jude in desperate and difficult causes. His feast is 28 October.",
+        "The Roman Martyrology keeps his feast with Saint Simon on October 28. It records that Thaddeus, who is called Jude, preached the Gospel in Mesopotamia, and that the two apostles later entered Persia, converted a great multitude, and underwent martyrdom. The Encyclopedia treats later traditional details of his preaching with caution, while affirming his place among the Apostles and the canonicity of his Epistle.",
+        "The faithful widely invoke Saint Jude in desperate and difficult causes. His feast is October 28.",
       ],
       quote: "Jude, the servant of Jesus Christ and brother of James.",
       prayer: "Saint Jude Thaddeus, apostle of hope, pray for us.",
-      seoTitle: "Saint Jude Thaddeus, Apostle | Feast Day 28 October",
+      seoTitle: "Saint Jude Thaddeus, Apostle | Feast Day: October 28",
       seoDescription: "Saint Jude Thaddeus was one of the Twelve Apostles, author of the Epistle of Jude. Feast day October 28. A short life from Scripture and Catholic sources.",
     },
     es: {
@@ -765,22 +765,22 @@ export const SAINTS: Saint[] = [
     sources: [
       { name: "Sacred Scripture, Daniel 10 and 12, Jude 9, and Revelation 12" },
       { name: "Catholic Encyclopedia, St. Michael the Archangel", href: "https://www.newadvent.org/cathen/10275b.htm" },
-      { name: "Roman Martyrology, 29 September" },
+      { name: "Roman Martyrology, September 29" },
     ],
     en: {
       name: "Saint Michael the Archangel",
       title: "Prince of the heavenly host",
-      feast: "29 September",
+      feast: "September 29",
       patronage: "The Church, and protection against evil",
       summary: "The archangel named in Scripture, who fought the dragon and stands for the people of God.",
       bio: [
         "The Catholic Encyclopedia explains that the name Michael means \"Who is like God?\" Scripture names him four times. In Daniel he is one of the chief princes, the helper of God's people. In the Epistle of Jude he is the archangel who contended with the devil. In Revelation, Michael and his angels fight the dragon.",
         "Following these passages, Christian tradition gives him four offices: to fight against Satan, to rescue the souls of the faithful especially at the hour of death, to be the champion of God's people, and to call souls to judgment. The Roman Liturgy calls him Prince of the heavenly host.",
-        "The Encyclopedia records early veneration at Rome, including the dedication of a basilica of Saint Michael on 29 September. In the Middle Ages that day was kept as a holy day. He is represented as an angelic warrior, often with the words Quis ut Deus on his shield.",
-        "The Church keeps the feast of Saints Michael, Gabriel, and Raphael on 29 September.",
+        "The Encyclopedia records early veneration at Rome, including the dedication of a basilica of Saint Michael on September 29. In the Middle Ages that day was kept as a holy day. He is represented as an angelic warrior, often with the words Quis ut Deus on his shield.",
+        "The Church keeps the feast of Saints Michael, Gabriel, and Raphael on September 29.",
       ],
       prayer: "Saint Michael the Archangel, defend us in battle.",
-      seoTitle: "Saint Michael the Archangel | Feast Day 29 September",
+      seoTitle: "Saint Michael the Archangel | Feast Day: September 29",
       seoDescription: "Saint Michael the Archangel is named in Scripture as the prince who stands for God's people. Feast day September 29. A short account from Catholic sources.",
     },
     es: {
@@ -803,28 +803,28 @@ export const SAINTS: Saint[] = [
   {
     slug: "francis-of-assisi",
     slugEs: "san-francisco-de-asis",
-    related: ["anthony-of-padua", "padre-pio", "mary-mother-of-god"],
+    related: ["clare-of-assisi", "anthony-of-padua", "padre-pio"],
     videos: [],
     sources: [
       { name: "Catholic Encyclopedia, St. Francis of Assisi", href: "https://www.newadvent.org/cathen/06221a.htm" },
-      { name: "Roman Martyrology, 4 October" },
+      { name: "Roman Martyrology, October 4" },
     ],
     en: {
       name: "Saint Francis of Assisi",
       title: "Founder of the Friars Minor",
-      feast: "4 October",
+      feast: "October 4",
       patronage: "The Franciscan Order, and the poor",
       summary: "The poor man of Assisi who rebuilt the Church by the Gospel, founded the Friars Minor, and died in 1226.",
       bio: [
-        "The Catholic Encyclopedia records that Francis was born at Assisi in 1181 or 1182, the son of the merchant Pietro Bernardone, and died there on 3 October 1226. In youth he loved pleasure and display. After captivity in Perugia and a failed military venture, he began to seek God in prayer.",
+        "The Catholic Encyclopedia records that Francis was born at Assisi in 1181 or 1182, the son of the merchant Pietro Bernardone, and died there on October 3, 1226. In youth he loved pleasure and display. After captivity in Perugia and a failed military venture, he began to seek God in prayer.",
         "While praying before the crucifix in the ruined chapel of San Damiano, he heard Christ speaking from the San Damiano crucifix: \"Go, Francis, and repair my Church in ruins.\" He later understood that call as a mission to the Church. In 1208, hearing the Gospel of the sending of the disciples, he took poverty as his rule of life and began to preach penance.",
         "Pope Innocent III gave verbal approval to his way of life. Francis founded the Friars Minor, received Saint Clare at the Porziuncola, and later formed the Brothers and Sisters of Penance. The Encyclopedia notes that the legend of his birth in a stable dates only from the fifteenth century.",
-        "He died at the Porziuncola on 3 October 1226. His feast is 4 October.",
+        "He died at the Porziuncola on October 3, 1226. His feast is October 4.",
       ],
       quote: "Go, Francis, and repair my Church in ruins.",
       prayer: "Saint Francis of Assisi, pray for us.",
-      seoTitle: "Saint Francis of Assisi | Feast Day 4 October",
-      seoDescription: "Saint Francis of Assisi founded the Friars Minor and died in 1226. Feast day October 4. A short life from the Catholic Encyclopedia.",
+      seoTitle: "Saint Francis of Assisi | Memorial: October 4",
+      seoDescription: "Saint Francis of Assisi founded the Friars Minor and died in 1226. Memorial October 4. A short life from the Catholic Encyclopedia.",
     },
     es: {
       name: "San Francisco de Asís",
@@ -840,8 +840,8 @@ export const SAINTS: Saint[] = [
       ],
       quote: "Ve, Francisco, y repara mi Iglesia en ruinas.",
       prayer: "San Francisco de Asís, ruega por nosotros.",
-      seoTitle: "San Francisco de Asís | Fiesta 4 de octubre",
-      seoDescription: "San Francisco de Asís fundó a los Frailes Menores y murió en 1226. Fiesta el 4 de octubre. Una vida breve desde la Enciclopedia Católica.",
+      seoTitle: "San Francisco de Asís | Memoria 4 de octubre",
+      seoDescription: "San Francisco de Asís fundó a los Frailes Menores y murió en 1226. Memoria el 4 de octubre. Una vida breve desde la Enciclopedia Católica.",
     },
   },
   {
@@ -856,18 +856,18 @@ export const SAINTS: Saint[] = [
     en: {
       name: "Saint Rita of Cascia",
       title: "Augustinian nun",
-      feast: "22 May",
+      feast: "May 22",
       patronage: "Impossible and desperate causes",
       summary: "An Augustinian nun of Cascia, known in Spain as the saint of impossible causes.",
       bio: [
-        "The Catholic Encyclopedia records that Rita was born at Rocca Porena, in the Diocese of Spoleto, in 1386, and died at the Augustinian convent of Cascia in 1456. The Dicastery for the Causes of Saints gives the years 1381 to 1457. The sources differ on the dates; both keep her feast on 22 May.",
+        "The Catholic Encyclopedia records that Rita was born at Rocca Porena, in the Diocese of Spoleto, in 1386, and died at the Augustinian convent of Cascia in 1456. The Dicastery for the Causes of Saints gives the years 1381 to 1457. The sources differ on the dates; both keep her feast on May 22.",
         "The Encyclopedia says she wished to become a nun, but in obedience to her parents she married. After her husband's death she tried to dissuade her sons from revenge. She later entered the Augustinian convent at Cascia, excelled in mortification, and became widely known for the efficacy of her prayers.",
-        "Urban VIII permitted her Mass and Office in 1637. Because of the miracles reported at her intercession, she received in Spain the title La Santa de los imposibles, the saint of impossible causes. Pope Leo XIII canonized her on 24 May 1900.",
-        "She is represented holding roses, and sometimes with a wound in her forehead. Her feast is 22 May.",
+        "Urban VIII permitted her Mass and Office in 1637. Because of the miracles reported at her intercession, she received in Spain the title La Santa de los imposibles, the saint of impossible causes. Pope Leo XIII canonized her on May 24, 1900.",
+        "She is represented holding roses, and sometimes with a wound in her forehead. Her feast is May 22.",
       ],
       prayer: "Saint Rita of Cascia, pray for us.",
-      seoTitle: "Saint Rita of Cascia, Saint of Impossible Causes | Feast 22 May",
-      seoDescription: "Saint Rita of Cascia was an Augustinian nun, invoked in impossible causes. Canonized in 1900. Feast day May 22. A short life from Catholic sources.",
+      seoTitle: "Saint Rita of Cascia, Saint of Impossible Causes | Optional Memorial: May 22",
+      seoDescription: "Saint Rita of Cascia was an Augustinian nun, invoked in impossible causes. Canonized in 1900. Optional memorial May 22. A short life from Catholic sources.",
     },
     es: {
       name: "Santa Rita de Casia",
@@ -882,8 +882,8 @@ export const SAINTS: Saint[] = [
         "Se la representa con rosas, y a veces con una herida en la frente. Su fiesta es el 22 de mayo.",
       ],
       prayer: "Santa Rita de Casia, ruega por nosotros.",
-      seoTitle: "Santa Rita de Casia, santa de los imposibles | Fiesta 22 de mayo",
-      seoDescription: "Santa Rita de Casia fue una religiosa agustina, invocada en las causas imposibles. Canonizada en 1900. Fiesta el 22 de mayo. Una vida breve desde fuentes católicas.",
+      seoTitle: "Santa Rita de Casia, santa de los imposibles | Memoria libre 22 de mayo",
+      seoDescription: "Santa Rita de Casia fue una religiosa agustina, invocada en las causas imposibles. Canonizada en 1900. Memoria libre el 22 de mayo. Una vida breve desde fuentes católicas.",
     },
   },
   {
@@ -898,18 +898,18 @@ export const SAINTS: Saint[] = [
     en: {
       name: "Saint John Paul II",
       title: "Pope",
-      feast: "22 October",
+      feast: "October 22",
       patronage: "World Youth Day, and the new evangelization",
       summary: "The Polish pope who served the Church from 1978 to 2005, and who was canonized in 2014.",
       bio: [
-        "The Holy See's biographical profile records that Karol Jozef Wojtyla was born in Wadowice, Poland, on 18 May 1920. During the Nazi occupation he worked in a quarry and a chemical factory, and began clandestine seminary studies in 1942. He was ordained a priest in Krakow on 1 November 1946.",
-        "Pius XII named him auxiliary bishop of Krakow in 1958. Paul VI named him archbishop of Krakow in 1964 and a cardinal in 1967. He took part in the Second Vatican Council. On 16 October 1978 he was elected Pope, and on 22 October he began his ministry as universal Pastor.",
-        "The Holy See records 104 international apostolic journeys, the promulgation of the Catechism of the Catholic Church, and the beginning of World Youth Day. On 13 May 1981 an attempt was made on his life in Saint Peter's Square. He died on 2 April 2005.",
-        "Pope Benedict XVI beatified him on 1 May 2011. Pope Francis canonized him on 27 April 2014. His memorial is 22 October.",
+        "The Holy See's biographical profile records that Karol Jozef Wojtyla was born in Wadowice, Poland, on May 18, 1920. During the Nazi occupation he worked in a quarry and a chemical factory, and began clandestine seminary studies in 1942. He was ordained a priest in Krakow on November 1, 1946.",
+        "Pius XII named him auxiliary bishop of Krakow in 1958. Paul VI named him archbishop of Krakow in 1964 and a cardinal in 1967. He took part in the Second Vatican Council. On October 16, 1978 he was elected Pope, and on October 22 he began his ministry as universal Pastor.",
+        "The Holy See records 104 international apostolic journeys, the promulgation of the Catechism of the Catholic Church, and the beginning of World Youth Day. On May 13, 1981 an attempt was made on his life in Saint Peter's Square. He died on April 2, 2005.",
+        "Pope Benedict XVI beatified him on May 1, 2011. Pope Francis canonized him on April 27, 2014. His memorial is October 22.",
       ],
       prayer: "Saint John Paul II, pray for us.",
-      seoTitle: "Saint John Paul II, Pope | Memorial 22 October",
-      seoDescription: "Saint John Paul II was pope from 1978 to 2005 and was canonized on April 27, 2014. Memorial October 22. A short life from Holy See sources.",
+      seoTitle: "Saint John Paul II, Pope | Optional Memorial: October 22",
+      seoDescription: "Saint John Paul II was pope from 1978 to 2005 and was canonized on April 27, 2014. Optional memorial October 22. A short life from Holy See sources.",
     },
     es: {
       name: "San Juan Pablo II",
@@ -924,10 +924,959 @@ export const SAINTS: Saint[] = [
         "El Papa Benedicto XVI lo beatificó el 1 de mayo de 2011. El Papa Francisco lo canonizó el 27 de abril de 2014. Su memoria es el 22 de octubre.",
       ],
       prayer: "San Juan Pablo II, ruega por nosotros.",
-      seoTitle: "San Juan Pablo II, papa | Memoria 22 de octubre",
-      seoDescription: "San Juan Pablo II fue papa de 1978 a 2005 y fue canonizado el 27 de abril de 2014. Memoria el 22 de octubre. Una vida breve desde fuentes de la Santa Sede.",
+      seoTitle: "San Juan Pablo II, papa | Memoria libre 22 de octubre",
+      seoDescription: "San Juan Pablo II fue papa de 1978 a 2005 y fue canonizado el 27 de abril de 2014. Memoria libre el 22 de octubre. Una vida breve desde fuentes de la Santa Sede.",
     },
   },
+  {
+    slug: "agnes",
+    slugEs: "santa-ines",
+    related: ["lucy", "sebastian", "tarcisius"],
+    videos: [],
+    sources: [
+      { name: "Catholic Encyclopedia, St. Agnes of Rome", href: "https://www.newadvent.org/cathen/01214a.htm" },
+      { name: "USCCB Liturgical Calendar, January 21" }
+    ],
+    en: {
+      name: "Saint Agnes",
+      title: "Virgin and martyr of Rome",
+      feast: "January 21",
+      patronage: "Girls",
+      summary: "A young Roman martyr, buried on the Via Nomentana, remembered on January 21.",
+      prayer: "Saint Agnes, virgin and martyr, pray for us.",
+      seoTitle: "Saint Agnes, Virgin and Martyr | Memorial: January 21",
+      seoDescription: "Saint Agnes was a young Roman martyr buried on the Via Nomentana. Her memorial is January 21.",
+      bio: [
+        "The Catholic Encyclopedia records that, from the fourth century, no virgin martyr of Rome was held in higher honor than Saint Agnes. The Depositio martyrum of 354 places her feast on January 21 and names the Via Nomentana, near her grave.",
+        "Saint Ambrose gives her age as twelve, and Saint Augustine as thirteen. The Encyclopedia says there is no reason to doubt that tradition of her youth. The earliest accounts do not agree on the details of her martyrdom, and the year of her death is not certain.",
+        "In the reign of Constantine a basilica was built over her grave. Since the Middle Ages she has been shown with a lamb. On her feast two lambs are blessed, and from their wool are made the palliums the Pope sends to archbishops. Her memorial is January 21."
+      ],
+    },
+    es: {
+      name: "Santa Inés",
+      title: "Virgen y mártir de Roma",
+      feast: "21 de enero",
+      patronage: "Las niñas",
+      summary: "Joven mártir romana, sepultada en la Vía Nomentana, recordada el 21 de enero.",
+      prayer: "Santa Inés, virgen y mártir, ruega por nosotros.",
+      seoTitle: "Santa Inés, virgen y mártir | Memoria 21 de enero",
+      seoDescription: "Santa Inés fue una joven mártir romana sepultada en la Vía Nomentana. Su memoria es el 21 de enero.",
+      bio: [
+        "La Enciclopedia Católica recoge que, desde el siglo IV, ninguna virgen mártir de Roma fue tan honrada como Santa Inés. El Depositio martyrum del año 354 pone su fiesta el 21 de enero y nombra la Vía Nomentana, cerca de su sepultura.",
+        "San Ambrosio le da doce años, y San Agustín trece. La Enciclopedia dice que no hay razón para dudar de esa tradición sobre su juventud. Los relatos más antiguos no coinciden en los detalles de su martirio, y el año de su muerte no es seguro.",
+        "En tiempos de Constantino se construyó una basílica sobre su tumba. Desde la Edad Media se la representa con un cordero. En su fiesta se bendicen dos corderos, y con su lana se hacen los palios que el Papa envía a los arzobispos. Su memoria es el 21 de enero."
+      ],
+    },
+  },
+  {
+    slug: "thomas-aquinas",
+    slugEs: "santo-tomas-de-aquino",
+    related: ["augustine", "catherine-of-siena", "benedict"],
+    videos: [],
+    sources: [
+      { name: "Catholic Encyclopedia, St. Thomas Aquinas", href: "https://www.newadvent.org/cathen/14663b.htm" }
+    ],
+    en: {
+      name: "Saint Thomas Aquinas",
+      title: "Dominican priest, Doctor of the Church",
+      feast: "January 28",
+      patronage: "Catholic schools and students",
+      summary: "A Dominican priest and Doctor of the Church, who taught that faith and reason belong together.",
+      prayer: "Saint Thomas Aquinas, Doctor of the Church, pray for us.",
+      seoTitle: "Saint Thomas Aquinas, Doctor of the Church | Memorial: January 28",
+      seoDescription: "Saint Thomas Aquinas was a Dominican priest and Doctor of the Church. His memorial is January 28.",
+      bio: [
+        "The Catholic Encyclopedia records that Thomas Aquinas was born at Roccasecca in the Kingdom of Naples in 1225 or 1227, and died at Fossanova on March 7, 1274. As a boy he was sent to Monte Cassino, and later he studied at Naples.",
+        "Between 1240 and 1243 he received the habit of the Order of Saint Dominic. His family opposed his vocation and held him for a time at Roccasecca. He later studied under Saint Albert the Great and taught at Paris. His commentaries and the Summa theologiae became a lasting school of Catholic teaching.",
+        "The Encyclopedia calls him a Doctor of the Church and patron of Catholic universities, colleges, and schools. His memorial is January 28."
+      ],
+    },
+    es: {
+      name: "Santo Tomás de Aquino",
+      title: "Sacerdote dominico, Doctor de la Iglesia",
+      feast: "28 de enero",
+      patronage: "Las escuelas y los estudiantes católicos",
+      summary: "Sacerdote dominico y Doctor de la Iglesia, que enseñó que la fe y la razón van juntas.",
+      prayer: "Santo Tomás de Aquino, Doctor de la Iglesia, ruega por nosotros.",
+      seoTitle: "Santo Tomás de Aquino, Doctor de la Iglesia | Memoria 28 de enero",
+      seoDescription: "Santo Tomás de Aquino fue sacerdote dominico y Doctor de la Iglesia. Su memoria es el 28 de enero.",
+      bio: [
+        "La Enciclopedia Católica recoge que Tomás de Aquino nació en Roccasecca, en el Reino de Nápoles, en 1225 o 1227, y murió en Fossanova el 7 de marzo de 1274. De niño fue enviado a Montecasino, y más tarde estudió en Nápoles.",
+        "Entre 1240 y 1243 recibió el hábito de la Orden de Santo Domingo. Su familia se opuso a su vocación y lo retuvo un tiempo en Roccasecca. Después estudió con San Alberto Magno y enseñó en París. Sus comentarios y la Suma teológica quedaron como escuela duradera de enseñanza católica.",
+        "La Enciclopedia lo llama Doctor de la Iglesia y patrono de universidades, colegios y escuelas católicas. Su memoria es el 28 de enero."
+      ],
+    },
+  },
+  {
+    slug: "john-bosco",
+    slugEs: "san-juan-bosco",
+    related: ["francis-of-assisi", "anthony-of-padua", "clare-of-assisi"],
+    videos: [],
+    sources: [
+      { name: "Catholic Encyclopedia, St. John Bosco", href: "https://www.newadvent.org/cathen/02689d.htm" }
+    ],
+    en: {
+      name: "Saint John Bosco",
+      title: "Priest, father of young people",
+      feast: "January 31",
+      patronage: "Youth",
+      summary: "A priest of Turin who gathered poor boys, taught them the faith, and founded the Salesians.",
+      prayer: "Saint John Bosco, father of the young, pray for us.",
+      seoTitle: "Saint John Bosco, Father of the Young | Memorial: January 31",
+      seoDescription: "Saint John Bosco gathered poor boys in Turin and founded the Salesians. His memorial is January 31.",
+      bio: [
+        "The Catholic Encyclopedia records that John Bosco was born of poor parents at Becchi, near Castelnuovo in Piedmont, on August 16, 1815, and died in Turin on January 31, 1888. His father died when John was little more than two. He entered the seminary at Chieri in 1835 and was ordained by Archbishop Franzoni.",
+        "In Turin, visits to the prisons with Don Cafasso showed him the condition of abandoned boys. On December 8, 1841 he began to instruct a ragged boy, Bartolomeo Garelli. That friendship was the first seed of the Oratory. By 1846 the Oratory counted four hundred boys. His mother, Margaret, later known as Mama Margaret, gave her last years to the first Salesian home.",
+        "Pius IX approved the Salesian Society provisionally in 1869 and finally in 1874. The Encyclopedia notes that Don Bosco held that a teacher should be father, adviser, and friend, and that he sought to gain love before inspiring fear. He was declared Venerable by Pius X in 1907. The Encyclopedia notes that Pius XI beatified him in 1929 and canonized him in 1934. His memorial is January 31."
+      ],
+    },
+    es: {
+      name: "San Juan Bosco",
+      title: "Sacerdote, padre de los jóvenes",
+      feast: "31 de enero",
+      patronage: "Los jóvenes",
+      summary: "Sacerdote de Turín que reunió a muchachos pobres, les enseñó la fe y fundó a los salesianos.",
+      prayer: "San Juan Bosco, padre de los jóvenes, ruega por nosotros.",
+      seoTitle: "San Juan Bosco, padre de los jóvenes | Memoria 31 de enero",
+      seoDescription: "San Juan Bosco reunió a muchachos pobres en Turín y fundó a los salesianos. Su memoria es el 31 de enero.",
+      bio: [
+        "La Enciclopedia Católica recoge que Juan Bosco nació de padres pobres en Becchi, cerca de Castelnuovo, en el Piamonte, el 16 de agosto de 1815, y murió en Turín el 31 de enero de 1888. Su padre murió cuando Juan tenía poco más de dos años. Entró en el seminario de Chieri en 1835 y fue ordenado por el arzobispo Franzoni.",
+        "En Turín, las visitas a las cárceles con Don Cafasso le mostraron la situación de muchachos abandonados. El 8 de diciembre de 1841 comenzó a instruir a un niño harapiento, Bartolomé Garelli. Esa amistad fue la primera semilla del Oratorio. En 1846 el Oratorio contaba con cuatrocientos muchachos. Su madre, Margarita, conocida después como Mamá Margarita, dio sus últimos años al primer hogar salesiano.",
+        "Pío IX aprobó la Sociedad Salesiana de modo provisional en 1869 y de modo definitivo en 1874. La Enciclopedia señala que Don Bosco quería que el maestro fuera padre, consejero y amigo, y que buscaba ganar el amor antes de inspirar temor. Pío X lo declaró Venerable en 1907. La Enciclopedia anota que Pío XI lo beatificó en 1929 y lo canonizó en 1934. Su memoria es el 31 de enero."
+      ],
+    },
+  },
+  {
+    slug: "valentine",
+    slugEs: "san-valentin",
+    related: ["agnes", "lucy", "sebastian"],
+    videos: [],
+    sources: [
+      { name: "Catholic Encyclopedia, St. Valentine", href: "https://www.newadvent.org/cathen/15254a.htm" }
+    ],
+    en: {
+      name: "Saint Valentine",
+      title: "Martyr remembered on February 14",
+      feast: "February 14",
+      patronage: "Martyr remembered on February 14",
+      summary: "A martyr named in the early martyrologies on February 14. Later legends are not reliable history.",
+      prayer: "Saint Valentine, martyr, pray for us.",
+      seoTitle: "Saint Valentine, Martyr | February 14",
+      seoDescription: "Saint Valentine is a martyr named on February 14. The Catholic Encyclopedia treats the later legends with caution.",
+      bio: [
+        "The Catholic Encyclopedia records that at least three different Saint Valentines, all martyrs, are mentioned in the early martyrologies under February 14. One is described as a priest at Rome, another as bishop of Interamna, modern Terni. Both seem to have suffered in the second half of the third century and to have been buried on the Flaminian Way.",
+        "The Encyclopedia says the Acta of these martyrs are of relatively late date and of no historical value. Of a third Valentine, who suffered in Africa, nothing further is known.",
+        "Popular customs of Saint Valentine's Day, the Encyclopedia says, grew from a medieval belief that on February 14 the birds began to pair. Those customs are tradition, not a proved part of the martyr's life. In the United States liturgical calendar for 2026, February 14 is the memorial of Saints Cyril and Methodius. Saint Valentine is not listed that day."
+      ],
+    },
+    es: {
+      name: "San Valentín",
+      title: "Mártir recordado el 14 de febrero",
+      feast: "14 de febrero",
+      patronage: "Mártir recordado el 14 de febrero",
+      summary: "Mártir nombrado en los martirologios antiguos el 14 de febrero. Las leyendas posteriores no son historia segura.",
+      prayer: "San Valentín, mártir, ruega por nosotros.",
+      seoTitle: "San Valentín, mártir | 14 de febrero",
+      seoDescription: "San Valentín es un mártir nombrado el 14 de febrero. La Enciclopedia Católica trata con cautela las leyendas posteriores.",
+      bio: [
+        "La Enciclopedia Católica recoge que al menos tres mártires llamados Valentín aparecen en los martirologios antiguos el 14 de febrero. Uno es descrito como sacerdote en Roma, y otro como obispo de Interamna, la actual Terni. Ambos parecen haber padecido en la segunda mitad del siglo III y haber sido sepultados en la Vía Flaminia.",
+        "La Enciclopedia dice que las Actas de estos mártires son de fecha tardía y sin valor histórico. De un tercer Valentín, que padeció en África, no se sabe más.",
+        "Las costumbres populares del día de San Valentín, dice la Enciclopedia, nacieron de una creencia medieval de que el 14 de febrero las aves comenzaban a emparejarse. Esas costumbres son tradición, no un hecho probado de la vida del mártir. En el calendario litúrgico de Estados Unidos de 2026, el 14 de febrero es la memoria de los santos Cirilo y Metodio. San Valentín no aparece ese día."
+      ],
+    },
+  },
+  {
+    slug: "patrick",
+    slugEs: "san-patricio",
+    related: ["benedict", "nicholas", "joseph"],
+    videos: [],
+    sources: [
+      { name: "Catholic Encyclopedia, St. Patrick", href: "https://www.newadvent.org/cathen/11554a.htm" }
+    ],
+    en: {
+      name: "Saint Patrick",
+      title: "Bishop, apostle of Ireland",
+      feast: "March 17",
+      patronage: "Ireland",
+      summary: "The bishop who brought the Gospel to Ireland, remembered on March 17.",
+      prayer: "Saint Patrick, apostle of Ireland, pray for us.",
+      seoTitle: "Saint Patrick, Apostle of Ireland | Optional Memorial: March 17",
+      seoDescription: "Saint Patrick brought the Gospel to Ireland. His optional memorial is March 17.",
+      bio: [
+        "The Catholic Encyclopedia calls Saint Patrick the apostle of Ireland. It gives his birth at Kilpatrick, near Dumbarton, in 387, and notes that some sources say he died in 460 or 461. In his sixteenth year he was carried into captivity in Ireland and tended flocks for six years. In his Confessio he says that during those years the love and fear of God grew in him, and that he prayed many times each day.",
+        "After six years he escaped. The Encyclopedia recounts his later formation and his return to Ireland as a missionary bishop. His own Confessio is one of the few writings that can be treated as his. Many later legends, including the story of the shamrock as a lesson on the Trinity, belong to tradition and should be told as tradition.",
+        "He is honored as the apostle of Ireland. On the U.S. liturgical calendar his day is an optional memorial on March 17."
+      ],
+    },
+    es: {
+      name: "San Patricio",
+      title: "Obispo, apóstol de Irlanda",
+      feast: "17 de marzo",
+      patronage: "Irlanda",
+      summary: "El obispo que llevó el Evangelio a Irlanda, recordado el 17 de marzo.",
+      prayer: "San Patricio, apóstol de Irlanda, ruega por nosotros.",
+      seoTitle: "San Patricio, apóstol de Irlanda | Memoria libre 17 de marzo",
+      seoDescription: "San Patricio llevó el Evangelio a Irlanda. Su memoria libre es el 17 de marzo.",
+      bio: [
+        "La Enciclopedia Católica llama a San Patricio apóstol de Irlanda. Da su nacimiento en Kilpatrick, cerca de Dumbarton, en 387, y anota que algunas fuentes dicen que murió en 460 o 461. A los dieciséis años fue llevado cautivo a Irlanda y cuidó rebaños durante seis años. En su Confesión dice que en esos años crecieron en él el amor y el temor de Dios, y que rezaba muchas veces al día.",
+        "Después de seis años escapó. La Enciclopedia cuenta su formación posterior y su regreso a Irlanda como obispo misionero. Su propia Confesión es uno de los pocos escritos que pueden tratarse como suyos. Muchas leyendas posteriores, incluida la del trébol como lección sobre la Trinidad, pertenecen a la tradición y deben contarse como tradición.",
+        "Se le honra como apóstol de Irlanda. En el calendario litúrgico de Estados Unidos su día es memoria libre el 17 de marzo."
+      ],
+    },
+  },
+  {
+    slug: "benedict",
+    slugEs: "san-benito",
+    related: ["patrick", "francis-of-assisi", "ignatius-of-loyola"],
+    videos: [],
+    sources: [
+      { name: "Catholic Encyclopedia, St. Benedict of Nursia", href: "https://www.newadvent.org/cathen/02467b.htm" }
+    ],
+    en: {
+      name: "Saint Benedict",
+      title: "Abbot, father of Western monasticism",
+      feast: "July 11",
+      patronage: "Western monasticism, as its founder",
+      summary: "The abbot of Monte Cassino whose Rule shaped monastic life in the West.",
+      prayer: "Saint Benedict, pray for us.",
+      seoTitle: "Saint Benedict, Abbot of Monte Cassino | Memorial: July 11",
+      seoDescription: "Saint Benedict wrote the Rule that shaped Western monastic life. His memorial is July 11.",
+      bio: [
+        "The Catholic Encyclopedia records that Benedict was born at Nursia about 480 and died at Monte Cassino in 543. The only authentic life is the second book of Saint Gregory's Dialogues, drawn from disciples of the saint. A tradition accepted by Saint Bede makes him a twin of Saint Scholastica.",
+        "He left Rome, lived for a time at Enfide, and then as a hermit in a cave at Subiaco. Later he founded monasteries there and wrote the Rule. The Encyclopedia says the Rule was written for laymen who wished to live the Gospel, joining prayer, work, and a common household under an abbot.",
+        "He spent his later years at Monte Cassino. His memorial is July 11."
+      ],
+    },
+    es: {
+      name: "San Benito",
+      title: "Abad, padre del monacato occidental",
+      feast: "11 de julio",
+      patronage: "El monacato occidental, del que fue fundador",
+      summary: "El abad de Montecasino cuya Regla dio forma a la vida monástica en Occidente.",
+      prayer: "San Benito, ruega por nosotros.",
+      seoTitle: "San Benito, abad de Montecasino | Memoria 11 de julio",
+      seoDescription: "San Benito escribió la Regla que dio forma a la vida monástica de Occidente. Su memoria es el 11 de julio.",
+      bio: [
+        "La Enciclopedia Católica recoge que Benito nació en Nursia hacia el año 480 y murió en Montecasino en 543. La única vida auténtica es el segundo libro de los Diálogos de San Gregorio, tomado de discípulos del santo. Una tradición aceptada por San Beda lo hace gemelo de Santa Escolástica.",
+        "Dejó Roma, vivió un tiempo en Enfide y luego como ermitaño en una cueva de Subiaco. Más tarde fundó allí monasterios y escribió la Regla. La Enciclopedia dice que la Regla fue escrita para laicos que deseaban vivir el Evangelio, uniendo oración, trabajo y una casa común bajo un abad.",
+        "Pasó sus últimos años en Montecasino. Su memoria es el 11 de julio."
+      ],
+    },
+  },
+  {
+    slug: "faustina",
+    slugEs: "santa-faustina",
+    related: ["margaret-mary-alacoque", "therese-of-lisieux", "john-paul-ii"],
+    videos: [],
+    sources: [
+      { name: "Holy See, biography of Mary Faustina Kowalska", href: "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20000430_faustina_en.html" }
+    ],
+    en: {
+      name: "Saint Faustina Kowalska",
+      title: "Religious, apostle of Divine Mercy",
+      feast: "October 5",
+      patronage: "Apostle of Divine Mercy",
+      summary: "A Polish sister who wrote of God's mercy and died in Krakow in 1938.",
+      quote: "Jesus, I trust in You.",
+      prayer: "Saint Faustina, apostle of Divine Mercy, pray for us.",
+      seoTitle: "Saint Faustina Kowalska, Divine Mercy | Optional Memorial: October 5",
+      seoDescription: "Saint Faustina Kowalska wrote of Divine Mercy and died in 1938. Her optional memorial is October 5.",
+      bio: [
+        "The Holy See's biography records that she was born on August 25, 1905 in Glogowiec, Poland, the third of ten children, and baptized Helena. On August 1, 1925 she entered the Congregation of the Sisters of Our Lady of Mercy and took the name Sister Mary Faustina. She lived in Krakow, Plock, and Vilnius, working as a cook, gardener, and porter.",
+        "The Holy See says that through her the Lord communicated a message of God's mercy, and a pattern of Christian life based on trust in God and mercy toward others. She kept a Diary at the request of the Lord and of her confessors. The devotion includes the image with the words Jesus, I trust in You, the feast of Divine Mercy, the chaplet, and prayer at the Hour of Mercy.",
+        "She died in Krakow on October 5, 1938. Pope John Paul II beatified her on April 18, 1993 and canonized her on April 30, 2000. In that canonization he called the Second Sunday of Easter Divine Mercy Sunday. Her optional memorial is October 5."
+      ],
+    },
+    es: {
+      name: "Santa Faustina Kowalska",
+      title: "Religiosa, apóstol de la Divina Misericordia",
+      feast: "5 de octubre",
+      patronage: "Apóstol de la Divina Misericordia",
+      summary: "Religiosa polaca que escribió sobre la misericordia de Dios y murió en Cracovia en 1938.",
+      quote: "Jesús, en Ti confío.",
+      prayer: "Santa Faustina, apóstol de la Divina Misericordia, ruega por nosotros.",
+      seoTitle: "Santa Faustina Kowalska, Divina Misericordia | Memoria libre 5 de octubre",
+      seoDescription: "Santa Faustina Kowalska escribió sobre la Divina Misericordia y murió en 1938. Su memoria libre es el 5 de octubre.",
+      bio: [
+        "La biografía de la Santa Sede recoge que nació el 25 de agosto de 1905 en Glogowiec, Polonia, la tercera de diez hijos, y fue bautizada con el nombre de Elena. El 1 de agosto de 1925 entró en la Congregación de las Hermanas de Nuestra Señora de la Misericordia y tomó el nombre de sor María Faustina. Vivió en Cracovia, Plock y Vilna, trabajando como cocinera, hortelana y portera.",
+        "La Santa Sede dice que por medio de ella el Señor comunicó un mensaje de la misericordia de Dios, y un camino de vida cristiana basado en la confianza en Dios y en la misericordia hacia los demás. Llevó un Diario por pedido del Señor y de sus confesores. La devoción incluye la imagen con las palabras Jesús, en Ti confío, la fiesta de la Divina Misericordia, la coronilla y la oración a la Hora de la Misericordia.",
+        "Murió en Cracovia el 5 de octubre de 1938. El papa Juan Pablo II la beatificó el 18 de abril de 1993 y la canonizó el 30 de abril de 2000. En esa canonización llamó Domingo de la Divina Misericordia al segundo domingo de Pascua. Su memoria libre es el 5 de octubre."
+      ],
+    },
+  },
+  {
+    slug: "catherine-of-siena",
+    slugEs: "santa-catalina-de-siena",
+    related: ["rose-of-lima", "martin-de-porres", "joan-of-arc"],
+    videos: [],
+    sources: [
+      { name: "Catholic Encyclopedia, St. Catherine of Siena", href: "https://www.newadvent.org/cathen/03447a.htm" }
+    ],
+    en: {
+      name: "Saint Catherine of Siena",
+      title: "Dominican tertiary, Doctor of the Church",
+      feast: "April 29",
+      patronage: "Europe and Italy, and Doctor of the Church",
+      summary: "A Dominican tertiary of Siena, Doctor of the Church, who served the sick and wrote to popes.",
+      prayer: "Saint Catherine of Siena, Doctor of the Church, pray for us.",
+      seoTitle: "Saint Catherine of Siena, Doctor of the Church | Memorial: April 29",
+      seoDescription: "Saint Catherine of Siena nursed the sick and urged Pope Gregory XI to return from Avignon to Rome.",
+      bio: [
+        "The Catholic Encyclopedia records that Catherine was born at Siena on March 25, 1347 and died at Rome on April 29, 1380. Her father was a dyer. In her sixteenth year she took the habit of the Dominican tertiaries. She later tended the sick, served the poor, and labored for the conversion of sinners.",
+        "She wrote letters to people in every condition of life, including princes and popes. She implored Pope Gregory XI to leave Avignon. In 1376 she went to Avignon, and the pope returned to Rome on January 17, 1377. In the Great Schism she adhered to Urban VI and spent her last years in Rome.",
+        "She was canonized by Pius II in 1461. The Encyclopedia notes her Dialogue and her letters. Her memorial is April 29. The older feast named by the Encyclopedia was April 30."
+      ],
+    },
+    es: {
+      name: "Santa Catalina de Siena",
+      title: "Terciaria dominica, Doctora de la Iglesia",
+      feast: "29 de abril",
+      patronage: "Europa e Italia, y Doctora de la Iglesia",
+      summary: "Terciaria dominica de Siena, Doctora de la Iglesia, que sirvió a los enfermos y escribió a los papas.",
+      prayer: "Santa Catalina de Siena, Doctora de la Iglesia, ruega por nosotros.",
+      seoTitle: "Santa Catalina de Siena, Doctora de la Iglesia | Memoria 29 de abril",
+      seoDescription: "Santa Catalina de Siena cuidó a los enfermos y pidió al papa Gregorio XI volver de Aviñón a Roma.",
+      bio: [
+        "La Enciclopedia Católica recoge que Catalina nació en Siena el 25 de marzo de 1347 y murió en Roma el 29 de abril de 1380. Su padre era tintorero. A los dieciséis años tomó el hábito de las terciarias dominicas. Más tarde atendió a los enfermos, sirvió a los pobres y trabajó por la conversión de los pecadores.",
+        "Escribió cartas a personas de toda condición, incluidos príncipes y papas. Rogó al papa Gregorio XI que dejara Aviñón. En 1376 fue a Aviñón, y el papa volvió a Roma el 17 de enero de 1377. En el Gran Cisma se adhirió a Urbano VI y pasó sus últimos años en Roma.",
+        "Fue canonizada por Pío II en 1461. La Enciclopedia señala su Diálogo y sus cartas. Su memoria es el 29 de abril. La fiesta antigua que nombra la Enciclopedia era el 30 de abril."
+      ],
+    },
+  },
+  {
+    slug: "our-lady-of-fatima",
+    slugEs: "nuestra-senora-de-fatima",
+    related: ["our-lady-of-guadalupe", "mary-mother-of-god", "joseph"],
+    videos: [],
+    sources: [
+      { name: "The Message of Fatima, Congregation for the Doctrine of the Faith", href: "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20000626_message-fatima_en.html" }
+    ],
+    en: {
+      name: "Our Lady of Fatima",
+      title: "Mother of God, honored at Fatima",
+      feast: "May 13",
+      patronage: "The daily Rosary, prayer and penance",
+      summary: "The Blessed Virgin Mary, who appeared to three shepherd children at Fatima in 1917.",
+      prayer: "Our Lady of Fatima, pray for us.",
+      seoTitle: "Our Lady of Fatima | Optional Memorial: May 13",
+      seoDescription: "Our Lady of Fatima appeared to three shepherd children in 1917. Her optional memorial is May 13.",
+      bio: [
+        "The Congregation for the Doctrine of the Faith records that in 1917 the three shepherd children of Fatima saw, heard, and remembered, and that Lucia, the surviving witness, wrote the account when ordered by the Bishop of Leiria. The message of Fatima is a call to conversion and penance, with its focus on the Gospel.",
+        "Pope Francis, at the canonization of Francisco and Jacinta Marto on May 13, 2017, recalled that the children had seen the Mother of Heaven. John Paul II beatified the two shepherds at Fatima on May 13, 2000, and Francis canonized them in 2017. Sister Lucia died in 2005.",
+        "On the U.S. liturgical calendar, Our Lady of Fatima is an optional memorial on May 13."
+      ],
+    },
+    es: {
+      name: "Nuestra Señora de Fátima",
+      title: "Madre de Dios, venerada en Fátima",
+      feast: "13 de mayo",
+      patronage: "El Rosario diario, la oración y la penitencia",
+      summary: "La Bienaventurada Virgen María, que se apareció a tres pastorcitos en Fátima en 1917.",
+      prayer: "Nuestra Señora de Fátima, ruega por nosotros.",
+      seoTitle: "Nuestra Señora de Fátima | Memoria libre 13 de mayo",
+      seoDescription: "Nuestra Señora de Fátima se apareció a tres pastorcitos en 1917. Su memoria libre es el 13 de mayo.",
+      bio: [
+        "La Congregación para la Doctrina de la Fe recoge que en 1917 los tres pastorcitos de Fátima vieron, oyeron y recordaron, y que Lucía, la testigo que sobrevivió, puso el relato por escrito cuando se lo ordenó el obispo de Leiría. El mensaje de Fátima es una llamada a la conversión y a la penitencia, con el centro en el Evangelio.",
+        "El papa Francisco, en la canonización de Francisco y Jacinta Marto el 13 de mayo de 2017, recordó que los niños habían visto a la Madre del Cielo. Juan Pablo II beatificó a los dos pastorcitos en Fátima el 13 de mayo de 2000, y Francisco los canonizó en 2017. La hermana Lucía murió en 2005.",
+        "En el calendario litúrgico de Estados Unidos, Nuestra Señora de Fátima es memoria libre el 13 de mayo."
+      ],
+    },
+  },
+  {
+    slug: "joan-of-arc",
+    slugEs: "santa-juana-de-arco",
+    related: ["catherine-of-siena", "michael-the-archangel", "therese-of-lisieux"],
+    videos: [],
+    sources: [
+      { name: "Benedict XVI, audience on Saint Joan of Arc", href: "https://www.vatican.va/content/benedict-xvi/en/audiences/2011/documents/hf_ben-xvi_aud_20110126.html" }
+    ],
+    en: {
+      name: "Saint Joan of Arc",
+      title: "Virgin, martyr, patroness of France",
+      feast: "May 30",
+      patronage: "France",
+      summary: "A young woman of Domremy who died at Rouen in 1431 and was canonized in 1920.",
+      quote: "About Jesus Christ and the Church, I simply know they're just one thing.",
+      prayer: "Saint Joan of Arc, pray for us.",
+      seoTitle: "Saint Joan of Arc, the Maid of Orleans | May 30",
+      seoDescription: "Saint Joan of Arc died at Rouen in 1431 and was canonized in 1920. She is remembered on May 30.",
+      bio: [
+        "Pope Benedict XVI, in a general audience of January 26, 2011, said that Joan was born at Domremy and died at the age of 19 in 1431. Her parents were well-off peasants, known as good Christians. From the age of 13 she lived a mystical life, and through the voice of Saint Michael she felt called to intensify her Christian life.",
+        "In 1429 she met the Dauphin, later Charles VII. The liberation of Orleans followed on May 8, and the coronation at Rheims on July 17, 1429. She was taken prisoner on May 23, 1430. The trial at Rouen ended on May 30, 1431, when she was burned at the stake. She asked that a processional cross be held before her and died crying out the name of Jesus.",
+        "A trial of nullity under Pope Callistus III declared the condemnation null on July 7, 1456. Benedict XV canonized her in 1920. She is not listed on the 2026 U.S. liturgical calendar. The Church remembers her on May 30, the day of her death."
+      ],
+    },
+    es: {
+      name: "Santa Juana de Arco",
+      title: "Virgen y mártir, patrona de Francia",
+      feast: "30 de mayo",
+      patronage: "Francia",
+      summary: "Una joven de Domrémy que murió en Ruán en 1431 y fue canonizada en 1920.",
+      quote: "De Jesucristo y de la Iglesia, sé simplemente que son una sola cosa.",
+      prayer: "Santa Juana de Arco, ruega por nosotros.",
+      seoTitle: "Santa Juana de Arco, la Doncella de Orleans | 30 de mayo",
+      seoDescription: "Santa Juana de Arco murió en Ruán en 1431 y fue canonizada en 1920. Se la recuerda el 30 de mayo.",
+      bio: [
+        "El papa Benedicto XVI, en una audiencia general del 26 de enero de 2011, dijo que Juana nació en Domrémy y murió a los 19 años, en 1431. Sus padres eran campesinos acomodados, conocidos como buenos cristianos. Desde los 13 años vivió una vida mística, y por la voz de San Miguel se sintió llamada a intensificar su vida cristiana.",
+        "En 1429 se encontró con el delfín, después Carlos VII. Siguió la liberación de Orleans el 8 de mayo, y la coronación en Reims el 17 de julio de 1429. Fue hecha prisionera el 23 de mayo de 1430. El proceso de Ruán terminó el 30 de mayo de 1431, cuando fue quemada en la hoguera. Pidió que sostuvieran ante ella una cruz procesional y murió invocando el nombre de Jesús.",
+        "Un proceso de nulidad bajo el papa Calixto III declaró nula la condena el 7 de julio de 1456. Benedicto XV la canonizó en 1920. No aparece en el calendario litúrgico de Estados Unidos de 2026. La Iglesia la recuerda el 30 de mayo, día de su muerte."
+      ],
+    },
+  },
+  {
+    slug: "anne-and-joachim",
+    slugEs: "santos-joaquin-y-ana",
+    related: ["mary-mother-of-god", "joseph", "our-lady-of-guadalupe"],
+    videos: [],
+    sources: [
+      { name: "Catholic Encyclopedia, St. Anne", href: "https://www.newadvent.org/cathen/01538a.htm" },
+      { name: "Catholic Encyclopedia, St. Joachim", href: "https://www.newadvent.org/cathen/08406b.htm" }
+    ],
+    en: {
+      name: "Saints Anne and Joachim",
+      title: "Parents of the Blessed Virgin Mary",
+      feast: "July 26",
+      patronage: "Honored as the parents of the Blessed Virgin Mary",
+      summary: "The parents of the Blessed Virgin Mary, honored together on July 26.",
+      prayer: "Saints Anne and Joachim, pray for us.",
+      seoTitle: "Saints Anne and Joachim, Parents of Mary | Memorial: July 26",
+      seoDescription: "Saints Anne and Joachim are the parents of the Blessed Virgin Mary. Their memorial is July 26.",
+      bio: [
+        "The Catholic Encyclopedia states that Anne is the traditional name of the mother of the Blessed Virgin Mary, and that Joachim was Mary's father. The Gospels do not name them. The Encyclopedia says that almost all the details of their lives come from apocryphal writings, and that those details cannot be accepted as beyond doubt on that authority alone.",
+        "Tradition, grounded on very old testimonies, early honored Joachim and Anne as the parents of the Mother of God. The cult of Saint Anne can be traced in the East to the fourth century. In the Latin Church her feast spread widely from the late Middle Ages.",
+        "On the U.S. liturgical calendar, Saints Joachim and Anne, parents of the Blessed Virgin Mary, are kept as a memorial on July 26."
+      ],
+    },
+    es: {
+      name: "Santos Joaquín y Ana",
+      title: "Padres de la Bienaventurada Virgen María",
+      feast: "26 de julio",
+      patronage: "Honrados como padres de la Bienaventurada Virgen María",
+      summary: "Los padres de la Bienaventurada Virgen María, honrados juntos el 26 de julio.",
+      prayer: "Santos Joaquín y Ana, rueguen por nosotros.",
+      seoTitle: "Santos Joaquín y Ana, padres de María | Memoria 26 de julio",
+      seoDescription: "Los santos Joaquín y Ana son los padres de la Bienaventurada Virgen María. Su memoria es el 26 de julio.",
+      bio: [
+        "La Enciclopedia Católica afirma que Ana es el nombre tradicional de la madre de la Bienaventurada Virgen María, y que Joaquín fue el padre de María. Los Evangelios no los nombran. La Enciclopedia dice que casi todos los detalles de sus vidas vienen de escritos apócrifos, y que esos detalles no pueden aceptarse como seguros solo por esa autoridad.",
+        "La tradición, apoyada en testimonios muy antiguos, honró pronto a Joaquín y Ana como padres de la Madre de Dios. El culto de Santa Ana puede seguirse en Oriente desde el siglo IV. En la Iglesia latina su fiesta se difundió ampliamente desde la Baja Edad Media.",
+        "En el calendario litúrgico de Estados Unidos, los santos Joaquín y Ana, padres de la Bienaventurada Virgen María, se celebran como memoria el 26 de julio."
+      ],
+    },
+  },
+  {
+    slug: "ignatius-of-loyola",
+    slugEs: "san-ignacio-de-loyola",
+    related: ["benedict", "francis-of-assisi", "john-bosco"],
+    videos: [],
+    sources: [
+      { name: "Catholic Encyclopedia, St. Ignatius Loyola", href: "https://www.newadvent.org/cathen/07639c.htm" }
+    ],
+    en: {
+      name: "Saint Ignatius of Loyola",
+      title: "Priest, founder of the Society of Jesus",
+      feast: "July 31",
+      patronage: "Founder of the Society of Jesus",
+      summary: "A Spanish soldier who became a priest and founded the Society of Jesus.",
+      prayer: "Saint Ignatius of Loyola, pray for us.",
+      seoTitle: "Saint Ignatius of Loyola, Founder of the Jesuits | Memorial: July 31",
+      seoDescription: "Saint Ignatius of Loyola founded the Society of Jesus. His memorial is July 31.",
+      bio: [
+        "The Catholic Encyclopedia records that Ignatius was born in 1491 at the castle of Loyola and died at Rome on July 31, 1556. He was baptized Inigo. In 1521, while defending Pamplona, he was wounded by a cannon ball. During convalescence he read lives of Christ and of the saints, and his conversion followed.",
+        "He made a general confession at Montserrat, spent time at Manresa, and later studied at Alcala, Salamanca, and Paris. With companions he formed the Society of Jesus, approved by the Holy See. The Encyclopedia records that he was beatified by Paul V in 1609 and canonized by Gregory XV on March 12, 1622.",
+        "His memorial is July 31."
+      ],
+    },
+    es: {
+      name: "San Ignacio de Loyola",
+      title: "Sacerdote, fundador de la Compañía de Jesús",
+      feast: "31 de julio",
+      patronage: "Fundador de la Compañía de Jesús",
+      summary: "Un soldado español que se hizo sacerdote y fundó la Compañía de Jesús.",
+      prayer: "San Ignacio de Loyola, ruega por nosotros.",
+      seoTitle: "San Ignacio de Loyola, fundador de los jesuitas | Memoria 31 de julio",
+      seoDescription: "San Ignacio de Loyola fundó la Compañía de Jesús. Su memoria es el 31 de julio.",
+      bio: [
+        "La Enciclopedia Católica recoge que Ignacio nació en 1491 en el castillo de Loyola y murió en Roma el 31 de julio de 1556. Fue bautizado con el nombre de Iñigo. En 1521, al defender Pamplona, fue herido por una bala de cañón. Durante la convalecencia leyó vidas de Cristo y de los santos, y siguió su conversión.",
+        "Hizo una confesión general en Montserrat, pasó un tiempo en Manresa y más tarde estudió en Alcalá, Salamanca y París. Con sus compañeros formó la Compañía de Jesús, aprobada por la Santa Sede. La Enciclopedia recoge que Pablo V lo beatificó en 1609 y Gregorio XV lo canonizó el 12 de marzo de 1622.",
+        "Su memoria es el 31 de julio."
+      ],
+    },
+  },
+  {
+    slug: "clare-of-assisi",
+    slugEs: "santa-clara-de-asis",
+    related: ["francis-of-assisi", "anthony-of-padua", "agnes"],
+    videos: [],
+    sources: [
+      { name: "Catholic Encyclopedia, St. Clare of Assisi", href: "https://www.newadvent.org/cathen/04004a.htm" }
+    ],
+    en: {
+      name: "Saint Clare of Assisi",
+      title: "Foundress of the Poor Clares",
+      feast: "August 11",
+      patronage: "The Poor Clares, and television",
+      summary: "The first abbess of San Damiano, who followed Saint Francis in Gospel poverty.",
+      quote: "Holy Father, I crave for absolution from my sins, but I desire not to be absolved from the obligation of following Jesus Christ.",
+      prayer: "Saint Clare of Assisi, pray for us.",
+      seoTitle: "Saint Clare of Assisi, Foundress of the Poor Clares | Memorial: August 11",
+      seoDescription: "Saint Clare of Assisi founded the Poor Clares and died in 1253. Her memorial is August 11.",
+      bio: [
+        "The Catholic Encyclopedia records that Clare was born at Assisi on July 16, 1194 and died there on August 11, 1253. She was the eldest daughter of Favorino Scifi. At eighteen she heard Saint Francis preach and asked him to help her live after the manner of the holy Gospel.",
+        "On Palm Sunday she left her father's house and went to the Porziuncola, where Francis received her. She and her companions were later established at San Damiano. She resisted every attempt to soften the poverty of the Poor Ladies. Gregory IX granted her the Privilege of Poverty in 1228.",
+        "She died on August 11, 1253 and was canonized by Alexander IV on September 26, 1255. Her memorial is August 11."
+      ],
+    },
+    es: {
+      name: "Santa Clara de Asís",
+      title: "Fundadora de las Clarisas",
+      feast: "11 de agosto",
+      patronage: "Las Clarisas y la televisión",
+      summary: "La primera abadesa de San Damián, que siguió a San Francisco en la pobreza del Evangelio.",
+      quote: "Santo Padre, pido la absolución de mis pecados, pero no deseo ser absuelta de la obligación de seguir a Jesucristo.",
+      prayer: "Santa Clara de Asís, ruega por nosotros.",
+      seoTitle: "Santa Clara de Asís, fundadora de las Clarisas | Memoria 11 de agosto",
+      seoDescription: "Santa Clara de Asís fundó a las Clarisas y murió en 1253. Su memoria es el 11 de agosto.",
+      bio: [
+        "La Enciclopedia Católica recoge que Clara nació en Asís el 16 de julio de 1194 y murió allí el 11 de agosto de 1253. Fue la hija mayor de Favorino Scifi. A los dieciocho años oyó predicar a San Francisco y le pidió ayuda para vivir según el santo Evangelio.",
+        "El Domingo de Ramos dejó la casa de su padre y fue a la Porciúncula, donde Francisco la recibió. Ella y sus compañeras se establecieron después en San Damián. Resistió todo intento de suavizar la pobreza de las Damas Pobres. Gregorio IX le concedió el Privilegio de la Pobreza en 1228.",
+        "Murió el 11 de agosto de 1253 y fue canonizada por Alejandro IV el 26 de septiembre de 1255. Su memoria es el 11 de agosto."
+      ],
+    },
+  },
+  {
+    slug: "monica",
+    slugEs: "santa-monica",
+    related: ["augustine", "rita-of-cascia", "joseph"],
+    videos: [],
+    sources: [
+      { name: "Catholic Encyclopedia, St. Monica", href: "https://www.newadvent.org/cathen/10482a.htm" }
+    ],
+    en: {
+      name: "Saint Monica",
+      title: "Mother of Saint Augustine",
+      feast: "August 27",
+      patronage: "Mothers, in popular devotion",
+      summary: "The mother of Saint Augustine, who prayed for years for her son's return to the faith.",
+      prayer: "Saint Monica, pray for us.",
+      seoTitle: "Saint Monica, Mother of Saint Augustine | Memorial: August 27",
+      seoDescription: "Saint Monica prayed for her son Augustine and died at Ostia in 387. Her memorial is August 27.",
+      bio: [
+        "The Catholic Encyclopedia records that Monica was born of Christian parents at Tagaste in 333 and died at Ostia in 387. She married Patricius, who was still a pagan, and their son Augustine was born in 354. The Encyclopedia says she wrestled with God for the soul of her son.",
+        "A holy bishop consoled her with the words that the child of those tears would not perish. She followed Augustine to Milan, where she found Saint Ambrose. Augustine was baptized, and mother and son later set out for Africa. Monica died at Ostia.",
+        "Her memorial is August 27, the day before the memorial of Saint Augustine."
+      ],
+    },
+    es: {
+      name: "Santa Mónica",
+      title: "Madre de San Agustín",
+      feast: "27 de agosto",
+      patronage: "Las madres, en la devoción popular",
+      summary: "La madre de San Agustín, que rezó durante años por el regreso de su hijo a la fe.",
+      prayer: "Santa Mónica, ruega por nosotros.",
+      seoTitle: "Santa Mónica, madre de San Agustín | Memoria 27 de agosto",
+      seoDescription: "Santa Mónica rezó por su hijo Agustín y murió en Ostia en 387. Su memoria es el 27 de agosto.",
+      bio: [
+        "La Enciclopedia Católica recoge que Mónica nació de padres cristianos en Tagaste en 333 y murió en Ostia en 387. Se casó con Patricio, que aún era pagano, y su hijo Agustín nació en 354. La Enciclopedia dice que ella luchó con Dios por el alma de su hijo.",
+        "Un santo obispo la consoló con las palabras de que el hijo de esas lágrimas no perecería. Siguió a Agustín hasta Milán, donde encontró a San Ambrosio. Agustín fue bautizado, y madre e hijo partieron después hacia África. Mónica murió en Ostia.",
+        "Su memoria es el 27 de agosto, el día antes de la memoria de San Agustín."
+      ],
+    },
+  },
+  {
+    slug: "augustine",
+    slugEs: "san-agustin",
+    related: ["monica", "thomas-aquinas", "rita-of-cascia"],
+    videos: [],
+    sources: [
+      { name: "Catholic Encyclopedia, St. Augustine of Hippo", href: "https://www.newadvent.org/cathen/02084a.htm" }
+    ],
+    en: {
+      name: "Saint Augustine of Hippo",
+      title: "Bishop, Doctor of the Church",
+      feast: "August 28",
+      patronage: "Theologians and converts, and Doctor of the Church",
+      summary: "The bishop of Hippo, Doctor of the Church, whose Confessions tell the story of his return to God.",
+      prayer: "Saint Augustine, Doctor of the Church, pray for us.",
+      seoTitle: "Saint Augustine of Hippo, Doctor of the Church | Memorial: August 28",
+      seoDescription: "Saint Augustine was bishop of Hippo and a Doctor of the Church. His memorial is August 28.",
+      bio: [
+        "The Catholic Encyclopedia records that Augustine was born at Tagaste on November 13, 354. His mother was Monica. He taught rhetoric, fell into Manichaeism, and later came to Milan, where he heard Saint Ambrose.",
+        "He was baptized at Milan at Eastertide in 387. Monica died at Ostia that same year. In 391 he was ordained a priest at Hippo, and later he became bishop of that city. He preached, wrote, and defended the faith, including in the Confessions.",
+        "He died at Hippo in 430. His memorial is August 28."
+      ],
+    },
+    es: {
+      name: "San Agustín de Hipona",
+      title: "Obispo, Doctor de la Iglesia",
+      feast: "28 de agosto",
+      patronage: "Los teólogos y los conversos, y Doctor de la Iglesia",
+      summary: "El obispo de Hipona, Doctor de la Iglesia, cuyas Confesiones cuentan su regreso a Dios.",
+      prayer: "San Agustín, Doctor de la Iglesia, ruega por nosotros.",
+      seoTitle: "San Agustín de Hipona, Doctor de la Iglesia | Memoria 28 de agosto",
+      seoDescription: "San Agustín fue obispo de Hipona y Doctor de la Iglesia. Su memoria es el 28 de agosto.",
+      bio: [
+        "La Enciclopedia Católica recoge que Agustín nació en Tagaste el 13 de noviembre de 354. Su madre fue Mónica. Enseñó retórica, cayó en el maniqueísmo y más tarde llegó a Milán, donde oyó a San Ambrosio.",
+        "Fue bautizado en Milán en la Pascua de 387. Mónica murió en Ostia ese mismo año. En 391 fue ordenado sacerdote en Hipona, y más tarde fue obispo de esa ciudad. Predicó, escribió y defendió la fe, también en las Confesiones.",
+        "Murió en Hipona en 430. Su memoria es el 28 de agosto."
+      ],
+    },
+  },
+  {
+    slug: "rose-of-lima",
+    slugEs: "santa-rosa-de-lima",
+    related: ["martin-de-porres", "catherine-of-siena", "juan-diego"],
+    videos: [],
+    sources: [
+      { name: "Catholic Encyclopedia, St. Rose of Lima", href: "https://www.newadvent.org/cathen/13192c.htm" }
+    ],
+    en: {
+      name: "Saint Rose of Lima",
+      title: "Virgin, first canonized saint of the Americas",
+      feast: "August 23",
+      patronage: "The Americas and the Philippines",
+      summary: "A Dominican tertiary of Lima, the first person born in the Americas to be canonized.",
+      prayer: "Saint Rose of Lima, pray for us.",
+      seoTitle: "Saint Rose of Lima, First Saint of the Americas | Optional Memorial: August 23",
+      seoDescription: "Saint Rose of Lima was the first canonized saint of the Americas. Her optional memorial is August 23.",
+      bio: [
+        "The Catholic Encyclopedia records that Rose was born at Lima on April 20, 1586 and died there in 1617. Franciscan Media gives her death as August 24, 1617. She took Catherine of Siena as a model and later received the habit of Saint Dominic as a tertiary.",
+        "When her parents fell into need, she worked to help the household. In her last years she cared for homeless children, the elderly, and the sick. The Encyclopedia records severe penances; those practices belong to her life and are not a rule for everyone.",
+        "She was beatified by Clement IX in 1667 and canonized by Clement X in 1671, the first person of the Americas to be canonized. Her optional memorial is August 23."
+      ],
+    },
+    es: {
+      name: "Santa Rosa de Lima",
+      title: "Virgen, primera santa canonizada de América",
+      feast: "23 de agosto",
+      patronage: "Las Américas y Filipinas",
+      summary: "Terciaria dominica de Lima, la primera persona nacida en América en ser canonizada.",
+      prayer: "Santa Rosa de Lima, ruega por nosotros.",
+      seoTitle: "Santa Rosa de Lima, primera santa de América | Memoria libre 23 de agosto",
+      seoDescription: "Santa Rosa de Lima fue la primera santa canonizada de América. Su memoria libre es el 23 de agosto.",
+      bio: [
+        "La Enciclopedia Católica recoge que Rosa nació en Lima el 20 de abril de 1586 y murió allí en 1617. Franciscan Media da su muerte el 24 de agosto de 1617. Tomó como modelo a Catalina de Siena y más tarde recibió el hábito de Santo Domingo como terciaria.",
+        "Cuando sus padres pasaron necesidad, trabajó para ayudar a la casa. En sus últimos años cuidó a niños sin hogar, a ancianos y a enfermos. La Enciclopedia recoge penitencias severas; esas prácticas pertenecen a su vida y no son regla para todos.",
+        "Fue beatificada por Clemente IX en 1667 y canonizada por Clemente X en 1671, la primera persona de América en ser canonizada. Su memoria libre es el 23 de agosto."
+      ],
+    },
+  },
+  {
+    slug: "teresa-of-calcutta",
+    slugEs: "santa-teresa-de-calcuta",
+    related: ["vincent-de-paul", "damien-of-molokai", "martin-de-porres"],
+    videos: [],
+    sources: [
+      { name: "Holy See, biography of Mother Teresa of Calcutta", href: "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20031019_madre-teresa_en.html" }
+    ],
+    en: {
+      name: "Saint Teresa of Calcutta",
+      title: "Foundress of the Missionaries of Charity",
+      feast: "September 5",
+      patronage: "Her service to the poorest of the poor",
+      summary: "The foundress of the Missionaries of Charity, who served the poorest of the poor in Calcutta.",
+      quote: "By blood, I am Albanian. By citizenship, an Indian. By faith, I am a Catholic nun.",
+      prayer: "Saint Teresa of Calcutta, pray for us.",
+      seoTitle: "Saint Teresa of Calcutta | Optional Memorial: September 5",
+      seoDescription: "Saint Teresa of Calcutta founded the Missionaries of Charity. Her optional memorial is September 5.",
+      bio: [
+        "The Holy See's biography records that she was born on August 26, 1910 in Skopje and baptized Gonxha Agnes. In 1928 she joined the Sisters of Loreto and received the name Teresa. She arrived in Calcutta on January 6, 1929 and taught at Saint Mary's School.",
+        "On September 10, 1946 she received what she called a call within a call, to serve the poorest of the poor. On October 7, 1950 the Missionaries of Charity were established in the Archdiocese of Calcutta. She died on September 5, 1997.",
+        "Pope John Paul II beatified her on October 19, 2003. Pope Francis canonized her on September 4, 2016. Her optional memorial is September 5."
+      ],
+    },
+    es: {
+      name: "Santa Teresa de Calcuta",
+      title: "Fundadora de las Misioneras de la Caridad",
+      feast: "5 de septiembre",
+      patronage: "Su servicio a los más pobres de los pobres",
+      summary: "La fundadora de las Misioneras de la Caridad, que sirvió a los más pobres en Calcuta.",
+      quote: "Por sangre, soy albanesa. Por ciudadanía, india. Por fe, soy una religiosa católica.",
+      prayer: "Santa Teresa de Calcuta, ruega por nosotros.",
+      seoTitle: "Santa Teresa de Calcuta | Memoria libre 5 de septiembre",
+      seoDescription: "Santa Teresa de Calcuta fundó a las Misioneras de la Caridad. Su memoria libre es el 5 de septiembre.",
+      bio: [
+        "La biografía de la Santa Sede recoge que nació el 26 de agosto de 1910 en Skopje y fue bautizada con el nombre de Gonxha Agnes. En 1928 entró en las Hermanas de Loreto y recibió el nombre de Teresa. Llegó a Calcuta el 6 de enero de 1929 y enseñó en la escuela de Santa María.",
+        "El 10 de septiembre de 1946 recibió lo que llamó una llamada dentro de la llamada, para servir a los más pobres de los pobres. El 7 de octubre de 1950 se establecieron las Misioneras de la Caridad en la arquidiócesis de Calcuta. Murió el 5 de septiembre de 1997.",
+        "El papa Juan Pablo II la beatificó el 19 de octubre de 2003. El papa Francisco la canonizó el 4 de septiembre de 2016. Su memoria libre es el 5 de septiembre."
+      ],
+    },
+  },
+  {
+    slug: "martin-de-porres",
+    slugEs: "san-martin-de-porres",
+    related: ["rose-of-lima", "catherine-of-siena", "juan-diego"],
+    videos: [],
+    sources: [
+      { name: "Franciscan Media, Saint Martin de Porres", href: "https://www.franciscanmedia.org/saint-of-the-day/saint-martin-de-porres/" }
+    ],
+    en: {
+      name: "Saint Martin de Porres",
+      title: "Dominican brother, servant of the poor",
+      feast: "November 3",
+      patronage: "Race relations",
+      summary: "A Dominican brother of Lima who served the sick and the poor, and was canonized in 1962.",
+      prayer: "Saint Martin de Porres, pray for us.",
+      seoTitle: "Saint Martin de Porres, Servant of the Poor | Optional Memorial: November 3",
+      seoDescription: "Saint Martin de Porres was a Dominican brother of Lima. His optional memorial is November 3.",
+      bio: [
+        "Franciscan Media records that Martin de Porres was born in Lima on December 9, 1579 and died on November 3, 1639. He was the son of a Spanish father and a mother of African descent. At twelve he was apprenticed to a barber-surgeon. He later entered the Dominicans and, after years of humble service, made religious profession.",
+        "He spent his days nursing the sick and caring for the poor, and he treated people without regard to color or status. Franciscan Media notes that he was a friend of Saint Rose of Lima. Pope John XXIII, in the canonization homily of May 6, 1962, praised his love of God and neighbor and recalled that Pius XII had named him patron of the social institutions of Peru.",
+        "His optional memorial is November 3."
+      ],
+    },
+    es: {
+      name: "San Martín de Porres",
+      title: "Hermano dominico, servidor de los pobres",
+      feast: "3 de noviembre",
+      patronage: "Las relaciones raciales",
+      summary: "Hermano dominico de Lima que sirvió a los enfermos y a los pobres, y fue canonizado en 1962.",
+      prayer: "San Martín de Porres, ruega por nosotros.",
+      seoTitle: "San Martín de Porres, servidor de los pobres | Memoria libre 3 de noviembre",
+      seoDescription: "San Martín de Porres fue un hermano dominico de Lima. Su memoria libre es el 3 de noviembre.",
+      bio: [
+        "Franciscan Media recoge que Martín de Porres nació en Lima el 9 de diciembre de 1579 y murió el 3 de noviembre de 1639. Fue hijo de un padre español y de una madre de ascendencia africana. A los doce años fue aprendiz de barbero cirujano. Más tarde entró con los dominicos y, después de años de servicio humilde, hizo la profesión religiosa.",
+        "Pasaba los días cuidando a los enfermos y a los pobres, y trataba a las personas sin mirar el color ni la condición. Franciscan Media señala que fue amigo de Santa Rosa de Lima. El papa Juan XXIII, en la homilía de canonización del 6 de mayo de 1962, alabó su amor a Dios y al prójimo y recordó que Pío XII lo había nombrado patrono de las instituciones sociales del Perú.",
+        "Su memoria libre es el 3 de noviembre."
+      ],
+    },
+  },
+  {
+    slug: "tarcisius",
+    slugEs: "san-tarsicio",
+    related: ["agnes", "lucy", "peter-and-paul"],
+    videos: [],
+    sources: [
+      { name: "Catholic Encyclopedia, St. Tarsicius", href: "https://www.newadvent.org/cathen/14461a.htm" }
+    ],
+    en: {
+      name: "Saint Tarcisius",
+      title: "Martyr of the Eucharist",
+      feast: "August 15",
+      patronage: "Altar servers",
+      summary: "A Roman martyr who, according to Pope Damasus, died rather than surrender the Blessed Sacrament.",
+      prayer: "Saint Tarcisius, martyr of the Eucharist, pray for us.",
+      seoTitle: "Saint Tarcisius, Martyr of the Eucharist | August 15",
+      seoDescription: "Saint Tarcisius was a Roman martyr of the Eucharist. The Catholic Encyclopedia gives his feast as August 15.",
+      bio: [
+        "The Catholic Encyclopedia says that the only positive information about this Roman martyr is the poem of Pope Damasus. Damasus compares Tarcisius to Saint Stephen: while carrying the Blessed Sacrament, he was attacked and died rather than surrender the Sacred Body.",
+        "The Encyclopedia says this tradition is historical, but that nothing definite is known of his person. He may have been a deacon. A later legend calls him an acolyte. His death fell in a persecution between the middle of the third century and the beginning of the fourth. He was buried in the Catacomb of Saint Callistus.",
+        "The Encyclopedia gives his feast as August 15. On the U.S. calendar that day is the Solemnity of the Assumption, and Saint Tarcisius is not listed."
+      ],
+    },
+    es: {
+      name: "San Tarsicio",
+      title: "Mártir de la Eucaristía",
+      feast: "15 de agosto",
+      patronage: "Los monaguillos",
+      summary: "Mártir romano que, según el papa Dámaso, murió antes que entregar el Santísimo Sacramento.",
+      prayer: "San Tarsicio, mártir de la Eucaristía, ruega por nosotros.",
+      seoTitle: "San Tarsicio, mártir de la Eucaristía | 15 de agosto",
+      seoDescription: "San Tarsicio fue un mártir romano de la Eucaristía. La Enciclopedia Católica da su fiesta el 15 de agosto.",
+      bio: [
+        "La Enciclopedia Católica dice que la única información positiva sobre este mártir romano es el poema del papa Dámaso. Dámaso compara a Tarsicio con San Esteban: mientras llevaba el Santísimo Sacramento, fue atacado y murió antes que entregar el Cuerpo sagrado.",
+        "La Enciclopedia dice que esa tradición es histórica, pero que no se sabe nada seguro de su persona. Pudo haber sido diácono. Una leyenda posterior lo llama acólito. Su muerte ocurrió en una persecución entre mediados del siglo III y comienzos del IV. Fue sepultado en la catacumba de San Calixto.",
+        "La Enciclopedia da su fiesta el 15 de agosto. En el calendario de Estados Unidos ese día es la solemnidad de la Asunción, y San Tarsicio no aparece."
+      ],
+    },
+  },
+  {
+    slug: "juan-diego",
+    slugEs: "san-juan-diego",
+    related: ["our-lady-of-guadalupe", "rose-of-lima", "martin-de-porres"],
+    videos: [],
+    sources: [
+      { name: "Holy See, biography of Saint Juan Diego", href: "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20020731_juan-diego_en.html" }
+    ],
+    en: {
+      name: "Saint Juan Diego",
+      title: "Messenger of Our Lady of Guadalupe",
+      feast: "December 9",
+      patronage: "Indigenous peoples, and messenger of Guadalupe",
+      summary: "The indigenous convert to whom Our Lady appeared at Tepeyac in 1531.",
+      prayer: "Saint Juan Diego, pray for us.",
+      seoTitle: "Saint Juan Diego, Messenger of Guadalupe | Optional Memorial: December 9",
+      seoDescription: "Saint Juan Diego received the apparitions of Our Lady of Guadalupe in 1531. His optional memorial is December 9.",
+      bio: [
+        "The Holy See's biography records that Juan Diego was born in 1474 at Cuauhtitlan, with the name Cuauhtlatoatzin. At fifty he was baptized by a Franciscan priest. On December 9, 1531, on his way to Mass, the Blessed Mother appeared to him on Tepeyac Hill and asked that a shrine be built there.",
+        "The bishop did not at first believe him. On December 12 Juan Diego found roses blooming in winter. When he opened his mantle before the bishop, the image of the Virgin remained on the tilma. He then lived near the chapel and cared for the first pilgrims.",
+        "He died in 1548. John Paul II beatified him in 1990 and canonized him on July 31, 2002. His optional memorial is December 9."
+      ],
+    },
+    es: {
+      name: "San Juan Diego",
+      title: "Mensajero de Nuestra Señora de Guadalupe",
+      feast: "9 de diciembre",
+      patronage: "Los pueblos indígenas, y mensajero de Guadalupe",
+      summary: "El indígena convertido a quien Nuestra Señora se apareció en el Tepeyac en 1531.",
+      prayer: "San Juan Diego, ruega por nosotros.",
+      seoTitle: "San Juan Diego, mensajero de Guadalupe | Memoria libre 9 de diciembre",
+      seoDescription: "San Juan Diego recibió las apariciones de Nuestra Señora de Guadalupe en 1531. Su memoria libre es el 9 de diciembre.",
+      bio: [
+        "La biografía de la Santa Sede recoge que Juan Diego nació en 1474 en Cuautitlán, con el nombre de Cuauhtlatoatzin. A los cincuenta años fue bautizado por un sacerdote franciscano. El 9 de diciembre de 1531, camino de Misa, la Madre de Dios se le apareció en el cerro del Tepeyac y pidió que allí se construyera un santuario.",
+        "El obispo al principio no le creyó. El 12 de diciembre Juan Diego halló rosas florecidas en invierno. Cuando abrió su manto ante el obispo, la imagen de la Virgen quedó en la tilma. Después vivió cerca de la capilla y atendió a los primeros peregrinos.",
+        "Murió en 1548. Juan Pablo II lo beatificó en 1990 y lo canonizó el 31 de julio de 2002. Su memoria libre es el 9 de diciembre."
+      ],
+    },
+  },
+  {
+    slug: "nicholas",
+    slugEs: "san-nicolas",
+    related: ["patrick", "joseph", "martin-de-porres"],
+    videos: [],
+    sources: [
+      { name: "Catholic Encyclopedia, St. Nicholas of Myra", href: "https://www.newadvent.org/cathen/11063b.htm" }
+    ],
+    en: {
+      name: "Saint Nicholas",
+      title: "Bishop of Myra",
+      feast: "December 6",
+      patronage: "Children, sailors, and travelers",
+      summary: "The bishop of Myra, honored East and West, about whom little certain history remains.",
+      prayer: "Saint Nicholas, pray for us.",
+      seoTitle: "Saint Nicholas, Bishop of Myra | Optional Memorial: December 6",
+      seoDescription: "Saint Nicholas was bishop of Myra. His optional memorial is December 6.",
+      bio: [
+        "The Catholic Encyclopedia says that Saint Nicholas was bishop of Myra in Lycia and died on December 6, in 345 or 352. It adds that scarcely anything is historically certain about him except that he was bishop of Myra in the fourth century.",
+        "Later legend says he was born at Patara, became bishop, suffered in the persecution of Diocletian, and was present at Nicaea. The Encyclopedia says there is reason to doubt his presence at Nicaea, since his name is not in the old lists. In 1087 Italian merchants took his body from Myra to Bari.",
+        "He is patron of children, sailors, and travelers. Stories of secret gifts are tradition. In the United States his day is an optional memorial on December 6."
+      ],
+    },
+    es: {
+      name: "San Nicolás",
+      title: "Obispo de Mira",
+      feast: "6 de diciembre",
+      patronage: "Los niños, los marineros y los viajeros",
+      summary: "El obispo de Mira, honrado en Oriente y Occidente, de quien queda poca historia segura.",
+      prayer: "San Nicolás, ruega por nosotros.",
+      seoTitle: "San Nicolás, obispo de Mira | Memoria libre 6 de diciembre",
+      seoDescription: "San Nicolás fue obispo de Mira. Su memoria libre es el 6 de diciembre.",
+      bio: [
+        "La Enciclopedia Católica dice que San Nicolás fue obispo de Mira, en Licia, y murió el 6 de diciembre, en 345 o 352. Añade que apenas hay algo históricamente seguro sobre él, salvo que fue obispo de Mira en el siglo IV.",
+        "La leyenda posterior dice que nació en Patara, fue obispo, padeció en la persecución de Diocleciano y estuvo en Nicea. La Enciclopedia dice que hay razón para dudar de su presencia en Nicea, porque su nombre no está en las listas antiguas. En 1087 unos mercaderes italianos llevaron su cuerpo de Mira a Bari.",
+        "Es patrono de niños, marineros y viajeros. Los relatos de regalos secretos son tradición. En Estados Unidos su día es memoria libre el 6 de diciembre."
+      ],
+    },
+  },
+  {
+    slug: "lucy",
+    slugEs: "santa-lucia",
+    related: ["agnes", "sebastian", "tarcisius"],
+    videos: [],
+    sources: [
+      { name: "Catholic Encyclopedia, St. Lucy", href: "https://www.newadvent.org/cathen/09414a.htm" }
+    ],
+    en: {
+      name: "Saint Lucy",
+      title: "Virgin and martyr of Syracuse",
+      feast: "December 13",
+      patronage: "Those with afflictions of the eyes, in popular devotion",
+      summary: "A virgin martyr of Syracuse, named in the Roman Canon, remembered on December 13.",
+      prayer: "Saint Lucy, virgin and martyr, pray for us.",
+      seoTitle: "Saint Lucy, Virgin and Martyr | Memorial: December 13",
+      seoDescription: "Saint Lucy was a virgin martyr of Syracuse. Her memorial is December 13.",
+      bio: [
+        "The Catholic Encyclopedia records that Lucy was a virgin and martyr of Syracuse, whose feast is kept on December 13. She is one of the few women named in the Canon of Saint Gregory. Her name also appears in the ancient Roman Martyrology.",
+        "The traditional story says she was born of noble parents, consecrated her virginity, and was denounced during the persecution of Diocletian. The Encyclopedia says this beautiful story cannot be accepted without criticism, and that the details may repeat other martyr acts. The place and time of her death, it says, can hardly be questioned.",
+        "Later devotion links her with light and with the eyes. Those images are tradition. Her memorial is December 13."
+      ],
+    },
+    es: {
+      name: "Santa Lucía",
+      title: "Virgen y mártir de Siracusa",
+      feast: "13 de diciembre",
+      patronage: "Quienes padecen de la vista, en la devoción popular",
+      summary: "Virgen y mártir de Siracusa, nombrada en el Canon romano, recordada el 13 de diciembre.",
+      prayer: "Santa Lucía, virgen y mártir, ruega por nosotros.",
+      seoTitle: "Santa Lucía, virgen y mártir | Memoria 13 de diciembre",
+      seoDescription: "Santa Lucía fue virgen y mártir de Siracusa. Su memoria es el 13 de diciembre.",
+      bio: [
+        "La Enciclopedia Católica recoge que Lucía fue virgen y mártir de Siracusa, cuya fiesta se guarda el 13 de diciembre. Es una de las pocas mujeres nombradas en el Canon de San Gregorio. Su nombre aparece también en el antiguo Martirologio romano.",
+        "El relato tradicional dice que nació de padres nobles, consagró su virginidad y fue denunciada durante la persecución de Diocleciano. La Enciclopedia dice que este hermoso relato no puede aceptarse sin crítica, y que los detalles pueden repetir otras actas de mártires. El lugar y el tiempo de su muerte, dice, difícilmente pueden ponerse en duda.",
+        "La devoción posterior la une a la luz y a los ojos. Esas imágenes son tradición. Su memoria es el 13 de diciembre."
+      ],
+    },
+  },
+  {
+    slug: "peter-and-paul",
+    slugEs: "san-pedro-y-san-pablo",
+    related: ["jude-thaddeus", "mary-mother-of-god", "joseph"],
+    videos: [],
+    sources: [
+      { name: "Catholic Encyclopedia, St. Peter", href: "https://www.newadvent.org/cathen/11744a.htm" },
+      { name: "Catholic Encyclopedia, St. Paul", href: "https://www.newadvent.org/cathen/11567b.htm" }
+    ],
+    en: {
+      name: "Saints Peter and Paul",
+      title: "Apostles and martyrs of Rome",
+      feast: "June 29",
+      patronage: "Rome",
+      summary: "The two Apostles who preached in Rome and died there as martyrs.",
+      prayer: "Saints Peter and Paul, pray for us.",
+      seoTitle: "Saints Peter and Paul, Apostles | Solemnity: June 29",
+      seoDescription: "Saints Peter and Paul were Apostles who died as martyrs in Rome. Their solemnity is June 29.",
+      bio: [
+        "The Catholic Encyclopedia records that Peter's original name was Simon, that he was a fisherman of Bethsaida, and that Christ made him the leader of the Apostles. It calls his residence and death in Rome historical facts, established by early witnesses, including Clement of Rome.",
+        "The Encyclopedia records that Paul was born at Tarsus, persecuted the Church, and was converted on the road to Damascus. He preached to the Gentiles, wrote letters that are part of Scripture, and was brought to Rome. Early tradition places the martyrdom of both Apostles in Rome.",
+        "The Church keeps the Solemnity of Saints Peter and Paul on June 29."
+      ],
+    },
+    es: {
+      name: "San Pedro y San Pablo",
+      title: "Apóstoles y mártires de Roma",
+      feast: "29 de junio",
+      patronage: "Roma",
+      summary: "Los dos Apóstoles que predicaron en Roma y allí murieron mártires.",
+      prayer: "San Pedro y San Pablo, rueguen por nosotros.",
+      seoTitle: "San Pedro y San Pablo, apóstoles | Solemnidad 29 de junio",
+      seoDescription: "San Pedro y San Pablo fueron Apóstoles que murieron mártires en Roma. Su solemnidad es el 29 de junio.",
+      bio: [
+        "La Enciclopedia Católica recoge que el nombre original de Pedro era Simón, que fue pescador de Betsaida, y que Cristo lo hizo cabeza de los Apóstoles. Llama hechos históricos su estancia y su muerte en Roma, establecidos por testigos antiguos, entre ellos Clemente de Roma.",
+        "La Enciclopedia recoge que Pablo nació en Tarso, persiguió a la Iglesia y se convirtió camino de Damasco. Predicó a los gentiles, escribió cartas que forman parte de la Escritura y fue llevado a Roma. La tradición antigua sitúa en Roma el martirio de ambos Apóstoles.",
+        "La Iglesia celebra la solemnidad de San Pedro y San Pablo el 29 de junio."
+      ],
+    },
+  },
+  {
+    slug: "kateri",
+    slugEs: "santa-kateri-tekakwitha",
+    related: ["juan-diego", "rose-of-lima", "martin-de-porres"],
+    videos: [],
+    sources: [
+      { name: "Francis, audience on Saint Kateri Tekakwitha", href: "https://www.vatican.va/content/francesco/en/audiences/2023/documents/20230830-udienza-generale.html" }
+    ],
+    en: {
+      name: "Saint Kateri Tekakwitha",
+      title: "Virgin, first Native American saint",
+      feast: "July 14",
+      patronage: "Indigenous peoples of North America",
+      summary: "A Mohawk woman who was baptized, lived a life of prayer, and died in 1680.",
+      quote: "Jesus, I love you.",
+      prayer: "Saint Kateri Tekakwitha, pray for us.",
+      seoTitle: "Saint Kateri Tekakwitha | Memorial: July 14",
+      seoDescription: "Saint Kateri Tekakwitha was the first Native American saint. Her memorial in the United States is July 14.",
+      bio: [
+        "Pope Francis, in a general audience of August 30, 2023, said that Kateri Tekakwitha was born around 1656 in a village in upstate New York, the daughter of a Mohawk chief and a Christian Algonquin mother. At four she lost her parents and brother in a smallpox epidemic and was left with scars and weak sight. She was baptized on Easter Sunday 1676.",
+        "After baptism she took refuge at the Jesuit mission near Montreal. She attended Mass, prayed before the Blessed Sacrament, prayed the Rosary, taught children to pray, and cared for the sick and elderly. On March 25, 1679 she made a vow of perpetual virginity. Franciscan Media gives her death as April 17, 1680.",
+        "Benedict XVI canonized her on October 21, 2012. Francis recalled her last words: Jesus, I love you. In the United States her memorial is July 14."
+      ],
+    },
+    es: {
+      name: "Santa Kateri Tekakwitha",
+      title: "Virgen, primera santa indígena de América del Norte",
+      feast: "14 de julio",
+      patronage: "Los pueblos indígenas de América del Norte",
+      summary: "Una mujer mohawk que fue bautizada, vivió una vida de oración y murió en 1680.",
+      quote: "Jesús, te amo.",
+      prayer: "Santa Kateri Tekakwitha, ruega por nosotros.",
+      seoTitle: "Santa Kateri Tekakwitha | Memoria 14 de julio",
+      seoDescription: "Santa Kateri Tekakwitha fue la primera santa indígena de América del Norte. Su memoria en Estados Unidos es el 14 de julio.",
+      bio: [
+        "El papa Francisco, en una audiencia general del 30 de agosto de 2023, dijo que Kateri Tekakwitha nació hacia 1656 en una aldea del norte del estado de Nueva York, hija de un jefe mohawk y de una madre algonquina cristiana. A los cuatro años perdió a sus padres y a su hermano en una epidemia de viruela, y quedó con cicatrices y vista débil. Fue bautizada el domingo de Pascua de 1676.",
+        "Después del bautismo se refugió en la misión jesuita cerca de Montreal. Asistía a Misa, rezaba ante el Santísimo Sacramento, rezaba el Rosario, enseñaba a los niños a rezar y cuidaba a enfermos y ancianos. El 25 de marzo de 1679 hizo voto de virginidad perpetua. Franciscan Media da su muerte el 17 de abril de 1680.",
+        "Benedicto XVI la canonizó el 21 de octubre de 2012. Francisco recordó sus últimas palabras: Jesús, te amo. En Estados Unidos su memoria es el 14 de julio."
+      ],
+    },
+  }
 ];
 
 export function getSaint(slug: string) {

@@ -5,8 +5,8 @@ import { SAINT_PATHS, saintFeastDisplay, saintPath, saintSlug, type Saint } from
 import { SITE, type Lang } from "../_lib/seo";
 import { exploreSaints } from "../_lib/saintEditorial";
 import { saintOgPageCredit } from "../_lib/saintOgPortraits";
-import { publishedPrintableLinksForSaint } from "../../../lib/saintPrintableLinks";
-import { getPublishedPrintables } from "../../../lib/publicPrintables";
+import { publishedPrintableLinksForSaint, saintPrintableHeading } from "../../../lib/saintPrintableLinks";
+import { getPublishedPrintables, printableHubPath } from "../../../lib/publicPrintables";
 import { saintStoryView } from "../_lib/saintStoryView";
 import type { LoadedSaint } from "../_lib/saintStoryLoader";
 import type { SaintImage } from "../_lib/saintStorySchema";
@@ -171,13 +171,51 @@ function saintNameLines(name: string) {
   return [name];
 }
 
+type SaintVoice = "male" | "female" | "marian" | "pair";
+
+function saintVoice(saint: Saint): SaintVoice {
+  const esName = saint.es.name;
+  const enName = saint.en.name;
+  if (enName.startsWith("Saints ") || esName.startsWith("Santos ") || esName.includes(" y San ") || esName.includes(" y Santa ")) return "pair";
+  if (enName.startsWith("Our Lady") || enName.startsWith("Holy Mary") || esName.startsWith("Nuestra Señora") || esName.startsWith("Santa María")) return "marian";
+  if (esName.startsWith("Santa ")) return "female";
+  return "male";
+}
+
+function saintPageLabels(lang: Lang, saint: Saint) {
+  const voice = saintVoice(saint);
+  if (lang === "es") {
+    if (voice === "female") {
+      return { share: "Comparte esta santa", quote: "Palabras de la santa", whyToday: "Por qué esta santa importa hoy", teach: "Enseñar a esta santa" };
+    }
+    if (voice === "marian") {
+      return { share: "Comparte a Nuestra Señora", quote: "Palabras de Nuestra Señora", whyToday: "Por qué Nuestra Señora importa hoy", teach: "Enseñar sobre Nuestra Señora" };
+    }
+    if (voice === "pair") {
+      return { share: "Comparte a estos santos", quote: "Palabras de estos santos", whyToday: "Por qué estos santos importan hoy", teach: "Enseñar a estos santos" };
+    }
+    return { share: "Comparte este santo", quote: "Palabras del santo", whyToday: "Por qué este santo importa hoy", teach: "Enseñar a este santo" };
+  }
+  if (voice === "pair") {
+    return { share: "Share these saints", quote: "Words of these saints", whyToday: "Why these saints matter today", teach: "Teach these saints" };
+  }
+  return { share: "Share this saint", quote: "Words of the Saint", whyToday: "Why this saint matters today", teach: "Teach this saint" };
+}
+
+function patronFactLabel(slug: string, lang: Lang) {
+  if (slug === "faustina") return lang === "es" ? "Conocida como" : "Known as";
+  if (slug === "teresa-of-calcutta") return lang === "es" ? "Conocida por" : "Known for";
+  if (slug === "our-lady-of-fatima") return lang === "es" ? "Mensaje" : "Message";
+  return FACT_LABELS[lang].patron_of;
+}
+
 const FACT_LABELS = {
   en: { feast: "Feast day", born: "Born", died: "Died", canonized: "Canonized", beatified: "Beatified", patron_of: "Patron of", symbols: "Symbols" },
   es: { feast: "Fiesta", born: "Nacimiento", died: "Muerte", canonized: "Canonización", beatified: "Beatificación", patron_of: "Patrocinio", symbols: "Símbolos" },
 } as const;
 
 export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: LoadedSaint | Saint }) {
-  const t = COPY[lang];
+  const t = { ...COPY[lang], ...saintPageLabels(lang, saint) };
   const other: Lang = lang === "en" ? "es" : "en";
   const c = saint[lang];
   const view = saintStoryView(saint, lang);
@@ -193,7 +231,7 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
   } catch {
     printableBlock = null;
   }
-  const showTeach = Boolean(view.kids || printableBlock);
+  const showTeach = Boolean(view.kids);
   const feastKicker = view.facts.find((fact) => fact.key === "feast")?.value ?? saintFeastDisplay(saint, lang);
   const nameLines = saintNameLines(c.name);
   const imageAlt = view.image ? (lang === "es" ? view.image.alt_es : view.image.alt_en) : "";
@@ -251,7 +289,7 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
           <dl>
             {view.facts.map((fact, index) => (
               <div key={fact.key} className={index === view.facts.length - 1 && view.facts.length % 2 === 1 ? "cst-factSpan" : undefined}>
-                <dt>{FACT_LABELS[lang][fact.key]}</dt>
+                <dt>{fact.key === "patron_of" ? patronFactLabel(saint.slug, lang) : FACT_LABELS[lang][fact.key]}</dt>
                 <dd>
                   {"lines" in fact && fact.lines?.length ? (
                     <ul className="cst-patronList">
@@ -277,6 +315,36 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
           <div className="cst-fact" role="listitem"><span>{t.patronage}</span><strong>{c.patronage}</strong></div>
         </div>
       )}
+
+      {printableBlock ? (
+        <section className="cst-printables cst-printablesNear" data-saint-section="worksheets" aria-labelledby="saint-printables-heading">
+          <h2 id="saint-printables-heading">{saintPrintableHeading(lang)}</h2>
+          <p className="cst-printablesLead">{printableBlock.subline}</p>
+          <ul className="cst-printableGrid">
+            {printableBlock.links.map((item) => (
+              <li key={item.slug}>
+                <Link href={item.href} className="cst-printableCard">
+                  <span className="cst-printableThumb">
+                    {item.previewUrl ? (
+                      <Image
+                        src={item.previewUrl}
+                        alt={item.alt}
+                        fill
+                        sizes="(max-width: 680px) 78px, 220px"
+                        loading="lazy"
+                      />
+                    ) : null}
+                  </span>
+                  <span className="cst-printableCopy">
+                    <span className="cst-printableLabel">{item.label}</span>
+                    <span className="cst-printableFree">{item.freeLabel}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <main className="cst-main">
         <figure className="cst-quoteCard">
@@ -361,35 +429,6 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
                 <p>{view.kids}</p>
               </div>
             ) : null}
-            {printableBlock ? (
-              <section className="cst-printables" aria-labelledby="saint-printables-heading">
-                <h2 id="saint-printables-heading">{printableBlock.heading}</h2>
-                <p className="cst-printablesLead">{printableBlock.subline}</p>
-                <ul className="cst-printableGrid">
-                  {printableBlock.links.map((item) => (
-                    <li key={item.slug}>
-                      <Link href={item.href} className="cst-printableCard">
-                        <span className="cst-printableThumb">
-                          {item.previewUrl ? (
-                            <Image
-                              src={item.previewUrl}
-                              alt={item.alt}
-                              fill
-                              sizes="(max-width: 680px) 78px, 220px"
-                              loading="lazy"
-                            />
-                          ) : null}
-                        </span>
-                        <span className="cst-printableCopy">
-                          <span className="cst-printableLabel">{item.label}</span>
-                          <span className="cst-printableFree">{item.freeLabel}</span>
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
           </section>
         ) : null}
 
@@ -425,6 +464,14 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
         ) : saintOgPageCredit(saint.slug, lang) ? (
           <p className="cst-sourceCredit">{saintOgPageCredit(saint.slug, lang)}</p>
         ) : null}
+
+        {printableBlock ? null : (
+          <p className="cst-quietWorksheets">
+            <Link href={printableHubPath(lang)}>
+              {lang === "es" ? "Hojas gratis para el catecismo" : "Free Catholic worksheets for catechism class"}
+            </Link>
+          </p>
+        )}
 
         <section className="cst-moreWrap" data-saint-section={view.showRelated ? "related" : undefined}>
           <h2>{view.showRelated ? t.related : t.more}</h2>
@@ -577,6 +624,8 @@ const CSS = `
 .cst-reelFacade img{object-fit:cover;}
 .cst-reelPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 16px;border:1px solid var(--gold);background:rgba(16,12,9,.78);color:var(--gold-bright);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
 .cst-printables{margin-top:40px;padding-top:28px;border-top:1px solid var(--hair);}
+.cst-printablesNear{width:min(860px,calc(100% - 40px));margin:28px auto 0;padding-top:8px;border-top:0;}
+.cst-printablesNear a{color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px;}
 .cst-printables h2{margin:0 0 8px;font-family:var(--serif);font-weight:600;font-size:1.7rem;line-height:1.2;}
 .cst-printablesLead{margin:0 0 20px;color:var(--muted);font-family:var(--sans);font-size:15px;line-height:1.55;}
 .cst-printableGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none;}
@@ -626,6 +675,8 @@ const CSS = `
 .cst-giveBtnGold{background:linear-gradient(135deg,#E4C98A,#C4A15A 55%,#A8823C);color:#17110A;border-color:transparent;}
 .cst-allOptions{margin:14px 0 0!important;}
 .cst-allOptions a,.cst-all a{color:var(--gold-bright);font-weight:700;}
+.cst-quietWorksheets{margin:36px 0 0;font-size:15px;line-height:1.5;}
+.cst-quietWorksheets a{color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px;}
 .cst-moreWrap{margin-top:48px;}
 .cst-all{margin:18px 0 0;}
 .cst-back{margin:0 0 22px;}

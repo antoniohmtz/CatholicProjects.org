@@ -100,14 +100,23 @@ const CSS = `
 }
 
 .ss-index{margin:0;}
-.ss-monthFilter{display:flex;flex-wrap:wrap;gap:8px 12px;margin:0 0 16px;}
-.ss-filter,.ss-filterOn{
-  color:var(--muted);font-size:14px;text-decoration:none;
+.ss-monthFilter{
+  display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;
 }
-.ss-filter:hover{color:var(--crimson);}
-.ss-filterOn{color:var(--crimson);font-weight:600;border-bottom:1px solid rgba(110,25,38,.28);}
-.ss-indexLead{margin:0 0 18px;color:var(--body);font-size:15px;line-height:1.55;}
-.ss-indexLead a{color:var(--crimson);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(110,25,38,.25);}
+.ss-filter,.ss-filterOn{
+  display:inline-flex;align-items:center;min-height:34px;padding:5px 10px;
+  border:1px solid var(--line);background:var(--bg);
+  color:var(--muted);font-size:13px;text-decoration:none;line-height:1.2;
+}
+.ss-filter:hover{color:var(--crimson);border-color:#CDBFAE;}
+.ss-filterOn{color:var(--crimson);font-weight:600;border-color:rgba(110,25,38,.35);}
+.ss-indexLead{margin:0 0 18px;}
+.ss-indexLead a{
+  display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;
+  border:1px solid rgba(110,25,38,.28);color:var(--crimson);
+  font-weight:600;font-size:14px;text-decoration:none;background:var(--bg);
+}
+.ss-indexLead a:hover{border-color:var(--crimson);}
 
 .ss-cardGrid{
   margin:0;padding:0;list-style:none;
@@ -145,5 +154,10 @@ const CSS = `
   .ss-h1{font-size:1.75rem;}
   .ss-intro{margin-bottom:22px;}
   .ss-cardArt{width:72px;height:96px;flex-basis:72px;}
+  .ss-monthFilter{
+    flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .ss-filter,.ss-filterOn{flex:0 0 auto;}
 }
 `;

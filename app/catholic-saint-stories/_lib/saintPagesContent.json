@@ -6,15 +6,13 @@
     "name_es": "San Sebastián",
     "title_en": "St. Sebastian: Feast Day, Life & Patron Saint",
     "title_es": "San Sebastián: fiesta, vida y patrono",
-    "answer_en": "St. Sebastian was an early Christian martyr of Rome, remembered by the Church on January 20.",
-    "answer_es": "San Sebastián fue un mártir cristiano de los primeros siglos en Roma; la Iglesia lo recuerda el 20 de enero.",
+    "answer_en": "Sebastian was a Roman martyr whose grave on the Via Appia became a place of prayer, and whose name is still invoked when sickness and fear close in.",
+    "answer_es": "Sebastián fue un mártir romano cuya tumba en la Vía Apia se volvió lugar de oración, y cuyo nombre todavía se invoca cuando la enfermedad y el miedo aprietan.",
     "quick_facts": {
       "feast_day": {
         "en": "January 20",
         "es": "20 de enero",
-        "source": "cal",
-        "note_en": "Optional Memorial on the General Roman Calendar.",
-        "note_es": "Memoria libre en el Calendario Romano General."
+        "source": "cal"
       },
       "born": {
         "en": "Came from Milan, according to St. Ambrose (year unknown)",
@@ -60,9 +58,9 @@
     "faq": [
       {
         "q_en": "When is St. Sebastian's feast day?",
-        "a_en": "St. Sebastian's feast day is January 20. It is an optional memorial on the General Roman Calendar.",
+        "a_en": "St. Sebastian is kept on January 20 as an optional memorial.",
         "q_es": "¿Qué día se celebra a San Sebastián?",
-        "a_es": "La fiesta de San Sebastián es el 20 de enero. Es una memoria libre en el Calendario Romano General.",
+        "a_es": "A San Sebastián se le celebra el 20 de enero como memoria libre.",
         "source": "cal"
       },
       {
@@ -74,9 +72,9 @@
       },
       {
         "q_en": "How did St. Sebastian die?",
-        "a_en": "He died as a martyr in Rome. Tradition says he was shot with arrows, healed by the widow Irene, and later beaten to death. The Catholic Encyclopedia considers these later details unhistorical.",
+        "a_en": "He died as a martyr in Rome. Tradition says he was shot with arrows, healed by the widow Irene, and later beaten to death. Those later details are not treated as history.",
         "q_es": "¿Cómo murió San Sebastián?",
-        "a_es": "Murió mártir en Roma. Según la tradición, fue atravesado por flechas, curado por la viuda Irene y luego golpeado hasta morir. La Enciclopedia Católica considera que estos detalles tardíos no son históricos.",
+        "a_es": "Murió mártir en Roma. Según la tradición, fue atravesado por flechas, curado por la viuda Irene y luego golpeado hasta morir. Esos detalles posteriores no se toman como historia.",
         "source": "ce"
       },
       {
@@ -88,9 +86,9 @@
       },
       {
         "q_en": "Is St. Sebastian the patron saint of athletes?",
-        "a_en": "In popular devotion, yes. Franciscan Media names St. Sebastian as patron saint of athletes.",
+        "a_en": "In popular devotion, yes. He is honored as patron of athletes.",
         "q_es": "¿Es San Sebastián patrono de los atletas?",
-        "a_es": "En la devoción popular, sí. Franciscan Media presenta a San Sebastián como patrono de los atletas.",
+        "a_es": "En la devoción popular, sí. Se le honra como patrono de los atletas.",
         "source": "fm"
       }
     ],
@@ -171,23 +169,18 @@
     "name_es": "San Vicente de Paúl",
     "title_en": "St. Vincent de Paul: Feast Day, Life & Patron Saint",
     "title_es": "San Vicente de Paúl: fiesta, vida y patrono",
-    "answer_en": "St. Vincent de Paul was a French priest who served the poor and founded works of charity; his feast day is September 27.",
-    "answer_es": "San Vicente de Paúl fue un sacerdote francés que sirvió a los pobres y fundó obras de caridad; su fiesta es el 27 de septiembre.",
+    "answer_en": "Vincent de Paul learned to see the face of Christ in anyone who suffered, and he taught the Church to do the same.",
+    "answer_es": "Vicente de Paúl aprendió a ver el rostro de Cristo en cualquiera que sufría, y enseñó a la Iglesia a hacer lo mismo.",
     "quick_facts": {
       "feast_day": {
         "en": "September 27",
         "es": "27 de septiembre",
-        "source": "cal",
-        "note_en": "Memorial on the General Roman Calendar.",
-        "note_es": "Memoria obligatoria en el Calendario Romano General."
+        "source": "cal"
       },
       "born": {
         "en": "1581, Gascony, France",
         "es": "1581, Gascuña, Francia",
-        "source": "dcs",
-        "note_en": "The Dicastery gives April 24, 1581. The Catholic Encyclopedia gives 1580 at Pouy and notes that some say 1576.",
-        "note_es": "El Dicasterio indica el 24 de abril de 1581. La Enciclopedia Católica indica 1580 en Pouy y señala que algunos dicen 1576.",
-        "note_source": "ce"
+        "source": "dcs"
       },
       "died": {
         "en": "September 27, 1660, Paris, France",
@@ -221,9 +214,9 @@
     "faq": [
       {
         "q_en": "When is St. Vincent de Paul's feast day?",
-        "a_en": "St. Vincent de Paul's feast day is September 27, the day he died in 1660.",
+        "a_en": "St. Vincent de Paul is kept on September 27 as a memorial, the day he died in 1660.",
         "q_es": "¿Qué día se celebra a San Vicente de Paúl?",
-        "a_es": "La fiesta de San Vicente de Paúl es el 27 de septiembre, día en que murió en 1660.",
+        "a_es": "A San Vicente de Paúl se le celebra el 27 de septiembre como memoria, día en que murió en 1660.",
         "source": "dcs"
       },
       {
@@ -242,9 +235,9 @@
       },
       {
         "q_en": "Was St. Vincent de Paul once a slave?",
-        "a_en": "The Catholic Encyclopedia records that in 1605 he was captured by pirates and sold as a slave in Tunis, and that he escaped in 1607.",
+        "a_en": "In 1605 he was captured by pirates and sold as a slave in Tunis. He escaped in 1607.",
         "q_es": "¿Fue esclavo San Vicente de Paúl?",
-        "a_es": "La Enciclopedia Católica relata que en 1605 fue capturado por piratas y vendido como esclavo en Túnez, y que escapó en 1607.",
+        "a_es": "En 1605 fue capturado por piratas y vendido como esclavo en Túnez. Escapó en 1607.",
         "source": "ce"
       }
     ],
@@ -335,15 +328,13 @@
     "name_es": "Santa Margarita María Alacoque",
     "title_en": "St. Margaret Mary Alacoque: Feast Day & Life",
     "title_es": "Santa Margarita María Alacoque: fiesta y vida",
-    "answer_en": "St. Margaret Mary Alacoque was a Visitation nun who spread devotion to the Sacred Heart of Jesus; her feast day is October 16.",
-    "answer_es": "Santa Margarita María Alacoque fue una religiosa de la Visitación que difundió la devoción al Sagrado Corazón de Jesús; su fiesta es el 16 de octubre.",
+    "answer_en": "A hidden Visitation nun was asked to make known the love of the Sacred Heart, and that devotion still shapes Catholic prayer.",
+    "answer_es": "A una religiosa escondida de la Visitación se le pidió dar a conocer el amor del Sagrado Corazón, y esa devoción todavía forma la oración católica.",
     "quick_facts": {
       "feast_day": {
         "en": "October 16",
         "es": "16 de octubre",
-        "source": "cal",
-        "note_en": "Optional Memorial on the General Roman Calendar.",
-        "note_es": "Memoria libre en el Calendario Romano General."
+        "source": "cal"
       },
       "born": {
         "en": "July 22, 1647, Lhautecour, France",
@@ -380,9 +371,9 @@
     "faq": [
       {
         "q_en": "When is St. Margaret Mary Alacoque's feast day?",
-        "a_en": "Her feast day is October 16. She died on October 17, 1690, at Paray-le-Monial.",
+        "a_en": "St. Margaret Mary Alacoque is kept on October 16 as an optional memorial. She died on October 17, 1690, at Paray-le-Monial.",
         "q_es": "¿Qué día se celebra a Santa Margarita María Alacoque?",
-        "a_es": "Su fiesta es el 16 de octubre. Murió el 17 de octubre de 1690 en Paray-le-Monial.",
+        "a_es": "A Santa Margarita María Alacoque se le celebra el 16 de octubre como memoria libre. Murió el 17 de octubre de 1690 en Paray-le-Monial.",
         "source": "dcs"
       },
       {
@@ -401,9 +392,9 @@
       },
       {
         "q_en": "What is First Friday Communion?",
-        "a_en": "According to the Catholic Encyclopedia, Christ asked her to receive Holy Communion on the first Friday of each month and to establish the Holy Hour.",
+        "a_en": "Christ asked her to receive Holy Communion on the first Friday of each month and to establish the Holy Hour.",
         "q_es": "¿Qué es la comunión de los primeros viernes?",
-        "a_es": "Según la Enciclopedia Católica, Cristo le pidió recibir la Sagrada Comunión el primer viernes de cada mes y establecer la Hora Santa.",
+        "a_es": "Cristo le pidió recibir la Sagrada Comunión el primer viernes de cada mes y establecer la Hora Santa.",
         "source": "ce"
       }
     ],
@@ -505,8 +496,8 @@
     "name_es": "San Damián de Molokai",
     "title_en": "St. Damien of Molokai: Feast Day, Life & Patron Saint",
     "title_es": "San Damián de Molokai: fiesta, vida y patrono",
-    "answer_en": "St. Damien of Molokai was a Belgian missionary priest who served people with leprosy in Hawaii; his memorial is May 10 in the United States (April 15 in the Roman Martyrology and the universal calendar).",
-    "answer_es": "San Damián de Molokai fue un sacerdote misionero belga que sirvió a los enfermos de lepra en Hawái; su memoria es el 10 de mayo en Estados Unidos (el 15 de abril en el Martirologio Romano y en el calendario universal).",
+    "answer_en": "Damien went to the people no one wanted to touch, and he stayed until he shared their illness.",
+    "answer_es": "Damián fue con las personas a las que nadie quería tocar, y se quedó hasta compartir su enfermedad.",
     "quick_facts": {
       "feast_day": {
         "en": "May 10",
@@ -572,9 +563,9 @@
     "faq": [
       {
         "q_en": "When is St. Damien of Molokai's feast day?",
-        "a_en": "In the United States, his memorial is May 10. The Dicastery for the Causes of Saints lists his memorial on April 15, the day he died.",
+        "a_en": "In the United States, his optional memorial is May 10. April 15, the day he died, is the date on the universal calendar.",
         "q_es": "¿Qué día se celebra a San Damián de Molokai?",
-        "a_es": "En los Estados Unidos, su memoria es el 10 de mayo. El Dicasterio de las Causas de los Santos indica su memoria el 15 de abril, día de su muerte.",
+        "a_es": "En Estados Unidos, su memoria libre es el 10 de mayo. El 15 de abril, día de su muerte, es la fecha del calendario universal.",
         "source": "dcs"
       },
       {
@@ -705,8 +696,8 @@
     "name_es": "Beato Fulton Sheen",
     "title_en": "Blessed Fulton Sheen: Feast Day, Life & Beatification",
     "title_es": "Beato Fulton Sheen: fiesta, vida y beatificación",
-    "answer_en": "Blessed Fulton Sheen was an American archbishop who preached the Gospel on radio and television; his feast day is December 9.",
-    "answer_es": "El Beato Fulton Sheen fue un arzobispo estadounidense que predicó el Evangelio por radio y televisión; su fiesta es el 9 de diciembre.",
+    "answer_en": "Fulton Sheen preached to millions, and he kept a daily Holy Hour before he ever faced a microphone.",
+    "answer_es": "Fulton Sheen predicó a millones, y guardaba cada día una Hora Santa antes de ponerse ante un micrófono.",
     "quick_facts": {
       "feast_day": {
         "en": "December 9",
@@ -863,15 +854,13 @@
     "name_es": "Santa María, Madre de Dios",
     "title_en": "Holy Mary, Mother of God: Feast Day, Life & Meaning",
     "title_es": "Santa María, Madre de Dios: fiesta, vida y significado",
-    "answer_en": "Holy Mary is the Mother of Jesus Christ. The Church confesses her as Mother of God, and her solemnity is January 1.",
-    "answer_es": "Santa María es la Madre de Jesucristo. La Iglesia la confiesa como Madre de Dios, y su solemnidad es el 1 de enero.",
+    "answer_en": "The Church begins the year by confessing what Mary said yes to: the Son of God truly took flesh.",
+    "answer_es": "La Iglesia comienza el año confesando aquello a lo que María dijo sí: el Hijo de Dios tomó carne de verdad.",
     "quick_facts": {
       "feast_day": {
         "en": "January 1",
         "es": "1 de enero",
-        "source": "cal",
-        "note_en": "Solemnity on the General Roman Calendar.",
-        "note_es": "Solemnidad en el Calendario Romano General."
+        "source": "cal"
       }
     },
     "quote": {
@@ -1034,22 +1023,18 @@
     "name_es": "San José",
     "title_en": "St. Joseph: Feast Day, Life & Patron Saint",
     "title_es": "San José: fiesta, vida y patrono",
-    "answer_en": "St. Joseph was the husband of the Virgin Mary and the foster father of Jesus; his solemnity is March 19.",
-    "answer_es": "San José fue el esposo de la Virgen María y padre putativo de Jesús; su solemnidad es el 19 de marzo.",
+    "answer_en": "Joseph guarded Mary and the Child in silence, and the Church still asks that same quiet strength of him.",
+    "answer_es": "José custodió en silencio a María y al Niño, y la Iglesia todavía le pide esa misma fortaleza callada.",
     "quick_facts": {
       "feast_day": {
         "en": "March 19",
         "es": "19 de marzo",
-        "source": "cal",
-        "note_en": "Solemnity on the General Roman Calendar. St. Joseph the Worker is also kept as an optional memorial on May 1.",
-        "note_es": "Solemnidad en el Calendario Romano General. San José Obrero se celebra también como memoria libre el 1 de mayo."
+        "source": "cal"
       },
       "died": {
         "en": "Probably before Jesus began his public ministry (date unknown)",
         "es": "Probablemente antes de que Jesús comenzara su vida pública (fecha desconocida)",
-        "source": "vn",
-        "note_en": "Tradition says he died with Mary and Jesus by his side.",
-        "note_es": "Según la tradición, murió teniendo a su lado a María y a Jesús."
+        "source": "vn"
       },
       "patron_of": [
         {
@@ -1104,9 +1089,9 @@
     "faq": [
       {
         "q_en": "When is St. Joseph's feast day?",
-        "a_en": "The Solemnity of St. Joseph, Spouse of the Blessed Virgin Mary, is March 19. St. Joseph the Worker is also remembered on May 1.",
+        "a_en": "St. Joseph is kept on March 19 as a solemnity.",
         "q_es": "¿Qué día se celebra a San José?",
-        "a_es": "La Solemnidad de San José, Esposo de la Bienaventurada Virgen María, es el 19 de marzo. San José Obrero se recuerda también el 1 de mayo.",
+        "a_es": "A San José se le celebra el 19 de marzo como solemnidad.",
         "source": "cal"
       },
       {
@@ -1235,8 +1220,8 @@
     "name_es": "San Ginés de Roma",
     "title_en": "St. Genesius of Rome: Feast Day, Life & Patron Saint",
     "title_es": "San Ginés de Roma: fiesta, vida y patrono",
-    "answer_en": "St. Genesius of Rome is honored as a Roman martyr and patron of actors; his feast day is August 25.",
-    "answer_es": "San Ginés de Roma es honrado como mártir romano y patrono de los actores; su fiesta es el 25 de agosto.",
+    "answer_en": "Genesius is remembered as a Roman martyr, and actors still ask his prayers when the part they play must match the faith they claim.",
+    "answer_es": "A Ginés se le recuerda como mártir romano, y los actores todavía piden su oración cuando el papel que representan debe coincidir con la fe que dicen tener.",
     "quick_facts": {
       "feast_day": {
         "en": "August 25",
@@ -1249,10 +1234,7 @@
       "died": {
         "en": "Rome, under Emperor Diocletian, in 286 or 303",
         "es": "Roma, bajo el emperador Diocleciano, en 286 o 303",
-        "source": "ce",
-        "note_en": "According to tradition; the Catholic Encyclopedia notes that his very existence has been questioned.",
-        "note_es": "Según la tradición; la Enciclopedia Católica señala que incluso se ha puesto en duda su existencia.",
-        "note_source": "ce"
+        "source": "ce"
       },
       "patron_of": [
         {
@@ -1281,9 +1263,9 @@
     "faq": [
       {
         "q_en": "When is St. Genesius's feast day?",
-        "a_en": "The feast day of St. Genesius of Rome is August 25.",
+        "a_en": "St. Genesius of Rome is remembered on August 25. He is not listed on the current U.S. liturgical calendar.",
         "q_es": "¿Qué día se celebra a San Ginés?",
-        "a_es": "La fiesta de San Ginés de Roma es el 25 de agosto.",
+        "a_es": "A San Ginés de Roma se le recuerda el 25 de agosto. No figura en el calendario litúrgico actual de Estados Unidos.",
         "source": "ce"
       },
       {
@@ -1295,9 +1277,9 @@
       },
       {
         "q_en": "What is the life of St. Genesius?",
-        "a_en": "Tradition says that while mocking Baptism on stage before Diocletian, he declared himself a Christian and was then tortured and beheaded. The Catholic Encyclopedia considers the historical value of this account very doubtful.",
+        "a_en": "Tradition says that while mocking Baptism on stage before Diocletian, he declared himself a Christian and was then tortured and beheaded. The historical value of this account is very doubtful.",
         "q_es": "¿Cuál es la vida de San Ginés?",
-        "a_es": "Según la tradición, mientras se burlaba del Bautismo en escena ante Diocleciano, se declaró cristiano y luego fue torturado y decapitado. La Enciclopedia Católica considera muy dudoso el valor histórico de este relato.",
+        "a_es": "Según la tradición, mientras se burlaba del Bautismo en escena ante Diocleciano, se declaró cristiano y luego fue torturado y decapitado. El valor histórico de este relato es muy dudoso.",
         "source": "ce"
       },
       {
@@ -1379,8 +1361,8 @@
     "name_es": "San Pier Giorgio Frassati",
     "title_en": "St. Pier Giorgio Frassati: Feast Day, Life & Patron Saint",
     "title_es": "San Pier Giorgio Frassati: fiesta, vida y patrono",
-    "answer_en": "St. Pier Giorgio Frassati was a young layman from Turin who served the poor and loved the mountains; his feast day is July 4.",
-    "answer_es": "San Pier Giorgio Frassati fue un joven laico de Turín que sirvió a los pobres y amó la montaña; su fiesta es el 4 de julio.",
+    "answer_en": "Pier Giorgio made holiness look like friendship, study, mountains, and visits to the poor.",
+    "answer_es": "Pier Giorgio hizo que la santidad se pareciera a la amistad, el estudio, la montaña y la visita a los pobres.",
     "quick_facts": {
       "feast_day": {
         "en": "July 4",
@@ -1428,9 +1410,9 @@
     "faq": [
       {
         "q_en": "When is St. Pier Giorgio Frassati's feast day?",
-        "a_en": "His feast day is July 4, the anniversary of his death.",
+        "a_en": "St. Pier Giorgio Frassati is remembered on July 4, the anniversary of his death. He is not listed on the current U.S. liturgical calendar.",
         "q_es": "¿Qué día se celebra a San Pier Giorgio Frassati?",
-        "a_es": "Su fiesta es el 4 de julio, aniversario de su muerte.",
+        "a_es": "A San Pier Giorgio Frassati se le recuerda el 4 de julio, aniversario de su muerte. No figura en el calendario litúrgico actual de Estados Unidos.",
         "source": "dcs"
       },
       {
@@ -1563,8 +1545,8 @@
     "name_es": "San Carlo Acutis",
     "title_en": "St. Carlo Acutis: Feast Day, Life & Patron Saint",
     "title_es": "San Carlo Acutis: fiesta, vida y patrono",
-    "answer_en": "St. Carlo Acutis was an Italian teenager who loved the Eucharist and used computers to share his faith; his feast day is October 12.",
-    "answer_es": "San Carlo Acutis fue un adolescente italiano que amó la Eucaristía y usó la computadora para compartir su fe; su fiesta es el 12 de octubre.",
+    "answer_en": "Carlo was a teenager who called the Eucharist his highway to heaven, and who used a computer to lead others there.",
+    "answer_es": "Carlo fue un adolescente que llamó a la Eucaristía su autopista al cielo, y que usó una computadora para llevar a otros hasta allí.",
     "quick_facts": {
       "feast_day": {
         "en": "October 12",
@@ -1616,9 +1598,9 @@
     "faq": [
       {
         "q_en": "When is St. Carlo Acutis's feast day?",
-        "a_en": "His feast day is October 12, the anniversary of his death.",
+        "a_en": "St. Carlo Acutis is remembered on October 12, the anniversary of his death. He is not listed on the current U.S. liturgical calendar.",
         "q_es": "¿Qué día se celebra a San Carlo Acutis?",
-        "a_es": "Su fiesta es el 12 de octubre, aniversario de su muerte.",
+        "a_es": "A San Carlo Acutis se le recuerda el 12 de octubre, aniversario de su muerte. No figura en el calendario litúrgico actual de Estados Unidos.",
         "source": "dcs"
       },
       {
@@ -1769,15 +1751,13 @@
     "name_es": "San Pío de Pietrelcina",
     "title_en": "St. Padre Pio: Feast Day, Life & Stigmata",
     "title_es": "San Pío de Pietrelcina: fiesta, vida y estigmas",
-    "answer_en": "St. Padre Pio was a Capuchin priest of San Giovanni Rotondo known for hearing confessions and bearing the stigmata; his feast day is September 23.",
-    "answer_es": "San Pío de Pietrelcina fue un sacerdote capuchino de San Giovanni Rotondo, conocido por escuchar confesiones y por llevar los estigmas; su fiesta es el 23 de septiembre.",
+    "answer_en": "Padre Pio wanted to be a poor friar who prays, and the confessional and the altar were the center of his long ministry.",
+    "answer_es": "El Padre Pío quería ser un pobre fraile que reza, y el confesionario y el altar fueron el centro de su largo ministerio.",
     "quick_facts": {
       "feast_day": {
         "en": "September 23",
         "es": "23 de septiembre",
-        "source": "cal",
-        "note_en": "Memorial on the General Roman Calendar.",
-        "note_es": "Memoria obligatoria en el Calendario Romano General."
+        "source": "cal"
       },
       "born": {
         "en": "May 25, 1887, Pietrelcina, Italy",
@@ -1815,9 +1795,9 @@
     "faq": [
       {
         "q_en": "When is St. Padre Pio's feast day?",
-        "a_en": "His feast day is September 23, the day he died in 1968.",
+        "a_en": "St. Padre Pio is kept on September 23 as a memorial, the day he died in 1968.",
         "q_es": "¿Qué día se celebra a San Pío de Pietrelcina?",
-        "a_es": "Su fiesta es el 23 de septiembre, día en que murió en 1968.",
+        "a_es": "A San Pío de Pietrelcina se le celebra el 23 de septiembre como memoria, día en que murió en 1968.",
         "source": "dcs"
       },
       {
@@ -1952,23 +1932,18 @@
     "name_es": "San Antonio de Padua",
     "title_en": "St. Anthony of Padua: Feast Day, Life & Patron Saint",
     "title_es": "San Antonio de Padua: fiesta, vida y patrono",
-    "answer_en": "St. Anthony of Padua was a Franciscan preacher and Doctor of the Church born in Lisbon; his feast day is June 13.",
-    "answer_es": "San Antonio de Padua fue un predicador franciscano y Doctor de la Iglesia nacido en Lisboa; su fiesta es el 13 de junio.",
+    "answer_en": "Anthony preached the Gospel with a learning he had kept hidden, and people still ask him to help them find what is lost.",
+    "answer_es": "Antonio predicó el Evangelio con un saber que había guardado escondido, y todavía se le pide ayuda para hallar lo perdido.",
     "quick_facts": {
       "feast_day": {
         "en": "June 13",
         "es": "13 de junio",
-        "source": "cal",
-        "note_en": "Memorial on the General Roman Calendar.",
-        "note_es": "Memoria obligatoria en el Calendario Romano General."
+        "source": "cal"
       },
       "born": {
         "en": "1195, Lisbon, Portugal",
         "es": "1195, Lisboa, Portugal",
-        "source": "ce",
-        "note_en": "Benedict XVI gives about 1195.",
-        "note_es": "Benedicto XVI indica alrededor de 1195.",
-        "note_source": "b16"
+        "source": "ce"
       },
       "died": {
         "en": "June 13, 1231, Arcella, near Padua, Italy",
@@ -1978,10 +1953,7 @@
       "canonized": {
         "en": "1232, by Pope Gregory IX",
         "es": "1232, por el papa Gregorio IX",
-        "source": "b16",
-        "note_en": "The Catholic Encyclopedia gives May 30, 1232.",
-        "note_es": "La Enciclopedia Católica indica el 30 de mayo de 1232.",
-        "note_source": "ce"
+        "source": "b16"
       },
       "patron_of": [
         {
@@ -2029,9 +2001,9 @@
     "faq": [
       {
         "q_en": "When is St. Anthony of Padua's feast day?",
-        "a_en": "His feast day is June 13, the day he died in 1231.",
+        "a_en": "In 2026, St. Anthony of Padua is kept on June 13 as an optional memorial.",
         "q_es": "¿Qué día se celebra a San Antonio de Padua?",
-        "a_es": "Su fiesta es el 13 de junio, día en que murió en 1231.",
+        "a_es": "En 2026, a San Antonio de Padua se le celebra el 13 de junio como memoria libre.",
         "source": "vn"
       },
       {
@@ -2150,15 +2122,13 @@
     "name_es": "San Maximiliano Kolbe",
     "title_en": "St. Maximilian Kolbe: Feast Day, Life & Patron Saint",
     "title_es": "San Maximiliano Kolbe: fiesta, vida y patrono",
-    "answer_en": "St. Maximilian Kolbe was a Polish Franciscan priest who gave his life for another prisoner at Auschwitz; his feast day is August 14.",
-    "answer_es": "San Maximiliano Kolbe fue un sacerdote franciscano polaco que dio su vida por otro prisionero en Auschwitz; su fiesta es el 14 de agosto.",
+    "answer_en": "At Auschwitz, Maximilian Kolbe stepped forward and offered his life in place of another prisoner.",
+    "answer_es": "En Auschwitz, Maximiliano Kolbe dio un paso al frente y ofreció su vida en lugar de otro prisionero.",
     "quick_facts": {
       "feast_day": {
         "en": "August 14",
         "es": "14 de agosto",
-        "source": "cal",
-        "note_en": "Memorial on the General Roman Calendar.",
-        "note_es": "Memoria obligatoria en el Calendario Romano General."
+        "source": "cal"
       },
       "born": {
         "en": "January 8, 1894, Zduńska Wola, Poland",
@@ -2204,9 +2174,9 @@
     "faq": [
       {
         "q_en": "When is St. Maximilian Kolbe's feast day?",
-        "a_en": "His feast day is August 14, the day he died in 1941.",
+        "a_en": "St. Maximilian Kolbe is kept on August 14 as a memorial, the day he died in 1941.",
         "q_es": "¿Qué día se celebra a San Maximiliano Kolbe?",
-        "a_es": "Su fiesta es el 14 de agosto, día en que murió en 1941.",
+        "a_es": "A San Maximiliano Kolbe se le celebra el 14 de agosto como memoria, día en que murió en 1941.",
         "source": "dcs"
       },
       {
@@ -2325,15 +2295,13 @@
     "name_es": "Santa Teresita del Niño Jesús",
     "title_en": "St. Thérèse of Lisieux: Feast Day, Life & Patron Saint",
     "title_es": "Santa Teresita del Niño Jesús: fiesta, vida y patrona",
-    "answer_en": "St. Thérèse of Lisieux was a French Carmelite nun and Doctor of the Church known for her \"little way\"; her feast day is October 1.",
-    "answer_es": "Santa Teresita del Niño Jesús fue una carmelita francesa y Doctora de la Iglesia, conocida por su «caminito»; su fiesta es el 1 de octubre.",
+    "answer_en": "Thérèse found her vocation in love, and she showed that small duties done for God can be a mission.",
+    "answer_es": "Teresita encontró su vocación en el amor, y mostró que los deberes pequeños hechos por Dios pueden ser una misión.",
     "quick_facts": {
       "feast_day": {
         "en": "October 1",
         "es": "1 de octubre",
-        "source": "cal",
-        "note_en": "Memorial on the General Roman Calendar.",
-        "note_es": "Memoria obligatoria en el Calendario Romano General."
+        "source": "cal"
       },
       "born": {
         "en": "January 2, 1873, Alençon, France",
@@ -2387,9 +2355,9 @@
     "faq": [
       {
         "q_en": "When is St. Thérèse of Lisieux's feast day?",
-        "a_en": "Her feast day is October 1.",
+        "a_en": "St. Thérèse of Lisieux is kept on October 1 as a memorial.",
         "q_es": "¿Qué día se celebra a Santa Teresita del Niño Jesús?",
-        "a_es": "Su fiesta es el 1 de octubre.",
+        "a_es": "A Santa Teresita del Niño Jesús se le celebra el 1 de octubre como memoria.",
         "source": "cal"
       },
       {
@@ -2535,15 +2503,13 @@
     "name_es": "Nuestra Señora de Guadalupe",
     "title_en": "Our Lady of Guadalupe: Feast Day, Life & Patroness",
     "title_es": "Nuestra Señora de Guadalupe: fiesta, vida y patrona",
-    "answer_en": "Our Lady of Guadalupe is the Virgin Mary who, according to tradition, appeared to St. Juan Diego at Tepeyac in 1531; her feast day is December 12.",
-    "answer_es": "Nuestra Señora de Guadalupe es la Virgen María que, según la tradición, se apareció a San Juan Diego en el Tepeyac en 1531; su fiesta es el 12 de diciembre.",
+    "answer_en": "At Tepeyac, Mary came as a mother to a people who needed to know they were not forgotten.",
+    "answer_es": "En el Tepeyac, María vino como madre a un pueblo que necesitaba saber que no estaba olvidado.",
     "quick_facts": {
       "feast_day": {
         "en": "December 12",
         "es": "12 de diciembre",
         "source": "decree",
-        "note_en": "A Feast throughout the Americas and an optional memorial on the General Roman Calendar.",
-        "note_es": "Fiesta en toda América y memoria libre en el Calendario Romano General.",
         "note_source": "notitiae"
       },
       "patron_of": [
@@ -2648,8 +2614,8 @@
       "caption_es": "El relato de las apariciones, según la tradición"
     },
     "related_saints": [
+      "juan-diego",
       "mary-mother-of-god",
-      "john-paul-ii",
       "joseph"
     ],
     "printables": [
@@ -2770,15 +2736,13 @@
     "name_es": "San Judas Tadeo",
     "title_en": "St. Jude Thaddeus: Feast Day, Life & Patron Saint",
     "title_es": "San Judas Tadeo: fiesta, vida y patrono",
-    "answer_en": "St. Jude Thaddeus was one of the Twelve Apostles of Jesus; his feast day, shared with St. Simon, is October 28.",
-    "answer_es": "San Judas Tadeo fue uno de los Doce Apóstoles de Jesús; su fiesta, junto con San Simón, es el 28 de octubre.",
+    "answer_en": "When a situation seems closed, many still turn to Jude and ask for hope that does not give up.",
+    "answer_es": "Cuando una situación parece cerrada, muchos todavía acuden a Judas y piden una esperanza que no se rinde.",
     "quick_facts": {
       "feast_day": {
         "en": "October 28",
         "es": "28 de octubre",
-        "source": "cal",
-        "note_en": "Feast on the General Roman Calendar. Shared with St. Simon.",
-        "note_es": "Fiesta en el Calendario Romano General. Compartida con San Simón."
+        "source": "cal"
       },
       "died": {
         "en": "As a martyr, according to tradition",
@@ -2973,15 +2937,13 @@
     "name_es": "San Miguel Arcángel",
     "title_en": "St. Michael the Archangel: Feast Day, Life & Patron Saint",
     "title_es": "San Miguel Arcángel: fiesta, vida y patrono",
-    "answer_en": "St. Michael is the archangel named in Scripture who fights against Satan and defends God's people; his feast day is September 29.",
-    "answer_es": "San Miguel es el arcángel nombrado en la Escritura que lucha contra Satanás y defiende al pueblo de Dios; su fiesta es el 29 de septiembre.",
+    "answer_en": "Michael's name is a confession: no creature is like God, and the Church still asks him to defend her.",
+    "answer_es": "El nombre de Miguel es una confesión: ninguna criatura es como Dios, y la Iglesia todavía le pide que la defienda.",
     "quick_facts": {
       "feast_day": {
         "en": "September 29",
         "es": "29 de septiembre",
-        "source": "cal",
-        "note_en": "Feast on the General Roman Calendar. Shared with Saints Gabriel and Raphael.",
-        "note_es": "Fiesta en el Calendario Romano General. Compartida con los santos Gabriel y Rafael."
+        "source": "cal"
       },
       "patron_of": [
         {
@@ -3153,15 +3115,13 @@
     "name_es": "San Francisco de Asís",
     "title_en": "St. Francis of Assisi: Feast Day, Life & Patron Saint",
     "title_es": "San Francisco de Asís: fiesta, vida y patrono",
-    "answer_en": "St. Francis of Assisi was the founder of the Friars Minor who lived the Gospel in poverty; his feast day is October 4.",
-    "answer_es": "San Francisco de Asís fue el fundador de los Frailes Menores, que vivió el Evangelio en pobreza; su fiesta es el 4 de octubre.",
+    "answer_en": "Francis took the Gospel without padding, and his poverty still unsettles a comfortable Church.",
+    "answer_es": "Francisco tomó el Evangelio sin relleno, y su pobreza todavía inquieta a una Iglesia cómoda.",
     "quick_facts": {
       "feast_day": {
         "en": "October 4",
         "es": "4 de octubre",
-        "source": "cal",
-        "note_en": "Memorial on the General Roman Calendar.",
-        "note_es": "Memoria obligatoria en el Calendario Romano General."
+        "source": "cal"
       },
       "born": {
         "en": "Late 1181 or early 1182, Assisi, Italy",
@@ -3176,10 +3136,7 @@
       "canonized": {
         "en": "1228, by Pope Gregory IX",
         "es": "1228, por el papa Gregorio IX",
-        "source": "b16",
-        "note_en": "The Catholic Encyclopedia gives July 16, 1228.",
-        "note_es": "La Enciclopedia Católica indica el 16 de julio de 1228.",
-        "note_source": "ce"
+        "source": "b16"
       },
       "patron_of": [
         {
@@ -3238,9 +3195,9 @@
     "faq": [
       {
         "q_en": "When is St. Francis of Assisi's feast day?",
-        "a_en": "His feast day is October 4.",
+        "a_en": "St. Francis of Assisi is kept on October 4 as a memorial.",
         "q_es": "¿Qué día se celebra a San Francisco de Asís?",
-        "a_es": "Su fiesta es el 4 de octubre.",
+        "a_es": "A San Francisco de Asís se le celebra el 4 de octubre como memoria.",
         "source": "cal"
       },
       {
@@ -3283,9 +3240,9 @@
       "note": "Consistent with the Catholic Encyclopedia and Benedict XVI. Chosen over By5lH509K4Q, which quotes Christ as \"Francis, repair my church\" rather than the approved wording."
     },
     "related_saints": [
+      "clare-of-assisi",
       "anthony-of-padua",
-      "padre-pio",
-      "therese-of-lisieux"
+      "padre-pio"
     ],
     "printables": [
       "st-francis-of-assisi-ref",
@@ -3412,31 +3369,23 @@
     "name_es": "Santa Rita de Casia",
     "title_en": "St. Rita of Cascia: Feast Day, Life & Patron Saint",
     "title_es": "Santa Rita de Casia: fiesta, vida y patrona",
-    "answer_en": "St. Rita of Cascia was an Italian wife, mother and Augustinian nun known as the saint of impossible causes; her feast day is May 22.",
-    "answer_es": "Santa Rita de Casia fue una esposa, madre y religiosa agustina italiana, conocida como la santa de los imposibles; su fiesta es el 22 de mayo.",
+    "answer_en": "Rita is the saint people seek when a marriage, a family, or a future looks impossible.",
+    "answer_es": "Rita es la santa a la que se acude cuando un matrimonio, una familia o un futuro parecen imposibles.",
     "quick_facts": {
       "feast_day": {
         "en": "May 22",
         "es": "22 de mayo",
-        "source": "cal",
-        "note_en": "Optional Memorial on the General Roman Calendar.",
-        "note_es": "Memoria libre en el Calendario Romano General."
+        "source": "cal"
       },
       "born": {
         "en": "c. 1381, Roccaporena, Italy",
         "es": "Hacia 1381, Roccaporena, Italia",
-        "source": "dcs",
-        "note_en": "Alternative dating: 1371–1447. Sources differ. The Dicastery's header says 1381, its biography says probably 1371, and the Catholic Encyclopedia says 1386.",
-        "note_es": "Otra datación: 1371–1447. Las fuentes no coinciden. El encabezado del Dicasterio dice 1381, su biografía dice probablemente 1371 y la Enciclopedia Católica dice 1386.",
-        "note_source": "ce"
+        "source": "dcs"
       },
       "died": {
         "en": "c. 1457, Cascia, Italy",
         "es": "Hacia 1457, Casia, Italia",
-        "source": "dcs",
-        "note_en": "Alternative dating: 1371–1447. Sources differ. The Dicastery's header says 1457, its biography says 1447 (night of May 21–22), and the Catholic Encyclopedia says 1456.",
-        "note_es": "Otra datación: 1371–1447. Las fuentes no coinciden. El encabezado del Dicasterio dice 1457, su biografía dice 1447 (noche del 21 al 22 de mayo) y la Enciclopedia Católica dice 1456.",
-        "note_source": "ce"
+        "source": "dcs"
       },
       "canonized": {
         "en": "May 24, 1900, by Pope Leo XIII",
@@ -3482,9 +3431,9 @@
     "faq": [
       {
         "q_en": "When is St. Rita's feast day?",
-        "a_en": "St. Rita of Cascia's feast day is May 22.",
+        "a_en": "St. Rita of Cascia is kept on May 22 as an optional memorial.",
         "q_es": "¿Qué día se celebra a Santa Rita de Casia?",
-        "a_es": "La fiesta de Santa Rita de Casia es el 22 de mayo.",
+        "a_es": "A Santa Rita de Casia se le celebra el 22 de mayo como memoria libre.",
         "source": "dcs"
       },
       {
@@ -3610,15 +3559,13 @@
     "name_es": "San Juan Pablo II",
     "title_en": "St. John Paul II: Feast Day, Life & Patron Saint",
     "title_es": "San Juan Pablo II: fiesta, vida y patrono",
-    "answer_en": "St. John Paul II was the Polish pope who led the Church from 1978 to 2005; his feast day is October 22.",
-    "answer_es": "San Juan Pablo II fue el papa polaco que guió a la Iglesia de 1978 a 2005; su fiesta es el 22 de octubre.",
+    "answer_en": "John Paul II told a generation not to be afraid, and he spent his life carrying that confidence across the world.",
+    "answer_es": "Juan Pablo II dijo a una generación que no tuviera miedo, y pasó la vida llevando esa confianza por el mundo.",
     "quick_facts": {
       "feast_day": {
         "en": "October 22",
         "es": "22 de octubre",
-        "source": "usccb",
-        "note_en": "Optional Memorial on the General Roman Calendar.",
-        "note_es": "Memoria libre en el Calendario Romano General."
+        "source": "usccb"
       },
       "born": {
         "en": "May 18, 1920, Wadowice, Poland",
@@ -3655,9 +3602,9 @@
     "faq": [
       {
         "q_en": "When is St. John Paul II's feast day?",
-        "a_en": "His feast day is October 22, an optional memorial on the General Roman Calendar.",
+        "a_en": "St. John Paul II is kept on October 22 as an optional memorial.",
         "q_es": "¿Qué día se celebra a San Juan Pablo II?",
-        "a_es": "Su fiesta es el 22 de octubre, memoria libre en el Calendario Romano General.",
+        "a_es": "A San Juan Pablo II se le celebra el 22 de octubre como memoria libre.",
         "source": "usccb"
       },
       {
@@ -3766,6 +3713,2703 @@
         "name_es": "Cardenal Angelo Comastri, Oración oficial a San Juan Pablo II, publicada por EWTN",
         "url": "https://www.ewtn.com/pray/official-prayer-to-saint-john-paul-ii",
         "url_es": "https://www.ewtn.com/es/oracion/oracion-oficial-a-san-juan-pablo-ii"
+      }
+    ]
+  },
+  {
+    "slug_en": "agnes",
+    "slug_es": "santa-ines",
+    "name_en": "Saint Agnes",
+    "name_es": "Santa Inés",
+    "title_en": "St. Agnes: Memorial, Life, and Patron",
+    "title_es": "Santa Inés: memoria, vida y patrocinio",
+    "answer_en": "Agnes was still a girl when she gave her life for Christ, and Rome has honored her courage ever since.",
+    "answer_es": "Inés era todavía una niña cuando dio su vida por Cristo, y Roma honra su valor desde entonces.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "January 21",
+        "es": "21 de enero",
+        "note_es": "Memoria en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Memorial on the U.S. liturgical calendar."
+      },
+      "born": {
+        "en": "Unknown",
+        "es": "Desconocido"
+      },
+      "died": {
+        "en": "Rome, as a martyr; year uncertain",
+        "es": "Roma, como mártir; año incierto"
+      },
+      "patron_of": [
+        {
+          "en": "Girls",
+          "es": "Las niñas"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "A lamb",
+          "es": "Un cordero"
+        }
+      ]
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Agnes, virgin and martyr, pray for us.",
+      "text_es": "Santa Inés, virgen y mártir, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Agnes's feast day?",
+        "a_en": "Her memorial is January 21.",
+        "q_es": "¿Qué día se celebra a Santa Inés?",
+        "a_es": "Su memoria es el 21 de enero.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Agnes?",
+        "a_en": "She was a young virgin martyr of Rome, buried on the Via Nomentana.",
+        "q_es": "¿Quién fue Santa Inés?",
+        "a_es": "Fue una joven virgen y mártir de Roma, sepultada en la Vía Nomentana.",
+        "source": "ce"
+      },
+      {
+        "q_en": "Why is Saint Agnes shown with a lamb?",
+        "a_en": "Since the Middle Ages she has been represented with a lamb. On her feast lambs are blessed for the palliums of archbishops.",
+        "q_es": "¿Por qué se representa a Santa Inés con un cordero?",
+        "a_es": "Desde la Edad Media se la representa con un cordero. En su fiesta se bendicen corderos para los palios de los arzobispos.",
+        "source": "ce"
+      }
+    ],
+    "kids_summary_en": "Saint Agnes was a young Christian girl in Rome. She stayed faithful to Jesus and died as a martyr. The Church remembers her on January 21.",
+    "kids_summary_es": "Santa Inés fue una niña cristiana de Roma. Se mantuvo fiel a Jesús y murió mártir. La Iglesia la recuerda el 21 de enero.",
+    "reel": null,
+    "related_saints": [
+      "lucy",
+      "sebastian",
+      "tarcisius"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. Agnes of Rome",
+        "name_es": "Enciclopedia Católica, Santa Inés de Roma",
+        "url": "https://www.newadvent.org/cathen/01214a.htm"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Agnes",
+        "name_es": "Franciscan Media, Santa Inés",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-agnes/"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      }
+    ]
+  },
+  {
+    "slug_en": "thomas-aquinas",
+    "slug_es": "santo-tomas-de-aquino",
+    "name_en": "Saint Thomas Aquinas",
+    "name_es": "Santo Tomás de Aquino",
+    "title_en": "St. Thomas Aquinas: Memorial, Life, and Teaching",
+    "title_es": "Santo Tomás de Aquino: memoria, vida y enseñanza",
+    "answer_en": "Thomas loved the truth enough to study it patiently, and he showed that faith and reason can walk together.",
+    "answer_es": "Tomás amó la verdad lo bastante como para estudiarla con paciencia, y mostró que la fe y la razón pueden caminar juntas.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "January 28",
+        "es": "28 de enero",
+        "note_es": "Memoria en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Memorial on the U.S. liturgical calendar."
+      },
+      "born": {
+        "en": "Roccasecca, between 1224 and 1225 (some sources give 1227)",
+        "es": "Roccasecca, entre 1224 y 1225 (algunas fuentes dan 1227)"
+      },
+      "died": {
+        "en": "Fossanova, March 7, 1274",
+        "es": "Fossanova, 7 de marzo de 1274"
+      },
+      "patron_of": [
+        {
+          "en": "Catholic schools and students",
+          "es": "Las escuelas y los estudiantes católicos"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "A book, and the Dominican habit",
+          "es": "Un libro y el hábito dominico"
+        }
+      ],
+      "canonized": {
+        "en": "1323, by Pope John XXII",
+        "es": "1323, por el papa Juan XXII"
+      }
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Thomas Aquinas, Doctor of the Church, pray for us.",
+      "text_es": "Santo Tomás de Aquino, Doctor de la Iglesia, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Thomas Aquinas's feast day?",
+        "a_en": "His memorial is January 28.",
+        "q_es": "¿Qué día se celebra a Santo Tomás de Aquino?",
+        "a_es": "Su memoria es el 28 de enero.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Thomas Aquinas?",
+        "a_en": "He was a Dominican priest, theologian, and Doctor of the Church.",
+        "q_es": "¿Quién fue Santo Tomás de Aquino?",
+        "a_es": "Fue sacerdote dominico, teólogo y Doctor de la Iglesia.",
+        "source": "ce"
+      },
+      {
+        "q_en": "What is Saint Thomas Aquinas the patron of?",
+        "a_en": "He is patron of Catholic universities, colleges, and schools.",
+        "q_es": "¿De qué es patrono Santo Tomás de Aquino?",
+        "a_es": "Es patrono de universidades, colegios y escuelas católicas.",
+        "source": "ce"
+      }
+    ],
+    "kids_summary_en": "Saint Thomas Aquinas was a Dominican priest who loved to study and teach about God. The Church honors him as a Doctor of the Church. His memorial is January 28.",
+    "kids_summary_es": "Santo Tomás de Aquino fue un sacerdote dominico que amaba estudiar y enseñar sobre Dios. La Iglesia lo honra como Doctor de la Iglesia. Su memoria es el 28 de enero.",
+    "reel": null,
+    "related_saints": [
+      "augustine",
+      "catherine-of-siena",
+      "benedict"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. Thomas Aquinas",
+        "name_es": "Enciclopedia Católica, Santo Tomás de Aquino",
+        "url": "https://www.newadvent.org/cathen/14663b.htm"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "b16",
+        "name_en": "Benedict XVI, general audience, June 2, 2010",
+        "name_es": "Benedicto XVI, audiencia general, 2 de junio de 2010",
+        "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2010/documents/hf_ben-xvi_aud_20100602.html"
+      }
+    ]
+  },
+  {
+    "slug_en": "john-bosco",
+    "slug_es": "san-juan-bosco",
+    "name_en": "Saint John Bosco",
+    "name_es": "San Juan Bosco",
+    "title_en": "St. John Bosco: Memorial, Life, and the Oratory",
+    "title_es": "San Juan Bosco: memoria, vida y el Oratorio",
+    "answer_en": "Don Bosco gathered boys who had nowhere else to go, and he gave them prayer, a trade, and a place to belong.",
+    "answer_es": "Don Bosco reunió a muchachos que no tenían adónde ir, y les dio oración, un oficio y un lugar donde pertenecer.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "January 31",
+        "es": "31 de enero",
+        "note_es": "Memoria en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Memorial on the U.S. liturgical calendar."
+      },
+      "born": {
+        "en": "Becchi, near Castelnuovo, August 16, 1815",
+        "es": "Becchi, cerca de Castelnuovo, 16 de agosto de 1815"
+      },
+      "died": {
+        "en": "Turin, January 31, 1888",
+        "es": "Turín, 31 de enero de 1888"
+      },
+      "patron_of": [
+        {
+          "en": "Youth",
+          "es": "Los jóvenes"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "The oratory, and work with the young",
+          "es": "El oratorio y el trabajo con los jóvenes"
+        }
+      ],
+      "canonized": {
+        "en": "1934, by Pope Pius XI",
+        "es": "1934, por el papa Pío XI"
+      }
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint John Bosco, father of the young, pray for us.",
+      "text_es": "San Juan Bosco, padre de los jóvenes, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint John Bosco's feast day?",
+        "a_en": "His memorial is January 31.",
+        "q_es": "¿Qué día se celebra a San Juan Bosco?",
+        "a_es": "Su memoria es el 31 de enero.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint John Bosco?",
+        "a_en": "He was a priest of Turin who gathered poor boys and founded the Salesian Society.",
+        "q_es": "¿Quién fue San Juan Bosco?",
+        "a_es": "Fue un sacerdote de Turín que reunió a muchachos pobres y fundó la Sociedad Salesiana.",
+        "source": "ce"
+      },
+      {
+        "q_en": "How did Don Bosco teach?",
+        "a_en": "He sought to gain love before inspiring fear, and he wanted the teacher to be father, adviser, and friend.",
+        "q_es": "¿Cómo enseñaba Don Bosco?",
+        "a_es": "Buscaba ganar el amor antes de inspirar temor, y quería que el maestro fuera padre, consejero y amigo.",
+        "source": "ce"
+      }
+    ],
+    "kids_summary_en": "Saint John Bosco was a priest who cared for poor boys in Turin. He taught them and helped them pray. His memorial is January 31.",
+    "kids_summary_es": "San Juan Bosco fue un sacerdote que cuidó a muchachos pobres en Turín. Les enseñaba y los ayudaba a rezar. Su memoria es el 31 de enero.",
+    "reel": null,
+    "related_saints": [
+      "francis-of-assisi",
+      "anthony-of-padua",
+      "clare-of-assisi"
+    ],
+    "printables": [
+      "st-john-bosco-ref",
+      "st-john-bosco-coloring-wks",
+      "st-john-bosco-storybook-wks"
+    ],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. John Bosco",
+        "name_es": "Enciclopedia Católica, San Juan Bosco",
+        "url": "https://www.newadvent.org/cathen/02689d.htm"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint John Bosco",
+        "name_es": "Franciscan Media, San Juan Bosco",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-john-bosco/"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      }
+    ]
+  },
+  {
+    "slug_en": "valentine",
+    "slug_es": "san-valentin",
+    "name_en": "Saint Valentine",
+    "name_es": "San Valentín",
+    "title_en": "St. Valentine: Feast, Martyrdom, and Tradition",
+    "title_es": "San Valentín: fiesta, martirio y tradición",
+    "answer_en": "Valentine is remembered as a martyr, and the sure gift of his feast is fidelity, not a later legend.",
+    "answer_es": "A Valentín se le recuerda como mártir, y el don seguro de su fiesta es la fidelidad, no una leyenda posterior.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "February 14",
+        "es": "14 de febrero",
+        "note_en": "Named on this day in the early martyrologies. Not listed on the 2026 U.S. liturgical calendar, which keeps Saints Cyril and Methodius.",
+        "note_es": "Nombrado este día en los martirologios antiguos. No aparece en el calendario litúrgico de Estados Unidos de 2026, que celebra a los santos Cirilo y Metodio."
+      },
+      "born": {
+        "en": "Unknown",
+        "es": "Desconocido"
+      },
+      "died": {
+        "en": "As a martyr; details uncertain",
+        "es": "Como mártir; detalles inciertos"
+      }
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Valentine, martyr, pray for us.",
+      "text_es": "San Valentín, mártir, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Valentine's day?",
+        "a_en": "The early martyrologies name him on February 14. He is not on the 2026 U.S. liturgical calendar for that day.",
+        "q_es": "¿Qué día se recuerda a San Valentín?",
+        "a_es": "Los martirologios antiguos lo nombran el 14 de febrero. No está en el calendario litúrgico de Estados Unidos de 2026 ese día.",
+        "source": "ce"
+      },
+      {
+        "q_en": "Who was Saint Valentine?",
+        "a_en": "The sources name more than one martyr Valentine. Reliable details of their lives are few.",
+        "q_es": "¿Quién fue San Valentín?",
+        "a_es": "Las fuentes nombran a más de un mártir Valentín. Los detalles fiables de sus vidas son pocos.",
+        "source": "ce"
+      },
+      {
+        "q_en": "Did Saint Valentine marry couples?",
+        "a_en": "That story is later tradition, not history.",
+        "q_es": "¿San Valentín casaba a las parejas?",
+        "a_es": "Ese relato es tradición posterior, no historia.",
+        "source": "ce"
+      }
+    ],
+    "kids_summary_en": "Saint Valentine was a Christian martyr. The Church remembers him on February 14. Many popular stories about him are legends, not sure history.",
+    "kids_summary_es": "San Valentín fue un mártir cristiano. La Iglesia lo recuerda el 14 de febrero. Muchos relatos populares sobre él son leyendas, no historia segura.",
+    "reel": null,
+    "related_saints": [
+      "agnes",
+      "lucy",
+      "sebastian"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. Valentine",
+        "name_es": "Enciclopedia Católica, San Valentín",
+        "url": "https://www.newadvent.org/cathen/15254a.htm"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Finding a Saint's Feast Day",
+        "name_es": "Franciscan Media, Cómo hallar la fiesta de un santo",
+        "url": "https://www.franciscanmedia.org/ask-a-franciscan/finding-a-saints-feast-day/"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      }
+    ]
+  },
+  {
+    "slug_en": "patrick",
+    "slug_es": "san-patricio",
+    "name_en": "Saint Patrick",
+    "name_es": "San Patricio",
+    "title_en": "St. Patrick: Memorial, Life, and Mission",
+    "title_es": "San Patricio: memoria, vida y misión",
+    "answer_en": "Patrick went back to the land of his captivity, and he preached Christ to the people who had enslaved him.",
+    "answer_es": "Patricio volvió a la tierra de su cautiverio, y predicó a Cristo al pueblo que lo había esclavizado.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "March 17",
+        "es": "17 de marzo",
+        "note_es": "Memoria libre en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Optional memorial on the U.S. liturgical calendar."
+      },
+      "born": {
+        "en": "Roman Britain, traditionally about 387",
+        "es": "Britania romana, según la tradición hacia el año 387"
+      },
+      "died": {
+        "en": "Saul, Ireland, March 17; the year is given as 493, or 460 or 461",
+        "es": "Saul, Irlanda, 17 de marzo; el año se da como 493, o 460 o 461"
+      },
+      "patron_of": [
+        {
+          "en": "Ireland",
+          "es": "Irlanda"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "The bishop's staff",
+          "es": "El báculo de obispo"
+        }
+      ]
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Patrick, apostle of Ireland, pray for us.",
+      "text_es": "San Patricio, apóstol de Irlanda, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Patrick's feast day?",
+        "a_en": "In the United States his optional memorial is March 17.",
+        "q_es": "¿Qué día se celebra a San Patricio?",
+        "a_es": "En Estados Unidos su memoria libre es el 17 de marzo.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Patrick?",
+        "a_en": "He was the bishop known as the apostle of Ireland.",
+        "q_es": "¿Quién fue San Patricio?",
+        "a_es": "Fue el obispo conocido como apóstol de Irlanda.",
+        "source": "ce"
+      },
+      {
+        "q_en": "Did Saint Patrick use a shamrock to teach the Trinity?",
+        "a_en": "That story is tradition. It is not a fact proved from his own writings.",
+        "q_es": "¿San Patricio usó un trébol para enseñar la Trinidad?",
+        "a_es": "Ese relato es tradición. No es un hecho probado por sus propios escritos.",
+        "source": "ce"
+      }
+    ],
+    "kids_summary_en": "Saint Patrick was taken as a slave to Ireland when he was young. Later he returned as a bishop to teach the faith. His feast is March 17.",
+    "kids_summary_es": "San Patricio fue llevado como esclavo a Irlanda cuando era joven. Después volvió como obispo para enseñar la fe. Su fiesta es el 17 de marzo.",
+    "reel": null,
+    "related_saints": [
+      "benedict",
+      "nicholas",
+      "joseph"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. Patrick",
+        "name_es": "Enciclopedia Católica, San Patricio",
+        "url": "https://www.newadvent.org/cathen/11554a.htm"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Patrick",
+        "name_es": "Franciscan Media, San Patricio",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-patrick/"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      }
+    ]
+  },
+  {
+    "slug_en": "benedict",
+    "slug_es": "san-benito",
+    "name_en": "Saint Benedict",
+    "name_es": "San Benito",
+    "title_en": "St. Benedict: Memorial, Life, and Rule",
+    "title_es": "San Benito: memoria, vida y Regla",
+    "answer_en": "Benedict left a noisy world to seek God, and the Rule he wrote still teaches prayer and work to live together.",
+    "answer_es": "Benito dejó un mundo ruidoso para buscar a Dios, y la Regla que escribió todavía enseña a vivir juntas la oración y el trabajo.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "July 11",
+        "es": "11 de julio",
+        "note_es": "Memoria en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Memorial on the U.S. liturgical calendar."
+      },
+      "born": {
+        "en": "Nursia, about 480",
+        "es": "Nursia, hacia el año 480"
+      },
+      "died": {
+        "en": "Monte Cassino, 543",
+        "es": "Montecasino, 543"
+      },
+      "patron_of": [
+        {
+          "en": "Western monasticism",
+          "es": "El monacato occidental"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "The Rule, and the raven sometimes shown in art",
+          "es": "La Regla, y el cuervo que a veces aparece en el arte"
+        }
+      ]
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Benedict, pray for us.",
+      "text_es": "San Benito, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Benedict's feast day?",
+        "a_en": "His memorial is July 11.",
+        "q_es": "¿Qué día se celebra a San Benito?",
+        "a_es": "Su memoria es el 11 de julio.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Benedict?",
+        "a_en": "He was the abbot of Monte Cassino and the author of the Benedictine Rule.",
+        "q_es": "¿Quién fue San Benito?",
+        "a_es": "Fue el abad de Montecasino y el autor de la Regla benedictina.",
+        "source": "ce"
+      },
+      {
+        "q_en": "What is the Rule of Saint Benedict?",
+        "a_en": "It is a rule for a community that lives, works, and prays together under an abbot.",
+        "q_es": "¿Qué es la Regla de San Benito?",
+        "a_es": "Es una regla para una comunidad que vive, trabaja y reza junta bajo un abad.",
+        "source": "ce"
+      }
+    ],
+    "kids_summary_en": "Saint Benedict left the city to seek God. He wrote a Rule for monks that joins prayer and work. His memorial is July 11.",
+    "kids_summary_es": "San Benito dejó la ciudad para buscar a Dios. Escribió una Regla para monjes que une la oración y el trabajo. Su memoria es el 11 de julio.",
+    "reel": null,
+    "related_saints": [
+      "patrick",
+      "francis-of-assisi",
+      "ignatius-of-loyola"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. Benedict of Nursia",
+        "name_es": "Enciclopedia Católica, San Benito de Nursia",
+        "url": "https://www.newadvent.org/cathen/02467b.htm"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "b16",
+        "name_en": "Benedict XVI, general audience, April 9, 2008",
+        "name_es": "Benedicto XVI, audiencia general, 9 de abril de 2008",
+        "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2008/documents/hf_ben-xvi_aud_20080409.html"
+      }
+    ]
+  },
+  {
+    "slug_en": "faustina",
+    "slug_es": "santa-faustina",
+    "name_en": "Saint Faustina Kowalska",
+    "name_es": "Santa Faustina Kowalska",
+    "title_en": "St. Faustina: Memorial, Life, and Divine Mercy",
+    "title_es": "Santa Faustina: memoria, vida y Divina Misericordia",
+    "answer_en": "Faustina lived a hidden convent life, and through her the Church received a renewed call to trust in God's mercy.",
+    "answer_es": "Faustina vivió una vida escondida en el convento, y por ella la Iglesia recibió una llamada renovada a confiar en la misericordia de Dios.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "October 5",
+        "es": "5 de octubre"
+      },
+      "born": {
+        "en": "Glogowiec, Poland, August 25, 1905",
+        "es": "Glogowiec, Polonia, 25 de agosto de 1905"
+      },
+      "died": {
+        "en": "Krakow, October 5, 1938",
+        "es": "Cracovia, 5 de octubre de 1938"
+      },
+      "patron_of": [
+        {
+          "en": "Apostle of Divine Mercy",
+          "es": "Apóstol de la Divina Misericordia"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "The image of the Merciful Jesus, as described in her Diary",
+          "es": "La imagen de Jesús Misericordioso, según su Diario"
+        }
+      ],
+      "canonized": {
+        "en": "April 30, 2000, by Pope John Paul II",
+        "es": "30 de abril de 2000, por el papa Juan Pablo II"
+      }
+    },
+    "quote": {
+      "text_en": "Jesus, I trust in You.",
+      "text_es": "Jesús, en Ti confío.",
+      "speaker": "The inscription of the Divine Mercy image",
+      "label_en": "Words given in the Divine Mercy devotion",
+      "label_es": "Palabras de la devoción a la Divina Misericordia",
+      "source": "hs"
+    },
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Faustina, apostle of Divine Mercy, pray for us.",
+      "text_es": "Santa Faustina, apóstol de la Divina Misericordia, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Faustina's feast day?",
+        "a_en": "Her optional memorial is October 5.",
+        "q_es": "¿Qué día se celebra a Santa Faustina?",
+        "a_es": "Su memoria libre es el 5 de octubre.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Faustina Kowalska?",
+        "a_en": "She was a Polish sister of Our Lady of Mercy, known as the apostle of Divine Mercy.",
+        "q_es": "¿Quién fue Santa Faustina Kowalska?",
+        "a_es": "Fue una religiosa polaca de Nuestra Señora de la Misericordia, conocida como apóstol de la Divina Misericordia.",
+        "source": "hs"
+      },
+      {
+        "q_en": "What did Saint Faustina write?",
+        "a_en": "At the request of the Lord and her confessors she kept a Diary about God's mercy.",
+        "q_es": "¿Qué escribió Santa Faustina?",
+        "a_es": "Por pedido del Señor y de sus confesores llevó un Diario sobre la misericordia de Dios.",
+        "source": "hs"
+      }
+    ],
+    "kids_summary_en": "Saint Faustina was a sister in Poland who loved Jesus and wrote about God's mercy. She died in 1938. Her feast is October 5.",
+    "kids_summary_es": "Santa Faustina fue una religiosa de Polonia que amó a Jesús y escribió sobre la misericordia de Dios. Murió en 1938. Su fiesta es el 5 de octubre.",
+    "reel": null,
+    "related_saints": [
+      "margaret-mary-alacoque",
+      "therese-of-lisieux",
+      "john-paul-ii"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "hs",
+        "name_en": "Holy See, biography of Mary Faustina Kowalska",
+        "name_es": "Santa Sede, biografía de María Faustina Kowalska",
+        "url": "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20000430_faustina_en.html"
+      },
+      {
+        "key": "jp2",
+        "name_en": "John Paul II, canonization homily, April 30, 2000",
+        "name_es": "Juan Pablo II, homilía de canonización, 30 de abril de 2000",
+        "url": "https://www.vatican.va/content/john-paul-ii/en/homilies/2000/documents/hf_jp-ii_hom_20000430_faustina.html"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      }
+    ]
+  },
+  {
+    "slug_en": "catherine-of-siena",
+    "slug_es": "santa-catalina-de-siena",
+    "name_en": "Saint Catherine of Siena",
+    "name_es": "Santa Catalina de Siena",
+    "title_en": "St. Catherine of Siena: Memorial, Life, and Letters",
+    "title_es": "Santa Catalina de Siena: memoria, vida y cartas",
+    "answer_en": "Catherine nursed the sick, wrote to popes, and urged Pope Gregory XI to return from Avignon to Rome.",
+    "answer_es": "Catalina cuidó a los enfermos, escribió a los papas y pidió al papa Gregorio XI que volviera de Aviñón a Roma.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "April 29",
+        "es": "29 de abril"
+      },
+      "born": {
+        "en": "Siena, March 25, 1347",
+        "es": "Siena, 25 de marzo de 1347"
+      },
+      "died": {
+        "en": "Rome, April 29, 1380",
+        "es": "Roma, 29 de abril de 1380"
+      },
+      "symbols": [
+        {
+          "en": "A lily, and a book",
+          "es": "Un lirio y un libro"
+        }
+      ],
+      "canonized": {
+        "en": "1461, by Pope Pius II",
+        "es": "1461, por el papa Pío II"
+      },
+      "patron_of": [
+        {
+          "en": "Europe",
+          "es": "Europa",
+          "note_en": "Declared co-patroness of Europe by Pope John Paul II on October 1, 1999.",
+          "note_es": "Declarada copatrona de Europa por el papa Juan Pablo II el 1 de octubre de 1999."
+        },
+        {
+          "en": "Italy",
+          "es": "Italia",
+          "note_en": "Declared primary patroness of Italy by Pope Pius XII on June 18, 1939, together with St. Francis of Assisi.",
+          "note_es": "Declarada patrona principal de Italia por el papa Pío XII el 18 de junio de 1939, junto con San Francisco de Asís."
+        }
+      ]
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Catherine of Siena, Doctor of the Church, pray for us.",
+      "text_es": "Santa Catalina de Siena, Doctora de la Iglesia, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Catherine of Siena's feast day?",
+        "a_en": "Her memorial is April 29.",
+        "q_es": "¿Qué día se celebra a Santa Catalina de Siena?",
+        "a_es": "Su memoria es el 29 de abril.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Catherine of Siena?",
+        "a_en": "She was a Dominican tertiary of Siena, later named a Doctor of the Church.",
+        "q_es": "¿Quién fue Santa Catalina de Siena?",
+        "a_es": "Fue una terciaria dominica de Siena, nombrada después Doctora de la Iglesia.",
+        "source": "ce"
+      },
+      {
+        "q_en": "Why did Saint Catherine write to the Pope?",
+        "a_en": "She implored Gregory XI to leave Avignon and return to Rome.",
+        "q_es": "¿Por qué escribió Santa Catalina al Papa?",
+        "a_es": "Rogó a Gregorio XI que dejara Aviñón y volviera a Roma.",
+        "source": "ce"
+      }
+    ],
+    "kids_summary_en": "Saint Catherine of Siena loved Jesus from childhood. She cared for the sick and wrote letters to help the Church. Her memorial is April 29.",
+    "kids_summary_es": "Santa Catalina de Siena amó a Jesús desde niña. Cuidó a los enfermos y escribió cartas para ayudar a la Iglesia. Su memoria es el 29 de abril.",
+    "reel": null,
+    "related_saints": [
+      "rose-of-lima",
+      "martin-de-porres",
+      "joan-of-arc"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. Catherine of Siena",
+        "name_es": "Enciclopedia Católica, Santa Catalina de Siena",
+        "url": "https://www.newadvent.org/cathen/03447a.htm"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "b16",
+        "name_en": "Benedict XVI, general audience, November 24, 2010",
+        "name_es": "Benedicto XVI, audiencia general, 24 de noviembre de 2010",
+        "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2010/documents/hf_ben-xvi_aud_20101124.html"
+      },
+      {
+        "key": "spes",
+        "name_en": "John Paul II, Spes aedificandi, October 1, 1999",
+        "name_es": "Juan Pablo II, Spes aedificandi, 1 de octubre de 1999",
+        "url": "https://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_01101999_co-patronesses-europe.html"
+      },
+      {
+        "key": "p12",
+        "name_en": "Pius XII, brief declaring St. Francis and St. Catherine patrons of Italy, June 18, 1939",
+        "name_es": "Pío XII, breve que declara a San Francisco y Santa Catalina patronos de Italia, 18 de junio de 1939",
+        "url": "https://www.vatican.va/content/pius-xii/it/briefs/documents/hf_p-xii_brief_19390618_patroni-italia.html"
+      }
+    ]
+  },
+  {
+    "slug_en": "our-lady-of-fatima",
+    "slug_es": "nuestra-senora-de-fatima",
+    "name_en": "Our Lady of Fatima",
+    "name_es": "Nuestra Señora de Fátima",
+    "title_en": "Our Lady of Fatima: Memorial and the 1917 Apparitions",
+    "title_es": "Nuestra Señora de Fátima: memoria y las apariciones de 1917",
+    "answer_en": "At Fatima, Mary asked three shepherd children to pray, to do penance, and to turn back to God.",
+    "answer_es": "En Fátima, María pidió a tres pastorcitos que rezaran, hicieran penitencia y volvieran a Dios.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "May 13",
+        "es": "13 de mayo",
+        "note_es": "Memoria libre en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Optional memorial on the U.S. liturgical calendar."
+      },
+      "born": {
+        "en": "The apparitions began on May 13, 1917",
+        "es": "Las apariciones comenzaron el 13 de mayo de 1917"
+      },
+      "died": {
+        "en": "Not a mortal life; a title of the Blessed Virgin Mary",
+        "es": "No es una vida mortal; es un título de la Bienaventurada Virgen María"
+      },
+      "symbols": [
+        {
+          "en": "The call to conversion and penance",
+          "es": "La llamada a la conversión y a la penitencia"
+        }
+      ],
+      "patron_of": [
+        {
+          "en": "The daily Rosary, prayer and penance",
+          "es": "El Rosario diario, la oración y la penitencia"
+        }
+      ]
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Our Lady of Fatima, pray for us.",
+      "text_es": "Nuestra Señora de Fátima, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is the feast of Our Lady of Fatima?",
+        "a_en": "Her optional memorial is May 13.",
+        "q_es": "¿Qué día se celebra a Nuestra Señora de Fátima?",
+        "a_es": "Su memoria libre es el 13 de mayo.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who saw Our Lady at Fatima?",
+        "a_en": "Three shepherd children: Lucia, Francisco, and Jacinta.",
+        "q_es": "¿Quiénes vieron a Nuestra Señora en Fátima?",
+        "a_es": "Tres pastorcitos: Lucía, Francisco y Jacinta.",
+        "source": "cdf"
+      },
+      {
+        "q_en": "What did Our Lady ask at Fatima?",
+        "a_en": "The message is a call to conversion, penance, and prayer.",
+        "q_es": "¿Qué pidió Nuestra Señora en Fátima?",
+        "a_es": "El mensaje es una llamada a la conversión, la penitencia y la oración.",
+        "source": "cdf"
+      }
+    ],
+    "kids_summary_en": "In 1917 the Mother of God appeared to three children at Fatima. Her message is a call to conversion and penance. The Church remembers this on May 13.",
+    "kids_summary_es": "En 1917 la Madre de Dios se apareció a tres niños en Fátima. Su mensaje es una llamada a la conversión y a la penitencia. La Iglesia lo recuerda el 13 de mayo.",
+    "reel": null,
+    "related_saints": [
+      "our-lady-of-guadalupe",
+      "mary-mother-of-god",
+      "joseph"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "cdf",
+        "name_en": "Congregation for the Doctrine of the Faith, The Message of Fatima",
+        "name_es": "Congregación para la Doctrina de la Fe, El mensaje de Fátima",
+        "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20000626_message-fatima_en.html"
+      },
+      {
+        "key": "fp",
+        "name_en": "Francis, canonization homily, May 13, 2017",
+        "name_es": "Francisco, homilía de canonización, 13 de mayo de 2017",
+        "url": "https://www.vatican.va/content/francesco/en/homilies/2017/documents/papa-francesco_20170513_omelia-pellegrinaggio-fatima.html"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "san",
+        "name_en": "Sanctuary of Fatima",
+        "name_es": "Santuario de Fátima",
+        "url": "https://www.fatima.pt/en/"
+      }
+    ]
+  },
+  {
+    "slug_en": "joan-of-arc",
+    "slug_es": "santa-juana-de-arco",
+    "name_en": "Saint Joan of Arc",
+    "name_es": "Santa Juana de Arco",
+    "title_en": "St. Joan of Arc: Life, Trial, and Canonization",
+    "title_es": "Santa Juana de Arco: vida, proceso y canonización",
+    "answer_en": "Joan was a young woman who obeyed a call she could not explain away, and she paid for that obedience with her life.",
+    "answer_es": "Juana fue una joven que obedeció una llamada que no podía explicar, y pagó esa obediencia con su vida.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "May 30",
+        "es": "30 de mayo",
+        "note_en": "The day of her death. She is not listed on the 2026 U.S. liturgical calendar.",
+        "note_es": "El día de su muerte. No aparece en el calendario litúrgico de Estados Unidos de 2026."
+      },
+      "born": {
+        "en": "Domremy, 1412",
+        "es": "Domrémy, 1412"
+      },
+      "died": {
+        "en": "Rouen, May 30, 1431",
+        "es": "Ruán, 30 de mayo de 1431"
+      },
+      "patron_of": [
+        {
+          "en": "France",
+          "es": "Francia",
+          "note_es": "Nombrada por Benedicto XVI junto con Santa Teresita."
+        }
+      ],
+      "symbols": [
+        {
+          "en": "A banner, and the name of Jesus",
+          "es": "Un estandarte y el nombre de Jesús"
+        }
+      ],
+      "canonized": {
+        "en": "May 16, 1920, by Pope Benedict XV",
+        "es": "16 de mayo de 1920, por el papa Benedicto XV"
+      }
+    },
+    "quote": {
+      "text_en": "About Jesus Christ and the Church, I simply know they're just one thing.",
+      "text_es": "De Jesucristo y de la Iglesia, sé simplemente que son una sola cosa.",
+      "speaker": "Saint Joan of Arc",
+      "label_en": "Words of Saint Joan, as quoted by Benedict XVI",
+      "label_es": "Palabras de Santa Juana, citadas por Benedicto XVI",
+      "source": "b16"
+    },
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Joan of Arc, pray for us.",
+      "text_es": "Santa Juana de Arco, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Joan of Arc remembered?",
+        "a_en": "She died on May 30, 1431, and is remembered on that day. She is not on the 2026 U.S. liturgical calendar.",
+        "q_es": "¿Qué día se recuerda a Santa Juana de Arco?",
+        "a_es": "Murió el 30 de mayo de 1431 y se la recuerda ese día. No está en el calendario litúrgico de Estados Unidos de 2026.",
+        "source": "b16"
+      },
+      {
+        "q_en": "Who was Saint Joan of Arc?",
+        "a_en": "She was a young French woman who died at Rouen in 1431 and was canonized in 1920.",
+        "q_es": "¿Quién fue Santa Juana de Arco?",
+        "a_es": "Fue una joven francesa que murió en Ruán en 1431 y fue canonizada en 1920.",
+        "source": "b16"
+      },
+      {
+        "q_en": "What did Saint Joan say about the Church?",
+        "a_en": "Benedict XVI quotes her: about Jesus Christ and the Church, she knew they are just one thing.",
+        "q_es": "¿Qué dijo Santa Juana sobre la Iglesia?",
+        "a_es": "Benedicto XVI cita sus palabras: de Jesucristo y de la Iglesia, sabía que son una sola cosa.",
+        "source": "b16"
+      }
+    ],
+    "kids_summary_en": "Saint Joan of Arc was a young girl from France who loved Jesus and the Church. She died in 1431. The Church remembers her on May 30.",
+    "kids_summary_es": "Santa Juana de Arco fue una joven de Francia que amó a Jesús y a la Iglesia. Murió en 1431. La Iglesia la recuerda el 30 de mayo.",
+    "reel": null,
+    "related_saints": [
+      "catherine-of-siena",
+      "michael-the-archangel",
+      "therese-of-lisieux"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "b16",
+        "name_en": "Benedict XVI, general audience, January 26, 2011",
+        "name_es": "Benedicto XVI, audiencia general, 26 de enero de 2011",
+        "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2011/documents/hf_ben-xvi_aud_20110126.html"
+      },
+      {
+        "key": "bull",
+        "name_en": "Benedict XV, Divina disponente, May 16, 1920",
+        "name_es": "Benedicto XV, Divina disponente, 16 de mayo de 1920",
+        "url": "https://www.vatican.va/content/benedict-xv/la/bulls/documents/hf_ben-xv_bulls_19200516_divina-disponente.html"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      }
+    ]
+  },
+  {
+    "slug_en": "anne-and-joachim",
+    "slug_es": "santos-joaquin-y-ana",
+    "name_en": "Saints Anne and Joachim",
+    "name_es": "Santos Joaquín y Ana",
+    "title_en": "Sts. Anne and Joachim: Memorial and Tradition",
+    "title_es": "Santos Joaquín y Ana: memoria y tradición",
+    "answer_en": "Anne and Joachim stand quietly behind Mary, and their feast honors the family God prepared for his Son.",
+    "answer_es": "Ana y Joaquín están en silencio detrás de María, y su fiesta honra a la familia que Dios preparó para su Hijo.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "July 26",
+        "es": "26 de julio"
+      },
+      "born": {
+        "en": "Not recorded in Scripture",
+        "es": "No consta en la Escritura"
+      },
+      "died": {
+        "en": "Not recorded in Scripture",
+        "es": "No consta en la Escritura"
+      },
+      "symbols": [
+        {
+          "en": "Mary as a child, in traditional art",
+          "es": "María niña, en el arte tradicional"
+        }
+      ]
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saints Anne and Joachim, pray for us.",
+      "text_es": "Santos Joaquín y Ana, rueguen por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is the feast of Saints Anne and Joachim?",
+        "a_en": "Their memorial is July 26.",
+        "q_es": "¿Qué día se celebra a los santos Joaquín y Ana?",
+        "a_es": "Su memoria es el 26 de julio.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who were Saints Anne and Joachim?",
+        "a_en": "They are honored as the parents of the Blessed Virgin Mary.",
+        "q_es": "¿Quiénes fueron los santos Joaquín y Ana?",
+        "a_es": "Son honrados como los padres de la Bienaventurada Virgen María.",
+        "source": "ce"
+      },
+      {
+        "q_en": "Does the Bible name Mary's parents?",
+        "a_en": "No. Their names come from ancient Christian tradition, not from the Gospels.",
+        "q_es": "¿La Biblia nombra a los padres de María?",
+        "a_es": "No. Sus nombres vienen de la antigua tradición cristiana, no de los Evangelios.",
+        "source": "ce"
+      }
+    ],
+    "kids_summary_en": "Saint Anne and Saint Joachim were the mother and father of Mary, the Mother of Jesus. The Church remembers them on July 26.",
+    "kids_summary_es": "Santa Ana y San Joaquín fueron la madre y el padre de María, la Madre de Jesús. La Iglesia los recuerda el 26 de julio.",
+    "reel": null,
+    "related_saints": [
+      "mary-mother-of-god",
+      "joseph",
+      "our-lady-of-guadalupe"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. Anne",
+        "name_es": "Enciclopedia Católica, Santa Ana",
+        "url": "https://www.newadvent.org/cathen/01538a.htm"
+      },
+      {
+        "key": "cej",
+        "name_en": "Catholic Encyclopedia, St. Joachim",
+        "name_es": "Enciclopedia Católica, San Joaquín",
+        "url": "https://www.newadvent.org/cathen/08406b.htm"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2027",
+        "name_es": "USCCB, Calendario litúrgico 2027",
+        "url": "https://www.usccb.org/resources/2027cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saints Joachim and Anne",
+        "name_es": "Franciscan Media, Santos Joaquín y Ana",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saints-joachim-and-anne/"
+      }
+    ]
+  },
+  {
+    "slug_en": "ignatius-of-loyola",
+    "slug_es": "san-ignacio-de-loyola",
+    "name_en": "Saint Ignatius of Loyola",
+    "name_es": "San Ignacio de Loyola",
+    "title_en": "St. Ignatius of Loyola: Memorial, Life, and the Jesuits",
+    "title_es": "San Ignacio de Loyola: memoria, vida y los jesuitas",
+    "answer_en": "A cannonball changed the course of Ignatius's life, and he spent the rest of it seeking God in all things.",
+    "answer_es": "Una bala de cañón cambió el rumbo de la vida de Ignacio, y él pasó el resto buscando a Dios en todas las cosas.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "July 31",
+        "es": "31 de julio",
+        "note_es": "Memoria en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Memorial on the U.S. liturgical calendar."
+      },
+      "born": {
+        "en": "Loyola, 1491",
+        "es": "Loyola, 1491"
+      },
+      "died": {
+        "en": "Rome, July 31, 1556",
+        "es": "Roma, 31 de julio de 1556"
+      },
+      "symbols": [
+        {
+          "en": "The IHS monogram",
+          "es": "El monograma IHS"
+        }
+      ],
+      "canonized": {
+        "en": "March 12, 1622, by Pope Gregory XV",
+        "es": "12 de marzo de 1622, por el papa Gregorio XV"
+      }
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Ignatius of Loyola, pray for us.",
+      "text_es": "San Ignacio de Loyola, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Ignatius of Loyola's feast day?",
+        "a_en": "His memorial is July 31.",
+        "q_es": "¿Qué día se celebra a San Ignacio de Loyola?",
+        "a_es": "Su memoria es el 31 de julio.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Ignatius of Loyola?",
+        "a_en": "He was the founder of the Society of Jesus.",
+        "q_es": "¿Quién fue San Ignacio de Loyola?",
+        "a_es": "Fue el fundador de la Compañía de Jesús.",
+        "source": "ce"
+      },
+      {
+        "q_en": "How did Saint Ignatius convert?",
+        "a_en": "After a battle wound, he read the lives of Christ and the saints and turned to God.",
+        "q_es": "¿Cómo se convirtió San Ignacio?",
+        "a_es": "Después de una herida de guerra, leyó las vidas de Cristo y de los santos y se volvió a Dios.",
+        "source": "ce"
+      }
+    ],
+    "kids_summary_en": "Saint Ignatius was a soldier who was hurt in battle. While he recovered, he began to follow Jesus. He founded the Jesuits. His memorial is July 31.",
+    "kids_summary_es": "San Ignacio fue un soldado herido en batalla. Mientras sanaba, comenzó a seguir a Jesús. Fundó a los jesuitas. Su memoria es el 31 de julio.",
+    "reel": null,
+    "related_saints": [
+      "benedict",
+      "francis-of-assisi",
+      "john-bosco"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. Ignatius Loyola",
+        "name_es": "Enciclopedia Católica, San Ignacio de Loyola",
+        "url": "https://www.newadvent.org/cathen/07639c.htm"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Ignatius of Loyola",
+        "name_es": "Franciscan Media, San Ignacio de Loyola",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-ignatius-of-loyola/"
+      }
+    ]
+  },
+  {
+    "slug_en": "clare-of-assisi",
+    "slug_es": "santa-clara-de-asis",
+    "name_en": "Saint Clare of Assisi",
+    "name_es": "Santa Clara de Asís",
+    "title_en": "St. Clare of Assisi: Memorial, Life, and San Damiano",
+    "title_es": "Santa Clara de Asís: memoria, vida y San Damián",
+    "answer_en": "Clare left a rich home to follow Christ in poverty, and she held to that Gospel when others asked her to soften it.",
+    "answer_es": "Clara dejó un hogar rico para seguir a Cristo en pobreza, y se aferró a ese Evangelio cuando otros le pidieron suavizarlo.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "August 11",
+        "es": "11 de agosto",
+        "note_es": "Memoria en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Memorial on the U.S. liturgical calendar."
+      },
+      "born": {
+        "en": "Assisi, July 16, 1194",
+        "es": "Asís, 16 de julio de 1194"
+      },
+      "died": {
+        "en": "Assisi, August 11, 1253",
+        "es": "Asís, 11 de agosto de 1253"
+      },
+      "symbols": [
+        {
+          "en": "A monstrance, from the account of the soldiers at San Damiano",
+          "es": "Una custodia, por el relato de los soldados en San Damián"
+        }
+      ],
+      "canonized": {
+        "en": "September 26, 1255, by Pope Alexander IV",
+        "es": "26 de septiembre de 1255, por el papa Alejandro IV"
+      },
+      "patron_of": [
+        {
+          "en": "Television",
+          "es": "La televisión",
+          "note_en": "Declared by Pope Pius XII on February 14, 1958",
+          "note_es": "Declarada por el papa Pío XII el 14 de febrero de 1958"
+        }
+      ]
+    },
+    "quote": {
+      "text_en": "Holy Father, I crave for absolution from my sins, but I desire not to be absolved from the obligation of following Jesus Christ.",
+      "text_es": "Santo Padre, pido la absolución de mis pecados, pero no deseo ser absuelta de la obligación de seguir a Jesucristo.",
+      "speaker": "Saint Clare of Assisi",
+      "label_en": "Words of Saint Clare",
+      "label_es": "Palabras de Santa Clara",
+      "source": "ce"
+    },
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Clare of Assisi, pray for us.",
+      "text_es": "Santa Clara de Asís, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Clare's feast day?",
+        "a_en": "Her memorial is August 11.",
+        "q_es": "¿Qué día se celebra a Santa Clara?",
+        "a_es": "Su memoria es el 11 de agosto.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Clare of Assisi?",
+        "a_en": "She was the foundress of the Poor Ladies, the Poor Clares.",
+        "q_es": "¿Quién fue Santa Clara de Asís?",
+        "a_es": "Fue la fundadora de las Damas Pobres, las Clarisas.",
+        "source": "ce"
+      },
+      {
+        "q_en": "How was Saint Clare connected to Saint Francis?",
+        "a_en": "She asked Francis to help her live the Gospel, and he received her at the Porziuncola.",
+        "q_es": "¿Qué relación tuvo Santa Clara con San Francisco?",
+        "a_es": "Pidió a Francisco ayuda para vivir el Evangelio, y él la recibió en la Porciúncula.",
+        "source": "ce"
+      }
+    ],
+    "kids_summary_en": "Saint Clare left a rich home in Assisi to follow Jesus in poverty, as Saint Francis did. Her memorial is August 11.",
+    "kids_summary_es": "Santa Clara dejó un hogar rico en Asís para seguir a Jesús en pobreza, como San Francisco. Su memoria es el 11 de agosto.",
+    "reel": null,
+    "related_saints": [
+      "francis-of-assisi",
+      "anthony-of-padua",
+      "agnes"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. Clare of Assisi",
+        "name_es": "Enciclopedia Católica, Santa Clara de Asís",
+        "url": "https://www.newadvent.org/cathen/04004a.htm"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "b16",
+        "name_en": "Benedict XVI, general audience, September 15, 2010",
+        "name_es": "Benedicto XVI, audiencia general, 15 de septiembre de 2010",
+        "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2010/documents/hf_ben-xvi_aud_20100915.html"
+      },
+      {
+        "key": "vn",
+        "name_en": "Vatican News, Saint Clare, patroness of television",
+        "name_es": "Vatican News, Santa Clara, patrona de la televisión",
+        "url": "https://www.vaticannews.va/it/chiesa/news/2022-08/memoria-santa-chiara-assisi-televisione-patrona-11-agosto.html"
+      }
+    ]
+  },
+  {
+    "slug_en": "monica",
+    "slug_es": "santa-monica",
+    "name_en": "Saint Monica",
+    "name_es": "Santa Mónica",
+    "title_en": "St. Monica: Memorial, Life, and Prayer",
+    "title_es": "Santa Mónica: memoria, vida y oración",
+    "answer_en": "Monica prayed for years for the people she loved, and she did not stop when the waiting grew long.",
+    "answer_es": "Mónica rezó durante años por las personas que amaba, y no se detuvo cuando la espera se hizo larga.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "August 27",
+        "es": "27 de agosto",
+        "note_es": "Memoria en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Memorial on the U.S. liturgical calendar."
+      },
+      "born": {
+        "en": "Tagaste, 333",
+        "es": "Tagaste, 333"
+      },
+      "died": {
+        "en": "Ostia, 387",
+        "es": "Ostia, 387"
+      },
+      "symbols": [
+        {
+          "en": "Tears of prayer",
+          "es": "Lágrimas de oración"
+        }
+      ],
+      "patron_of": [
+        {
+          "en": "Mothers",
+          "es": "Las madres",
+          "note_en": "Popular devotion.",
+          "note_es": "Devoción popular."
+        }
+      ]
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Monica, pray for us.",
+      "text_es": "Santa Mónica, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Monica's feast day?",
+        "a_en": "Her memorial is August 27.",
+        "q_es": "¿Qué día se celebra a Santa Mónica?",
+        "a_es": "Su memoria es el 27 de agosto.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Monica?",
+        "a_en": "She was the mother of Saint Augustine.",
+        "q_es": "¿Quién fue Santa Mónica?",
+        "a_es": "Fue la madre de San Agustín.",
+        "source": "ce"
+      },
+      {
+        "q_en": "Where did Saint Monica die?",
+        "a_en": "She died at Ostia in 387.",
+        "q_es": "¿Dónde murió Santa Mónica?",
+        "a_es": "Murió en Ostia en 387.",
+        "source": "ce"
+      }
+    ],
+    "kids_summary_en": "Saint Monica was the mother of Saint Augustine. She prayed for him for many years. Her memorial is August 27.",
+    "kids_summary_es": "Santa Mónica fue la madre de San Agustín. Rezó por él durante muchos años. Su memoria es el 27 de agosto.",
+    "reel": null,
+    "related_saints": [
+      "augustine",
+      "rita-of-cascia",
+      "joseph"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. Monica",
+        "name_es": "Enciclopedia Católica, Santa Mónica",
+        "url": "https://www.newadvent.org/cathen/10482a.htm"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Monica",
+        "name_es": "Franciscan Media, Santa Mónica",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-monica/"
+      },
+      {
+        "key": "usccb",
+        "name_en": "USCCB, prayer guide naming Saint Monica and mothers",
+        "name_es": "USCCB, guía de oración que nombra a Santa Mónica y a las madres",
+        "url": "https://www.usccb.org/resources/WWMIN-prayer-guide-08.pdf"
+      }
+    ]
+  },
+  {
+    "slug_en": "augustine",
+    "slug_es": "san-agustin",
+    "name_en": "Saint Augustine of Hippo",
+    "name_es": "San Agustín de Hipona",
+    "title_en": "St. Augustine: Memorial, Life, and Confessions",
+    "title_es": "San Agustín: memoria, vida y Confesiones",
+    "answer_en": "Augustine searched for a truth that could hold his restless heart, and he found it in God.",
+    "answer_es": "Agustín buscó una verdad que pudiera sostener su corazón inquieto, y la encontró en Dios.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "August 28",
+        "es": "28 de agosto",
+        "note_es": "Memoria en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Memorial on the U.S. liturgical calendar."
+      },
+      "born": {
+        "en": "Tagaste, November 13, 354",
+        "es": "Tagaste, 13 de noviembre de 354"
+      },
+      "died": {
+        "en": "Hippo, 430",
+        "es": "Hipona, 430"
+      },
+      "symbols": [
+        {
+          "en": "A book, and a burning heart in later art",
+          "es": "Un libro, y un corazón ardiente en el arte posterior"
+        }
+      ],
+      "patron_of": [
+        {
+          "en": "Theologians",
+          "es": "Los teólogos"
+        },
+        {
+          "en": "Converts",
+          "es": "Los conversos"
+        }
+      ]
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Augustine, Doctor of the Church, pray for us.",
+      "text_es": "San Agustín, Doctor de la Iglesia, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Augustine's feast day?",
+        "a_en": "His memorial is August 28.",
+        "q_es": "¿Qué día se celebra a San Agustín?",
+        "a_es": "Su memoria es el 28 de agosto.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Augustine?",
+        "a_en": "He was bishop of Hippo and a Doctor of the Church.",
+        "q_es": "¿Quién fue San Agustín?",
+        "a_es": "Fue obispo de Hipona y Doctor de la Iglesia.",
+        "source": "ce"
+      },
+      {
+        "q_en": "Who was Saint Augustine's mother?",
+        "a_en": "His mother was Saint Monica.",
+        "q_es": "¿Quién fue la madre de San Agustín?",
+        "a_es": "Su madre fue Santa Mónica.",
+        "source": "ce"
+      }
+    ],
+    "kids_summary_en": "Saint Augustine wandered away from God when he was young. His mother Monica prayed for him. He became a bishop and a great teacher of the Church. His memorial is August 28.",
+    "kids_summary_es": "San Agustín se alejó de Dios cuando era joven. Su madre Mónica rezó por él. Llegó a ser obispo y un gran maestro de la Iglesia. Su memoria es el 28 de agosto.",
+    "reel": null,
+    "related_saints": [
+      "monica",
+      "thomas-aquinas",
+      "rita-of-cascia"
+    ],
+    "printables": [
+      "st-augustine-ref",
+      "st-augustine-coloring-wks",
+      "st-augustine-storybook-wks"
+    ],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. Augustine of Hippo",
+        "name_es": "Enciclopedia Católica, San Agustín de Hipona",
+        "url": "https://www.newadvent.org/cathen/02084a.htm"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "b16",
+        "name_en": "Benedict XVI, general audience, January 9, 2008",
+        "name_es": "Benedicto XVI, audiencia general, 9 de enero de 2008",
+        "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2008/documents/hf_ben-xvi_aud_20080109.html"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Augustine of Hippo",
+        "name_es": "Franciscan Media, San Agustín de Hipona",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-augustine-of-hippo/"
+      }
+    ]
+  },
+  {
+    "slug_en": "rose-of-lima",
+    "slug_es": "santa-rosa-de-lima",
+    "name_en": "Saint Rose of Lima",
+    "name_es": "Santa Rosa de Lima",
+    "title_en": "St. Rose of Lima: Memorial, Life, and the Americas",
+    "title_es": "Santa Rosa de Lima: memoria, vida y América",
+    "answer_en": "Rose loved God so much that her hidden life in Lima became a light for the whole Church in the Americas.",
+    "answer_es": "Rosa amó tanto a Dios que su vida escondida en Lima se volvió una luz para toda la Iglesia en América.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "August 23",
+        "es": "23 de agosto"
+      },
+      "born": {
+        "en": "Lima, April 20, 1586",
+        "es": "Lima, 20 de abril de 1586"
+      },
+      "died": {
+        "en": "Lima, August 24, 1617",
+        "es": "Lima, 24 de agosto de 1617"
+      },
+      "patron_of": [
+        {
+          "en": "The Americas",
+          "es": "Las Américas"
+        },
+        {
+          "en": "The Philippines",
+          "es": "Filipinas"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "A crown of roses",
+          "es": "Una corona de rosas"
+        }
+      ],
+      "canonized": {
+        "en": "1671, by Pope Clement X",
+        "es": "1671, por el papa Clemente X"
+      }
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Rose of Lima, pray for us.",
+      "text_es": "Santa Rosa de Lima, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Rose of Lima's feast day?",
+        "a_en": "Her optional memorial is August 23.",
+        "q_es": "¿Qué día se celebra a Santa Rosa de Lima?",
+        "a_es": "Su memoria libre es el 23 de agosto.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Rose of Lima?",
+        "a_en": "She was a Dominican tertiary of Lima and the first canonized saint of the Americas.",
+        "q_es": "¿Quién fue Santa Rosa de Lima?",
+        "a_es": "Fue terciaria dominica de Lima y la primera santa canonizada de América.",
+        "source": "ce"
+      },
+      {
+        "q_en": "When was Saint Rose canonized?",
+        "a_en": "Pope Clement X canonized her in 1671.",
+        "q_es": "¿Cuándo fue canonizada Santa Rosa?",
+        "a_es": "El papa Clemente X la canonizó en 1671.",
+        "source": "ce"
+      }
+    ],
+    "kids_summary_en": "Saint Rose of Lima lived in Peru. She loved Jesus, helped the poor, and became the first saint of the Americas. Her feast is August 23.",
+    "kids_summary_es": "Santa Rosa de Lima vivió en Perú. Amó a Jesús, ayudó a los pobres y fue la primera santa de América. Su fiesta es el 23 de agosto.",
+    "reel": null,
+    "related_saints": [
+      "martin-de-porres",
+      "catherine-of-siena",
+      "juan-diego"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. Rose of Lima",
+        "name_es": "Enciclopedia Católica, Santa Rosa de Lima",
+        "url": "https://www.newadvent.org/cathen/13192c.htm"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Rose of Lima",
+        "name_es": "Franciscan Media, Santa Rosa de Lima",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-rose-of-lima/"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2027",
+        "name_es": "USCCB, Calendario litúrgico 2027",
+        "url": "https://www.usccb.org/resources/2027cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      }
+    ]
+  },
+  {
+    "slug_en": "teresa-of-calcutta",
+    "slug_es": "santa-teresa-de-calcuta",
+    "name_en": "Saint Teresa of Calcutta",
+    "name_es": "Santa Teresa de Calcuta",
+    "title_en": "St. Teresa of Calcutta: Memorial, Life, and the Poor",
+    "title_es": "Santa Teresa de Calcuta: memoria, vida y los pobres",
+    "answer_en": "Mother Teresa looked for Jesus in the person no one else wanted to touch, and she taught the Church to do the same.",
+    "answer_es": "La Madre Teresa buscó a Jesús en la persona que nadie más quería tocar, y enseñó a la Iglesia a hacer lo mismo.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "September 5",
+        "es": "5 de septiembre"
+      },
+      "born": {
+        "en": "Skopje, August 26, 1910",
+        "es": "Skopje, 26 de agosto de 1910"
+      },
+      "died": {
+        "en": "Calcutta, September 5, 1997",
+        "es": "Calcuta, 5 de septiembre de 1997"
+      },
+      "patron_of": [
+        {
+          "en": "Her service to the poorest of the poor",
+          "es": "Su servicio a los más pobres de los pobres"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "The white sari with a blue border",
+          "es": "El sari blanco con borde azul"
+        }
+      ],
+      "canonized": {
+        "en": "September 4, 2016, by Pope Francis",
+        "es": "4 de septiembre de 2016, por el papa Francisco"
+      }
+    },
+    "quote": {
+      "text_en": "By blood, I am Albanian. By citizenship, an Indian. By faith, I am a Catholic nun.",
+      "text_es": "Por sangre, soy albanesa. Por ciudadanía, india. Por fe, soy una religiosa católica.",
+      "speaker": "Saint Teresa of Calcutta",
+      "label_en": "Words of Saint Teresa, from the Holy See biography",
+      "label_es": "Palabras de Santa Teresa, de la biografía de la Santa Sede",
+      "source": "hs"
+    },
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Teresa of Calcutta, pray for us.",
+      "text_es": "Santa Teresa de Calcuta, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Teresa of Calcutta's feast day?",
+        "a_en": "Her optional memorial is September 5.",
+        "q_es": "¿Qué día se celebra a Santa Teresa de Calcuta?",
+        "a_es": "Su memoria libre es el 5 de septiembre.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Teresa of Calcutta?",
+        "a_en": "She was the foundress of the Missionaries of Charity.",
+        "q_es": "¿Quién fue Santa Teresa de Calcuta?",
+        "a_es": "Fue la fundadora de las Misioneras de la Caridad.",
+        "source": "hs"
+      },
+      {
+        "q_en": "When was Mother Teresa canonized?",
+        "a_en": "Pope Francis canonized her on September 4, 2016.",
+        "q_es": "¿Cuándo fue canonizada la Madre Teresa?",
+        "a_es": "El papa Francisco la canonizó el 4 de septiembre de 2016.",
+        "source": "canon"
+      }
+    ],
+    "kids_summary_en": "Saint Teresa of Calcutta, known as Mother Teresa, cared for poor and sick people. She started the Missionaries of Charity. Her feast is September 5.",
+    "kids_summary_es": "Santa Teresa de Calcuta, conocida como Madre Teresa, cuidó a personas pobres y enfermas. Fundó a las Misioneras de la Caridad. Su fiesta es el 5 de septiembre.",
+    "reel": null,
+    "related_saints": [
+      "vincent-de-paul",
+      "damien-of-molokai",
+      "martin-de-porres"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "hs",
+        "name_en": "Holy See, biography of Mother Teresa",
+        "name_es": "Santa Sede, biografía de la Madre Teresa",
+        "url": "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20031019_madre-teresa_en.html"
+      },
+      {
+        "key": "canon",
+        "name_en": "Holy See Press Office, canonization of Mother Teresa, September 4, 2016",
+        "name_es": "Oficina de Prensa de la Santa Sede, canonización de la Madre Teresa, 4 de septiembre de 2016",
+        "url": "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2016/09/04/160904a.html"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "fh",
+        "name_en": "Francis, canonization homily, September 4, 2016",
+        "name_es": "Francisco, homilía de canonización, 4 de septiembre de 2016",
+        "url": "https://www.vatican.va/content/francesco/en/homilies/2016/documents/papa-francesco_20160904_omelia-canonizzazione-madre-teresa.html"
+      }
+    ]
+  },
+  {
+    "slug_en": "martin-de-porres",
+    "slug_es": "san-martin-de-porres",
+    "name_en": "Saint Martin de Porres",
+    "name_es": "San Martín de Porres",
+    "title_en": "St. Martin de Porres: Memorial, Life, and Charity",
+    "title_es": "San Martín de Porres: memoria, vida y caridad",
+    "answer_en": "Martin served the sick and the poor of Lima without seeking honor, and he treated every person as loved by God.",
+    "answer_es": "Martín sirvió a los enfermos y a los pobres de Lima sin buscar honor, y trató a cada persona como amada por Dios.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "November 3",
+        "es": "3 de noviembre",
+        "note_es": "Memoria libre en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Optional memorial on the U.S. liturgical calendar."
+      },
+      "born": {
+        "en": "Lima, December 9, 1579",
+        "es": "Lima, 9 de diciembre de 1579"
+      },
+      "died": {
+        "en": "Lima, November 3, 1639",
+        "es": "Lima, 3 de noviembre de 1639"
+      },
+      "patron_of": [
+        {
+          "en": "People treated with contempt because of race",
+          "es": "Las personas tratadas con desprecio por su raza"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "A broom, and care for the sick",
+          "es": "Una escoba y el cuidado de los enfermos"
+        }
+      ],
+      "canonized": {
+        "en": "May 6, 1962, by Pope John XXIII",
+        "es": "6 de mayo de 1962, por el papa Juan XXIII"
+      }
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Martin de Porres, pray for us.",
+      "text_es": "San Martín de Porres, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Martin de Porres's feast day?",
+        "a_en": "His optional memorial is November 3.",
+        "q_es": "¿Qué día se celebra a San Martín de Porres?",
+        "a_es": "Su memoria libre es el 3 de noviembre.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Martin de Porres?",
+        "a_en": "He was a Dominican brother of Lima who served the sick and the poor.",
+        "q_es": "¿Quién fue San Martín de Porres?",
+        "a_es": "Fue un hermano dominico de Lima que sirvió a los enfermos y a los pobres.",
+        "source": "fm"
+      },
+      {
+        "q_en": "When was Saint Martin de Porres canonized?",
+        "a_en": "Pope John XXIII canonized him on May 6, 1962.",
+        "q_es": "¿Cuándo fue canonizado San Martín de Porres?",
+        "a_es": "El papa Juan XXIII lo canonizó el 6 de mayo de 1962.",
+        "source": "j23"
+      }
+    ],
+    "kids_summary_en": "Saint Martin de Porres was a Dominican brother in Lima, Peru. He cared for sick and poor people. His feast is November 3.",
+    "kids_summary_es": "San Martín de Porres fue un hermano dominico en Lima, Perú. Cuidó a enfermos y a pobres. Su fiesta es el 3 de noviembre.",
+    "reel": null,
+    "related_saints": [
+      "rose-of-lima",
+      "catherine-of-siena",
+      "juan-diego"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Martin de Porres",
+        "name_es": "Franciscan Media, San Martín de Porres",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-martin-de-porres/"
+      },
+      {
+        "key": "j23",
+        "name_en": "John XXIII, canonization homily, May 6, 1962",
+        "name_es": "Juan XXIII, homilía de canonización, 6 de mayo de 1962",
+        "url": "https://www.vatican.va/content/john-xxiii/es/homilies/1962/documents/hf_j-xxiii_hom_19620506_martino-porres.html"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      }
+    ]
+  },
+  {
+    "slug_en": "tarcisius",
+    "slug_es": "san-tarsicio",
+    "name_en": "Saint Tarcisius",
+    "name_es": "San Tarsicio",
+    "title_en": "St. Tarcisius: Martyr of the Eucharist",
+    "title_es": "San Tarsicio: mártir de la Eucaristía",
+    "answer_en": "Tarcisius was a young martyr who would not surrender the Body of Christ, even when it cost him his life.",
+    "answer_es": "Tarsicio fue un joven mártir que no quiso entregar el Cuerpo de Cristo, aunque eso le costara la vida.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "August 15",
+        "es": "15 de agosto",
+        "note_en": "August 15 is the Solemnity of the Assumption. Tarcisius is not listed on the U.S. liturgical calendar.",
+        "note_es": "El 15 de agosto es la solemnidad de la Asunción. Tarsicio no aparece en el calendario litúrgico de Estados Unidos."
+      },
+      "born": {
+        "en": "Unknown",
+        "es": "Desconocido"
+      },
+      "died": {
+        "en": "Rome, as a martyr; the century is not certain",
+        "es": "Roma, como mártir; el siglo no es seguro"
+      },
+      "symbols": [
+        {
+          "en": "The Eucharist",
+          "es": "La Eucaristía"
+        }
+      ],
+      "patron_of": [
+        {
+          "en": "Altar servers",
+          "es": "Los monaguillos"
+        }
+      ]
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Tarcisius, martyr of the Eucharist, pray for us.",
+      "text_es": "San Tarsicio, mártir de la Eucaristía, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Tarcisius remembered?",
+        "a_en": "His feast is kept on August 15. He is not on the U.S. liturgical calendar, because that day is the Solemnity of the Assumption.",
+        "q_es": "¿Qué día se recuerda a San Tarsicio?",
+        "a_es": "Su fiesta se guarda el 15 de agosto. No está en el calendario litúrgico de Estados Unidos, porque ese día es la solemnidad de la Asunción.",
+        "source": "ce"
+      },
+      {
+        "q_en": "Who was Saint Tarcisius?",
+        "a_en": "He was a Roman martyr who died while carrying the Blessed Sacrament.",
+        "q_es": "¿Quién fue San Tarsicio?",
+        "a_es": "Fue un mártir romano que murió mientras llevaba el Santísimo Sacramento.",
+        "source": "ce"
+      },
+      {
+        "q_en": "What is the oldest source for Saint Tarcisius?",
+        "a_en": "A poem of Pope Damasus.",
+        "q_es": "¿Cuál es la fuente más antigua sobre San Tarsicio?",
+        "a_es": "Un poema del papa Dámaso.",
+        "source": "ce"
+      }
+    ],
+    "kids_summary_en": "Saint Tarcisius was a Christian in Rome. He died rather than surrender the Holy Eucharist. He is remembered on August 15.",
+    "kids_summary_es": "San Tarsicio fue un cristiano de Roma. Murió antes que entregar la Sagrada Eucaristía. Se le recuerda el 15 de agosto.",
+    "reel": null,
+    "related_saints": [
+      "agnes",
+      "lucy",
+      "peter-and-paul"
+    ],
+    "printables": [
+      "st-tarcisius-ref",
+      "st-tarcisius-coloring-wks",
+      "st-tarcisius-storybook-wks"
+    ],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. Tarsicius",
+        "name_es": "Enciclopedia Católica, San Tarsicio",
+        "url": "https://www.newadvent.org/cathen/14461a.htm"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "b16",
+        "name_en": "Benedict XVI, general audience, August 4, 2010",
+        "name_es": "Benedicto XVI, audiencia general, 4 de agosto de 2010",
+        "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2010/documents/hf_ben-xvi_aud_20100804.html"
+      }
+    ]
+  },
+  {
+    "slug_en": "juan-diego",
+    "slug_es": "san-juan-diego",
+    "name_en": "Saint Juan Diego",
+    "name_es": "San Juan Diego",
+    "title_en": "St. Juan Diego: Memorial, Life, and Guadalupe",
+    "title_es": "San Juan Diego: memoria, vida y Guadalupe",
+    "answer_en": "Juan Diego carried Mary's message with humility, and the tilma he opened still draws the peoples of America to her.",
+    "answer_es": "Juan Diego llevó con humildad el mensaje de María, y la tilma que él abrió todavía atrae hacia ella a los pueblos de América.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "December 9",
+        "es": "9 de diciembre",
+        "note_es": "Memoria libre en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Optional memorial on the U.S. liturgical calendar."
+      },
+      "born": {
+        "en": "Cuauhtitlan, 1474",
+        "es": "Cuautitlán, 1474"
+      },
+      "died": {
+        "en": "Tepeyac, 1548",
+        "es": "Tepeyac, 1548"
+      },
+      "symbols": [
+        {
+          "en": "The tilma, and roses",
+          "es": "La tilma y las rosas"
+        }
+      ],
+      "canonized": {
+        "en": "July 31, 2002, by Pope John Paul II",
+        "es": "31 de julio de 2002, por el papa Juan Pablo II"
+      },
+      "patron_of": [
+        {
+          "en": "Indigenous peoples",
+          "es": "Los pueblos indígenas"
+        }
+      ]
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Juan Diego, pray for us.",
+      "text_es": "San Juan Diego, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Juan Diego's feast day?",
+        "a_en": "His optional memorial is December 9.",
+        "q_es": "¿Qué día se celebra a San Juan Diego?",
+        "a_es": "Su memoria libre es el 9 de diciembre.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Juan Diego?",
+        "a_en": "He was the indigenous convert to whom Our Lady appeared at Tepeyac.",
+        "q_es": "¿Quién fue San Juan Diego?",
+        "a_es": "Fue el indígena convertido a quien Nuestra Señora se apareció en el Tepeyac.",
+        "source": "hs"
+      },
+      {
+        "q_en": "When was Saint Juan Diego canonized?",
+        "a_en": "Pope John Paul II canonized him on July 31, 2002.",
+        "q_es": "¿Cuándo fue canonizado San Juan Diego?",
+        "a_es": "El papa Juan Pablo II lo canonizó el 31 de julio de 2002.",
+        "source": "hs"
+      }
+    ],
+    "kids_summary_en": "Saint Juan Diego was a humble man in Mexico. Mary appeared to him and left her image on his cloak. His feast is December 9.",
+    "kids_summary_es": "San Juan Diego fue un hombre humilde de México. María se le apareció y dejó su imagen en su tilma. Su fiesta es el 9 de diciembre.",
+    "reel": null,
+    "related_saints": [
+      "our-lady-of-guadalupe",
+      "rose-of-lima",
+      "martin-de-porres"
+    ],
+    "printables": [
+      "st-juan-diego-ref",
+      "st-juan-diego-coloring-wks",
+      "st-juan-diego-storybook-wks"
+    ],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "hs",
+        "name_en": "Holy See, biography of Saint Juan Diego",
+        "name_es": "Santa Sede, biografía de San Juan Diego",
+        "url": "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20020731_juan-diego_en.html"
+      },
+      {
+        "key": "jp2",
+        "name_en": "John Paul II, canonization homily, July 31, 2002",
+        "name_es": "Juan Pablo II, homilía de canonización, 31 de julio de 2002",
+        "url": "https://www.vatican.va/content/john-paul-ii/en/homilies/2002/documents/hf_jp-ii_hom_20020731_canonization-mexico.html"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "usccb",
+        "name_en": "USCCB, Saint Juan Diego prayer card",
+        "name_es": "USCCB, estampa de oración de San Juan Diego",
+        "url": "https://www.usccb.org/resources/2013-nmw-prayer-card"
+      }
+    ]
+  },
+  {
+    "slug_en": "nicholas",
+    "slug_es": "san-nicolas",
+    "name_en": "Saint Nicholas",
+    "name_es": "San Nicolás",
+    "title_en": "St. Nicholas: Memorial, Life, and Tradition",
+    "title_es": "San Nicolás: memoria, vida y tradición",
+    "answer_en": "Nicholas is remembered as a bishop whose charity was quiet, and whose name still belongs to children and travelers.",
+    "answer_es": "A Nicolás se le recuerda como un obispo cuya caridad fue callada, y cuyo nombre todavía pertenece a los niños y a los viajeros.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "December 6",
+        "es": "6 de diciembre",
+        "note_es": "Memoria libre en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Optional memorial on the U.S. liturgical calendar."
+      },
+      "born": {
+        "en": "Unknown",
+        "es": "Desconocido"
+      },
+      "died": {
+        "en": "December 6, 345 or 352",
+        "es": "6 de diciembre, 345 o 352"
+      },
+      "patron_of": [
+        {
+          "en": "Children, sailors, and travelers",
+          "es": "Los niños, los marineros y los viajeros"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "A bishop's vestments",
+          "es": "Las vestiduras de obispo"
+        }
+      ]
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Nicholas, pray for us.",
+      "text_es": "San Nicolás, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Nicholas's feast day?",
+        "a_en": "His optional memorial is December 6.",
+        "q_es": "¿Qué día se celebra a San Nicolás?",
+        "a_es": "Su memoria libre es el 6 de diciembre.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Nicholas?",
+        "a_en": "He was bishop of Myra in the fourth century.",
+        "q_es": "¿Quién fue San Nicolás?",
+        "a_es": "Fue obispo de Mira en el siglo IV.",
+        "source": "ce"
+      },
+      {
+        "q_en": "Are the gift stories about Saint Nicholas historical?",
+        "a_en": "The miracles and legends grew from tradition, and they should be told as tradition.",
+        "q_es": "¿Son históricos los relatos de regalos de San Nicolás?",
+        "a_es": "Los milagros y las leyendas crecieron de la tradición, y hay que contarlos como tradición.",
+        "source": "ce"
+      }
+    ],
+    "kids_summary_en": "Saint Nicholas was a bishop who loved to help people. Many stories about his gifts are tradition. His feast is December 6.",
+    "kids_summary_es": "San Nicolás fue un obispo que amaba ayudar a la gente. Muchos relatos de sus regalos son tradición. Su fiesta es el 6 de diciembre.",
+    "reel": null,
+    "related_saints": [
+      "patrick",
+      "joseph",
+      "martin-de-porres"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. Nicholas of Myra",
+        "name_es": "Enciclopedia Católica, San Nicolás de Mira",
+        "url": "https://www.newadvent.org/cathen/11063b.htm"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Nicholas",
+        "name_es": "Franciscan Media, San Nicolás",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-nicholas/"
+      }
+    ]
+  },
+  {
+    "slug_en": "lucy",
+    "slug_es": "santa-lucia",
+    "name_en": "Saint Lucy",
+    "name_es": "Santa Lucía",
+    "title_en": "St. Lucy: Memorial, Life, and Tradition",
+    "title_es": "Santa Lucía: memoria, vida y tradición",
+    "answer_en": "Lucy's name means light, and the Church keeps her feast as a lamp in the dark days of Advent.",
+    "answer_es": "El nombre de Lucía significa luz, y la Iglesia guarda su fiesta como una lámpara en los días oscuros de Adviento.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "December 13",
+        "es": "13 de diciembre",
+        "note_es": "Memoria en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Memorial on the U.S. liturgical calendar."
+      },
+      "born": {
+        "en": "Syracuse; the traditional year is about 283",
+        "es": "Siracusa; el año tradicional es hacia 283"
+      },
+      "died": {
+        "en": "Syracuse, traditionally 303",
+        "es": "Siracusa, tradicionalmente en 303"
+      },
+      "patron_of": [
+        {
+          "en": "People with eye afflictions",
+          "es": "Las personas con males de la vista",
+          "note_en": "Popular devotion.",
+          "note_es": "Devoción popular."
+        }
+      ],
+      "symbols": [
+        {
+          "en": "A lamp, in later art",
+          "es": "Una lámpara, en el arte posterior"
+        }
+      ]
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Lucy, virgin and martyr, pray for us.",
+      "text_es": "Santa Lucía, virgen y mártir, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Lucy's feast day?",
+        "a_en": "Her memorial is December 13.",
+        "q_es": "¿Qué día se celebra a Santa Lucía?",
+        "a_es": "Su memoria es el 13 de diciembre.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Lucy?",
+        "a_en": "She was a virgin martyr of Syracuse, named in the Roman Canon.",
+        "q_es": "¿Quién fue Santa Lucía?",
+        "a_es": "Fue virgen y mártir de Siracusa, nombrada en el Canon romano.",
+        "source": "ce"
+      },
+      {
+        "q_en": "Did Saint Lucy lose her eyes?",
+        "a_en": "That story is later tradition. The details of her Acts are not certain history.",
+        "q_es": "¿Santa Lucía perdió los ojos?",
+        "a_es": "Ese relato es tradición posterior. Los detalles de sus Actas no son historia segura.",
+        "source": "ce"
+      }
+    ],
+    "kids_summary_en": "Saint Lucy was a Christian girl in Sicily who died as a martyr. The Church remembers her on December 13.",
+    "kids_summary_es": "Santa Lucía fue una niña cristiana de Sicilia que murió mártir. La Iglesia la recuerda el 13 de diciembre.",
+    "reel": null,
+    "related_saints": [
+      "agnes",
+      "sebastian",
+      "tarcisius"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. Lucy",
+        "name_es": "Enciclopedia Católica, Santa Lucía",
+        "url": "https://www.newadvent.org/cathen/09414a.htm"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Lucy",
+        "name_es": "Franciscan Media, Santa Lucía",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-lucy/"
+      }
+    ]
+  },
+  {
+    "slug_en": "peter-and-paul",
+    "slug_es": "san-pedro-y-san-pablo",
+    "name_en": "Saints Peter and Paul",
+    "name_es": "San Pedro y San Pablo",
+    "title_en": "Sts. Peter and Paul: Solemnity, Life, and Rome",
+    "title_es": "San Pedro y San Pablo: solemnidad, vida y Roma",
+    "answer_en": "Peter and Paul died for Christ in Rome, and the Church still stands on the faith they preached.",
+    "answer_es": "Pedro y Pablo murieron por Cristo en Roma, y la Iglesia sigue en pie sobre la fe que ellos predicaron.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "June 29",
+        "es": "29 de junio",
+        "note_es": "Solemnidad en el calendario litúrgico de Estados Unidos.",
+        "note_en": "Solemnity on the U.S. liturgical calendar."
+      },
+      "born": {
+        "en": "Peter at Bethsaida; Paul at Tarsus",
+        "es": "Pedro en Betsaida; Pablo en Tarso"
+      },
+      "died": {
+        "en": "Rome, as martyrs; the year is not certain",
+        "es": "Roma, como mártires; el año no es seguro"
+      },
+      "symbols": [
+        {
+          "en": "Keys, for Peter; a sword, for Paul",
+          "es": "Las llaves, de Pedro; la espada, de Pablo"
+        }
+      ],
+      "patron_of": [
+        {
+          "en": "Rome",
+          "es": "Roma"
+        }
+      ]
+    },
+    "quote": null,
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saints Peter and Paul, pray for us.",
+      "text_es": "San Pedro y San Pablo, rueguen por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is the feast of Saints Peter and Paul?",
+        "a_en": "Their solemnity is June 29.",
+        "q_es": "¿Qué día se celebra a San Pedro y San Pablo?",
+        "a_es": "Su solemnidad es el 29 de junio.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who were Saints Peter and Paul?",
+        "a_en": "They were Apostles who preached the Gospel and died as martyrs in Rome.",
+        "q_es": "¿Quiénes fueron San Pedro y San Pablo?",
+        "a_es": "Fueron Apóstoles que predicaron el Evangelio y murieron mártires en Roma.",
+        "source": "ce"
+      },
+      {
+        "q_en": "Did Saint Peter die in Rome?",
+        "a_en": "Peter's death in Rome is a historical fact.",
+        "q_es": "¿Murió San Pedro en Roma?",
+        "a_es": "La muerte de Pedro en Roma es un hecho histórico.",
+        "source": "ce"
+      }
+    ],
+    "kids_summary_en": "Saint Peter and Saint Paul were Apostles who preached the Gospel. They died as martyrs in Rome. Their feast is June 29.",
+    "kids_summary_es": "San Pedro y San Pablo fueron Apóstoles que predicaron el Evangelio. Murieron mártires en Roma. Su fiesta es el 29 de junio.",
+    "reel": null,
+    "related_saints": [
+      "jude-thaddeus",
+      "mary-mother-of-god",
+      "joseph"
+    ],
+    "printables": [],
+    "scripture_refs": [
+      {
+        "ref_en": "Matthew 16:18",
+        "ref_es": "Mateo 16,18",
+        "url": "https://bible.usccb.org/bible/matthew/16",
+        "url_es": "https://bible.usccb.org/es/bible/matthew/16",
+        "why_en": "You are Peter, and upon this rock I will build my church.",
+        "why_es": "Tú eres Pedro, y sobre esta piedra edificaré mi Iglesia."
+      },
+      {
+        "ref_en": "Acts 9:15",
+        "ref_es": "Hechos 9,15",
+        "url": "https://bible.usccb.org/bible/acts/9",
+        "url_es": "https://bible.usccb.org/es/bible/acts/9",
+        "why_en": "Paul is a chosen instrument to carry the name of Christ.",
+        "why_es": "Pablo es un instrumento elegido para llevar el nombre de Cristo."
+      }
+    ],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "ce",
+        "name_en": "Catholic Encyclopedia, St. Peter",
+        "name_es": "Enciclopedia Católica, San Pedro",
+        "url": "https://www.newadvent.org/cathen/11744a.htm"
+      },
+      {
+        "key": "cep",
+        "name_en": "Catholic Encyclopedia, St. Paul",
+        "name_es": "Enciclopedia Católica, San Pablo",
+        "url": "https://www.newadvent.org/cathen/11567b.htm"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "rome",
+        "name_en": "Catholic Encyclopedia, Liturgical Books",
+        "name_es": "Enciclopedia Católica, Libros litúrgicos",
+        "url": "https://www.newadvent.org/cathen/09296a.htm"
+      },
+      {
+        "key": "b16",
+        "name_en": "Benedict XVI, general audience, May 17, 2006",
+        "name_es": "Benedicto XVI, audiencia general, 17 de mayo de 2006",
+        "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2006/documents/hf_ben-xvi_aud_20060517.html"
+      }
+    ]
+  },
+  {
+    "slug_en": "kateri",
+    "slug_es": "santa-kateri-tekakwitha",
+    "name_en": "Saint Kateri Tekakwitha",
+    "name_es": "Santa Kateri Tekakwitha",
+    "title_en": "St. Kateri Tekakwitha: Memorial, Life, and Prayer",
+    "title_es": "Santa Kateri Tekakwitha: memoria, vida y oración",
+    "answer_en": "Kateri loved Jesus without denying her people, and her short life is still a witness of prayer and courage.",
+    "answer_es": "Kateri amó a Jesús sin negar a su pueblo, y su vida breve sigue siendo un testimonio de oración y valor.",
+    "quick_facts": {
+      "feast_day": {
+        "en": "July 14",
+        "es": "14 de julio",
+        "note_en": "Memorial on the calendar for the United States.",
+        "note_es": "Memoria en el calendario de Estados Unidos."
+      },
+      "born": {
+        "en": "Near Auriesville, New York, about 1656",
+        "es": "Cerca de Auriesville, Nueva York, hacia 1656"
+      },
+      "died": {
+        "en": "Near Montreal, April 17, 1680",
+        "es": "Cerca de Montreal, 17 de abril de 1680"
+      },
+      "patron_of": [
+        {
+          "en": "Indigenous Americans",
+          "es": "Los indígenas de América"
+        }
+      ],
+      "symbols": [
+        {
+          "en": "A cross, and the lily",
+          "es": "Una cruz y el lirio"
+        }
+      ],
+      "canonized": {
+        "en": "October 21, 2012, by Pope Benedict XVI",
+        "es": "21 de octubre de 2012, por el papa Benedicto XVI"
+      }
+    },
+    "quote": {
+      "text_en": "Jesus, I love you.",
+      "text_es": "Jesús, te amo.",
+      "speaker": "Saint Kateri Tekakwitha",
+      "label_en": "Last words of Saint Kateri, as quoted by Pope Francis",
+      "label_es": "Últimas palabras de Santa Kateri, citadas por el papa Francisco",
+      "source": "fp"
+    },
+    "prayer": {
+      "type": "invocation",
+      "text_en": "Saint Kateri Tekakwitha, pray for us.",
+      "text_es": "Santa Kateri Tekakwitha, ruega por nosotros.",
+      "source": "prayer"
+    },
+    "faq": [
+      {
+        "q_en": "When is Saint Kateri Tekakwitha's feast day?",
+        "a_en": "In the United States her memorial is July 14.",
+        "q_es": "¿Qué día se celebra a Santa Kateri Tekakwitha?",
+        "a_es": "En Estados Unidos su memoria es el 14 de julio.",
+        "source": "cal"
+      },
+      {
+        "q_en": "Who was Saint Kateri Tekakwitha?",
+        "a_en": "She was a Mohawk woman, the first Native American saint of North America.",
+        "q_es": "¿Quién fue Santa Kateri Tekakwitha?",
+        "a_es": "Fue una mujer mohawk, la primera santa indígena de América del Norte.",
+        "source": "fp"
+      },
+      {
+        "q_en": "When was Saint Kateri canonized?",
+        "a_en": "Pope Benedict XVI canonized her on October 21, 2012.",
+        "q_es": "¿Cuándo fue canonizada Santa Kateri?",
+        "a_es": "El papa Benedicto XVI la canonizó el 21 de octubre de 2012.",
+        "source": "b16"
+      }
+    ],
+    "kids_summary_en": "Saint Kateri was a young Mohawk woman who was baptized and loved to pray. She died in 1680. Her feast in the United States is July 14.",
+    "kids_summary_es": "Santa Kateri fue una joven mohawk que fue bautizada y amaba rezar. Murió en 1680. Su fiesta en Estados Unidos es el 14 de julio.",
+    "reel": null,
+    "related_saints": [
+      "juan-diego",
+      "rose-of-lima",
+      "martin-de-porres"
+    ],
+    "printables": [],
+    "scripture_refs": [],
+    "catechism_refs": [],
+    "image": null,
+    "sources": [
+      {
+        "key": "fp",
+        "name_en": "Francis, general audience, August 30, 2023",
+        "name_es": "Francisco, audiencia general, 30 de agosto de 2023",
+        "url": "https://www.vatican.va/content/francesco/en/audiences/2023/documents/20230830-udienza-generale.html"
+      },
+      {
+        "key": "b16",
+        "name_en": "Benedict XVI, canonization homily, October 21, 2012",
+        "name_es": "Benedicto XVI, homilía de canonización, 21 de octubre de 2012",
+        "url": "https://www.vatican.va/content/benedict-xvi/en/homilies/2012/documents/hf_ben-xvi_hom_20121021_canonizzazioni.html"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Kateri Tekakwitha",
+        "name_es": "Franciscan Media, Santa Kateri Tekakwitha",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-kateri-tekakwitha/"
+      },
+      {
+        "key": "cal",
+        "name_en": "USCCB, Liturgical Calendar 2026",
+        "name_es": "USCCB, Calendario litúrgico 2026",
+        "url": "https://www.usccb.org/resources/2026cal.pdf"
+      },
+      {
+        "key": "prayer",
+        "name_en": "Traditional invocation",
+        "name_es": "Invocación tradicional"
       }
     ]
   }
