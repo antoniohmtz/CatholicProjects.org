@@ -3,6 +3,8 @@ import { SAINT_EDITORIAL } from "../_lib/saintEditorial";
 import { saintsSortedByFeast } from "../_lib/saintStoryLoader";
 import { saintImageObjectPosition } from "../_lib/saintStorySchema";
 import { saintCardFeastLabel, saintPath, saintSlug } from "../_lib/saints";
+import { saintSearchHaystack } from "../_lib/saintHubSearch";
+import { SaintHubSearch } from "./SaintHubSearch";
 import { MONTH_NAMES, calendarHasFeastData, CALENDAR_PATHS } from "../_lib/saintCalendar";
 import type { Lang } from "../_lib/seo";
 
@@ -19,7 +21,15 @@ const COPY = {
   },
 } as const;
 
-export function SaintStoryIndex({ lang, month }: { lang: Lang; month?: number }) {
+function hubHref(hub: string, month: number | undefined, query: string) {
+  const params = new URLSearchParams();
+  if (month) params.set("month", String(month));
+  if (query.trim()) params.set("q", query.trim());
+  const search = params.toString();
+  return search ? `${hub}?${search}` : hub;
+}
+
+export function SaintStoryIndex({ lang, month, query = "" }: { lang: Lang; month?: number; query?: string }) {
   const t = COPY[lang];
   const saints = saintsSortedByFeast().filter((saint) => {
     if (!month) return true;
@@ -28,18 +38,19 @@ export function SaintStoryIndex({ lang, month }: { lang: Lang; month?: number })
   const months = MONTH_NAMES[lang];
   const showCalendar = calendarHasFeastData();
   const hub = lang === "es" ? "/catholic-saint-stories/santos" : "/catholic-saint-stories/saints";
+  const empty = lang === "es" ? "No encontramos ese santo. Prueba con otro nombre." : "No saint found. Try another name.";
 
   return (
     <section className="ss-index" aria-label={lang === "es" ? "Santos" : "Saints"}>
+      <SaintHubSearch lang={lang} initialQuery={query} />
       <nav className="ss-monthFilter" aria-label={t.filter}>
-        <Link href={hub} className={!month ? "ss-filterOn" : "ss-filter"}>
+        <Link href={hubHref(hub, undefined, query)} className={!month ? "ss-filterOn" : "ss-filter"}>
           {t.allMonths}
         </Link>
         {months.map((name, index) => {
           const value = index + 1;
-          const href = `${hub}?month=${value}`;
           return (
-            <Link key={name} href={href} className={month === value ? "ss-filterOn" : "ss-filter"}>
+            <Link key={name} href={hubHref(hub, value, query)} className={month === value ? "ss-filterOn" : "ss-filter"}>
               {name}
             </Link>
           );
@@ -57,7 +68,7 @@ export function SaintStoryIndex({ lang, month }: { lang: Lang; month?: number })
           const copy = saint[lang];
           const monogram = SAINT_EDITORIAL[saint.slug]?.monogram ?? copy.name.replace(/^(Saint|San|Santa|Holy|Blessed|Beato|Nuestra Señora de|Our Lady of)\s+/i, "").slice(0, 1);
           return (
-            <li key={saint.slug}>
+            <li key={saint.slug} data-saint-card="" data-saint-search={saintSearchHaystack(saint)}>
               <Link href={saintPath(lang, saintSlug(saint, lang))} className="ss-card">
                 <span className="ss-cardArt">
                   {image ? (
@@ -84,6 +95,7 @@ export function SaintStoryIndex({ lang, month }: { lang: Lang; month?: number })
           );
         })}
       </ul>
+      <p className="ss-searchEmpty" data-saint-search-empty="" hidden>{empty}</p>
     </section>
   );
 }

@@ -1,7 +1,8 @@
 import { loadAllSaints } from "../app/catholic-saint-stories/_lib/saintStoryLoader";
 import { buildSaintIndexJsonLd, buildSaintIndexMetadata, buildSaintJsonLd, buildSaintMetadata } from "../app/catholic-saint-stories/_lib/saintSeo";
 import { saintPageTitle } from "../app/catholic-saint-stories/_lib/saintStoryView";
-import { saintPath, saintSlug } from "../app/catholic-saint-stories/_lib/saints";
+import { saintCardFeastLabel, saintFeastDisplay, saintPath, saintSlug } from "../app/catholic-saint-stories/_lib/saints";
+import { saintMatchesHubQuery, saintSearchHaystack } from "../app/catholic-saint-stories/_lib/saintHubSearch";
 import { SITE } from "../app/catholic-saint-stories/_lib/seo";
 
 function assert(condition: unknown, message: string): asserts condition {
@@ -31,6 +32,7 @@ for (const lang of ["en", "es"] as const) {
   assert(!/video|film|story|stories|historia/i.test(`${hubTitle} ${hub.description ?? ""}`), `${lang} hub metadata stays free of video language`);
   assert(hub.openGraph && "siteName" in hub.openGraph && hub.openGraph.siteName === "CatholicProjects.org", `${lang} hub og:site_name`);
   assert(hubGraph.some((node) => node["@type"] === "BreadcrumbList"), `${lang} hub BreadcrumbList`);
+  assert(hubGraph.some((node) => node["@type"] === "WebSite" && JSON.stringify(node).includes("SearchAction")), `${lang} hub SearchAction`);
   assert(!JSON.stringify(hubLd).includes("VideoObject"), `${lang} hub JSON-LD has no VideoObject`);
   assert(!/short saint videos|videos cortos/i.test(JSON.stringify(hubLd)), `${lang} hub JSON-LD does not describe videos`);
 
@@ -78,6 +80,36 @@ for (const lang of ["en", "es"] as const) {
     descriptions.add(`${lang}:${description}`);
   }
 }
+
+for (const saint of saints) {
+  for (const lang of ["en", "es"] as const) {
+    const title = saintPageTitle(saint, lang);
+    const card = saintCardFeastLabel(saint, lang);
+    const date = saintFeastDisplay(saint, lang);
+    const rank = lang === "es"
+      ? title.match(/\|\s*(Solemnidad|Fiesta|Memoria libre|Memoria):/)?.[1] ?? null
+      : title.match(/\|\s*(Solemnity|Optional Memorial|Memorial|Feast Day|Feast):/)?.[1] ?? null;
+    const expectedRank = rank === "Feast Day" ? "Feast" : rank;
+    const expected = expectedRank ? `${expectedRank}: ${date}` : date;
+    assert(card === expected, `${saint.slug} ${lang} card rank "${card}" should match the page title rank`);
+  }
+}
+assert(saintCardFeastLabel(saints.find((saint) => saint.slug === "valentine")!, "en") === "February 14", "Valentine card shows the date only");
+assert(saintCardFeastLabel(saints.find((saint) => saint.slug === "patrick")!, "en") === "Optional Memorial: March 17", "Patrick card uses Optional Memorial");
+assert(saintCardFeastLabel(saints.find((saint) => saint.slug === "patrick")!, "es") === "Memoria libre: 17 de marzo", "Patrick Spanish card uses Memoria libre");
+
+function hubHits(query: string) {
+  return saints.filter((saint) => saintMatchesHubQuery(saintSearchHaystack(saint), query)).map((saint) => saint.slug);
+}
+assert(hubHits("padre pio").includes("padre-pio") && hubHits("pio").includes("padre-pio"), "padre pio and pio find Saint Pio");
+assert(hubHits("st pio").includes("padre-pio"), "st prefix is ignored");
+assert(hubHits("guadalupe").includes("our-lady-of-guadalupe") && hubHits("juan diego").includes("juan-diego"), "guadalupe and juan diego match");
+assert(hubHits("fatima").includes("our-lady-of-fatima") && hubHits("fátima").includes("our-lady-of-fatima"), "fatima matches with or without the accent");
+assert(hubHits("mother teresa").includes("teresa-of-calcutta") && hubHits("madre teresa").includes("teresa-of-calcutta"), "Mother Teresa aliases match");
+const maryHits = hubHits("virgin mary");
+assert(maryHits.includes("mary-mother-of-god") && maryHits.includes("our-lady-of-guadalupe") && maryHits.includes("our-lady-of-fatima"), "virgin mary finds Holy Mary and the Marian pages");
+assert(hubHits("virgen maria").includes("mary-mother-of-god") && hubHits("mary").includes("our-lady-of-fatima"), "virgen maria and mary find the Marian pages");
+assert(hubHits("zzzz-no-saint").length === 0, "an unknown name matches no saint");
 
 assert(titles.size === 88, `expected 88 unique titles, got ${titles.size}`);
 assert(descriptions.size === 88, `expected 88 unique descriptions, got ${descriptions.size}`);

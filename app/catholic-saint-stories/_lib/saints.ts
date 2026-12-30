@@ -28,6 +28,7 @@ export type Saint = {
   related: string[];
   videos: SaintVideo[];
   sources: SaintSource[];
+  aliases?: string[];
   en: SaintCopy;
   es: SaintCopy;
 } & Omit<SaintStoryFields, "sources">;
@@ -54,14 +55,21 @@ function englishFeastDate(feast: string) {
 function saintFeastRank(saint: Saint, lang: Lang) {
   const title = saint[lang].seoTitle;
   if (lang === "es") {
-    const match = title.match(/\|\s*(Fiesta|Memoria|Solemnidad)\b/i);
-    return match ? match[1] : "Fiesta";
+    const match = title.match(/\|\s*(Solemnidad|Fiesta|Memoria libre|Memoria)\b/i);
+    if (!match) return null;
+    const rank = match[1].toLocaleLowerCase("es");
+    if (rank === "solemnidad") return "Solemnidad";
+    if (rank === "fiesta") return "Fiesta";
+    if (rank === "memoria libre") return "Memoria libre";
+    return "Memoria";
   }
-  const match = title.match(/\|\s*(Feast Day|Feast|Memorial|Solemnity)\b/i);
-  if (!match) return "Feast Day";
-  if (/^memorial$/i.test(match[1])) return "Memorial";
-  if (/^solemnity$/i.test(match[1])) return "Solemnity";
-  return "Feast Day";
+  const match = title.match(/\|\s*(Solemnity|Optional Memorial|Memorial|Feast Day|Feast)\b/i);
+  if (!match) return null;
+  const rank = match[1].toLocaleLowerCase("en");
+  if (rank === "solemnity") return "Solemnity";
+  if (rank === "optional memorial") return "Optional Memorial";
+  if (rank === "memorial") return "Memorial";
+  return "Feast";
 }
 
 /** Visible feast date: "October 12" in English, "12 de octubre" in Spanish. */
@@ -69,9 +77,11 @@ export function saintFeastDisplay(saint: Saint, lang: Lang) {
   return lang === "es" ? saint.es.feast : englishFeastDate(saint.en.feast);
 }
 
-/** Homepage card line: "Feast Day: October 12", "Memorial: May 10", "Fiesta: 12 de octubre". */
+/** Card line from the page-title rank: "Feast: December 12", "Optional Memorial: March 17", or just the date. */
 export function saintCardFeastLabel(saint: Saint, lang: Lang) {
-  return `${saintFeastRank(saint, lang)}: ${saintFeastDisplay(saint, lang)}`;
+  const rank = saintFeastRank(saint, lang);
+  const date = saintFeastDisplay(saint, lang);
+  return rank ? `${rank}: ${date}` : date;
 }
 
 export const SAINTS: Saint[] = [
@@ -298,6 +308,7 @@ export const SAINTS: Saint[] = [
   },
   {
     slug: "mary-mother-of-god",
+    aliases: ["Virgin Mary", "Virgen María", "Virgen Maria", "Mary", "María", "Maria", "Mother of God", "Madre de Dios"],
     related: ["our-lady-of-guadalupe", "joseph", "therese-of-lisieux"],
     videos: [],
     sources: [
@@ -497,6 +508,7 @@ export const SAINTS: Saint[] = [
   {
     slug: "padre-pio",
     slugEs: "san-pio-de-pietrelcina",
+    aliases: ["Padre Pio", "Padre Pío", "Pio", "Pío", "Saint Pio", "San Pío"],
     related: ["francis-of-assisi", "maximilian-kolbe", "anthony-of-padua"],
     videos: [],
     sources: [
@@ -668,6 +680,7 @@ export const SAINTS: Saint[] = [
   {
     slug: "our-lady-of-guadalupe",
     slugEs: "nuestra-senora-de-guadalupe",
+    aliases: ["Guadalupe", "Virgin Mary", "Virgen María", "Virgen Maria", "Mary", "María", "Maria", "Juan Diego"],
     related: ["juan-diego", "mary-mother-of-god", "joseph"],
     videos: [],
     sources: [
@@ -1246,6 +1259,7 @@ export const SAINTS: Saint[] = [
   {
     slug: "our-lady-of-fatima",
     slugEs: "nuestra-senora-de-fatima",
+    aliases: ["Fatima", "Fátima", "Virgin Mary", "Virgen María", "Virgen Maria", "Mary", "María", "Maria"],
     related: ["our-lady-of-guadalupe", "mary-mother-of-god", "joseph"],
     videos: [],
     sources: [
@@ -1563,6 +1577,7 @@ export const SAINTS: Saint[] = [
   {
     slug: "teresa-of-calcutta",
     slugEs: "santa-teresa-de-calcuta",
+    aliases: ["Mother Teresa", "Madre Teresa", "Mother Teresa of Calcutta", "Madre Teresa de Calcuta"],
     related: ["vincent-de-paul", "damien-of-molokai", "martin-de-porres"],
     videos: [],
     sources: [
@@ -1682,6 +1697,7 @@ export const SAINTS: Saint[] = [
   {
     slug: "juan-diego",
     slugEs: "san-juan-diego",
+    aliases: ["Juan Diego", "Guadalupe"],
     related: ["our-lady-of-guadalupe", "rose-of-lima", "martin-de-porres"],
     videos: [],
     sources: [
