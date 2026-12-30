@@ -5,8 +5,8 @@ import { SAINT_PATHS, saintFeastDisplay, saintPath, saintSlug, type Saint } from
 import { SITE, type Lang } from "../_lib/seo";
 import { exploreSaints } from "../_lib/saintEditorial";
 import { saintOgPageCredit } from "../_lib/saintOgPortraits";
-import { publishedPrintableLinksForSaint, saintPrintableHeading } from "../../../lib/saintPrintableLinks";
-import { getPublishedPrintables, printableHubPath } from "../../../lib/publicPrintables";
+import { saintWorksheetBlockForSaint } from "../../../lib/saintPrintableLinks";
+import { getPublishedPrintables } from "../../../lib/publicPrintables";
 import { saintStoryView } from "../_lib/saintStoryView";
 import type { LoadedSaint } from "../_lib/saintStoryLoader";
 import type { SaintImage } from "../_lib/saintStorySchema";
@@ -225,11 +225,11 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
   const shareText = quoteText ? `${quoteText} — ${view.quoteLabel ?? c.name}` : `${c.name}. ${copy.hook}`;
   const more = view.showRelated ? view.related.slice(0, 3) : exploreSaints(saint, 3);
   const quoteLabel = view.quoteLabel ?? (c.quote ? t.quote : t.share);
-  let printableBlock: ReturnType<typeof publishedPrintableLinksForSaint> = null;
+  let printableBlock: ReturnType<typeof saintWorksheetBlockForSaint> | null = null;
   try {
-    printableBlock = publishedPrintableLinksForSaint(saint, lang, await getPublishedPrintables());
+    printableBlock = saintWorksheetBlockForSaint(saint, lang, await getPublishedPrintables());
   } catch {
-    printableBlock = null;
+    printableBlock = saintWorksheetBlockForSaint(saint, lang, []);
   }
   const showTeach = Boolean(view.kids);
   const feastKicker = view.facts.find((fact) => fact.key === "feast")?.value ?? saintFeastDisplay(saint, lang);
@@ -324,32 +324,38 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
 
       {printableBlock ? (
         <section className="cst-printables cst-printablesNear" data-saint-section="worksheets" aria-labelledby="saint-printables-heading">
-          <h2 id="saint-printables-heading">{saintPrintableHeading(lang)}</h2>
+          <h2 id="saint-printables-heading">{printableBlock.heading}</h2>
           <p className="cst-printablesLead">{printableBlock.subline}</p>
-          <ul className="cst-printableGrid">
-            {printableBlock.links.map((item) => (
-              <li key={item.slug}>
-                <Link href={item.href} className="cst-printableCard">
-                  <span className="cst-printableThumb">
-                    {item.previewUrl ? (
-                      <Image
-                        src={item.previewUrl}
-                        alt={item.alt}
-                        fill
-                        sizes="(max-width: 680px) 90vw, 520px"
-                        quality={85}
-                        loading="lazy"
-                      />
-                    ) : null}
-                  </span>
-                  <span className="cst-printableCopy">
-                    <span className="cst-printableLabel">{item.label}</span>
-                    <span className="cst-printableFree">{item.freeLabel}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {printableBlock.links.length ? (
+            <ul className="cst-printableGrid">
+              {printableBlock.links.map((item) => (
+                <li key={item.slug}>
+                  <Link href={item.href} className="cst-printableCard">
+                    <span className="cst-printableThumb">
+                      {item.previewUrl ? (
+                        <Image
+                          src={item.previewUrl}
+                          alt={item.alt}
+                          fill
+                          sizes="(max-width: 680px) 90vw, 520px"
+                          quality={85}
+                          loading="lazy"
+                        />
+                      ) : null}
+                    </span>
+                    <span className="cst-printableCopy">
+                      <span className="cst-printableLabel">{item.label}</span>
+                      <span className="cst-printableFree">{item.freeLabel}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : printableBlock.fallback ? (
+            <p className="cst-printablesFallback">
+              <Link href={printableBlock.fallback.href}>{printableBlock.fallback.label}</Link>
+            </p>
+          ) : null}
           {printableBlock.links.some((item) => item.kind === "coloring") ? (
             <p className="cst-printablesLead">
               <Link href={lang === "es" ? "/es/imprimibles/dibujos-catolicos-para-colorear" : "/printables/catholic-coloring-pages"}>
@@ -478,14 +484,6 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
         ) : saintOgPageCredit(saint.slug, lang) ? (
           <p className="cst-sourceCredit">{saintOgPageCredit(saint.slug, lang)}</p>
         ) : null}
-
-        {printableBlock ? null : (
-          <p className="cst-quietWorksheets">
-            <Link href={printableHubPath(lang)}>
-              {lang === "es" ? "Hojas gratis para el catecismo" : "Free Catholic worksheets for catechism class"}
-            </Link>
-          </p>
-        )}
 
         <section className="cst-moreWrap" data-saint-section={view.showRelated ? "related" : undefined}>
           <h2>{view.showRelated ? t.related : t.more}</h2>
@@ -642,6 +640,7 @@ const CSS = `
 .cst-printablesNear a{color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px;}
 .cst-printables h2{margin:0 0 8px;font-family:var(--serif);font-weight:600;font-size:1.7rem;line-height:1.2;}
 .cst-printablesLead{margin:0 0 20px;color:var(--muted);font-family:var(--sans);font-size:15px;line-height:1.55;}
+.cst-printablesFallback{margin:0;font-family:var(--sans);font-size:15px;line-height:1.55;}
 .cst-printableGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none;}
 .cst-printableCard{display:flex;flex-direction:column;gap:10px;min-width:0;color:var(--text);text-decoration:none;}
 .cst-printableThumb{position:relative;display:block;width:100%;aspect-ratio:4/3;overflow:hidden;border:1px solid rgba(196,161,90,.38);background:#1A140F;

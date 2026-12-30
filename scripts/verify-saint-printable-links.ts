@@ -1,16 +1,16 @@
 import { getSaint, saintPath, saintSlug } from "../app/catholic-saint-stories/_lib/saints";
 import {
-  SAINT_PRINTABLE_MAP,
   expectedPrintableSlug,
-  mapEntryForPrintableSlug,
-  mapEntryForStorySlug,
+  printableStemFromSlug,
   publishedPrintableLinksForSaint,
+  saintForPrintableSlug,
   saintPrintableHeading,
   saintPrintablePreviewAlt,
   saintPrintablePreviewPath,
   saintPrintableSubline,
   saintStoryBackLinkForPrintable,
   saintStoryReadLabel,
+  saintWorksheetBlockForSaint,
 } from "../lib/saintPrintableLinks";
 import type { ResourceRecord } from "../lib/resources";
 
@@ -43,33 +43,24 @@ function sheet(partial: Partial<ResourceRecord> & Pick<ResourceRecord, "slug" | 
   };
 }
 
-assert(SAINT_PRINTABLE_MAP.length === 8, "expected eight mapped saints with printables");
-
-const francis = mapEntryForStorySlug("francis-of-assisi");
-const fatima = mapEntryForStorySlug("francisco-and-jacinta-marto");
-assert(francis?.printableStem === "st-francis-of-assisi", "Francis of Assisi must map to the Assisi printable stem");
-assert(fatima?.printableStem === "sts-francisco-and-jacinta-marto", "Fátima must map to the Marto printable stem");
-assert(
-  mapEntryForPrintableSlug("sts-francisco-and-jacinta-marto-ref")?.storySlug === "francisco-and-jacinta-marto",
-  "Fátima reference slug must not resolve to St. Francis of Assisi",
-);
-assert(
-  mapEntryForPrintableSlug("st-francis-of-assisi-ref")?.storySlug === "francis-of-assisi",
-  "Assisi reference slug must resolve to St. Francis of Assisi",
-);
-assert(
-  mapEntryForPrintableSlug("st-francis-of-assisi-storybook-wks")?.printableStem !== "sts-francisco-and-jacinta-marto",
-  "Assisi storybook must not resolve to the Fátima stem",
-);
-assert(mapEntryForPrintableSlug("nativity-storybook-wks") === null, "unrelated slugs stay unmapped");
-assert(mapEntryForPrintableSlug("st-francis-de-sales-ref") === null, "substring francis must not match a mapped stem");
+assert(printableStemFromSlug("st-francis-of-assisi-ref") === "st-francis-of-assisi", "Francis stem");
+assert(printableStemFromSlug("sts-francisco-and-jacinta-marto-ref") === "sts-francisco-and-jacinta-marto", "Fatima stem");
+assert(printableStemFromSlug("st-joseph-stand-up-wks") === "st-joseph", "Joseph stand-up stem");
+assert(saintForPrintableSlug("st-francis-of-assisi-ref")?.slug === "francis-of-assisi", "Assisi printable maps to Francis");
+assert(saintForPrintableSlug("sts-francisco-and-jacinta-marto-ref") === null, "Fatima printables have no story page yet");
+assert(saintForPrintableSlug("st-francis-de-sales-ref") === null, "substring francis must not match a saint stem");
+assert(saintForPrintableSlug("nativity-storybook-wks") === null, "unrelated slugs stay unmapped");
 
 const francisSaint = getSaint("francis-of-assisi");
 const ritaSaint = getSaint("rita-of-cascia");
 const anthonySaint = getSaint("anthony-of-padua");
+const pioSaint = getSaint("padre-pio");
+const josephSaint = getSaint("joseph");
 assert(francisSaint, "St. Francis of Assisi story page must exist");
 assert(ritaSaint, "St. Rita of Cascia story page must exist");
 assert(anthonySaint, "St. Anthony of Padua story page must exist");
+assert(pioSaint, "Padre Pio story page must exist");
+assert(josephSaint, "St. Joseph story page must exist");
 assert(saintSlug(francisSaint, "es") === "san-francisco-de-asis", "Spanish Francis story slug");
 assert(saintSlug(ritaSaint, "es") === "santa-rita-de-casia", "Spanish Rita story slug");
 assert(saintSlug(anthonySaint, "es") === "san-antonio-de-padua", "Spanish Anthony story slug");
@@ -83,18 +74,16 @@ assert(getSaint("augustine"), "Augustine now has a story page");
 assert(getSaint("john-bosco"), "John Bosco now has a story page");
 assert(!getSaint("francisco-and-jacinta-marto"), "Fátima shepherds have no story page yet");
 
-assert(saintPrintableHeading("en", francis!) === "Free Catholic Worksheets", "EN heading");
-assert(saintPrintableHeading("es", francis!) === "Hojas gratis para catecismo", "ES heading for a saint");
-assert(saintPrintableHeading("es", mapEntryForStorySlug("rita-of-cascia")!) === "Hojas gratis para catecismo", "ES heading for St. Rita");
-assert(saintPrintableHeading("es", fatima!) === "Hojas gratis para catecismo", "ES heading for plural saints");
-
-assert(saintStoryReadLabel("en", francis!) === "Read about St. Francis of Assisi", "EN read label");
-assert(saintStoryReadLabel("es", francis!) === "Lee sobre San Francisco de Asís", "ES read label");
-assert(saintStoryReadLabel("es", mapEntryForStorySlug("rita-of-cascia")!) === "Lee sobre Santa Rita de Casia", "ES Rita read label");
+assert(saintPrintableHeading("en", francisSaint) === "Free worksheets for this saint", "EN heading");
+assert(saintPrintableHeading("es", francisSaint) === "Hojas gratis de este santo", "ES heading for a saint");
+assert(saintPrintableHeading("es", ritaSaint) === "Hojas gratis de esta santa", "ES heading for St. Rita");
+assert(saintStoryReadLabel("en", francisSaint) === "Read St. Francis of Assisi's life", "EN read label");
+assert(saintStoryReadLabel("es", francisSaint) === "Lee la vida de San Francisco de Asís", "ES read label");
+assert(saintStoryReadLabel("es", ritaSaint) === "Lee la vida de Santa Rita de Casia", "ES Rita read label");
 assert(saintPrintableSubline("en") === "Print them for catechism class or home.", "EN printables subline");
 assert(saintPrintableSubline("es") === "Imprímelas para el catecismo o la casa.", "ES printables subline");
 assert(
-  saintPrintablePreviewAlt("en", francis!, "coloring") === "St. Francis of Assisi coloring page preview",
+  saintPrintablePreviewAlt("en", francisSaint, "coloring") === "Saint Francis of Assisi coloring page preview",
   "EN coloring alt text",
 );
 
@@ -117,6 +106,12 @@ const published = [
     category: "saints",
     title_en: "St. Rita of Cascia Coloring Sheet",
     status: "draft",
+  }),
+  sheet({
+    slug: "st-joseph-stand-up-wks",
+    category: "saints",
+    title_en: "St. Joseph the Carpenter Stand-Up Craft",
+    title_es: "Manualidad: San José el carpintero",
   }),
 ];
 
@@ -168,18 +163,27 @@ assert(
 const ritaLinks = publishedPrintableLinksForSaint(ritaSaint, "es", published);
 assert(ritaLinks === null, "draft Rita sheets must stay unpublished");
 
+const pioBlock = saintWorksheetBlockForSaint(pioSaint, "en", published);
+assert(pioBlock.links.length === 0, "Padre Pio has no published sheets in this fixture");
+assert(pioBlock.fallback?.href === "/printables/saints", "saints without sheets fall back to the saints category");
+assert(pioBlock.heading === "Free worksheets for this saint", "fallback keeps the saint worksheet heading");
+
+const josephLinks = publishedPrintableLinksForSaint(josephSaint, "en", published);
+assert(josephLinks?.links[0]?.slug === "st-joseph-stand-up-wks", "Joseph stand-up sheet matches the Joseph story");
+assert(josephLinks?.links[0]?.label === "St. Joseph the Carpenter Stand-Up Craft", "stand-up uses the visitor title");
+
 const backEn = saintStoryBackLinkForPrintable("st-francis-of-assisi-ref", "en");
 const backEs = saintStoryBackLinkForPrintable("st-francis-of-assisi-coloring-wks", "es");
 assert(backEn?.href === "/catholic-saint-stories/saints/francis-of-assisi", "EN back-link path");
-assert(backEn?.label === "Read about St. Francis of Assisi", "EN back-link label");
+assert(backEn?.label === "Read St. Francis of Assisi's life", "EN back-link label");
 assert(backEs?.href === "/catholic-saint-stories/santos/san-francisco-de-asis", "ES back-link path");
-assert(backEs?.label === "Lee sobre San Francisco de Asís", "ES back-link label");
+assert(backEs?.label === "Lee la vida de San Francisco de Asís", "ES back-link label");
 assert(
   saintStoryBackLinkForPrintable("st-juan-diego-ref", "en")?.href === "/catholic-saint-stories/saints/juan-diego",
   "Juan Diego printable links back to the saint profile",
 );
 assert(
-  saintStoryBackLinkForPrintable("st-juan-diego-ref", "es")?.label === "Lee sobre San Juan Diego",
+  saintStoryBackLinkForPrintable("st-juan-diego-ref", "es")?.label === "Lee la vida de San Juan Diego",
   "Spanish Juan Diego printable links back to the saint profile",
 );
 assert(

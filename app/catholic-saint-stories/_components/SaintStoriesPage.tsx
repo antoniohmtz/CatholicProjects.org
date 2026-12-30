@@ -15,8 +15,8 @@ const COPY = {
     lead: "Short lives of the saints, with the feast day of each.",
   },
   es: {
-    h1: "Vidas de los santos",
-    lead: "Vidas breves de los santos, con el día de fiesta de cada uno.",
+    h1: "Vidas de santos para niños",
+    lead: "Vidas de santos para niños, con el día de fiesta de cada uno.",
   },
 } as const;
 

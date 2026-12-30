@@ -33,7 +33,7 @@ for (const lang of ["en", "es"] as const) {
   const hubGraph = hubLd["@graph"] as Array<Record<string, unknown>>;
   assert(hub.alternates?.canonical === `${SITE}${lang === "en" ? "/catholic-saint-stories/saints" : "/catholic-saint-stories/santos"}`, `${lang} hub canonical`);
   const hubTitle = hub.title && typeof hub.title === "object" && "absolute" in hub.title ? String(hub.title.absolute) : "";
-  assert(hubTitle === (lang === "en" ? "Lives of the Saints | Catholic Projects" : "Vidas de los santos | Catholic Projects"), `${lang} hub title`);
+  assert(hubTitle === (lang === "en" ? "Lives of the Saints | Catholic Projects" : "Vidas de santos para niños | Catholic Projects"), `${lang} hub title`);
   assert(!/video|film|story|stories|historia/i.test(`${hubTitle} ${hub.description ?? ""}`), `${lang} hub metadata stays free of video language`);
   assert(hub.openGraph && "siteName" in hub.openGraph && hub.openGraph.siteName === "Catholic Projects", `${lang} hub og:site_name`);
   assert(hubGraph.some((node) => node["@type"] === "BreadcrumbList"), `${lang} hub BreadcrumbList`);

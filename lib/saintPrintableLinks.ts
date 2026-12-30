@@ -1,79 +1,23 @@
-import { getSaint, saintPath, saintSlug, type Saint } from "../app/catholic-saint-stories/_lib/saints";
-import { libraryTypeLabel } from "./printableKind";
+import { SAINTS, getSaint, saintPath, saintSlug, type Saint } from "../app/catholic-saint-stories/_lib/saints";
+import { printableCategoryPath } from "./printablePaths";
+import { displayResourceTitle, librarySheetKind, libraryTypeLabel } from "./printableKind";
 import { printableDetailPath } from "./publicPrintables";
 import { resourcePreviewUrl, type ResourceLang, type ResourceRecord } from "./resources";
 
 /**
- * Explicit story-slug → printable-stem table.
- * Never match by substring: "francisco" must not attach Fátima sheets to St. Francis of Assisi.
- * Saints without a Catholic Saint Stories page stay listed so a later story page can light up.
+ * Match published saint sheets to a story page from the saint slug and the
+ * printable slug stem. Never match by substring: "francisco" must not attach
+ * Fátima sheets to St. Francis of Assisi.
  */
-export type SaintPrintableMapEntry = {
-  storySlug: string;
-  printableStem: string;
-  /** Spanish heading form: este santo / esta santa / estos santos */
-  esHeading: "santo" | "santa" | "santos";
-  watchName: { en: string; es: string };
-};
-
-export const SAINT_PRINTABLE_MAP: readonly SaintPrintableMapEntry[] = [
-  {
-    storySlug: "francis-of-assisi",
-    printableStem: "st-francis-of-assisi",
-    esHeading: "santo",
-    watchName: { en: "St. Francis of Assisi", es: "San Francisco de Asís" },
-  },
-  {
-    storySlug: "anthony-of-padua",
-    printableStem: "st-anthony-of-padua",
-    esHeading: "santo",
-    watchName: { en: "St. Anthony of Padua", es: "San Antonio de Padua" },
-  },
-  {
-    storySlug: "juan-diego",
-    printableStem: "st-juan-diego",
-    esHeading: "santo",
-    watchName: { en: "St. Juan Diego", es: "San Juan Diego" },
-  },
-  {
-    storySlug: "rita-of-cascia",
-    printableStem: "st-rita-of-cascia",
-    esHeading: "santa",
-    watchName: { en: "St. Rita of Cascia", es: "Santa Rita de Casia" },
-  },
-  {
-    storySlug: "tarcisius",
-    printableStem: "st-tarcisius",
-    esHeading: "santo",
-    watchName: { en: "St. Tarcisius", es: "San Tarsicio" },
-  },
-  {
-    storySlug: "augustine",
-    printableStem: "st-augustine",
-    esHeading: "santo",
-    watchName: { en: "St. Augustine", es: "San Agustín" },
-  },
-  {
-    storySlug: "john-bosco",
-    printableStem: "st-john-bosco",
-    esHeading: "santo",
-    watchName: { en: "St. John Bosco", es: "San Juan Bosco" },
-  },
-  {
-    storySlug: "francisco-and-jacinta-marto",
-    printableStem: "sts-francisco-and-jacinta-marto",
-    esHeading: "santos",
-    watchName: { en: "Sts. Francisco and Jacinta Marto", es: "San Francisco y Santa Jacinta Marto" },
-  },
-];
-
 const PRINTABLE_SHEET_SUFFIXES = [
-  { suffix: "-ref", kind: "reference" as const },
-  { suffix: "-coloring-wks", kind: "coloring" as const },
-  { suffix: "-storybook-wks", kind: "storybook" as const },
-];
+  "-storybook-wks",
+  "-coloring-wks",
+  "-stand-up-wks",
+  "-ref",
+  "-wks",
+] as const;
 
-const KIND_ORDER = ["reference", "coloring", "storybook"] as const;
+const KIND_ORDER = ["reference", "coloring", "storybook", "other"] as const;
 
 export type SaintPrintableLink = {
   slug: string;
@@ -85,8 +29,56 @@ export type SaintPrintableLink = {
   freeLabel: string;
 };
 
-export function saintPrintableHeading(lang: ResourceLang, _entry?: SaintPrintableMapEntry | null) {
-  return lang === "es" ? "Hojas gratis para catecismo" : "Free Catholic Worksheets";
+export type SaintWorksheetFallback = {
+  href: string;
+  label: string;
+};
+
+export type SaintWorksheetBlock = {
+  heading: string;
+  subline: string;
+  links: SaintPrintableLink[];
+  fallback: SaintWorksheetFallback | null;
+};
+
+export function printableStemFromSlug(slug: string) {
+  const clean = slug.trim().toLowerCase();
+  for (const suffix of PRINTABLE_SHEET_SUFFIXES) {
+    if (clean.endsWith(suffix) && clean.length > suffix.length) {
+      return clean.slice(0, -suffix.length);
+    }
+  }
+  return clean;
+}
+
+export function saintPrintableStems(saint: Saint) {
+  const slug = saint.slug.trim().toLowerCase();
+  return [slug, `st-${slug}`, `sts-${slug}`, `saint-${slug}`];
+}
+
+export function saintMatchesPrintableStem(saint: Saint, stem: string) {
+  return saintPrintableStems(saint).includes(stem.trim().toLowerCase());
+}
+
+export function saintForPrintableSlug(slug: string): Saint | null {
+  const stem = printableStemFromSlug(slug);
+  const matches = SAINTS.filter((saint) => saintMatchesPrintableStem(saint, stem));
+  return matches.length === 1 ? matches[0] : null;
+}
+
+function spanishSaintKind(saint: Saint): "santo" | "santa" | "santos" {
+  const name = saint.es.name.trim();
+  if (/^santos\b/i.test(name) || /\by\b/i.test(name)) return "santos";
+  if (/^santa\b/i.test(name) || /^nuestra señora\b/i.test(name) || /^santa maría\b/i.test(name)) return "santa";
+  return "santo";
+}
+
+export function saintPrintableHeading(lang: ResourceLang, saint?: Saint | null) {
+  if (lang !== "es") return "Free worksheets for this saint";
+  const kind = saint ? spanishSaintKind(saint) : "santo";
+  if (kind === "santa") return "Hojas gratis de esta santa";
+  if (kind === "santos") return "Hojas gratis de estos santos";
+  return "Hojas gratis de este santo";
 }
 
 export function saintPrintableSubline(lang: ResourceLang) {
@@ -97,8 +89,18 @@ export function saintPrintableFreeLabel(lang: ResourceLang) {
   return lang === "es" ? "PDF gratis" : "Free PDF";
 }
 
-export function saintStoryReadLabel(lang: ResourceLang, entry: SaintPrintableMapEntry) {
-  return lang === "es" ? `Lee sobre ${entry.watchName.es}` : `Read about ${entry.watchName.en}`;
+export function saintStoryReadLabel(lang: ResourceLang, saint: Saint) {
+  if (lang === "es") return `Lee la vida de ${saint.es.name}`;
+  const name = saint.en.name.replace(/^Saint /, "St. ").replace(/^Saints /, "Sts. ");
+  if (/^(St\.|Sts\.)\s/.test(name)) return `Read ${name}'s life`;
+  return `Read the life of ${saint.en.name}`;
+}
+
+export function saintWorksheetFallback(lang: ResourceLang): SaintWorksheetFallback {
+  return {
+    href: printableCategoryPath(lang, "saints"),
+    label: lang === "es" ? "Ver hojas de vidas de los santos" : "See Lives of the Saints worksheets",
+  };
 }
 
 export function saintPrintablePreviewPath(resource: ResourceRecord, lang: ResourceLang) {
@@ -109,10 +111,10 @@ export function saintPrintablePreviewPath(resource: ResourceRecord, lang: Resour
 
 export function saintPrintablePreviewAlt(
   lang: ResourceLang,
-  entry: SaintPrintableMapEntry,
+  saint: Saint,
   kind: (typeof KIND_ORDER)[number],
 ) {
-  const name = entry.watchName[lang];
+  const name = saint[lang].name;
   if (lang === "es") {
     if (kind === "coloring") return `Vista previa de ${name} para colorear`;
     if (kind === "storybook") return `Vista previa del librito de ${name}`;
@@ -123,64 +125,38 @@ export function saintPrintablePreviewAlt(
   return `${name} Learn About It preview`;
 }
 
-export function mapEntryForStorySlug(slug: string): SaintPrintableMapEntry | null {
-  const clean = slug.trim();
-  return SAINT_PRINTABLE_MAP.find((entry) => entry.storySlug === clean) ?? null;
+function sheetKind(resource: ResourceRecord): (typeof KIND_ORDER)[number] {
+  const kind = librarySheetKind(resource);
+  if (kind === "reference" || kind === "coloring" || kind === "storybook") return kind;
+  return "other";
 }
 
-export function expectedPrintableSlug(stem: string, kind: (typeof KIND_ORDER)[number]) {
-  const suffix = PRINTABLE_SHEET_SUFFIXES.find((item) => item.kind === kind)?.suffix;
-  return suffix ? `${stem}${suffix}` : stem;
+function sheetLabel(resource: ResourceRecord, lang: ResourceLang) {
+  const kind = sheetKind(resource);
+  if (kind === "other") return displayResourceTitle(resource, lang);
+  return libraryTypeLabel(resource, lang);
 }
 
-/** Exact slug match against the mapped stem + known sheet suffixes. */
-export function mapEntryForPrintableSlug(slug: string): SaintPrintableMapEntry | null {
-  const clean = slug.trim().toLowerCase();
-  for (const entry of SAINT_PRINTABLE_MAP) {
-    for (const sheet of PRINTABLE_SHEET_SUFFIXES) {
-      if (clean === `${entry.printableStem}${sheet.suffix}`) return entry;
-    }
-  }
-  return null;
+function publishedSaintSheets(published: ResourceRecord[]) {
+  return published.filter((item) => item.status === "published" && item.category === "saints");
 }
 
-export function printableKindForMappedSlug(slug: string): (typeof KIND_ORDER)[number] | null {
-  const clean = slug.trim().toLowerCase();
-  const entry = mapEntryForPrintableSlug(clean);
-  if (!entry) return null;
-  for (const sheet of PRINTABLE_SHEET_SUFFIXES) {
-    if (clean === `${entry.printableStem}${sheet.suffix}`) return sheet.kind;
-  }
-  return null;
-}
-
-function publishedBySlug(published: ResourceRecord[]) {
-  return new Map(published.filter((item) => item.status === "published").map((item) => [item.slug, item]));
-}
-
-function linksForSlugs(
-  slugs: string[],
-  lang: ResourceLang,
-  published: ResourceRecord[],
-  entry: SaintPrintableMapEntry | null,
-): SaintPrintableLink[] {
-  const bySlug = publishedBySlug(published);
-  const links: SaintPrintableLink[] = [];
-  for (const slug of slugs) {
-    const resource = bySlug.get(slug);
-    if (!resource || resource.category !== "saints") continue;
-    const kind = printableKindForMappedSlug(slug) ?? "reference";
-    links.push({
-      slug,
-      href: printableDetailPath(lang, "saints", slug),
-      label: libraryTypeLabel(resource, lang),
+function linksForSaint(saint: Saint, lang: ResourceLang, published: ResourceRecord[]): SaintPrintableLink[] {
+  const stems = new Set(saintPrintableStems(saint));
+  const matches = publishedSaintSheets(published).filter((item) => stems.has(printableStemFromSlug(item.slug)));
+  matches.sort((a, b) => KIND_ORDER.indexOf(sheetKind(a)) - KIND_ORDER.indexOf(sheetKind(b)));
+  return matches.map((resource) => {
+    const kind = sheetKind(resource);
+    return {
+      slug: resource.slug,
+      href: printableDetailPath(lang, "saints", resource.slug),
+      label: sheetLabel(resource, lang),
       kind,
       previewUrl: resourcePreviewUrl(resource, saintPrintablePreviewPath(resource, lang)),
-      alt: entry ? saintPrintablePreviewAlt(lang, entry, kind) : resource.title_en,
+      alt: saintPrintablePreviewAlt(lang, saint, kind),
       freeLabel: saintPrintableFreeLabel(lang),
-    });
-  }
-  return links;
+    };
+  });
 }
 
 /** Live published sheets for a story saint, in Learn About It / Coloring / Storybook order. */
@@ -189,41 +165,40 @@ export function publishedPrintableLinksForSaint(
   lang: ResourceLang,
   published: ResourceRecord[],
 ): { heading: string; subline: string; links: SaintPrintableLink[] } | null {
-  if (saint.printables?.length) {
-    const entry = mapEntryForStorySlug(saint.slug) ?? mapEntryForPrintableSlug(saint.printables[0]);
-    const links = linksForSlugs(saint.printables, lang, published, entry);
-    if (!links.length) return null;
-    return {
-      heading: saintPrintableHeading(lang, entry),
-      subline: saintPrintableSubline(lang),
-      links,
-    };
-  }
-  const entry = mapEntryForStorySlug(saint.slug);
-  if (!entry) return null;
   if (!getSaint(saint.slug)) return null;
-
-  const bySlug = publishedBySlug(published);
-  const links: SaintPrintableLink[] = [];
-  for (const kind of KIND_ORDER) {
-    const slug = expectedPrintableSlug(entry.printableStem, kind);
-    const resource = bySlug.get(slug);
-    if (!resource || resource.category !== "saints") continue;
-    links.push({
-      slug,
-      href: printableDetailPath(lang, "saints", slug),
-      label: libraryTypeLabel(resource, lang),
-      kind,
-      previewUrl: resourcePreviewUrl(resource, saintPrintablePreviewPath(resource, lang)),
-      alt: saintPrintablePreviewAlt(lang, entry, kind),
-      freeLabel: saintPrintableFreeLabel(lang),
-    });
-  }
+  const links = linksForSaint(saint, lang, published);
   if (!links.length) return null;
   return {
-    heading: saintPrintableHeading(lang, entry),
+    heading: saintPrintableHeading(lang, saint),
     subline: saintPrintableSubline(lang),
     links,
+  };
+}
+
+/** Always returns a visible block: this saint's sheets, or the related saints category. */
+export function saintWorksheetBlockForSaint(
+  saint: Saint,
+  lang: ResourceLang,
+  published: ResourceRecord[],
+): SaintWorksheetBlock {
+  const links = getSaint(saint.slug) ? linksForSaint(saint, lang, published) : [];
+  if (links.length) {
+    return {
+      heading: saintPrintableHeading(lang, saint),
+      subline: saintPrintableSubline(lang),
+      links,
+      fallback: null,
+    };
+  }
+  const fallback = saintWorksheetFallback(lang);
+  return {
+    heading: saintPrintableHeading(lang, saint),
+    subline:
+      lang === "es"
+        ? "Todavía no hay una hoja propia para esta vida. Mientras tanto, puedes usar las hojas de vidas de los santos."
+        : "This life does not have a worksheet of its own yet. Meanwhile, you can use the Lives of the Saints worksheets.",
+    links: [],
+    fallback,
   };
 }
 
@@ -232,24 +207,18 @@ export type SaintStoryBackLink = {
   label: string;
 };
 
-const EXTRA_PRINTABLE_STORY_LINKS: Record<string, SaintPrintableMapEntry> = {
-  "st-joseph-stand-up-wks": {
-    storySlug: "joseph",
-    printableStem: "st-joseph-stand-up",
-    esHeading: "santo",
-    watchName: { en: "St. Joseph", es: "San José" },
-  },
-};
-
 /** Back-link from a printable to the saint story, only when that story page exists. */
 export function saintStoryBackLinkForPrintable(printableSlug: string, lang: ResourceLang): SaintStoryBackLink | null {
-  const clean = printableSlug.trim().toLowerCase();
-  const entry = mapEntryForPrintableSlug(clean) ?? EXTRA_PRINTABLE_STORY_LINKS[clean] ?? null;
-  if (!entry) return null;
-  const saint = getSaint(entry.storySlug);
+  const saint = saintForPrintableSlug(printableSlug);
   if (!saint) return null;
   return {
     href: saintPath(lang, saintSlug(saint, lang)),
-    label: saintStoryReadLabel(lang, entry),
+    label: saintStoryReadLabel(lang, saint),
   };
+}
+
+export function expectedPrintableSlug(stem: string, kind: "reference" | "coloring" | "storybook") {
+  if (kind === "reference") return `${stem}-ref`;
+  if (kind === "coloring") return `${stem}-coloring-wks`;
+  return `${stem}-storybook-wks`;
 }

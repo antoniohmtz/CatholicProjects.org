@@ -191,7 +191,7 @@ export const LANDING_COPY = {
   },
   es: {
     heroKicker: "Para catequistas, parroquias y familias",
-    heroTitle: "Hojas católicas gratuitas",
+    heroTitle: "Hojas de catecismo para imprimir",
     heroTitleLine: "para el aula parroquial y el hogar.",
     heroLede:
       "Materiales católicos gratuitos en español e inglés, hechos por un catequista. Libritos de santos para doblar y colorear, oraciones y hojas de los sacramentos para tu clase o tu hogar.",

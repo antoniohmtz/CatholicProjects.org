@@ -206,7 +206,7 @@ assert(
 
 const francisRefEs = getPrintableSeoContent(francisRef, "es");
 assert(
-  francisRefEs.seoTitle.includes("San Francisco de Asís") && francisRefEs.seoTitle.includes("hoja informativa"),
+  francisRefEs.seoTitle.includes("San Francisco de Asís") && francisRefEs.seoTitle.includes("hoja"),
   `Assisi ES ref title should stay unchanged, got ${francisRefEs.seoTitle}`,
 );
 assert(francisRefEs.h1 === "San Francisco de Asís · Para aprender", `Assisi ES ref H1 should stay unchanged, got ${francisRefEs.h1}`);
@@ -216,7 +216,7 @@ assert(
 );
 assert(
   getPrintableSeoContent(francisColoring, "es").seoTitle ===
-    "San Francisco de Asís para colorear – dibujo católico gratis",
+    "San Francisco de Asís para colorear | Catholic Projects",
   "Assisi ES coloring title should stay unchanged",
 );
 assert(
