@@ -330,7 +330,8 @@ export async function SaintStoryPage({ lang, saint }: { lang: Lang; saint: Loade
                         src={item.previewUrl}
                         alt={item.alt}
                         fill
-                        sizes="(max-width: 680px) 78px, 220px"
+                        sizes="(max-width: 680px) 90vw, 520px"
+                        quality={85}
                         loading="lazy"
                       />
                     ) : null}
@@ -630,9 +631,9 @@ const CSS = `
 .cst-printablesLead{margin:0 0 20px;color:var(--muted);font-family:var(--sans);font-size:15px;line-height:1.55;}
 .cst-printableGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none;}
 .cst-printableCard{display:flex;flex-direction:column;gap:10px;min-width:0;color:var(--text);text-decoration:none;}
-.cst-printableThumb{position:relative;display:block;width:100%;aspect-ratio:3/4;overflow:hidden;border:1px solid rgba(196,161,90,.38);background:#1A140F;
+.cst-printableThumb{position:relative;display:block;width:100%;aspect-ratio:4/3;overflow:hidden;border:1px solid rgba(196,161,90,.38);background:#1A140F;
   box-shadow:0 12px 28px rgba(0,0,0,.32);}
-.cst-printableThumb img{object-fit:cover;object-position:center;}
+.cst-printableThumb img{object-fit:contain;object-position:center;}
 .cst-printableCopy{display:flex;flex-direction:column;gap:3px;min-width:0;}
 .cst-printableLabel{color:var(--text);font-family:var(--sans);font-size:14px;font-weight:600;line-height:1.35;}
 .cst-printableFree{color:var(--faint);font-family:var(--sans);font-size:12.5px;line-height:1.3;}
@@ -711,9 +712,9 @@ const CSS = `
   .cst-sourceList li:not(:has(> a)){padding-block:10px;}
   .cst-sourceRefs a{display:inline-flex;align-items:center;min-height:44px;}
   .cst-sourceRefs{line-height:1.4;}
-  .cst-printableGrid{grid-template-columns:1fr;gap:12px;}
-  .cst-printableCard{flex-direction:row;align-items:center;gap:14px;min-height:44px;}
-  .cst-printableThumb{width:78px;flex:0 0 78px;}
+  .cst-printableGrid{grid-template-columns:1fr;gap:16px;}
+  .cst-printableCard{flex-direction:column;align-items:stretch;gap:10px;min-height:44px;}
+  .cst-printableThumb{width:100%;flex:none;}
   .cst-printableLabel{font-size:15px;}
 }
 `;

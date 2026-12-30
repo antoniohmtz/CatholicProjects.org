@@ -100,6 +100,25 @@ const CSS = `
 }
 
 .ss-index{margin:0;}
+.ss-search{margin:0 0 16px;}
+.ss-searchLabel{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+.ss-searchField{position:relative;display:block;}
+.ss-searchIcon{
+  position:absolute;left:14px;top:50%;width:18px;height:18px;margin-top:-9px;
+  color:var(--faint);pointer-events:none;
+}
+.ss-searchInput{
+  display:block;width:100%;min-height:48px;padding:10px 14px 10px 42px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);
+  font-family:var(--serif);font-size:1.125rem;line-height:1.3;
+}
+.ss-searchInput::placeholder{color:var(--faint);font-style:italic;}
+.ss-searchInput:focus{outline:2px solid var(--crimson);outline-offset:2px;border-color:rgba(110,25,38,.35);}
+.ss-searchEmpty{margin:18px 0 0;color:var(--muted);font-family:var(--serif);font-size:1.15rem;line-height:1.45;}
+.ss-cardGrid > li[hidden]{display:none;}
 .ss-monthFilter{
   display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;
 }
@@ -153,6 +172,7 @@ const CSS = `
   .ss-sheet{padding:18px 14px 22px;}
   .ss-h1{font-size:1.75rem;}
   .ss-intro{margin-bottom:22px;}
+  .ss-searchInput{font-size:16px;}
   .ss-cardArt{width:72px;height:96px;flex-basis:72px;}
   .ss-monthFilter{
     flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;

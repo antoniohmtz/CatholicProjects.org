@@ -36,6 +36,7 @@ function fieldsFromSaint(saint: Saint): SaintStoryFields {
     related: _related,
     videos: _videos,
     sources: _sources,
+    aliases: _aliases,
     en: _en,
     es: _es,
     ...rest

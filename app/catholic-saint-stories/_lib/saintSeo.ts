@@ -131,6 +131,17 @@ export function buildSaintIndexJsonLd(lang: Lang) {
         publisher: PUBLISHER,
       },
       {
+        "@type": "WebSite",
+        "@id": `${SITE}/#website`,
+        url: SITE,
+        name: "CatholicProjects.org",
+        potentialAction: {
+          "@type": "SearchAction",
+          target: `${url}?q={search_term_string}`,
+          "query-input": "required name=search_term_string",
+        },
+      },
+      {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "CatholicProjects.org", item: PARENT_URL },

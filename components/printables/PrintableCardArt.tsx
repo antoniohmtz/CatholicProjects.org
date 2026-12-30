@@ -20,7 +20,7 @@ export default function PrintableCardArt({
   src,
   alt,
   lang,
-  sizes = "(max-width: 900px) 92vw, 320px",
+  sizes = "(max-width: 900px) 92vw, 400px",
   priority = false,
   initialOrientation = "pending",
 }: Props) {
@@ -34,6 +34,7 @@ export default function PrintableCardArt({
           alt={alt}
           fill
           sizes={sizes}
+          quality={85}
           priority={priority}
           fetchPriority={priority ? "high" : "auto"}
           loading={priority ? "eager" : "lazy"}
