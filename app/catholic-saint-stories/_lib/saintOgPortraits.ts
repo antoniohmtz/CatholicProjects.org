@@ -49,6 +49,27 @@ export const SAINT_OG_PORTRAITS: Record<string, SaintOgPortrait> = {
   augustine: { file: "augustine.jpg", credit: "Ary Scheffer, 19th century" },
   lucy: { file: "lucy.jpg", credit: "Francesco del Cossa, 1473" },
   nicholas: { file: "nicholas.jpg", credit: "Unknown, before 1650" },
+  "john-bosco": { file: "john-bosco.jpg", credit: "Carlo Felice Deasti, 1880" },
+  valentine: { file: "valentine.jpg", credit: "Leonhard Beck, c. 1510" },
+  patrick: { file: "patrick.jpg", credit: "Giovanni Battista Tiepolo, 1746" },
+  benedict: { file: "benedict.jpg", credit: "Fra Angelico, 15th century" },
+  "catherine-of-siena": { file: "catherine-of-siena.jpg", credit: "Giovanni di Paolo, c. 1460" },
+  "our-lady-of-fatima": { file: "our-lady-of-fatima.jpg", credit: "Joshua Benoliel, 1917" },
+  "joan-of-arc": { file: "joan-of-arc.jpg", credit: "Jean-Auguste-Dominique Ingres, 1854" },
+  "anne-and-joachim": { file: "anne-and-joachim.jpg", credit: "Giotto, c. 1305" },
+  "rose-of-lima": { file: "rose-of-lima.jpg", credit: "Claudio Coello, 1683" },
+  "martin-de-porres": {
+    file: "martin-de-porres.jpg",
+    credit: "Anonymous Andean painter",
+    pageCredit: {
+      en: "Anonymous Andean painter, Saint Martin de Porres. Photograph by PPazo1995, CC BY 4.0, via Wikimedia Commons.",
+      es: "Pintor anónimo andino, San Martín de Porres. Fotografía de PPazo1995, CC BY 4.0, vía Wikimedia Commons.",
+    },
+  },
+  tarcisius: { file: "tarcisius.jpg", credit: "Alexandre Falguière, 1868" },
+  "juan-diego": { file: "juan-diego.jpg", credit: "Miguel Cabrera, 18th century" },
+  "peter-and-paul": { file: "peter-and-paul.jpg", credit: "El Greco, c. 1590-1600" },
+  kateri: { file: "kateri.jpg", credit: "Claude Chauchetière, c. 1690" },
 };
 
 export function saintOgPageCredit(slug: string, lang: "en" | "es") {

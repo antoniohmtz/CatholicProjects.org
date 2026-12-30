@@ -66,7 +66,7 @@ export function SaintStoryIndex({ lang, month }: { lang: Lang; month?: number })
                       alt={imageAlt}
                       width={84}
                       height={112}
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
                       style={{ objectFit: image.object_fit ?? "cover", objectPosition: saintImageObjectPosition(image) }}
                     />

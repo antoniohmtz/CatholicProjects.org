@@ -76,22 +76,8 @@ const noImage = new Set([
   "carlo-acutis",
   "padre-pio",
   "therese-of-lisieux",
-  "john-bosco",
-  "valentine",
-  "patrick",
-  "benedict",
   "faustina",
-  "catherine-of-siena",
-  "our-lady-of-fatima",
-  "joan-of-arc",
-  "anne-and-joachim",
-  "rose-of-lima",
   "teresa-of-calcutta",
-  "martin-de-porres",
-  "tarcisius",
-  "juan-diego",
-  "peter-and-paul",
-  "kateri",
 ]);
 for (const saint of loadAllSaints()) {
   const en = saintStoryView(saint, "en");
@@ -115,7 +101,7 @@ assert(loadSaint("margaret-mary-alacoque")?.image?.credit_en?.includes("CC BY-SA
 assert(loadSaint("sebastian")?.image?.credit_es?.includes("Camelia.boban"), "Sebastian Spanish credit names the photographer");
 assert(loadSaint("sebastian")?.image?.license_url === "https://creativecommons.org/licenses/by-sa/3.0", "Sebastian license URL");
 assert(loadSaint("margaret-mary-alacoque")?.es.name === "Santa Margarita María Alacoque", "Spanish name has no de");
-assert(loadSaint("damien-of-molokai")?.en.feast === "10 May", "Damien hub feast matches the US memorial");
+assert(loadSaint("damien-of-molokai")?.en.feast === "May 10", "Damien hub feast matches the US memorial");
 assert(loadSaint("damien-of-molokai")?.es.feast === "10 de mayo", "Damien Spanish feast matches the US memorial");
 
 const frassatiEn = saintStoryView(loadSaint("pier-giorgio-frassati")!, "en");

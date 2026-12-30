@@ -3897,7 +3897,7 @@
         "es": "Roccasecca, Reino de Nápoles, 1225 o 1227"
       },
       "died": {
-        "en": "Fossanova, 7 March 1274",
+        "en": "Fossanova, March 7, 1274",
         "es": "Fossanova, 7 de marzo de 1274"
       },
       "patron_of": [
@@ -3978,6 +3978,12 @@
         "key": "prayer",
         "name_en": "Traditional invocation",
         "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "b16",
+        "name_en": "Benedict XVI, general audience, June 2, 2010",
+        "name_es": "Benedicto XVI, audiencia general, 2 de junio de 2010",
+        "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2010/documents/hf_ben-xvi_aud_20100602.html"
       }
     ]
   },
@@ -3998,11 +4004,11 @@
         "note_es": "Memoria en el calendario litúrgico de Estados Unidos."
       },
       "born": {
-        "en": "Becchi, near Castelnuovo, 16 August 1815",
+        "en": "Becchi, near Castelnuovo, August 16, 1815",
         "es": "Becchi, cerca de Castelnuovo, 16 de agosto de 1815"
       },
       "died": {
-        "en": "Turin, 31 January 1888",
+        "en": "Turin, January 31, 1888",
         "es": "Turín, 31 de enero de 1888"
       },
       "patron_of": [
@@ -4218,7 +4224,7 @@
         "es": "Britania, tradicionalmente en 387; la Enciclopedia anota otras fechas"
       },
       "died": {
-        "en": "Saul, Ireland, 17 March; the year is given as 493, or 460 or 461",
+        "en": "Saul, Ireland, March 17; the year is given as 493, or 460 or 461",
         "es": "Saul, Irlanda, 17 de marzo; el año se da como 493, o 460 o 461"
       },
       "patron_of": [
@@ -4402,6 +4408,12 @@
         "key": "prayer",
         "name_en": "Traditional invocation",
         "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "b16",
+        "name_en": "Benedict XVI, general audience, April 9, 2008",
+        "name_es": "Benedicto XVI, audiencia general, 9 de abril de 2008",
+        "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2008/documents/hf_ben-xvi_aud_20080409.html"
       }
     ]
   },
@@ -4422,11 +4434,11 @@
         "note_es": "Memoria libre en el Calendario Romano General y en Estados Unidos."
       },
       "born": {
-        "en": "Glogowiec, Poland, 25 August 1905",
+        "en": "Glogowiec, Poland, August 25, 1905",
         "es": "Glogowiec, Polonia, 25 de agosto de 1905"
       },
       "died": {
-        "en": "Krakow, 5 October 1938",
+        "en": "Krakow, October 5, 1938",
         "es": "Cracovia, 5 de octubre de 1938"
       },
       "patron_of": [
@@ -4442,7 +4454,7 @@
         }
       ],
       "canonized": {
-        "en": "30 April 2000, by Pope John Paul II",
+        "en": "April 30, 2000, by Pope John Paul II",
         "es": "30 de abril de 2000, por el papa Juan Pablo II"
       }
     },
@@ -4504,7 +4516,7 @@
       },
       {
         "key": "jp2",
-        "name_en": "John Paul II, canonization homily, 30 April 2000",
+        "name_en": "John Paul II, canonization homily, April 30, 2000",
         "name_es": "Juan Pablo II, homilía de canonización, 30 de abril de 2000",
         "url": "https://www.vatican.va/content/john-paul-ii/en/homilies/2000/documents/hf_jp-ii_hom_20000430_faustina.html"
       },
@@ -4540,15 +4552,15 @@
       "feast_day": {
         "en": "April 29",
         "es": "29 de abril",
-        "note_en": "Memorial on the U.S. liturgical calendar. The Catholic Encyclopedia gives 30 April as her principal feast; the present calendar keeps 29 April.",
+        "note_en": "Memorial on the U.S. liturgical calendar. The Catholic Encyclopedia gives April 30 as her principal feast; the present calendar keeps April 29.",
         "note_es": "Memoria en el calendario litúrgico de Estados Unidos. La Enciclopedia Católica da el 30 de abril como su fiesta principal; el calendario actual guarda el 29 de abril."
       },
       "born": {
-        "en": "Siena, 25 March 1347",
+        "en": "Siena, March 25, 1347",
         "es": "Siena, 25 de marzo de 1347"
       },
       "died": {
-        "en": "Rome, 29 April 1380",
+        "en": "Rome, April 29, 1380",
         "es": "Roma, 29 de abril de 1380"
       },
       "symbols": [
@@ -4560,7 +4572,21 @@
       "canonized": {
         "en": "1461, by Pope Pius II",
         "es": "1461, por el papa Pío II"
-      }
+      },
+      "patron_of": [
+        {
+          "en": "Europe",
+          "es": "Europa",
+          "note_en": "Declared co-patroness of Europe by Pope John Paul II on October 1, 1999 (Spes aedificandi).",
+          "note_es": "Declarada copatrona de Europa por el papa Juan Pablo II el 1 de octubre de 1999 (Spes aedificandi)."
+        },
+        {
+          "en": "Italy",
+          "es": "Italia",
+          "note_en": "Declared co-patroness of Italy by Pope Pius XII on June 18, 1939, together with St. Francis of Assisi.",
+          "note_es": "Declarada copatrona de Italia por el papa Pío XII el 18 de junio de 1939, junto con San Francisco de Asís."
+        }
+      ]
     },
     "quote": null,
     "prayer": {
@@ -4621,6 +4647,24 @@
         "key": "prayer",
         "name_en": "Traditional invocation",
         "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "b16",
+        "name_en": "Benedict XVI, general audience, November 24, 2010",
+        "name_es": "Benedicto XVI, audiencia general, 24 de noviembre de 2010",
+        "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2010/documents/hf_ben-xvi_aud_20101124.html"
+      },
+      {
+        "key": "spes",
+        "name_en": "John Paul II, Spes aedificandi, October 1, 1999",
+        "name_es": "Juan Pablo II, Spes aedificandi, 1 de octubre de 1999",
+        "url": "https://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_01101999_co-patronesses-europe.html"
+      },
+      {
+        "key": "p12",
+        "name_en": "Pius XII, brief declaring St. Francis and St. Catherine patrons of Italy, June 18, 1939",
+        "name_es": "Pío XII, breve que declara a San Francisco y Santa Catalina patronos de Italia, 18 de junio de 1939",
+        "url": "https://www.vatican.va/content/pius-xii/it/briefs/documents/hf_p-xii_brief_19390618_patroni-italia.html"
       }
     ]
   },
@@ -4641,7 +4685,7 @@
         "note_es": "Memoria libre en el calendario litúrgico de Estados Unidos."
       },
       "born": {
-        "en": "The apparitions began on 13 May 1917",
+        "en": "The apparitions began on May 13, 1917",
         "es": "Las apariciones comenzaron el 13 de mayo de 1917"
       },
       "died": {
@@ -4652,6 +4696,14 @@
         {
           "en": "The call to conversion and penance",
           "es": "La llamada a la conversión y a la penitencia"
+        }
+      ],
+      "patron_of": [
+        {
+          "en": "The daily Rosary, asked in the Fatima message",
+          "es": "El Rosario diario, pedido en el mensaje de Fátima",
+          "note_en": "The Congregation for the Doctrine of the Faith records Our Lady's request that the children pray the Rosary every day.",
+          "note_es": "La Congregación para la Doctrina de la Fe recoge la petición de Nuestra Señora de que los niños rezaran el Rosario todos los días."
         }
       ]
     },
@@ -4706,7 +4758,7 @@
       },
       {
         "key": "fp",
-        "name_en": "Francis, canonization homily, 13 May 2017",
+        "name_en": "Francis, canonization homily, May 13, 2017",
         "name_es": "Francisco, homilía de canonización, 13 de mayo de 2017",
         "url": "https://www.vatican.va/content/francesco/en/homilies/2017/documents/papa-francesco_20170513_omelia-pellegrinaggio-fatima.html"
       },
@@ -4720,6 +4772,12 @@
         "key": "prayer",
         "name_en": "Traditional invocation",
         "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "san",
+        "name_en": "Sanctuary of Fatima",
+        "name_es": "Santuario de Fátima",
+        "url": "https://www.fatima.pt/en/"
       }
     ]
   },
@@ -4744,7 +4802,7 @@
         "es": "Domrémy, 1412"
       },
       "died": {
-        "en": "Rouen, 30 May 1431",
+        "en": "Rouen, May 30, 1431",
         "es": "Ruán, 30 de mayo de 1431"
       },
       "patron_of": [
@@ -4762,7 +4820,7 @@
         }
       ],
       "canonized": {
-        "en": "16 May 1920, by Pope Benedict XV",
+        "en": "May 16, 1920, by Pope Benedict XV",
         "es": "16 de mayo de 1920, por el papa Benedicto XV"
       }
     },
@@ -4818,13 +4876,13 @@
     "sources": [
       {
         "key": "b16",
-        "name_en": "Benedict XVI, general audience, 26 January 2011",
+        "name_en": "Benedict XVI, general audience, January 26, 2011",
         "name_es": "Benedicto XVI, audiencia general, 26 de enero de 2011",
         "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2011/documents/hf_ben-xvi_aud_20110126.html"
       },
       {
         "key": "bull",
-        "name_en": "Benedict XV, Divina disponente, 16 May 1920",
+        "name_en": "Benedict XV, Divina disponente, May 16, 1920",
         "name_es": "Benedicto XV, Divina disponente, 16 de mayo de 1920",
         "url": "https://www.vatican.va/content/benedict-xv/la/bulls/documents/hf_ben-xv_bulls_19200516_divina-disponente.html"
       },
@@ -4937,6 +4995,12 @@
         "key": "prayer",
         "name_en": "Traditional invocation",
         "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saints Joachim and Anne",
+        "name_es": "Franciscan Media, Santos Joaquín y Ana",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saints-joachim-and-anne/"
       }
     ]
   },
@@ -4961,7 +5025,7 @@
         "es": "Loyola, 1491"
       },
       "died": {
-        "en": "Rome, 31 July 1556",
+        "en": "Rome, July 31, 1556",
         "es": "Roma, 31 de julio de 1556"
       },
       "symbols": [
@@ -4971,7 +5035,7 @@
         }
       ],
       "canonized": {
-        "en": "12 March 1622, by Pope Gregory XV",
+        "en": "March 12, 1622, by Pope Gregory XV",
         "es": "12 de marzo de 1622, por el papa Gregorio XV"
       }
     },
@@ -5034,6 +5098,12 @@
         "key": "prayer",
         "name_en": "Traditional invocation",
         "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Ignatius of Loyola",
+        "name_es": "Franciscan Media, San Ignacio de Loyola",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-ignatius-of-loyola/"
       }
     ]
   },
@@ -5054,11 +5124,11 @@
         "note_es": "Memoria en el calendario litúrgico de Estados Unidos."
       },
       "born": {
-        "en": "Assisi, 16 July 1194",
+        "en": "Assisi, July 16, 1194",
         "es": "Asís, 16 de julio de 1194"
       },
       "died": {
-        "en": "Assisi, 11 August 1253",
+        "en": "Assisi, August 11, 1253",
         "es": "Asís, 11 de agosto de 1253"
       },
       "symbols": [
@@ -5068,9 +5138,17 @@
         }
       ],
       "canonized": {
-        "en": "26 September 1255, by Pope Alexander IV",
+        "en": "September 26, 1255, by Pope Alexander IV",
         "es": "26 de septiembre de 1255, por el papa Alejandro IV"
-      }
+      },
+      "patron_of": [
+        {
+          "en": "Television",
+          "es": "La televisión",
+          "note_en": "Declared by Pope Pius XII on February 14, 1958 (Clarius explendescit), as recorded by Vatican News.",
+          "note_es": "Declarada por el papa Pío XII el 14 de febrero de 1958 (Clarius explendescit), según Vatican News."
+        }
+      ]
     },
     "quote": {
       "text_en": "Holy Father, I crave for absolution from my sins, but I desire not to be absolved from the obligation of following Jesus Christ.",
@@ -5138,6 +5216,18 @@
         "key": "prayer",
         "name_en": "Traditional invocation",
         "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "b16",
+        "name_en": "Benedict XVI, general audience, September 15, 2010",
+        "name_es": "Benedicto XVI, audiencia general, 15 de septiembre de 2010",
+        "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2010/documents/hf_ben-xvi_aud_20100915.html"
+      },
+      {
+        "key": "vn",
+        "name_en": "Vatican News, Saint Clare, patroness of television",
+        "name_es": "Vatican News, Santa Clara, patrona de la televisión",
+        "url": "https://www.vaticannews.va/it/chiesa/news/2022-08/memoria-santa-chiara-assisi-televisione-patrona-11-agosto.html"
       }
     ]
   },
@@ -5169,6 +5259,14 @@
         {
           "en": "Tears of prayer",
           "es": "Lágrimas de oración"
+        }
+      ],
+      "patron_of": [
+        {
+          "en": "Mothers",
+          "es": "Las madres",
+          "note_en": "Popular devotion. The USCCB invites the faithful to seek her intercession for mothers facing difficulties.",
+          "note_es": "Devoción popular. La USCCB invita a pedir su intercesión por las madres que enfrentan dificultades."
         }
       ]
     },
@@ -5231,6 +5329,18 @@
         "key": "prayer",
         "name_en": "Traditional invocation",
         "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Monica",
+        "name_es": "Franciscan Media, Santa Mónica",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-monica/"
+      },
+      {
+        "key": "usccb",
+        "name_en": "USCCB, prayer guide naming Saint Monica and mothers",
+        "name_es": "USCCB, guía de oración que nombra a Santa Mónica y a las madres",
+        "url": "https://www.usccb.org/resources/WWMIN-prayer-guide-08.pdf"
       }
     ]
   },
@@ -5251,7 +5361,7 @@
         "note_es": "Memoria en el calendario litúrgico de Estados Unidos."
       },
       "born": {
-        "en": "Tagaste, 13 November 354",
+        "en": "Tagaste, November 13, 354",
         "es": "Tagaste, 13 de noviembre de 354"
       },
       "died": {
@@ -5262,6 +5372,20 @@
         {
           "en": "A book, and a burning heart in later art",
           "es": "Un libro, y un corazón ardiente en el arte posterior"
+        }
+      ],
+      "patron_of": [
+        {
+          "en": "Theologians",
+          "es": "Los teólogos",
+          "note_en": "Named by Franciscan Media.",
+          "note_es": "Así lo nombra Franciscan Media."
+        },
+        {
+          "en": "Converts",
+          "es": "Los conversos",
+          "note_en": "Named by Franciscan Media.",
+          "note_es": "Así lo nombra Franciscan Media."
         }
       ]
     },
@@ -5328,6 +5452,18 @@
         "key": "prayer",
         "name_en": "Traditional invocation",
         "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "b16",
+        "name_en": "Benedict XVI, general audience, January 9, 2008",
+        "name_es": "Benedicto XVI, audiencia general, 9 de enero de 2008",
+        "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2008/documents/hf_ben-xvi_aud_20080109.html"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Augustine of Hippo",
+        "name_es": "Franciscan Media, San Agustín de Hipona",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-augustine-of-hippo/"
       }
     ]
   },
@@ -5344,11 +5480,11 @@
       "feast_day": {
         "en": "August 23",
         "es": "23 de agosto",
-        "note_en": "Optional memorial on the U.S. liturgical calendar. The Catholic Encyclopedia gives 30 August, the older date.",
+        "note_en": "Optional memorial on the U.S. liturgical calendar. The Catholic Encyclopedia gives August 30, the older date.",
         "note_es": "Memoria libre en el calendario litúrgico de Estados Unidos. La Enciclopedia Católica da el 30 de agosto, la fecha antigua."
       },
       "born": {
-        "en": "Lima, 20 April 1586",
+        "en": "Lima, April 20, 1586",
         "es": "Lima, 20 de abril de 1586"
       },
       "died": {
@@ -5357,10 +5493,16 @@
       },
       "patron_of": [
         {
-          "en": "America",
-          "es": "América",
+          "en": "The Americas",
+          "es": "Las Américas",
           "note_en": "The Catholic Encyclopedia calls her patroness of America.",
           "note_es": "La Enciclopedia Católica la llama patrona de América."
+        },
+        {
+          "en": "The Philippines",
+          "es": "Filipinas",
+          "note_en": "Named by Franciscan Media, together with the Americas.",
+          "note_es": "Así lo nombra Franciscan Media, junto con las Américas."
         }
       ],
       "symbols": [
@@ -5459,11 +5601,11 @@
         "note_es": "Memoria libre. La USCCB pone el 5 de septiembre como memoria libre de Santa Teresa de Calcuta."
       },
       "born": {
-        "en": "Skopje, 26 August 1910",
+        "en": "Skopje, August 26, 1910",
         "es": "Skopje, 26 de agosto de 1910"
       },
       "died": {
-        "en": "Calcutta, 5 September 1997",
+        "en": "Calcutta, September 5, 1997",
         "es": "Calcuta, 5 de septiembre de 1997"
       },
       "patron_of": [
@@ -5481,7 +5623,7 @@
         }
       ],
       "canonized": {
-        "en": "4 September 2016, by Pope Francis",
+        "en": "September 4, 2016, by Pope Francis",
         "es": "4 de septiembre de 2016, por el papa Francisco"
       }
     },
@@ -5543,7 +5685,7 @@
       },
       {
         "key": "canon",
-        "name_en": "Holy See Press Office, canonization of Mother Teresa, 4 September 2016",
+        "name_en": "Holy See Press Office, canonization of Mother Teresa, September 4, 2016",
         "name_es": "Oficina de Prensa de la Santa Sede, canonización de la Madre Teresa, 4 de septiembre de 2016",
         "url": "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2016/09/04/160904a.html"
       },
@@ -5557,6 +5699,12 @@
         "key": "prayer",
         "name_en": "Traditional invocation",
         "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "fh",
+        "name_en": "Francis, canonization homily, September 4, 2016",
+        "name_es": "Francisco, homilía de canonización, 4 de septiembre de 2016",
+        "url": "https://www.vatican.va/content/francesco/en/homilies/2016/documents/papa-francesco_20160904_omelia-canonizzazione-madre-teresa.html"
       }
     ]
   },
@@ -5577,11 +5725,11 @@
         "note_es": "Memoria libre en el calendario litúrgico de Estados Unidos."
       },
       "born": {
-        "en": "Lima, 9 December 1579",
+        "en": "Lima, December 9, 1579",
         "es": "Lima, 9 de diciembre de 1579"
       },
       "died": {
-        "en": "Lima, 3 November 1639",
+        "en": "Lima, November 3, 1639",
         "es": "Lima, 3 de noviembre de 1639"
       },
       "patron_of": [
@@ -5599,7 +5747,7 @@
         }
       ],
       "canonized": {
-        "en": "6 May 1962, by Pope John XXIII",
+        "en": "May 6, 1962, by Pope John XXIII",
         "es": "6 de mayo de 1962, por el papa Juan XXIII"
       }
     },
@@ -5654,7 +5802,7 @@
       },
       {
         "key": "j23",
-        "name_en": "John XXIII, canonization homily, 6 May 1962",
+        "name_en": "John XXIII, canonization homily, May 6, 1962",
         "name_es": "Juan XXIII, homilía de canonización, 6 de mayo de 1962",
         "url": "https://www.vatican.va/content/john-xxiii/es/homilies/1962/documents/hf_j-xxiii_hom_19620506_martino-porres.html"
       },
@@ -5684,7 +5832,7 @@
       "feast_day": {
         "en": "August 15",
         "es": "15 de agosto",
-        "note_en": "The Catholic Encyclopedia gives 15 August. That day is the Solemnity of the Assumption, and Tarcisius is not listed on the 2026 U.S. liturgical calendar.",
+        "note_en": "The Catholic Encyclopedia gives August 15. That day is the Solemnity of the Assumption, and Tarcisius is not listed on the 2026 U.S. liturgical calendar.",
         "note_es": "La Enciclopedia Católica da el 15 de agosto. Ese día es la solemnidad de la Asunción, y Tarsicio no aparece en el calendario litúrgico de Estados Unidos de 2026."
       },
       "born": {
@@ -5699,6 +5847,20 @@
         {
           "en": "The Eucharist",
           "es": "La Eucaristía"
+        }
+      ],
+      "patron_of": [
+        {
+          "en": "Altar servers",
+          "es": "Los monaguillos",
+          "note_en": "Benedict XVI, general audience of August 4, 2010, addressed altar servers and spoke of Tarcisius as the saint after whom their gathering was named.",
+          "note_es": "Benedicto XVI, en la audiencia general del 4 de agosto de 2010, se dirigió a los monaguillos y habló de Tarsicio como el santo que daba nombre a su encuentro."
+        },
+        {
+          "en": "Youth",
+          "es": "Los jóvenes",
+          "note_en": "Benedict XVI called him a boy and a young martyr of the Eucharist.",
+          "note_es": "Benedicto XVI lo llamó muchacho y joven mártir de la Eucaristía."
         }
       ]
     },
@@ -5765,6 +5927,12 @@
         "key": "prayer",
         "name_en": "Traditional invocation",
         "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "b16",
+        "name_en": "Benedict XVI, general audience, August 4, 2010",
+        "name_es": "Benedicto XVI, audiencia general, 4 de agosto de 2010",
+        "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2010/documents/hf_ben-xvi_aud_20100804.html"
       }
     ]
   },
@@ -5799,9 +5967,17 @@
         }
       ],
       "canonized": {
-        "en": "31 July 2002, by Pope John Paul II",
+        "en": "July 31, 2002, by Pope John Paul II",
         "es": "31 de julio de 2002, por el papa Juan Pablo II"
-      }
+      },
+      "patron_of": [
+        {
+          "en": "Indigenous peoples",
+          "es": "Los pueblos indígenas",
+          "note_en": "The USCCB describes him as patron saint of indigenous peoples.",
+          "note_es": "La USCCB lo describe como santo patrono de los pueblos indígenas."
+        }
+      ]
     },
     "quote": null,
     "prayer": {
@@ -5858,7 +6034,7 @@
       },
       {
         "key": "jp2",
-        "name_en": "John Paul II, canonization homily, 31 July 2002",
+        "name_en": "John Paul II, canonization homily, July 31, 2002",
         "name_es": "Juan Pablo II, homilía de canonización, 31 de julio de 2002",
         "url": "https://www.vatican.va/content/john-paul-ii/en/homilies/2002/documents/hf_jp-ii_hom_20020731_canonization-mexico.html"
       },
@@ -5872,6 +6048,12 @@
         "key": "prayer",
         "name_en": "Traditional invocation",
         "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "usccb",
+        "name_en": "USCCB, Saint Juan Diego prayer card",
+        "name_es": "USCCB, estampa de oración de San Juan Diego",
+        "url": "https://www.usccb.org/resources/2013-nmw-prayer-card"
       }
     ]
   },
@@ -5896,7 +6078,7 @@
         "es": "Desconocido; la Enciclopedia dice que hay poco históricamente seguro"
       },
       "died": {
-        "en": "6 December, 345 or 352",
+        "en": "December 6, 345 or 352",
         "es": "6 de diciembre, 345 o 352"
       },
       "patron_of": [
@@ -5973,6 +6155,12 @@
         "key": "prayer",
         "name_en": "Traditional invocation",
         "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Nicholas",
+        "name_es": "Franciscan Media, San Nicolás",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-nicholas/"
       }
     ]
   },
@@ -6074,6 +6262,12 @@
         "key": "prayer",
         "name_en": "Traditional invocation",
         "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "fm",
+        "name_en": "Franciscan Media, Saint Lucy",
+        "name_es": "Franciscan Media, Santa Lucía",
+        "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-lucy/"
       }
     ]
   },
@@ -6105,6 +6299,14 @@
         {
           "en": "Keys, for Peter; a sword, for Paul",
           "es": "Las llaves, de Pedro; la espada, de Pablo"
+        }
+      ],
+      "patron_of": [
+        {
+          "en": "Rome",
+          "es": "Roma",
+          "note_en": "The Catholic Encyclopedia, speaking of the old Roman liturgy, calls Peter and Paul the patrons of Rome.",
+          "note_es": "La Enciclopedia Católica, al hablar de la antigua liturgia romana, llama a Pedro y Pablo patronos de Roma."
         }
       ]
     },
@@ -6190,6 +6392,18 @@
         "key": "prayer",
         "name_en": "Traditional invocation",
         "name_es": "Invocación tradicional"
+      },
+      {
+        "key": "rome",
+        "name_en": "Catholic Encyclopedia, Liturgical Books",
+        "name_es": "Enciclopedia Católica, Libros litúrgicos",
+        "url": "https://www.newadvent.org/cathen/09296a.htm"
+      },
+      {
+        "key": "b16",
+        "name_en": "Benedict XVI, general audience, May 17, 2006",
+        "name_es": "Benedicto XVI, audiencia general, 17 de mayo de 2006",
+        "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2006/documents/hf_ben-xvi_aud_20060517.html"
       }
     ]
   },
@@ -6206,7 +6420,7 @@
       "feast_day": {
         "en": "July 14",
         "es": "14 de julio",
-        "note_en": "Memorial on the U.S. proper calendar. The USCCB lists 14 July as her memorial.",
+        "note_en": "Memorial on the U.S. proper calendar. The USCCB lists July 14 as her memorial.",
         "note_es": "Memoria en el calendario propio de Estados Unidos. La USCCB pone el 14 de julio como su memoria."
       },
       "born": {
@@ -6214,7 +6428,7 @@
         "es": "Cerca de Auriesville, Nueva York, hacia 1656"
       },
       "died": {
-        "en": "Near Montreal, 17 April 1680",
+        "en": "Near Montreal, April 17, 1680",
         "es": "Cerca de Montreal, 17 de abril de 1680"
       },
       "patron_of": [
@@ -6232,7 +6446,7 @@
         }
       ],
       "canonized": {
-        "en": "21 October 2012, by Pope Benedict XVI",
+        "en": "October 21, 2012, by Pope Benedict XVI",
         "es": "21 de octubre de 2012, por el papa Benedicto XVI"
       }
     },
@@ -6288,13 +6502,13 @@
     "sources": [
       {
         "key": "fp",
-        "name_en": "Francis, general audience, 30 August 2023",
+        "name_en": "Francis, general audience, August 30, 2023",
         "name_es": "Francisco, audiencia general, 30 de agosto de 2023",
         "url": "https://www.vatican.va/content/francesco/en/audiences/2023/documents/20230830-udienza-generale.html"
       },
       {
         "key": "b16",
-        "name_en": "Benedict XVI, canonization homily, 21 October 2012",
+        "name_en": "Benedict XVI, canonization homily, October 21, 2012",
         "name_es": "Benedicto XVI, homilía de canonización, 21 de octubre de 2012",
         "url": "https://www.vatican.va/content/benedict-xvi/en/homilies/2012/documents/hf_ben-xvi_hom_20121021_canonizzazioni.html"
       },

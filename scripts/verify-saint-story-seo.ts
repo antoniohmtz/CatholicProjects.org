@@ -12,22 +12,8 @@ const NO_IMAGE = new Set([
   "carlo-acutis",
   "padre-pio",
   "therese-of-lisieux",
-  "john-bosco",
-  "valentine",
-  "patrick",
-  "benedict",
   "faustina",
-  "catherine-of-siena",
-  "our-lady-of-fatima",
-  "joan-of-arc",
-  "anne-and-joachim",
-  "rose-of-lima",
   "teresa-of-calcutta",
-  "martin-de-porres",
-  "tarcisius",
-  "juan-diego",
-  "peter-and-paul",
-  "kateri",
 ]);
 const saints = loadAllSaints();
 assert(saints.length === 44, "expected 44 saints");
