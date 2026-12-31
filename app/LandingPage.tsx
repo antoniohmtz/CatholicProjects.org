@@ -627,6 +627,74 @@ function colorName(lang: Lang, color: WeekInTheChurch["seasonColor"] | WeekInThe
   return t.colorWhite;
 }
 
+const GOLD_ICON_CSS = `
+.cssIcon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 13 / 8;
+}
+
+.cssIcon svg {
+  display: block;
+  width: 34%;
+  height: auto;
+}
+
+.cssIcon_bible { background: #1c3f47; }
+.cssIcon_request { background: #3d3820; }
+`;
+
+function GoldCardIcon({ kind }: { kind: "bible" | "request" }) {
+  const gold = `cssIcon_gold_${kind}`;
+  const dark = `cssIcon_dark_${kind}`;
+  return (
+    <span className={`cssIcon cssIcon_${kind}`} aria-hidden="true">
+      <svg viewBox="0 0 200 200" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <defs>
+          <linearGradient id={gold} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#E8D3A0" />
+            <stop offset=".45" stopColor="#BD9A5C" />
+            <stop offset="1" stopColor="#8C6C3A" />
+          </linearGradient>
+          <linearGradient id={dark} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#9A7840" />
+            <stop offset="1" stopColor="#64491F" />
+          </linearGradient>
+        </defs>
+        <circle cx="100" cy="100" r="96" stroke={`url(#${gold})`} strokeWidth="5" />
+        <circle cx="100" cy="100" r="96" stroke="#7C5722" strokeWidth=".8" />
+        {kind === "bible" ? (
+          <>
+            <g stroke={`url(#${gold})`} strokeWidth="1.8">
+              <path d="M75 33l-9-6M70 47H58M75 60l-9 6M125 33l9-6M130 47h12M125 60l9 6" />
+            </g>
+            <path d="M96 25h8v15h14v8h-14v29h-8V48H82v-8h14z" fill={`url(#${gold})`} stroke="#7C5722" strokeWidth=".8" />
+            <path d="M34 99l66 17 66-17v50l-66 17-66-17z" fill={`url(#${dark})`} />
+            <path d="M100 113C84 99 60 92 40 93v48c20-1 44 6 60 19z" fill={`url(#${gold})`} />
+            <path d="M100 113c16-14 40-21 60-20v48c-20-1-44 6-60 19z" fill={`url(#${gold})`} />
+            <g stroke="#6E4A1C" strokeWidth="1.5" opacity=".85">
+              <path d="M49 103c15 1 29 6 42 14M49 111c15 1 29 6 42 14M49 119c15 1 29 6 42 14M49 127c15 1 29 6 42 14" />
+              <path d="M151 103c-15 1-29 6-42 14M151 111c-15 1-29 6-42 14M151 119c-15 1-29 6-42 14M151 127c-15 1-29 6-42 14" />
+            </g>
+            <path d="M100 113v47" stroke="#6E4A1C" strokeWidth="2" />
+            <path d="M112 151l9-4v29l-5-5-4 8z" fill={`url(#${gold})`} stroke="#6E4A1C" strokeWidth=".9" />
+          </>
+        ) : (
+          <>
+            <path d="M58 52h62l18 18v82H58z" fill={`url(#${gold})`} stroke="#6E4A1C" strokeWidth="1" />
+            <path d="M120 52v18h18z" fill={`url(#${dark})`} />
+            <path d="M70 76h38M70 89h54M70 102h44M70 115h30" stroke="#6E4A1C" strokeWidth="2" opacity=".85" />
+            <path d="M93 142c14-37 34-68 68-93-3 40-21 70-55 88z" fill={`url(#${gold})`} stroke="#5E3F18" strokeWidth="1.6" />
+            <path d="M84 154c16-34 38-64 68-93" stroke="#5E3F18" strokeWidth="2" />
+            <path d="M112 124l5-18M122 111l5-19M133 97l5-19M118 127l17-4M128 115l16-5M138 101l13-5" stroke="#6E4A1C" strokeWidth="1.2" />
+          </>
+        )}
+      </svg>
+    </span>
+  );
+}
+
 export default function LandingPage({
   printables,
   carouselPrintables,
@@ -667,6 +735,12 @@ export default function LandingPage({
     if (activeSheet >= showcasePrintables.length) setActiveSheet(0);
   }, [activeSheet, showcasePrintables.length]);
 
+  /* Categories people can open today come first. "Coming soon" stays last. */
+  const orderedCategories = [
+    ...CATEGORIES.filter((item) => populatedCategories.includes(item.category)),
+    ...CATEGORIES.filter((item) => !populatedCategories.includes(item.category)),
+  ];
+
   const colorClass = useMemo(() => {
     const color = !week || week.seasonColor === "white" ? "gold" : week.seasonColor;
     return styles[`color_${color}`] ?? styles.color_gold;
@@ -674,6 +748,7 @@ export default function LandingPage({
 
   return (
     <div className={styles.page}>
+      <style dangerouslySetInnerHTML={{ __html: GOLD_ICON_CSS }} />
       <SiteNav variant="site" />
 
       <main>
@@ -837,29 +912,41 @@ export default function LandingPage({
           <div className={styles.categoriesInner}>
             <div className={styles.sectionHead}>
               <div>
-                <p className={styles.eyebrow}>{t.categoriesEyebrow}</p>
                 <h2>{t.categoriesTitle}</h2>
               </div>
             </div>
             <ul className={styles.categoryGrid}>
-              {CATEGORIES.map((item) => {
+              {orderedCategories.map((item) => {
                 const populated = populatedCategories.includes(item.category);
                 return (
                 <li key={item.kind}>
                   <Link href={categoryHref(item.category, lang)} className={styles.categoryCard}>
-                    <CategoryBanner kind={item.kind} lang={lang} />
+                    {item.kind === "bible" ? <GoldCardIcon kind="bible" /> : <CategoryBanner kind={item.kind} lang={lang} />}
                     <span className={styles.categoryBody}>
                       <h3>{t[item.title]}</h3>
                       <span>{t[item.text]}</span>
                       <span className={styles.categoryFooter}>
                         <span className={styles.categoryPill}>{populated ? t.categoryPill : t.categorySoon}</span>
-                        <em>{populated ? t.categoryCta : t.categorySoon}</em>
+                        {populated ? <em>{t.categoryCta}</em> : null}
                       </span>
                     </span>
                   </Link>
                 </li>
                 );
               })}
+              <li>
+                <Link href={`${printablesDirectoryHref(lang)}#ask`} className={styles.categoryCard} data-track="cta:Request a Worksheet">
+                  <GoldCardIcon kind="request" />
+                  <span className={styles.categoryBody}>
+                    <h3>{lang === "es" ? "¿Necesitas algo más?" : "Need something else?"}</h3>
+                    <span>{lang === "es" ? "Dinos qué necesitas para tu clase o tu familia." : "Tell us what you need for your class or your family."}</span>
+                    <span className={styles.categoryFooter}>
+                      <span className={styles.categoryPill}>{lang === "es" ? "Gratis" : "Free"}</span>
+                      <em>{lang === "es" ? "Pide una hoja →" : "Request a worksheet →"}</em>
+                    </span>
+                  </span>
+                </Link>
+              </li>
             </ul>
           </div>
         </section>
