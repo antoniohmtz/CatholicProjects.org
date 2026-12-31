@@ -944,7 +944,7 @@ export default function LandingPage({
             <div className={`${styles.storiesCopy} cssSection_copy`}>
               <p className={styles.eyebrow}>{t.storiesEyebrow}</p>
               <h2 id="saint-stories-title">{t.storiesTitle}</h2>
-              {t.storiesBody.map((paragraph) => (
+              {t.storiesBody.slice(0, 2).map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
               <p className={styles.storiesPull}>{t.storiesPull}</p>
