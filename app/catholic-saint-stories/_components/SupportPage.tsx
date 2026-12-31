@@ -93,7 +93,7 @@ const COPY = {
     kicker: "Support the mission",
     h1: "Help young people learn about the saints.",
     hook: "Young people are on their phones every day, and very little there points them to God. So that’s where we tell the true stories of the saints, in short videos in English and Spanish, free for everyone.",
-    hookEnd: "One story can be the start of someone’s way back to Mass.",
+    hookEnd: "One story can be the start of someone’s way back to their local Catholic parish.",
     watchHis: "Watch his story",
     witnesses: [
       { name: "St. José Sánchez del Río", line: "He was 14. Soldiers told him to deny Christ. He chose to die instead." },
@@ -193,7 +193,7 @@ const COPY = {
     kicker: "Apoya la misión",
     h1: "Ayuda a los jóvenes a conocer a los santos.",
     hook: "Los jóvenes están en el teléfono todos los días, y muy poco de lo que ven los acerca a Dios. Por eso contamos ahí las historias verdaderas de los santos, en videos cortos en español y en inglés, gratis para todos.",
-    hookEnd: "Una sola historia puede ser el comienzo del regreso de alguien a Misa.",
+    hookEnd: "Una sola historia puede ser el comienzo del regreso de alguien a su parroquia católica.",
     watchHis: "Mira su historia",
     witnesses: [
       { name: "San José Sánchez del Río", line: "Tenía 14 años. Los soldados le dijeron que negara a Cristo. Prefirió morir." },
