@@ -1,1038 +1,989 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { Cinzel } from "next/font/google";
-import { useCallback, useEffect, useMemo, useRef, useState, type TouchEvent } from "react";
-import SiteNav from "../components/SiteNav";
-import SiteFooter from "../components/SiteFooter";
-import ParishPrepCard from "../components/ParishPrepCard";
-import CategoryBanner from "../components/CategoryBanner";
-import styles from "./landing.module.css";
-import {
-  LANDING_COPY,
-  SEASON_LABEL,
-  observanceLabel,
-  type Lang,
-} from "./landingCopy";
-import { formatLongDate, getWeekInTheChurch, type WeekInTheChurch } from "../lib/liturgicalCalendar";
-import ReachStrip from "./catholic-saint-stories/_components/ReachStrip";
-import type { LandingPrintable } from "../lib/landingPrintables";
-import { printableCategoryPath, printableDetailPath, printableHubPath } from "../lib/printablePaths";
-import type { ResourceCategory } from "../lib/resources";
-import { LIBRARY_NEEDS, type LibraryNeedId } from "../lib/libraryNeeds";
-import { firstQuotedSentence } from "../lib/sheetCopy";
-import ProtectedWorksheetPreview from "../components/printables/ProtectedWorksheetPreview";
-import StudioPreviewFrame from "../components/printables/StudioPreviewFrame";
-import { usePreviewOrientation } from "../components/printables/usePreviewOrientation";
-import type { PreviewOrientation } from "../lib/previewOrientation";
-import type { FeaturedSaintCard } from "../lib/featuredSaintCards";
+import { track } from "@vercel/analytics";
+import { PATHS, SOCIAL } from "../_lib/seo";
+import { SAINT_VIDEOS } from "../_lib/videos";
+import SiteNav from "../../../components/SiteNav";
+import SiteFooter from "../../../components/SiteFooter";
+import ReachStrip, { LangBadge } from "./ReachStrip";
 
-function discoverHref(item: LandingPrintable, lang: Lang) {
-  return printableDetailPath(lang, item.category, item.slug);
-}
+/* =============================================================
+   Catholic Saint Stories — Support / Apoyo
 
-function printablesDirectoryHref(lang: Lang) {
-  return printableHubPath(lang);
-}
-
-function createAccountHref(lang: Lang) {
-  return `/portal/login?tab=create&next=${encodeURIComponent(printableHubPath(lang))}`;
-}
-
-function categoryHref(category: ResourceCategory, lang: Lang) {
-  return printableCategoryPath(lang, category);
-}
+   Stripe links must stay exactly as written — never rename or replace them.
+     /catholic-saint-stories/support  → initialLang="en"
+     /catholic-saint-stories/apoyo    → initialLang="es"
+   ============================================================= */
 
 const cinzel = Cinzel({ subsets: ["latin"], weight: "400", display: "swap" });
 
-const CRUCIFIX = "/brand/catholicprojects-crucifix.png";
+const CONTACT = "team@catholicprojects.org";
+const SITE = "https://www.catholicprojects.org";
+const PAGE_PATH = {
+  en: "/catholic-saint-stories/support",
+  es: "/catholic-saint-stories/apoyo",
+} as const;
 
-const SOCIAL = [
-  { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61592672761916" },
-  { name: "Instagram", href: "https://www.instagram.com/catholicsaintstories/" },
-  { name: "YouTube", href: "https://www.youtube.com/@catholicsaintstories2" },
-  { name: "TikTok", href: "https://www.tiktok.com/@catholicsaintstories2" },
-];
-
-const CATEGORIES = [
-  {
-    kind: "prayers" as const,
-    category: "prayers" as const,
-    title: "catPrayersTitle",
-    text: "catPrayersText",
-  },
-  {
-    kind: "mass" as const,
-    category: "mass" as const,
-    title: "catMassTitle",
-    text: "catMassText",
-  },
-  {
-    kind: "sacraments" as const,
-    category: "sacraments" as const,
-    title: "catSacramentTitle",
-    text: "catSacramentText",
-  },
-  {
-    kind: "saints" as const,
-    category: "saints" as const,
-    title: "catSaintsTitle",
-    text: "catSaintsText",
-  },
-  {
-    kind: "bible" as const,
-    category: "bible-stories" as const,
-    title: "catBibleTitle",
-    text: "catBibleText",
-  },
-  {
-    kind: "advent" as const,
-    category: "advent-christmas" as const,
-    title: "catAdventTitle",
-    text: "catAdventText",
-  },
-  {
-    kind: "lent" as const,
-    category: "lent-easter" as const,
-    title: "catLentTitle",
-    text: "catLentText",
-  },
-  {
-    kind: "year" as const,
-    category: "liturgical-year" as const,
-    title: "catYearTitle",
-    text: "catYearText",
-  },
+/* Per-tier Stripe Payment Links — do not change these URLs.
+   0 = $5/mo · 1 = $15/mo · 2 = $25/mo · 3 = $50/mo+ */
+const TIER_LINKS = [
+  "https://buy.stripe.com/8x2aEW3G01yN6ic0yg0Ba02", // $5/mo
+  "https://buy.stripe.com/bJe7sK5O8cdr7mggxe0Ba04", // $15/mo
+  "https://buy.stripe.com/7sYeVcb8selzeOI2Go0Ba05", // $25/mo
+  "https://buy.stripe.com/6oU28q5O87Xb9uo94M0Ba03", // $50/mo+
 ] as const;
+const GIVE_ONCE_LINK = "https://buy.stripe.com/28EbJ0ekEa5jdKE3Ks0Ba06"; // one-time gift
+const TIER_AMOUNTS = [5, 15, 25, 50] as const;
+const DEFAULT_TIER = 1;
 
-function printableTitle(item: LandingPrintable, lang: Lang) {
-  return lang === "es" ? item.titleEs : item.titleEn;
+type Lang = "en" | "es";
+type GiveMode = "monthly" | "once";
+type LeadVideo = { id: string; title: string; cover: string };
+
+/* The lead video is the All Saints film. It is found by title in SAINT_VIDEOS.
+   To force a specific film, put its YouTube ID here. */
+const LEAD_VIDEO_ID: Record<Lang, string> = { en: "", es: "" };
+const ALL_SAINTS = /all\s+(the\s+)?saints|todos\s+los\s+santos/i;
+const GRID_COUNT = 8;
+
+/* Same order as COPY.witnesses. The link shows only when the film is in SAINT_VIDEOS. */
+const WITNESS_FILMS = [/s[aá]nchez del r[ií]o/i, /damien|dami[aá]n/i, /kolbe/i] as const;
+
+function videoTitle(video: (typeof SAINT_VIDEOS)[number], lang: Lang) {
+  return lang === "es" ? video.titleEs : video.titleEn;
 }
 
-function printableDescription(item: LandingPrintable, lang: Lang) {
-  const sentence = firstQuotedSentence(lang === "es" ? item.descriptionEs : item.descriptionEn);
-  return sentence;
+function pickVideos(lang: Lang) {
+  const sameLang = SAINT_VIDEOS.filter((video) => String(video.lang) === lang);
+  const otherLang = SAINT_VIDEOS.filter((video) => String(video.lang) !== lang);
+  const ordered = [...sameLang, ...otherLang];
+  const forced = LEAD_VIDEO_ID[lang];
+  const found =
+    ordered.find((video) => video.id === forced) ??
+    (forced
+      ? undefined
+      : ordered.find((video) => ALL_SAINTS.test(`${video.titleEn} ${video.titleEs}`)) ?? ordered[0]);
+
+  const lead: LeadVideo | null = found
+    ? { id: found.id, title: videoTitle(found, lang), cover: found.cover }
+    : forced
+      ? { id: forced, title: COPY[lang].leadTitle, cover: `https://i.ytimg.com/vi/${forced}/hqdefault.jpg` }
+      : null;
+
+  const rest = ordered.filter((video) => video.id !== lead?.id).slice(0, GRID_COUNT);
+  /* Keep full rows of four so no video is left alone. */
+  const grid = rest.length > 4 ? rest.slice(0, rest.length - (rest.length % 4)) : rest;
+  const witnessFilms = WITNESS_FILMS.map((name) =>
+    ordered.find((video) => name.test(`${video.titleEn} ${video.titleEs}`)),
+  );
+  return { lead, grid, witnessFilms };
 }
 
-function printableCategory(item: LandingPrintable, lang: Lang) {
-  return lang === "es" ? item.categoryLabelEs : item.categoryLabelEn;
+const KOLBE = {
+  src: "/saints/art/maximilian-kolbe.jpg",
+  source: "https://commons.wikimedia.org/wiki/File:Fr.Maximilian_Kolbe_in_1936.jpg",
+} as const;
+
+const COPY = {
+  en: {
+    crumbHome: "Catholic Saint Stories",
+    kicker: "Support the mission",
+    h1: "Help young people learn about the saints.",
+    hook: "Young people are on their phones every day, and very little there points them to God. So that’s where we tell the true stories of the saints, in short videos in English and Spanish, free for everyone.",
+    hookEnd: "One story can be the start of someone’s way back to Mass.",
+    watchHis: "Watch his story",
+    witnesses: [
+      { name: "St. José Sánchez del Río", line: "He was 14. Soldiers told him to deny Christ. He chose to die instead." },
+      { name: "St. Damien of Molokai", line: "He went to live with people who had leprosy. He served them for 16 years, until it took his life too." },
+      { name: "St. Maximilian Kolbe", line: "At Auschwitz, he took a stranger’s place and died so that man could live." },
+    ],
+    heroGive: "Support the mission",
+    heroWatch: "Watch a saint’s story",
+    leadTitle: "All Saints",
+    leadNote: "Start here",
+    play: "Play",
+    watchH: "Watch the lives of the saints",
+    watchP: "Students, mothers, martyrs, priests, and teenagers who said yes to God. Pick one and press play.",
+    allVideos: "See every video on YouTube",
+    whyH: "One life can change another",
+    whyStory: [
+      "Auschwitz, the summer of 1941. Ten prisoners are chosen to die of hunger. One of them, Franciszek Gajowniczek, cries out for his wife and his children.",
+      "Then a Franciscan priest, prisoner 16670, steps out of line. He asks to take the man’s place.",
+      "Father Maximilian Kolbe is killed on August 14, 1941. The man he saved survives the war and lives to see him declared a saint.",
+    ],
+    whyClose: "Most people have heard a saint’s name. Far fewer know what that saint did for Christ. That is why we tell their stories, so a young person can see a holy life, believe it is possible, and find the way back to Mass.",
+    kolbeAlt: "1936 photograph of Saint Maximilian Kolbe in the Franciscan habit, with a long beard and round glasses.",
+    kolbeCredit: "St. Maximilian Kolbe, 1936. Public domain, Wikimedia Commons.",
+    kolbeHref: "/catholic-saint-stories/saints/maximilian-kolbe",
+    readLife: "Read the life of St. Maximilian Kolbe",
+    joinH: "You can evangelize too",
+    joinP: "Jesus sent all of us to share the Gospel, not only priests and religious. Here are three ways to be part of this mission today.",
+    prayH: "Pray",
+    prayP: "Pray for the young people who will see these stories.",
+    prayer: "Lord Jesus, through the lives of your saints, call young people back to you. Amen.",
+    shareH: "Share",
+    shareP: "Send one story to one person who needs it. You never know what God will do with it.",
+    shareCta: "Share the saints",
+    shareDone: "Link copied",
+    shareFail: "Copy this page’s link to share it",
+    shareText: "Short, true stories of the saints in English and Spanish. Take a look:",
+    supportH: "Support",
+    supportP: "Help us make the next saint’s story and keep every one of them free.",
+    supportCta: "Choose an amount",
+    giveH: "Support Catholic Saint Stories",
+    giveP: "Your support helps make the next video, in English and Spanish, and keeps every story free to watch and share.",
+    monthly: "Monthly",
+    onceMode: "One time",
+    mostCommon: "Suggested",
+    impact: {
+      monthly: [
+        "Helps keep every saint story free to watch and share.",
+        "Helps make new saint stories in English and Spanish.",
+        "Helps share the saints with more young people on social media.",
+        "Helps carry the mission forward, month after month.",
+      ],
+      once: "Helps make new saint stories that stay free for everyone.",
+    },
+    monthlyCta: (amount: string) => `Support ${amount} a month`,
+    onceCta: "Give one-time support",
+    trust: "Secure checkout with Stripe. Cancel anytime.",
+    trustOnce: "Secure checkout with Stripe.",
+    faqH: "Questions people ask",
+    faq: [
+      {
+        q: "What is Catholic Saint Stories?",
+        a: "Catholic Saint Stories makes short videos about the lives of the saints for Instagram, Facebook, YouTube, and TikTok. Each story is told in English or Spanish and is free to watch and share.",
+      },
+      {
+        q: "Are the stories true?",
+        a: "Every story is researched from Catholic sources. When something comes from tradition instead of a written record, we want the story to say so.",
+      },
+      {
+        q: "How are the videos made?",
+        a: "The scenes are dramatized and made with the help of AI. They are not photographs, and they do not claim to show exactly what a saint looked like.",
+      },
+      {
+        q: "Where does my support go?",
+        a: "It supports Catholic Saint Stories and CatholicProjects.org, including making new videos and free Catholic resources. It does not go to any parish.",
+      },
+      {
+        q: "Is my support tax-deductible?",
+        a: "No. CatholicProjects is an independent Catholic project, not a 501(c)(3), so contributions are not tax-deductible. Your support is voluntary, received as ordinary income, and reported properly.",
+      },
+    ],
+    behindH: "Who is behind this",
+    behindP:
+      "Catholic Saint Stories was started by Antonio Hipolito, a Catholic catechist in California. He wanted young people to learn about the saints in the place where they already spend their time.",
+    follow: "Follow the stories",
+    closeH: "Someone needs to hear a saint’s story today.",
+    closeP: "Help us get it to them.",
+    saintsPray: "All you holy men and women, pray for us.",
+    moreSaints: "Read more lives of the saints",
+    moreSaintsHref: "/catholic-saint-stories/saints",
+    stickyGive: "Support",
+    ask: "Another question?",
+    modeLabel: "How often",
+    amountLabel: "Monthly amount",
+  },
+  es: {
+    crumbHome: "Catholic Saint Stories",
+    kicker: "Apoya la misión",
+    h1: "Ayuda a los jóvenes a conocer a los santos.",
+    hook: "Los jóvenes están en el teléfono todos los días, y muy poco de lo que ven los acerca a Dios. Por eso contamos ahí las historias verdaderas de los santos, en videos cortos en español y en inglés, gratis para todos.",
+    hookEnd: "Una sola historia puede ser el comienzo del regreso de alguien a Misa.",
+    watchHis: "Mira su historia",
+    witnesses: [
+      { name: "San José Sánchez del Río", line: "Tenía 14 años. Los soldados le dijeron que negara a Cristo. Prefirió morir." },
+      { name: "San Damián de Molokai", line: "Se fue a vivir con los enfermos de lepra. Los sirvió 16 años, hasta que la enfermedad también le quitó la vida." },
+      { name: "San Maximiliano Kolbe", line: "En Auschwitz tomó el lugar de un desconocido y murió para que ese hombre viviera." },
+    ],
+    heroGive: "Apoya la misión",
+    heroWatch: "Mira la historia de un santo",
+    leadTitle: "Todos los Santos",
+    leadNote: "Empieza aquí",
+    play: "Reproducir",
+    watchH: "Mira la vida de los santos",
+    watchP: "Estudiantes, madres, mártires, sacerdotes y adolescentes que le dijeron sí a Dios. Elige uno y míralo.",
+    allVideos: "Ver todos los videos en YouTube",
+    whyH: "Una vida puede cambiar otra",
+    whyStory: [
+      "Auschwitz, verano de 1941. Eligen a diez prisioneros para que mueran de hambre. Uno de ellos, Franciszek Gajowniczek, clama por su esposa y sus hijos.",
+      "Entonces un sacerdote franciscano, el prisionero 16670, sale de la fila. Pide tomar el lugar de ese hombre.",
+      "Al padre Maximiliano Kolbe lo matan el 14 de agosto de 1941. El hombre a quien salvó sobrevive a la guerra y llega a verlo declarado santo.",
+    ],
+    whyClose: "Casi todos han oído el nombre de un santo. Muy pocos saben lo que ese santo hizo por Cristo. Por eso contamos sus historias: para que un joven vea una vida santa, crea que es posible y encuentre el camino de regreso a Misa.",
+    kolbeAlt: "Fotografía de 1936 de San Maximiliano Kolbe con el hábito franciscano, barba larga y lentes redondos.",
+    kolbeCredit: "San Maximiliano Kolbe, 1936. Dominio público, Wikimedia Commons.",
+    kolbeHref: "/catholic-saint-stories/santos/maximilian-kolbe",
+    readLife: "Lee la vida de San Maximiliano Kolbe",
+    joinH: "Tú también puedes evangelizar",
+    joinP: "Jesús nos envió a todos a compartir el Evangelio, no solo a los sacerdotes y religiosos. Hay tres maneras de ser parte de esta misión hoy.",
+    prayH: "Reza",
+    prayP: "Reza por los jóvenes que van a ver estas historias.",
+    prayer: "Señor Jesús, por la vida de tus santos, llama a los jóvenes a volver a ti. Amén.",
+    shareH: "Comparte",
+    shareP: "Envía una historia a una persona que la necesite. Nunca sabes lo que Dios puede hacer con ella.",
+    shareCta: "Comparte los santos",
+    shareDone: "Enlace copiado",
+    shareFail: "Copia el enlace de esta página para compartirla",
+    shareText: "Historias cortas y verdaderas de los santos, en español y en inglés. Míralas:",
+    supportH: "Apoya",
+    supportP: "Ayúdanos a hacer la próxima historia y a que todas sigan siendo gratis.",
+    supportCta: "Elige una cantidad",
+    giveH: "Apoya Catholic Saint Stories",
+    giveP: "Tu apoyo ayuda a hacer el próximo video, en español y en inglés, y a que cada historia siga siendo gratis para ver y compartir.",
+    monthly: "Mensual",
+    onceMode: "Una vez",
+    mostCommon: "Sugerido",
+    impact: {
+      monthly: [
+        "Ayuda a que cada historia siga siendo gratis para ver y compartir.",
+        "Ayuda a hacer nuevas historias de santos en español y en inglés.",
+        "Ayuda a llevar los santos a más jóvenes en las redes sociales.",
+        "Ayuda a que la misión siga adelante, mes tras mes.",
+      ],
+      once: "Ayuda a hacer nuevas historias de santos que siguen siendo gratis para todos.",
+    },
+    monthlyCta: (amount: string) => `Apoyar con ${amount} al mes`,
+    onceCta: "Apoyar una sola vez",
+    trust: "Pago seguro con Stripe. Cancela cuando quieras.",
+    trustOnce: "Pago seguro con Stripe.",
+    faqH: "Preguntas frecuentes",
+    faq: [
+      {
+        q: "¿Qué es Catholic Saint Stories?",
+        a: "Catholic Saint Stories hace videos cortos sobre la vida de los santos para Instagram, Facebook, YouTube y TikTok. Cada historia se cuenta en español o en inglés y es gratis para ver y compartir.",
+      },
+      {
+        q: "¿Son verdaderas las historias?",
+        a: "Cada historia se investiga en fuentes católicas. Cuando algo viene de la tradición y no de un registro escrito, queremos que la historia lo diga.",
+      },
+      {
+        q: "¿Cómo se hacen los videos?",
+        a: "Las escenas son dramatizadas y se hacen con ayuda de la IA. No son fotografías ni pretenden mostrar exactamente cómo era un santo.",
+      },
+      {
+        q: "¿A dónde va mi apoyo?",
+        a: "Apoya a Catholic Saint Stories y a CatholicProjects.org, incluyendo nuevos videos y recursos católicos gratuitos. No va a ninguna parroquia.",
+      },
+      {
+        q: "¿Mi apoyo es deducible de impuestos?",
+        a: "No. CatholicProjects es un proyecto católico independiente, no una 501(c)(3), así que los aportes no son deducibles de impuestos. Tu apoyo es voluntario, se recibe como ingreso ordinario y se declara correctamente.",
+      },
+    ],
+    behindH: "Quién está detrás",
+    behindP:
+      "Antonio Hipolito, catequista católico en California, comenzó Catholic Saint Stories. Quería que los jóvenes conocieran a los santos en el lugar donde ya pasan su tiempo.",
+    follow: "Sigue las historias",
+    closeH: "Alguien necesita escuchar la historia de un santo hoy.",
+    closeP: "Ayúdanos a llevársela.",
+    saintsPray: "Todos los santos y santas de Dios, rueguen por nosotros.",
+    moreSaints: "Lee más vidas de los santos",
+    moreSaintsHref: "/catholic-saint-stories/santos",
+    stickyGive: "Apoyar",
+    ask: "¿Otra pregunta?",
+    modeLabel: "Frecuencia",
+    amountLabel: "Cantidad mensual",
+  },
+} as const;
+
+function useLang(initial: Lang) {
+  const router = useRouter();
+  const lang = initial;
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    if (lang !== "en") return;
+    const q = new URLSearchParams(window.location.search).get("lang");
+    if (q === "es") {
+      router.replace(PATHS.es);
+      return;
+    }
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem("cst-lang");
+    } catch {
+      /* ignore */
+    }
+    if (saved) return;
+    if ((navigator.language || "").toLowerCase().startsWith("es")) {
+      router.replace(PATHS.es);
+    }
+  }, [lang, router]);
 }
 
-function printableType(item: LandingPrintable, lang: Lang) {
-  return lang === "es" ? item.resourceTypeLabelEs : item.resourceTypeLabelEn;
-}
-
-function printableKindLabel(item: LandingPrintable, lang: Lang) {
-  return `${printableType(item, lang)} · ${printableCategory(item, lang)}`;
-}
-
-function showcaseSwitchLabel(item: LandingPrintable, lang: Lang) {
-  const t = LANDING_COPY[lang];
-  if (item.category === "prayers") return t.showcaseCatPrayers;
-  if (item.category === "sacraments") return t.showcaseCatSacraments;
-  if (item.category === "saints") return t.showcaseCatSaints;
-  if (item.category === "bible-stories") return t.showcaseCatBible;
-  if (item.category === "mass") return t.showcaseCatMass;
-  if (item.category === "advent-christmas") return t.showcaseCatAdvent;
-  if (item.category === "lent-easter") return t.showcaseCatLent;
-  if (item.category === "liturgical-year") return t.showcaseCatYear;
-  return printableCategory(item, lang);
-}
-
-function firstUrl(...urls: Array<string | undefined>) {
-  return urls.find((url) => Boolean(url)) || "";
-}
-
-function printablePreviews(item: LandingPrintable, lang: Lang) {
-  if (lang === "es") {
-    return {
-      color: firstUrl(item.preview_es_color_path, item.preview_en_color_path, item.coverEs, item.coverEn),
-      bw: firstUrl(item.preview_es_bw_path, item.preview_en_bw_path),
-    };
+function safeTrack(event: string, data: Record<string, string>) {
+  try {
+    track(event, data);
+  } catch {
+    /* ignore */
   }
-  return {
-    color: firstUrl(item.preview_en_color_path, item.preview_es_color_path, item.coverEn, item.coverEs),
-    bw: firstUrl(item.preview_en_bw_path, item.preview_es_bw_path),
-  };
 }
 
-function stopCardNavigation(event: { preventDefault: () => void; stopPropagation: () => void }) {
-  event.preventDefault();
-  event.stopPropagation();
+function pageSchema(lang: Lang) {
+  const t = COPY[lang];
+  const url = `${SITE}${PAGE_PATH[lang]}`;
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: `Catholic Saint Stories: ${t.h1}`,
+        description: t.hook,
+        inLanguage: lang,
+        about: { "@id": `${SITE}/#catholic-saint-stories` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
+      {
+        "@type": "Organization",
+        "@id": `${SITE}/#catholic-saint-stories`,
+        name: "Catholic Saint Stories",
+        url: `${SITE}/catholic-saint-stories`,
+        sameAs: [SOCIAL.instagram, SOCIAL.facebook, SOCIAL.youtube, SOCIAL.tiktok],
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: t.crumbHome, item: `${SITE}${t.moreSaintsHref}` },
+          { "@type": "ListItem", position: 2, name: t.kicker, item: url },
+        ],
+      },
+    ],
+  }).replace(/</g, "\\u003c");
 }
 
-function PrintableSheet({
-  lang,
+function PlayIcon() {
+  return (
+    <svg className="sp-playIcon" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="11.5" fill="rgba(8,7,6,.62)" stroke="rgba(255,255,255,.7)" strokeWidth=".6" />
+      <path d="M10 8.2v7.6L16.2 12 10 8.2z" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
+function VideoPlayer({
+  id,
   title,
-  colorSrc,
-  bwSrc,
-  priority = false,
-  size = "card",
-  href,
-  stretch = false,
-  initialOrientation = "pending",
+  cover,
+  playLabel,
+  playing,
+  onPlay,
+  badge,
+  eager = false,
 }: {
-  lang: Lang;
+  id: string;
   title: string;
-  colorSrc: string;
-  bwSrc: string;
-  priority?: boolean;
-  size?: "hero" | "card" | "feature";
-  href?: string;
-  stretch?: boolean;
-  initialOrientation?: PreviewOrientation;
+  cover: string;
+  playLabel: string;
+  playing: boolean;
+  onPlay: () => void;
+  badge?: ReactNode;
+  eager?: boolean;
 }) {
-  const t = LANDING_COPY[lang];
-  const canFlip = Boolean(colorSrc && bwSrc && colorSrc !== bwSrc);
-  const restSrc = colorSrc || bwSrc;
-  const [pinned, setPinned] = useState<"color" | "bw" | null>(null);
-  const [hovering, setHovering] = useState(false);
-  const [canHover, setCanHover] = useState(false);
-  const colorOrient = usePreviewOrientation(`${colorSrc}-${lang}`, priority ? initialOrientation : "pending");
-  const bwOrient = usePreviewOrientation(`${bwSrc}-${lang}`);
-
-  useEffect(() => {
-    const media = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const sync = () => setCanHover(media.matches);
-    sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
-  }, []);
-
-  useEffect(() => {
-    setPinned(null);
-    setHovering(false);
-  }, [lang, colorSrc, bwSrc]);
-
-  const showBw = canFlip && (pinned === "bw" || (pinned === null && hovering && canHover));
-  const active = showBw ? "bw" : "color";
-  const orientation = showBw
-    ? bwOrient.orientation !== "pending"
-      ? bwOrient.orientation
-      : colorOrient.orientation
-    : colorOrient.orientation !== "pending"
-      ? colorOrient.orientation
-      : bwOrient.orientation;
-  const colorAlt = title;
-  const bwAlt = `${title} · ${t.previewBw}`;
-  const frame = (
-    <StudioPreviewFrame
-      orientation={orientation}
-      variant={size === "hero" ? "hero" : "card"}
-      className={styles.studioSheet}
-    >
-      <div
-        className={styles.studioFill}
-        onMouseEnter={() => setHovering(true)}
-        onMouseLeave={() => setHovering(false)}
-      >
-        {restSrc ? (
-          <ProtectedWorksheetPreview lang={lang}>
-            {colorSrc ? (
-              <Image
-                src={colorSrc}
-                alt={showBw ? "" : colorAlt}
-                fill
-                sizes={size === "hero" ? "(max-width: 980px) 86vw, 400px" : "(max-width: 767px) 90vw, 420px"}
-                quality={85}
-                draggable={false}
-                className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerHidden : styles.sheetLayerVisible}`}
-                priority={priority}
-                fetchPriority={priority ? "high" : "auto"}
-                loading={priority ? "eager" : "lazy"}
-                ref={colorOrient.setImageNode}
-                onLoad={colorOrient.onLoad}
-              />
-            ) : null}
-            {bwSrc ? (
-              <Image
-                src={bwSrc}
-                alt={showBw ? bwAlt : ""}
-                fill
-                sizes={size === "hero" ? "(max-width: 980px) 86vw, 400px" : "(max-width: 767px) 90vw, 420px"}
-                quality={85}
-                draggable={false}
-                className={`${styles.sheetLayer} ${styles.sheetProtected} ${showBw ? styles.sheetLayerVisible : styles.sheetLayerHidden}`}
-                loading="lazy"
-                ref={bwOrient.setImageNode}
-                onLoad={bwOrient.onLoad}
-              />
-            ) : null}
-          </ProtectedWorksheetPreview>
-        ) : (
-          <span className={styles.previewFallback}>{title}</span>
-        )}
-      </div>
-    </StudioPreviewFrame>
-  );
-
   return (
-    <div className={`${styles.sheetBlock} ${styles[`sheetBlock_${size}`] ?? ""}`}>
-      {href ? (
-        <Link
-          href={href}
-          className={stretch ? styles.sheetHitStretch : styles.sheetHit}
-          aria-label={title}
-          onMouseEnter={() => setHovering(true)}
-          onMouseLeave={() => setHovering(false)}
-        >
-          {frame}
-        </Link>
+    <div className="sp-frame">
+      {playing ? (
+        <iframe
+          title={title}
+          src={`https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+        />
       ) : (
-        frame
-      )}
-      {canFlip ? (
-        <div className={styles.previewToggle} role="group" aria-label={t.previewToggle}>
-          <button
-            type="button"
-            className={active === "color" ? styles.previewPillOn : styles.previewPill}
-            aria-pressed={active === "color"}
-            onClick={(event) => {
-              stopCardNavigation(event);
-              setPinned("color");
-            }}
-          >
-            {t.previewColor}
-          </button>
-          <button
-            type="button"
-            className={active === "bw" ? styles.previewPillOn : styles.previewPill}
-            aria-pressed={active === "bw"}
-            onClick={(event) => {
-              stopCardNavigation(event);
-              setPinned("bw");
-            }}
-          >
-            {t.previewBw}
-          </button>
-        </div>
-      ) : null}
-      {canFlip ? <p className={styles.previewTrust}>{t.libraryIncludes}</p> : null}
-    </div>
-  );
-}
-
-function PrintablePreview({
-  lang,
-  printable,
-  href,
-  initialOrientation = "pending",
-}: {
-  lang: Lang;
-  printable: LandingPrintable | null;
-  href?: string;
-  initialOrientation?: PreviewOrientation;
-}) {
-  const t = LANDING_COPY[lang];
-  const title = printable ? printableTitle(printable, lang) : t.libraryPreviewSoon;
-  const previews = printable ? printablePreviews(printable, lang) : { color: "", bw: "" };
-
-  return (
-    <PrintableSheet
-      lang={lang}
-      title={title}
-      colorSrc={previews.color}
-      bwSrc={previews.bw}
-      priority
-      size="hero"
-      href={href}
-      initialOrientation={initialOrientation}
-    />
-  );
-}
-
-function HeroPrintableStack({
-  lang,
-  printables,
-  activeIndex,
-  onSelect,
-  initialOrientation = "pending",
-}: {
-  lang: Lang;
-  printables: LandingPrintable[];
-  activeIndex: number;
-  onSelect: (index: number) => void;
-  initialOrientation?: PreviewOrientation;
-}) {
-  const t = LANDING_COPY[lang];
-  const sheets = printables;
-  const count = sheets.length;
-  const featured = sheets[activeIndex] ?? sheets[0] ?? null;
-  const categoryPills = sheets.reduce<Array<{ category: LandingPrintable["category"]; index: number; item: LandingPrintable }>>(
-    (pills, item, index) => {
-      if (pills.some((pill) => pill.category === item.category)) return pills;
-      pills.push({ category: item.category, index, item });
-      return pills;
-    },
-    [],
-  ).sort((a, b) => {
-    const order = ["saints", "prayers", "sacraments", "mass", "bible-stories", "advent-christmas", "lent-easter", "liturgical-year"];
-    return order.indexOf(a.category) - order.indexOf(b.category);
-  });
-  const touchStart = useRef<{ x: number; y: number } | null>(null);
-  const swiped = useRef(false);
-  const showNav = count > 1;
-
-  const goTo = useCallback(
-    (index: number) => {
-      if (!count) return;
-      onSelect((index + count) % count);
-    },
-    [count, onSelect],
-  );
-
-  const onTouchStart = (event: TouchEvent<HTMLDivElement>) => {
-    const touch = event.changedTouches[0];
-    touchStart.current = { x: touch.clientX, y: touch.clientY };
-  };
-
-  const onTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
-    const start = touchStart.current;
-    touchStart.current = null;
-    if (!start || !showNav) return;
-    const touch = event.changedTouches[0];
-    const dx = touch.clientX - start.x;
-    const dy = touch.clientY - start.y;
-    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
-    swiped.current = true;
-    if (dx < 0) goTo(activeIndex + 1);
-    else goTo(activeIndex - 1);
-  };
-
-  const featuredHref = featured ? discoverHref(featured, lang) : undefined;
-
-  return (
-    <div className={styles.paperStack} data-count={count}>
-      <div
-        className={styles.heroStage}
-        onTouchStart={onTouchStart}
-        onTouchEnd={onTouchEnd}
-      >
-        {showNav ? (
-          <button
-            type="button"
-            className={`${styles.heroNav} ${styles.heroNavPrev}`}
-            onClick={() => goTo(activeIndex - 1)}
-            aria-label={t.showcasePrev}
-          >
-            <span aria-hidden="true">‹</span>
-          </button>
-        ) : null}
-        <div
-          className={styles.letterSheet}
-          onClickCapture={(event) => {
-            if (!swiped.current) return;
-            event.preventDefault();
-            event.stopPropagation();
-            swiped.current = false;
-          }}
-        >
-          <PrintablePreview
-            lang={lang}
-            printable={featured}
-            href={featuredHref}
-            initialOrientation={activeIndex === 0 ? initialOrientation : "pending"}
+        <button type="button" className="sp-thumb" onClick={onPlay} aria-label={`${playLabel}: ${title}`}>
+          <img
+            src={cover}
+            alt=""
+            width={1080}
+            height={1920}
+            loading={eager ? "eager" : "lazy"}
+            decoding="async"
           />
-        </div>
-        {showNav ? (
-          <button
-            type="button"
-            className={`${styles.heroNav} ${styles.heroNavNext}`}
-            onClick={() => goTo(activeIndex + 1)}
-            aria-label={t.showcaseNext}
-          >
-            <span aria-hidden="true">›</span>
-          </button>
-        ) : null}
-      </div>
-      {categoryPills.length > 1 ? (
-        <div className={styles.showcaseSwitch} role="tablist" aria-label={t.showcaseSheets}>
-          {categoryPills.map((pill) => {
-            const selected = featured?.category === pill.category;
-            const labelItem = selected && featured ? featured : pill.item;
-            return (
-              <button
-                type="button"
-                key={`switch-${pill.category}`}
-                role="tab"
-                aria-selected={selected}
-                aria-label={`${showcaseSwitchLabel(labelItem, lang)}: ${printableTitle(labelItem, lang)}`}
-                className={selected ? styles.showcaseSwitchOn : styles.showcaseSwitchBtn}
-                onClick={() => onSelect(pill.index)}
-              >
-                {showcaseSwitchLabel(pill.item, lang)}
-              </button>
-            );
-          })}
-        </div>
-      ) : null}
+          {badge}
+          <PlayIcon />
+        </button>
+      )}
     </div>
   );
 }
 
-const SAINT_STORIES_CARD_CSS = `
-.cssCard {
-  container-type: inline-size;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  max-width: 472px;
-  aspect-ratio: 4 / 5;
-  margin-inline: auto;
-  background:
-    radial-gradient(48% 58% at 50% -6%, rgba(214, 180, 108, 0.36) 0%, rgba(190, 150, 82, 0.2) 32%, rgba(150, 112, 56, 0.07) 66%, transparent 100%),
-    radial-gradient(95% 78% at 50% 0%, rgba(120, 88, 44, 0.16), transparent 100%),
-    #070605;
-  text-align: center;
-  text-decoration: none;
+function GiveCard({ lang }: { lang: Lang }) {
+  const t = COPY[lang];
+  const [mode, setMode] = useState<GiveMode>("monthly");
+  const [tier, setTier] = useState(DEFAULT_TIER);
+  const amount = `$${TIER_AMOUNTS[tier]}${tier === 3 ? "+" : ""}`;
+  const once = mode === "once";
+
+  return (
+    <div className="sp-card">
+      <div className="sp-mode" role="group" aria-label={t.modeLabel}>
+        <button type="button" aria-pressed={!once} className={once ? "sp-modeBtn" : "sp-modeBtn sp-on"} onClick={() => setMode("monthly")}>
+          {t.monthly}
+        </button>
+        <button type="button" aria-pressed={once} className={once ? "sp-modeBtn sp-on" : "sp-modeBtn"} onClick={() => setMode("once")}>
+          {t.onceMode}
+        </button>
+      </div>
+
+      {once ? null : (
+        <div className="sp-chips" role="group" aria-label={t.amountLabel}>
+          {TIER_AMOUNTS.map((value, i) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={tier === i}
+              className={tier === i ? "sp-chip sp-on" : "sp-chip"}
+              onClick={() => setTier(i)}
+            >
+              <span className="sp-chipAmt">
+                ${value}
+                {i === 3 ? "+" : ""}
+              </span>
+              {i === DEFAULT_TIER ? <span className="sp-chipNote">{t.mostCommon}</span> : null}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <p className="sp-impact" aria-live="polite">
+        {once ? t.impact.once : t.impact.monthly[tier]}
+      </p>
+      <a
+        className="sp-btn sp-btnMain sp-btnWide"
+        href={once ? GIVE_ONCE_LINK : TIER_LINKS[tier]}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() =>
+          safeTrack("support_give_click", {
+            lang,
+            amount: once ? "one-time" : `$${TIER_AMOUNTS[tier]}/mo${tier === 3 ? "+" : ""}`,
+          })
+        }
+      >
+        {once ? t.onceCta : t.monthlyCta(amount)}
+      </a>
+      <p className="sp-trust">{once ? t.trustOnce : t.trust}</p>
+    </div>
+  );
 }
 
-.cssCard_frame {
-  position: absolute;
-  inset: 16px;
-  z-index: -1;
-  border: 1px solid rgba(201, 164, 92, 0.38);
-  transition: border-color 220ms ease;
-}
+function ShareButton({ lang }: { lang: Lang }) {
+  const t = COPY[lang];
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const timer = useRef<number | undefined>(undefined);
 
-.cssCard_name {
-  display: grid;
-  justify-items: center;
-  gap: 1.6cqw;
-  text-transform: uppercase;
-}
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
-.cssCard_catholic {
-  padding-left: 0.5em;
-  font-size: 4.1cqw;
-  line-height: 1.1;
-  letter-spacing: 0.5em;
-  color: #f7f1e4;
-}
+  const share = async () => {
+    const url = `${SITE}${PAGE_PATH[lang]}`;
+    safeTrack("support_share_click", { lang });
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title: "Catholic Saint Stories", text: t.shareText, url });
+      } catch {
+        /* closed by the visitor */
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(`${t.shareText} ${url}`);
+      setStatus("copied");
+    } catch {
+      setStatus("failed");
+    }
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setStatus("idle"), 4000);
+  };
 
-.cssCard_stories {
-  padding-left: 0.08em;
-  font-size: 8.6cqw;
-  line-height: 1.1;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-  color: #ecd6a0;
-  background: linear-gradient(180deg, #fffaf0 12%, #f3e1b6 52%, #d3ad61 92%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.cssCard_handle {
-  margin-top: 9cqw;
-  font-size: max(13px, 3cqw);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  color: #c9a45c;
-  transition: color 220ms ease;
-}
-
-.cssCard:hover .cssCard_frame {
-  border-color: rgba(236, 214, 160, 0.8);
-}
-
-.cssCard:hover .cssCard_handle {
-  color: #f3e1b6;
-}
-
-.cssCard:focus-visible {
-  outline: 2px solid #c9a45c;
-  outline-offset: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cssCard_frame,
-  .cssCard_handle { transition: none; }
-}
-
-@media (min-width: 981px) {
-  .cssSection.cssSection {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 56px;
-    align-items: stretch;
-  }
-
-  .cssSection_media.cssSection_media {
-    align-self: stretch;
-    width: 100%;
-    max-width: none;
-  }
-
-  .cssSection_copy.cssSection_copy,
-  .cssSection_copy.cssSection_copy > p {
-    max-width: none;
-  }
-
-  .cssSection .cssCard {
-    height: 100%;
-    max-width: none;
-    aspect-ratio: auto;
-  }
-}
-`;
-
-function SaintStoriesCard({ lang }: { lang: Lang }) {
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: SAINT_STORIES_CARD_CSS }} />
-      <a
-        href="https://www.instagram.com/catholicsaintstories/"
-        target="_blank"
-        rel="noreferrer"
-        className="cssCard"
-        aria-label={
-          lang === "es"
-            ? "Catholic Saint Stories en Instagram, se abre en una pestaña nueva"
-            : "Catholic Saint Stories on Instagram, opens in a new tab"
-        }
-        data-track="cta:Saint Stories Card"
-      >
-        <span className="cssCard_frame" aria-hidden="true" />
-        <span className={`cssCard_name ${cinzel.className}`}>
-          <span className="cssCard_catholic">Catholic</span>
-          <span className="cssCard_stories">Saint Stories</span>
-        </span>
-        <span className="cssCard_handle">@catholicsaintstories</span>
-      </a>
+      <button type="button" className="sp-link" onClick={share}>
+        {t.shareCta}
+      </button>
+      <span className="sp-shareNote" role="status">
+        {status === "copied" ? t.shareDone : status === "failed" ? t.shareFail : ""}
+      </span>
     </>
   );
 }
 
-function dateBadge(isoDate: string, lang: Lang) {
-  const date = new Date(`${isoDate}T12:00:00`);
-  const month = date.toLocaleString(lang === "es" ? "es-US" : "en-US", { month: "short" }).replace(".", "").toUpperCase();
-  return `${month} ${date.getDate()}`;
-}
+export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang }) {
+  useLang(initialLang);
+  const t = COPY[initialLang];
+  const { lead, grid, witnessFilms } = pickVideos(initialLang);
+  const [playing, setPlaying] = useState<string | null>(null);
+  const [stickyGive, setStickyGive] = useState(false);
 
-function colorName(lang: Lang, color: WeekInTheChurch["seasonColor"] | WeekInTheChurch["todayColor"]) {
-  const t = LANDING_COPY[lang];
-  if (color === "purple") return t.colorPurple;
-  if (color === "green") return t.colorGreen;
-  if (color === "red") return t.colorRed;
-  if (color === "rose") return t.colorRose;
-  if (color === "gold") return t.colorGold;
-  return t.colorWhite;
-}
-
-export default function LandingPage({
-  printables,
-  carouselPrintables,
-  lang,
-  populatedCategories,
-  availableNeeds,
-  featuredSaints,
-  heroOrientation = "pending",
-}: {
-  printables: LandingPrintable[];
-  carouselPrintables?: LandingPrintable[];
-  lang: Lang;
-  populatedCategories: ResourceCategory[];
-  availableNeeds: LibraryNeedId[];
-  featuredSaints: FeaturedSaintCard[];
-  heroOrientation?: PreviewOrientation;
-}) {
-  const [week, setWeek] = useState<WeekInTheChurch | null>(null);
-  const [activeSheet, setActiveSheet] = useState(0);
-  const t = LANDING_COPY[lang];
-  const showcasePrintables =
-    carouselPrintables && carouselPrintables.length > 0 ? carouselPrintables : printables.slice(0, 3);
-  const familyHref = lang === "es" ? "/es#library" : "/#library";
-  const featuredPrintable = showcasePrintables[activeSheet] ?? showcasePrintables[0] ?? null;
-  const featuredTitle = featuredPrintable ? printableTitle(featuredPrintable, lang) : t.showcaseKicker;
-  const featuredKind = featuredPrintable ? printableKindLabel(featuredPrintable, lang) : "";
-  const featuredHref = featuredPrintable ? discoverHref(featuredPrintable, lang) : printablesDirectoryHref(lang);
+  const play = (id: string) => {
+    setPlaying(id);
+    safeTrack("support_video_play", { lang: initialLang, video: id });
+  };
 
   useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
-
-  useEffect(() => {
-    setWeek(getWeekInTheChurch(new Date()));
+    const nodes = ["sp-hero", "sp-give-top", "sp-close"]
+      .map((id) => document.getElementById(id))
+      .filter((node): node is HTMLElement => Boolean(node));
+    const visible = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        }
+        setStickyGive(visible.size === 0);
+      },
+      { threshold: 0.1 },
+    );
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (activeSheet >= showcasePrintables.length) setActiveSheet(0);
-  }, [activeSheet, showcasePrintables.length]);
-
-  const colorClass = useMemo(() => {
-    const color = !week || week.seasonColor === "white" ? "gold" : week.seasonColor;
-    return styles[`color_${color}`] ?? styles.color_gold;
-  }, [week]);
+  const socials = [
+    ["Instagram", SOCIAL.instagram],
+    ["Facebook", SOCIAL.facebook],
+    ["YouTube", SOCIAL.youtube],
+    ["TikTok", SOCIAL.tiktok],
+  ] as const;
 
   return (
-    <div className={styles.page}>
+    <div className="sp">
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: pageSchema(initialLang) }} />
       <SiteNav variant="site" />
 
-      <main>
-        <section className={styles.hero}>
-          <div className={styles.heroInner}>
-            <div className={styles.heroCopy}>
-              <p className={styles.kicker}>{t.heroKicker}</p>
+      <main className="sp-main">
+        <section className="sp-hero" id="sp-hero">
+          <div className="sp-wrap sp-heroGrid">
+            <div className="sp-heroCopy">
               <h1>
-                <span>{t.heroTitle}</span>
-                <span className={styles.heroAccent}>{t.heroTitleLine}</span>
+                <span className={`sp-brand ${cinzel.className}`}>Catholic Saint Stories</span>
+                <span className="sp-h1">{t.h1}</span>
               </h1>
-              <p className={styles.lede}>{t.heroLede}</p>
-              <div className={styles.heroActions}>
-                <Link href={printablesDirectoryHref(lang)} className={styles.heroPrimary} data-track="cta:Browse Free Library">{t.browsePrintables}</Link>
-                <Link href={createAccountHref(lang)} className={styles.heroSecondary} data-track="cta:Create Free Account">{t.createAccount}</Link>
+              <p className="sp-lead">{t.hook}</p>
+              <p className="sp-lead sp-leadNext">{t.hookEnd}</p>
+              <div className="sp-actions">
+                <a className="sp-btn sp-btnLight" href="#sp-give-top">
+                  {t.heroGive}
+                </a>
+                <a className="sp-btn sp-btnGhost" href="#sp-watch">
+                  {t.heroWatch}
+                </a>
               </div>
-              <p className={styles.heroTrust}>{t.heroTrust}</p>
             </div>
-
-            <aside className={styles.showcase} aria-label={featuredTitle}>
-              <p className={styles.showcaseKicker}>{t.showcaseKicker}</p>
-              <div className={styles.paperMat}>
-                <HeroPrintableStack
-                  lang={lang}
-                  printables={showcasePrintables}
-                  activeIndex={Math.min(activeSheet, Math.max(showcasePrintables.length - 1, 0))}
-                  onSelect={setActiveSheet}
-                  initialOrientation={heroOrientation}
+            {lead ? (
+              <figure className="sp-leadVideo">
+                <VideoPlayer
+                  id={lead.id}
+                  title={lead.title}
+                  cover={lead.cover}
+                  playLabel={t.play}
+                  playing={playing === lead.id}
+                  onPlay={() => play(lead.id)}
+                  eager
                 />
-              </div>
-              {featuredKind ? (
-                <p className={styles.showcaseMeta}>
-                  {featuredPrintable?.slug === "jonah-cootie-catcher-wks" ? `${lang === "es" ? "Nuevo" : "New"} · ${featuredKind}` : featuredKind}
-                </p>
-              ) : null}
-              <p className={styles.showcaseTitle}>
-                {featuredPrintable ? <Link href={featuredHref}>{featuredTitle}</Link> : featuredTitle}
-              </p>
-              <Link
-                href={featuredPrintable ? featuredHref : printablesDirectoryHref(lang)}
-                className={styles.showcaseCta}
-                data-track={featuredPrintable ? `sheet:${featuredPrintable.slug}` : "cta:Browse Free Library"}
-              >
-                {featuredPrintable ? t.openPage : t.openPrint}
-              </Link>
-            </aside>
-          </div>
-        </section>
-
-        <section className={styles.antonio} aria-labelledby="antonio-title">
-          <div className={styles.antonioInner}>
-            <h2 id="antonio-title">{t.antonioTitle}</h2>
-            <p>{t.antonioBody}</p>
-          </div>
-        </section>
-
-        {availableNeeds.length ? (
-          <section className={styles.needToday} aria-labelledby="need-today-title">
-            <div className={styles.needTodayInner}>
-              <h2 id="need-today-title">{t.needTitle}</h2>
-              <ul className={styles.needTodayList}>
-                {LIBRARY_NEEDS.filter((need) => availableNeeds.includes(need.id)).map((need) => (
-                  <li key={need.id}>
-                    <Link href={`${printableHubPath(lang)}?need=${need.id}`} data-track={`need:${need.en}`}>{lang === "es" ? need.es : need.en}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        ) : null}
-
-        <section className={styles.direction} id="audience" aria-labelledby="audience-title">
-          <h2 className={styles.directionKicker} id="audience-title">{t.directionKicker}</h2>
-          <div className={styles.directionGrid}>
-            <Link href={printablesDirectoryHref(lang)} className={styles.directionCard}>
-              <span className={styles.directionBadge} aria-hidden="true">✠</span>
-              <strong>{t.dirCatechistTitle}</strong>
-              <span>{t.dirCatechistText}</span>
-              <em>{t.dirCatechistCta}</em>
-            </Link>
-            <Link href={familyHref} className={styles.directionCard}>
-              <span className={styles.directionBadge} aria-hidden="true">✠</span>
-              <strong>{t.dirFamilyTitle}</strong>
-              <span>{t.dirFamilyText}</span>
-              <em>{t.dirFamilyCta}</em>
-            </Link>
-            <Link href={t.supportHref} className={styles.directionCard}>
-              <span className={styles.directionBadge} aria-hidden="true">✠</span>
-              <strong>{t.dirSupportTitle}</strong>
-              <span>{t.dirSupportText}</span>
-              <em>{t.dirSupportCta}</em>
-            </Link>
-          </div>
-        </section>
-
-        <section className={styles.week} id="this-week" aria-labelledby="week-title">
-          <div className={`${styles.vestment} ${colorClass}`} aria-hidden="true" />
-          <div className={styles.weekInner}>
-            <div className={styles.weekHead}>
-              <h2 className={styles.eyebrow} id="week-title">{t.weekKicker}</h2>
-              {week ? <p className={styles.weekDate}>{formatLongDate(week.isoDate, lang)}</p> : null}
-            </div>
-            {week ? (
-            <div className={styles.weekGrid}>
-              <article className={styles.weekCard}>
-                <div className={styles.weekCardTop}>
-                  <p className={styles.weekLabel}>{t.weekSeason}</p>
-                  <span className={`${styles.colorBadge} ${colorClass}`}>
-                    {week.seasonColor === "white" ? `${t.colorWhite} / ${t.colorGold}` : colorName(lang, week.seasonColor)}
-                  </span>
-                </div>
-                <strong>{SEASON_LABEL[lang][week.season]}</strong>
-                {week.todayColor !== week.seasonColor ? (
-                  <span className={styles.weekNote}>
-                    <i className={`${styles.colorDot} ${styles[`color_${week.todayColor}`] ?? ""}`} aria-hidden="true" />
-                    {t.weekToday}: {colorName(lang, week.todayColor)}
-                  </span>
-                ) : null}
-              </article>
-              <article className={styles.weekCard}>
-                <div className={styles.weekCardTop}>
-                  <p className={styles.weekLabel}>{t.weekToday}</p>
-                  <span className={styles.dateBadge}>{dateBadge(week.today.isoDate, lang)}</span>
-                </div>
-                <Link href={lang === "es" ? week.today.hrefEs : week.today.hrefEn}>
-                  <strong>{observanceLabel(lang, week.today.id)}</strong>
-                </Link>
-                <span className={styles.weekNote}>{formatLongDate(week.today.isoDate, lang)}</span>
-              </article>
-              <article className={styles.weekCard}>
-                <div className={styles.weekCardTop}>
-                  <p className={styles.weekLabel}>{t.weekSunday}</p>
-                  <span className={styles.dateBadge}>{dateBadge(week.sunday.isoDate, lang)}</span>
-                </div>
-                <Link href={lang === "es" ? week.sunday.hrefEs : week.sunday.hrefEn}>
-                  <strong>{observanceLabel(lang, week.sunday.id)}</strong>
-                </Link>
-                <span className={styles.weekNote}>{formatLongDate(week.sunday.isoDate, lang)}</span>
-              </article>
-              <article className={styles.weekCard}>
-                <div className={styles.weekCardTop}>
-                  <p className={styles.weekLabel}>{t.weekComing}</p>
-                </div>
-                <ul className={styles.weekFeasts}>
-                  {week.upcoming.map((feast) => (
-                    <li key={`${feast.id}-${feast.isoDate}`}>
-                      <span className={styles.dateBadge}>{dateBadge(feast.isoDate, lang)}</span>
-                      <Link href={lang === "es" ? feast.hrefEs : feast.hrefEn}>
-                        {observanceLabel(lang, feast.id)}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </div>
+                <figcaption>
+                  <span>{t.leadNote}</span>
+                  {lead.title}
+                </figcaption>
+              </figure>
             ) : null}
           </div>
-        </section>
-
-        <section className={styles.categories} id="categories">
-          <div className={styles.categoriesInner}>
-            <div className={styles.sectionHead}>
-              <div>
-                <p className={styles.eyebrow}>{t.categoriesEyebrow}</p>
-                <h2>{t.categoriesTitle}</h2>
-              </div>
-            </div>
-            <ul className={styles.categoryGrid}>
-              {CATEGORIES.map((item) => {
-                const populated = populatedCategories.includes(item.category);
-                return (
-                <li key={item.kind}>
-                  <Link href={categoryHref(item.category, lang)} className={styles.categoryCard}>
-                    <CategoryBanner kind={item.kind} lang={lang} />
-                    <span className={styles.categoryBody}>
-                      <h3>{t[item.title]}</h3>
-                      <span>{t[item.text]}</span>
-                      <span className={styles.categoryFooter}>
-                        <span className={styles.categoryPill}>{populated ? t.categoryPill : t.categorySoon}</span>
-                        <em>{populated ? t.categoryCta : t.categorySoon}</em>
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-                );
-              })}
-            </ul>
-          </div>
-        </section>
-
-        <section className={styles.library} id="library">
-          <div className={styles.libraryInner}>
-            <div className={styles.sectionHead}>
-              <div>
-                <p className={styles.eyebrow}>{t.libraryEyebrow}</p>
-                <h2>{t.libraryTitle}</h2>
-              </div>
-              <Link href={printablesDirectoryHref(lang)} className={styles.textLink}>{t.libraryAll}</Link>
-            </div>
-            {printables.length === 0 ? (
-              <p className={styles.libraryEmpty}>{t.libraryEmpty}</p>
-            ) : printables.length === 1 ? (
-              <article className={`${styles.libraryFeature} ${styles.libraryFeatureInteractive}`}>
-                <div className={styles.libraryFeatureArt}>
-                  <PrintableSheet
-                    lang={lang}
-                    title={printableTitle(printables[0], lang)}
-                    colorSrc={printablePreviews(printables[0], lang).color}
-                    bwSrc={printablePreviews(printables[0], lang).bw}
-                    size="feature"
-                    href={discoverHref(printables[0], lang)}
-                    stretch
-                  />
-                </div>
-                <div className={styles.libraryFeatureCopy}>
-                  <p className={styles.libraryBadge}>{printableKindLabel(printables[0], lang)}</p>
-                  <h3>{printableTitle(printables[0], lang)}</h3>
-                  {printableDescription(printables[0], lang) ? (
-                    <p>{printableDescription(printables[0], lang)}</p>
+          <ul className="sp-wrap sp-witnesses">
+            {t.witnesses.map((saint, i) => {
+              const film = witnessFilms[i];
+              return (
+                <li key={saint.name}>
+                  <strong>{saint.name}</strong>
+                  <span>{saint.line}</span>
+                  {film ? (
+                    <a
+                      href={`https://www.youtube.com/watch?v=${film.id}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${t.watchHis}: ${saint.name}`}
+                      onClick={() => safeTrack("support_video_play", { lang: initialLang, video: film.id })}
+                    >
+                      {t.watchHis}
+                    </a>
                   ) : null}
-                  <span className={styles.libraryFeatureCta}>
-                    {t.libraryFree}
-                  </span>
-                  <p className={styles.libraryMore}>{t.libraryMoreSoon}</p>
-                </div>
-              </article>
-            ) : (
-              <ul
-                className={`${styles.libraryGrid} ${printables.length === 2 ? styles.libraryGridTwo : ""}`}
-                data-count={printables.length}
-              >
-                {printables.map((item) => {
-                  const previews = printablePreviews(item, lang);
-                  return (
-                    <li key={item.slug}>
-                      <article className={`${styles.libraryCard} ${styles.libraryCardInteractive}`}>
-                        <div className={styles.libraryArt}>
-                          <PrintableSheet
-                            lang={lang}
-                            title={printableTitle(item, lang)}
-                            colorSrc={previews.color}
-                            bwSrc={previews.bw}
-                            size="card"
-                            href={discoverHref(item, lang)}
-                            stretch
-                          />
-                        </div>
-                        <p className={styles.libraryBadge}>{printableKindLabel(item, lang)}</p>
-                        <h3>{printableTitle(item, lang)}</h3>
-                        {printableDescription(item, lang) ? <span>{printableDescription(item, lang)}</span> : null}
-                        <span className={styles.libraryCardCta}>
-                          {t.libraryFree} →
-                        </span>
-                      </article>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </div>
+                </li>
+              );
+            })}
+          </ul>
         </section>
 
-        <section className={styles.stories} id="saint-stories" aria-labelledby="saint-stories-title">
-          <div className={`${styles.storiesInner} cssSection`}>
-            <div className={`${styles.storiesMediaCol} cssSection_media`}>
-              <SaintStoriesCard lang={lang} />
-            </div>
-            <div className={`${styles.storiesCopy} cssSection_copy`}>
-              <p className={styles.eyebrow}>{t.storiesEyebrow}</p>
-              <h2 id="saint-stories-title">{t.storiesTitle}</h2>
-              {t.storiesBody.slice(0, 2).map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+        <div className="sp-wrap sp-reach">
+          <ReachStrip lang={initialLang} />
+        </div>
+
+        <section className="sp-wrap sp-section" id="sp-watch" aria-labelledby="sp-watch-h">
+          <div className="sp-head">
+            <h2 id="sp-watch-h">{t.watchH}</h2>
+            <p>{t.watchP}</p>
+          </div>
+          <div className="sp-videos">
+            {grid.map((video) => {
+              const title = videoTitle(video, initialLang);
+              return (
+                <figure key={video.id} className="sp-video">
+                  <VideoPlayer
+                    id={video.id}
+                    title={title}
+                    cover={video.cover}
+                    playLabel={t.play}
+                    playing={playing === video.id}
+                    onPlay={() => play(video.id)}
+                    badge={<LangBadge videoLang={video.lang} />}
+                  />
+                  <figcaption>{title}</figcaption>
+                </figure>
+              );
+            })}
+          </div>
+          <p className="sp-after">
+            <a className="sp-link" href={SOCIAL.youtube} target="_blank" rel="noopener noreferrer">
+              {t.allVideos}
+            </a>
+          </p>
+        </section>
+
+        <section className="sp-tint" aria-labelledby="sp-why-h">
+          <div className="sp-wrap sp-section sp-why">
+            <figure className="sp-kolbe">
+              <img src={KOLBE.src} alt={t.kolbeAlt} width={480} height={640} loading="lazy" decoding="async" />
+              <figcaption>
+                <a href={KOLBE.source} target="_blank" rel="noopener noreferrer">
+                  {t.kolbeCredit}
+                </a>
+              </figcaption>
+            </figure>
+            <div>
+              <h2 id="sp-why-h">{t.whyH}</h2>
+              {t.whyStory.map((paragraph) => (
+                <p key={paragraph} className="sp-scene">
+                  {paragraph}
+                </p>
               ))}
-              <p className={styles.storiesPull}>{t.storiesPull}</p>
-              <p className={styles.storiesClose}>{t.storiesClose}</p>
-              <ReachStrip lang={lang} compact />
-              <div className={styles.storiesActions}>
-                <Link href={t.supportHref} className={styles.storiesPrimary}>{t.storiesCta}</Link>
-              </div>
-              <nav className={styles.storiesLinks} aria-label={t.storiesEyebrow}>
-                {SOCIAL.map((item, index) => (
-                  <span className={styles.storiesLinkItem} key={item.name}>
-                    {index > 0 ? <span className={styles.storiesDot} aria-hidden="true">·</span> : null}
-                    <a href={item.href} target="_blank" rel="noreferrer">{item.name}</a>
-                  </span>
-                ))}
-              </nav>
+              <p className="sp-prose">{t.whyClose}</p>
+              <a className="sp-link" href={t.kolbeHref}>
+                {t.readLife}
+              </a>
             </div>
           </div>
         </section>
 
-        <section className={styles.gallery} id="saints">
-          <div className={styles.galleryInner}>
-            <div className={styles.sectionHead}>
-              <div>
-                <p className={styles.eyebrow}>{t.saintsEyebrow}</p>
-                <h2>{t.saintsTitle}</h2>
-              </div>
-              <div className={styles.sectionLinks}>
-                <Link href={t.saintsHref} className={styles.textLink}>{t.saintsAll}</Link>
-                <Link href={t.saintsCalendarHref} className={styles.textLink}>{t.saintsCalendar}</Link>
-              </div>
+        <section className="sp-wrap sp-section" aria-labelledby="sp-join-h">
+          <div className="sp-head">
+            <h2 id="sp-join-h">{t.joinH}</h2>
+            <p>{t.joinP}</p>
+          </div>
+          <div className="sp-ways">
+            <div>
+              <h3>{t.prayH}</h3>
+              <p>{t.prayP}</p>
+              <p className="sp-prayer">{t.prayer}</p>
             </div>
-            <ul className={styles.saintGrid}>
-              {featuredSaints.map((saint) => (
-                  <li key={saint.slug}>
-                    <article className={styles.saintCard}>
-                      <Link href={saint.href} className={styles.saintCardMain}>
-                        <div className={styles.saintPlate}>
-                          <p className={styles.saintFeast}>{saint.feastLabel}</p>
-                          <h3>{saint.name}</h3>
-                          <p className={styles.saintTitle}>{saint.title}</p>
-                        </div>
-                        <p className={styles.saintHook}>{saint.summary}</p>
-                        <p className={styles.saintPatron}>{t.patronageLabel}: {saint.patronage}</p>
-                        <em>{t.saintRead}</em>
-                      </Link>
-                      {saint.printables.length ? (
-                        <p className={styles.saintPrintables}>
-                          {saint.printables.map((item) => (
-                            <Link key={item.href} href={item.href}>
-                              {item.label}
-                            </Link>
-                          ))}
-                        </p>
-                      ) : null}
-                    </article>
-                  </li>
+            <div>
+              <h3>{t.shareH}</h3>
+              <p>{t.shareP}</p>
+              <ShareButton lang={initialLang} />
+            </div>
+            <div>
+              <h3>{t.supportH}</h3>
+              <p>{t.supportP}</p>
+              <a className="sp-link" href="#sp-give-top">
+                {t.supportCta}
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section className="sp-give" id="sp-give-top" aria-labelledby="sp-give-h">
+          <div className="sp-wrap sp-giveGrid">
+            <div>
+              <h2 id="sp-give-h">{t.giveH}</h2>
+              <p>{t.giveP}</p>
+            </div>
+            <GiveCard lang={initialLang} />
+          </div>
+        </section>
+
+        <section className="sp-wrap sp-section sp-info">
+          <div>
+            <h2>{t.faqH}</h2>
+            <div className="sp-faq">
+              {t.faq.map((item) => (
+                <details key={item.q}>
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+            <p className="sp-ask">
+              {t.ask} <a href={`mailto:${CONTACT}`}>{CONTACT}</a>
+            </p>
+          </div>
+          <div className="sp-behind">
+            <h2>{t.behindH}</h2>
+            <p>{t.behindP}</p>
+            <h3>{t.follow}</h3>
+            <ul>
+              {socials.map(([name, href]) => (
+                <li key={name}>
+                  <a className="sp-link" href={href} target="_blank" rel="noopener noreferrer">
+                    {name}
+                  </a>
+                </li>
               ))}
             </ul>
           </div>
         </section>
 
-        <section className={styles.mission} id="mission">
-          <div className={styles.missionInner}>
-            <div className={styles.missionCopy}>
-              <Image src={CRUCIFIX} alt="" width={180} height={180} className={styles.missionCrucifix} />
-              <p className={styles.eyebrow}>{t.missionEyebrow}</p>
-              <blockquote className={styles.pullQuote}>
-                <p>{lang === "es" ? t.missionQuote : `“${t.missionQuote}”`}</p>
-                <cite>{t.missionCite}</cite>
-              </blockquote>
-              <h2>{t.missionTitle}</h2>
-              <p>{t.missionBody}</p>
+        <section className="sp-close" id="sp-close" aria-labelledby="sp-close-h">
+          <div className="sp-wrap">
+            <h2 id="sp-close-h">{t.closeH}</h2>
+            <p>{t.closeP}</p>
+            <div className="sp-actions">
+              <a className="sp-btn sp-btnLight" href="#sp-give-top">
+                {t.heroGive}
+              </a>
+              <a className="sp-btn sp-btnGhost" href={t.moreSaintsHref}>
+                {t.moreSaints}
+              </a>
             </div>
-            <div className={styles.missionSide}>
-              <aside className={styles.patronBox}>
-                <h3>{t.patronTitle}</h3>
-                <p>{t.patronText}</p>
-                <Link href={t.supportHref} className={styles.goldBtn}>{t.patronCta}</Link>
-              </aside>
-            </div>
+            <p className="sp-pray">{t.saintsPray}</p>
           </div>
         </section>
-
-        <ParishPrepCard variant="band" />
       </main>
+
+      {stickyGive ? (
+        <a className="sp-sticky" href="#sp-give-top">
+          {t.stickyGive}
+        </a>
+      ) : null}
 
       <SiteFooter />
     </div>
   );
 }
+
+const CSS = `
+.sp{
+  --black:#070605;
+  --ivory:#F8F4EC;
+  --paper:#FDFCFA;
+  --tint:#F4F0E8;
+  --ink:#1F1B18;
+  --body:#3F3832;
+  --muted:#645849;
+  --line:#E3DBCF;
+  --crimson:#6E1926;
+  --crimson-deep:#54121C;
+  --gold:#C9A45C;
+  --serif:var(--cst-serif),var(--font-cormorant),"Cormorant Garamond",Georgia,serif;
+  --sans:var(--lp-sans),var(--font-dm-sans),"DM Sans",system-ui,sans-serif;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+}
+.sp-main,.sp-main *,.sp-main *::before,.sp-main *::after,.sp-sticky{box-sizing:border-box;}
+.sp-main{flex:1;}
+.sp-main p,.sp-main h1,.sp-main h2,.sp-main h3,.sp-main figure,.sp-main ul{margin:0;padding:0;}
+.sp-main a{color:inherit;}
+.sp-main button{font:inherit;color:inherit;cursor:pointer;}
+.sp-main a:focus-visible,.sp-main button:focus-visible,.sp-main summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+.sp-main h2{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(2rem,3.4vw,2.75rem);
+  line-height:1.08;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+}
+.sp-main h3{font-family:var(--serif);font-weight:600;font-size:1.6rem;line-height:1.15;}
+.sp-wrap{width:min(1120px,100% - 40px);margin-inline:auto;}
+.sp-section{padding-block:clamp(56px,7.5vw,96px);}
+
+.sp-hero,.sp-close{
+  color:var(--ivory);
+  background:
+    radial-gradient(46% 62% at 50% -8%,rgba(214,180,108,.3) 0%,rgba(190,150,82,.15) 34%,rgba(150,112,56,.05) 68%,transparent 100%),
+    var(--black);
+}
+.sp-heroGrid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(250px,330px);
+  gap:clamp(36px,7vw,96px);
+  align-items:center;
+  padding-block:clamp(44px,5.5vw,72px);
+}
+.sp-brand{
+  display:block;
+  margin-bottom:22px;
+  font-size:clamp(1rem,1.7vw,1.25rem);
+  font-weight:400;
+  line-height:1.3;
+  letter-spacing:.06em;
+  color:#E6CC93;
+}
+.sp-h1{
+  display:block;
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:clamp(2.7rem,5.8vw,4.7rem);
+  line-height:.98;
+  letter-spacing:-.025em;
+  text-wrap:balance;
+}
+.sp-main .sp-lead{margin-top:24px;max-width:54ch;font-size:1.09rem;line-height:1.65;color:rgba(248,244,236,.8);}
+.sp-main .sp-leadNext{margin-top:14px;color:#F8F4EC;}
+.sp-main .sp-witnesses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-inline:auto;padding-block:clamp(28px,3.4vw,40px) clamp(44px,5.5vw,68px);border-top:1px solid rgba(201,164,92,.34);list-style:none;}
+.sp-witnesses strong{display:block;margin-bottom:8px;font-size:1rem;font-weight:600;color:#E6CC93;}
+.sp-witnesses span{display:block;font-family:var(--serif);font-size:clamp(1.36rem,1.9vw,1.62rem);line-height:1.24;color:var(--ivory);text-wrap:pretty;}
+.sp-main .sp-witnesses a{display:inline-block;margin-top:12px;padding:6px 0;font-weight:600;color:#E6CC93;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;}
+.sp-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;}
+
+.sp-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:52px;
+  padding:12px 24px;
+  border:1px solid transparent;
+  border-radius:3px;
+  font-size:1rem;
+  font-weight:700;
+  line-height:1.25;
+  text-align:center;
+  text-decoration:none;
+  transition:background-color 160ms ease,border-color 160ms ease;
+}
+.sp-main a.sp-btnLight{background:var(--ivory);color:#17120D;}
+.sp-main a.sp-btnLight:hover{background:#FFFFFF;}
+.sp-main a.sp-btnGhost{border-color:rgba(248,244,236,.36);color:var(--ivory);}
+.sp-main a.sp-btnGhost:hover{border-color:var(--ivory);}
+.sp-main a.sp-btnMain{background:var(--crimson);color:#FFFFFF;}
+.sp-main a.sp-btnMain:hover{background:var(--crimson-deep);}
+.sp-btnWide{width:100%;}
+.sp-link{
+  display:inline-block;
+  padding:6px 0;
+  border:0;
+  background:none;
+  font-weight:600;
+  text-align:left;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:6px;
+}
+.sp-main .sp-link{color:var(--crimson);font-weight:600;}
+.sp-main .sp-link:hover{text-decoration-thickness:2px;}
+
+.sp-frame{position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;border-radius:4px;background:#14100C;}
+.sp-frame iframe,.sp-thumb,.sp-thumb img{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.sp-thumb{display:block;padding:0;background:none;}
+.sp-thumb img{object-fit:cover;}
+.sp-playIcon{position:absolute;left:50%;top:50%;width:56px;height:56px;transform:translate(-50%,-50%);pointer-events:none;}
+.sp-leadVideo .sp-frame{box-shadow:0 0 0 1px rgba(201,164,92,.38),0 40px 80px -30px rgba(0,0,0,.9);}
+.sp-leadVideo .sp-playIcon{width:76px;height:76px;}
+.sp-leadVideo figcaption{margin-top:14px;font-weight:600;font-size:.98rem;}
+.sp-leadVideo figcaption span{display:block;margin-bottom:2px;font-weight:400;font-size:.88rem;color:#E6CC93;}
+
+.sp-reach{padding-top:clamp(28px,4vw,44px);}
+.sp-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:34px;}
+.sp-head p{max-width:52ch;font-size:1.04rem;line-height:1.62;color:var(--body);}
+
+.sp-videos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px;}
+.sp-video figcaption{margin-top:10px;font-weight:600;font-size:.96rem;line-height:1.4;}
+.sp-main .sp-after{margin-top:28px;}
+
+.sp-tint{background:var(--tint);}
+.sp-why{display:grid;grid-template-columns:minmax(240px,360px) minmax(0,1fr);gap:clamp(32px,6vw,76px);align-items:center;}
+.sp-kolbe img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:49% 27%;border-radius:4px;}
+.sp-kolbe figcaption{margin-top:9px;font-size:.8rem;line-height:1.45;color:var(--muted);}
+.sp-kolbe figcaption a{text-underline-offset:3px;text-decoration-color:var(--line);}
+.sp-why h2{margin-bottom:22px;}
+.sp-main .sp-scene{margin-bottom:14px;max-width:56ch;font-family:var(--serif);font-size:clamp(1.28rem,1.8vw,1.48rem);line-height:1.42;}
+.sp-main .sp-prose{margin:24px 0 14px;max-width:62ch;font-size:1.04rem;line-height:1.68;color:var(--body);}
+
+.sp-ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;}
+.sp-ways>div{padding-top:20px;border-top:1px solid var(--ink);}
+.sp-ways p{margin:10px 0 10px;font-size:1rem;line-height:1.6;color:var(--body);}
+.sp-ways .sp-prayer{font-family:var(--serif);font-style:italic;font-size:1.24rem;line-height:1.4;color:var(--ink);}
+.sp-shareNote{display:block;min-height:1.4em;font-size:.88rem;color:var(--muted);}
+
+.sp-give{scroll-margin-top:90px;padding-block:clamp(48px,6vw,80px);background:var(--crimson);color:#FFFFFF;}
+.sp-giveGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,470px);gap:clamp(28px,6vw,80px);align-items:center;}
+.sp-giveGrid>div:first-child p{margin-top:18px;max-width:46ch;font-size:1.09rem;line-height:1.65;color:rgba(255,255,255,.88);}
+.sp-card{padding:clamp(20px,2.6vw,30px);border-radius:4px;background:#FFFFFF;color:var(--ink);}
+.sp-mode{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:4px;background:#EEE8DD;}
+.sp-main .sp-modeBtn{min-height:44px;border:0;border-radius:3px;background:transparent;font-weight:700;color:var(--muted);}
+.sp-main .sp-modeBtn.sp-on{background:#FFFFFF;color:var(--crimson);}
+.sp-chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px;}
+.sp-chip{display:grid;align-content:center;justify-items:center;gap:3px;min-height:70px;padding:8px 4px;border:1px solid #CFC4B4;border-radius:3px;background:#FFFFFF;}
+.sp-chip.sp-on{border-color:var(--crimson);background:#FAF1F2;box-shadow:inset 0 0 0 1px var(--crimson);}
+.sp-chipAmt{font-size:1.24rem;font-weight:700;font-variant-numeric:lining-nums tabular-nums;}
+.sp-chipNote{font-size:.74rem;color:var(--muted);}
+.sp-main .sp-impact{min-height:3em;margin:18px 0 14px;font-size:.98rem;line-height:1.5;color:var(--body);}
+.sp-main .sp-trust{margin-top:12px;font-size:.86rem;line-height:1.5;text-align:center;color:var(--muted);}
+
+.sp-info{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(40px,7vw,96px);align-items:start;}
+.sp-faq{margin-top:22px;border-bottom:1px solid var(--line);}
+.sp-faq details{border-top:1px solid var(--line);}
+.sp-faq summary{padding:17px 0;font-weight:600;font-size:1.04rem;line-height:1.4;cursor:pointer;}
+.sp-faq details p{padding:0 0 20px;max-width:62ch;line-height:1.65;color:var(--body);}
+.sp-main .sp-ask{margin-top:20px;color:var(--body);}
+.sp-main .sp-ask a{color:var(--crimson);font-weight:600;text-underline-offset:4px;}
+.sp-behind p{margin:22px 0 28px;line-height:1.68;color:var(--body);}
+.sp-behind ul{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:8px;list-style:none;}
+
+.sp-close{padding-block:clamp(60px,8vw,104px);text-align:center;}
+.sp-close h2{font-weight:500;font-size:clamp(2.3rem,4.8vw,3.8rem);}
+.sp-main .sp-close p{margin-top:14px;font-size:1.12rem;color:rgba(248,244,236,.8);}
+.sp-close .sp-actions{justify-content:center;}
+.sp-main .sp-close .sp-pray{margin-top:40px;font-family:var(--serif);font-style:italic;font-size:1.34rem;color:#E6CC93;text-wrap:balance;}
+
+.sp-sticky{display:none;}
+
+@media (max-width:900px){
+  .sp-heroGrid,.sp-head,.sp-why,.sp-giveGrid,.sp-info{grid-template-columns:minmax(0,1fr);}
+  .sp-leadVideo{width:min(320px,82%);margin-inline:auto!important;}
+  .sp-videos{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .sp-main .sp-witnesses{grid-template-columns:minmax(0,1fr);}
+  .sp-ways{grid-template-columns:minmax(0,1fr);gap:28px;}
+  .sp-kolbe{max-width:300px;}
+  .sp a.sp-sticky{
+    position:fixed;
+    right:14px;
+    bottom:calc(14px + env(safe-area-inset-bottom));
+    z-index:40;
+    display:inline-flex;
+    align-items:center;
+    min-height:48px;
+    padding:10px 20px;
+    border-radius:3px;
+    background:var(--crimson);
+    color:#FFFFFF;
+    font-weight:700;
+    text-decoration:none;
+    box-shadow:0 10px 24px rgba(0,0,0,.28);
+  }
+}
+@media (max-width:520px){
+  .sp-actions .sp-btn{width:100%;}
+  .sp-chips{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .sp-videos{gap:20px 12px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .sp-btn{transition:none;}
+}
+`;
