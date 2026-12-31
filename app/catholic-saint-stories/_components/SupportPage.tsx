@@ -49,6 +49,9 @@ const LEAD_VIDEO_ID: Record<Lang, string> = { en: "", es: "" };
 const ALL_SAINTS = /all\s+(the\s+)?saints|todos\s+los\s+santos/i;
 const GRID_COUNT = 8;
 
+/* Same order as COPY.witnesses. The link shows only when the film is in SAINT_VIDEOS. */
+const WITNESS_FILMS = [/s[aá]nchez del r[ií]o/i, /damien|dami[aá]n/i, /kolbe/i] as const;
+
 function videoTitle(video: (typeof SAINT_VIDEOS)[number], lang: Lang) {
   return lang === "es" ? video.titleEs : video.titleEn;
 }
@@ -73,7 +76,10 @@ function pickVideos(lang: Lang) {
   const rest = ordered.filter((video) => video.id !== lead?.id).slice(0, GRID_COUNT);
   /* Keep full rows of four so no video is left alone. */
   const grid = rest.length > 4 ? rest.slice(0, rest.length - (rest.length % 4)) : rest;
-  return { lead, grid };
+  const witnessFilms = WITNESS_FILMS.map((name) =>
+    ordered.find((video) => name.test(`${video.titleEn} ${video.titleEs}`)),
+  );
+  return { lead, grid, witnessFilms };
 }
 
 const KOLBE = {
@@ -85,8 +91,15 @@ const COPY = {
   en: {
     crumbHome: "Catholic Saint Stories",
     kicker: "Support the mission",
-    h1: "Help bring the saints to young people.",
-    hook: "Young people already spend hours on their phones. We want them to find a saint there. Catholic Saint Stories tells the true lives of the saints in short videos, in English and Spanish, free for everyone.",
+    h1: "Help young people learn about the saints.",
+    hook: "Young people are on their phones every day, and very little there points them to God. So that’s where we tell the true stories of the saints, in short videos in English and Spanish, free for everyone.",
+    hookEnd: "One story can be the start of someone’s way back to Mass.",
+    watchHis: "Watch his story",
+    witnesses: [
+      { name: "St. José Sánchez del Río", line: "He was 14. Soldiers told him to deny Christ. He chose to die instead." },
+      { name: "St. Damien of Molokai", line: "He went to live with people who had leprosy. He served them for 16 years, until it took his life too." },
+      { name: "St. Maximilian Kolbe", line: "At Auschwitz, he took a stranger’s place and died so that man could live." },
+    ],
     heroGive: "Support the mission",
     heroWatch: "Watch a saint’s story",
     leadTitle: "All Saints",
@@ -163,10 +176,10 @@ const COPY = {
     ],
     behindH: "Who is behind this",
     behindP:
-      "Catholic Saint Stories was started by Antonio Hipolito, a Catholic catechist in California. He wanted young people to meet the saints in the place where they already spend their time.",
+      "Catholic Saint Stories was started by Antonio Hipolito, a Catholic catechist in California. He wanted young people to learn about the saints in the place where they already spend their time.",
     follow: "Follow the stories",
-    closeH: "Someone needs to meet a saint today.",
-    closeP: "Help us get the story to them.",
+    closeH: "Someone needs to hear a saint’s story today.",
+    closeP: "Help us get it to them.",
     saintsPray: "All you holy men and women, pray for us.",
     moreSaints: "Read more lives of the saints",
     moreSaintsHref: "/catholic-saint-stories/saints",
@@ -178,8 +191,15 @@ const COPY = {
   es: {
     crumbHome: "Catholic Saint Stories",
     kicker: "Apoya la misión",
-    h1: "Ayuda a llevar los santos a los jóvenes.",
-    hook: "Los jóvenes ya pasan horas en el teléfono. Queremos que ahí encuentren a un santo. Catholic Saint Stories cuenta la vida verdadera de los santos en videos cortos, en español y en inglés, gratis para todos.",
+    h1: "Ayuda a los jóvenes a conocer a los santos.",
+    hook: "Los jóvenes están en el teléfono todos los días, y muy poco de lo que ven los acerca a Dios. Por eso contamos ahí las historias verdaderas de los santos, en videos cortos en español y en inglés, gratis para todos.",
+    hookEnd: "Una sola historia puede ser el comienzo del regreso de alguien a Misa.",
+    watchHis: "Mira su historia",
+    witnesses: [
+      { name: "San José Sánchez del Río", line: "Tenía 14 años. Los soldados le dijeron que negara a Cristo. Prefirió morir." },
+      { name: "San Damián de Molokai", line: "Se fue a vivir con los enfermos de lepra. Los sirvió 16 años, hasta que la enfermedad también le quitó la vida." },
+      { name: "San Maximiliano Kolbe", line: "En Auschwitz tomó el lugar de un desconocido y murió para que ese hombre viviera." },
+    ],
     heroGive: "Apoya la misión",
     heroWatch: "Mira la historia de un santo",
     leadTitle: "Todos los Santos",
@@ -258,8 +278,8 @@ const COPY = {
     behindP:
       "Antonio Hipolito, catequista católico en California, comenzó Catholic Saint Stories. Quería que los jóvenes conocieran a los santos en el lugar donde ya pasan su tiempo.",
     follow: "Sigue las historias",
-    closeH: "Alguien necesita conocer a un santo hoy.",
-    closeP: "Ayúdanos a llevarle la historia.",
+    closeH: "Alguien necesita escuchar la historia de un santo hoy.",
+    closeP: "Ayúdanos a llevársela.",
     saintsPray: "Todos los santos y santas de Dios, rueguen por nosotros.",
     moreSaints: "Lee más vidas de los santos",
     moreSaintsHref: "/catholic-saint-stories/santos",
@@ -495,7 +515,7 @@ function ShareButton({ lang }: { lang: Lang }) {
 export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang }) {
   useLang(initialLang);
   const t = COPY[initialLang];
-  const { lead, grid } = pickVideos(initialLang);
+  const { lead, grid, witnessFilms } = pickVideos(initialLang);
   const [playing, setPlaying] = useState<string | null>(null);
   const [stickyGive, setStickyGive] = useState(false);
 
@@ -545,6 +565,7 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
                 <span className="sp-h1">{t.h1}</span>
               </h1>
               <p className="sp-lead">{t.hook}</p>
+              <p className="sp-lead sp-leadNext">{t.hookEnd}</p>
               <div className="sp-actions">
                 <a className="sp-btn sp-btnLight" href="#sp-give-top">
                   {t.heroGive}
@@ -572,6 +593,28 @@ export default function SupportPage({ initialLang = "en" }: { initialLang?: Lang
               </figure>
             ) : null}
           </div>
+          <ul className="sp-wrap sp-witnesses">
+            {t.witnesses.map((saint, i) => {
+              const film = witnessFilms[i];
+              return (
+                <li key={saint.name}>
+                  <strong>{saint.name}</strong>
+                  <span>{saint.line}</span>
+                  {film ? (
+                    <a
+                      href={`https://www.youtube.com/watch?v=${film.id}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${t.watchHis}: ${saint.name}`}
+                      onClick={() => safeTrack("support_video_play", { lang: initialLang, video: film.id })}
+                    >
+                      {t.watchHis}
+                    </a>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
         </section>
 
         <div className="sp-wrap sp-reach">
@@ -802,6 +845,11 @@ const CSS = `
   text-wrap:balance;
 }
 .sp-main .sp-lead{margin-top:24px;max-width:54ch;font-size:1.09rem;line-height:1.65;color:rgba(248,244,236,.8);}
+.sp-main .sp-leadNext{margin-top:14px;color:#F8F4EC;}
+.sp-main .sp-witnesses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-inline:auto;padding-block:clamp(28px,3.4vw,40px) clamp(44px,5.5vw,68px);border-top:1px solid rgba(201,164,92,.34);list-style:none;}
+.sp-witnesses strong{display:block;margin-bottom:8px;font-size:1rem;font-weight:600;color:#E6CC93;}
+.sp-witnesses span{display:block;font-family:var(--serif);font-size:clamp(1.36rem,1.9vw,1.62rem);line-height:1.24;color:var(--ivory);text-wrap:pretty;}
+.sp-main .sp-witnesses a{display:inline-block;margin-top:12px;padding:6px 0;font-weight:600;color:#E6CC93;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;}
 .sp-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;}
 
 .sp-btn{
@@ -910,6 +958,7 @@ const CSS = `
   .sp-heroGrid,.sp-head,.sp-why,.sp-giveGrid,.sp-info{grid-template-columns:minmax(0,1fr);}
   .sp-leadVideo{width:min(320px,82%);margin-inline:auto!important;}
   .sp-videos{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .sp-main .sp-witnesses{grid-template-columns:minmax(0,1fr);}
   .sp-ways{grid-template-columns:minmax(0,1fr);gap:28px;}
   .sp-kolbe{max-width:300px;}
   .sp a.sp-sticky{
