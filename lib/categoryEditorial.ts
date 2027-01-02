@@ -25,7 +25,10 @@ export type CategoryEditorial = {
   worksheetsHeading: string;
 };
 
-const CREATE_ACCOUNT_HREF = "/portal/login?tab=create&next=/portal";
+const CREATE_ACCOUNT_HREF = {
+  en: "/portal/login?tab=create&next=/portal",
+  es: "/es/portal/login?tab=create&next=/portal",
+} as const;
 
 const CATEGORY_SEO_TITLES: Record<ResourceCategory, { en: string; es: string }> = {
   prayers: {
@@ -539,8 +542,8 @@ export function getCategoryEditorial(category: ResourceCategory, lang: ResourceL
   };
 }
 
-export function categoryAccountHref() {
-  return CREATE_ACCOUNT_HREF;
+export function categoryAccountHref(lang: ResourceLang = "en") {
+  return CREATE_ACCOUNT_HREF[lang];
 }
 
 export function categoryPrayersHref(lang: ResourceLang) {

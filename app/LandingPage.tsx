@@ -37,7 +37,7 @@ function printablesDirectoryHref(lang: Lang) {
 }
 
 function createAccountHref(lang: Lang) {
-  return `/portal/login?tab=create&next=${encodeURIComponent(printableHubPath(lang))}`;
+  return `${lang === "es" ? "/es/portal/login" : "/portal/login"}?tab=create&next=${encodeURIComponent(printableHubPath(lang))}`;
 }
 
 function categoryHref(category: ResourceCategory, lang: Lang) {

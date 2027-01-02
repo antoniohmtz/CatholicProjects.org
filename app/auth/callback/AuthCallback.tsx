@@ -1,13 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { FormEvent, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { isSetPasswordPath } from "../../../lib/accountAuth";
 import { takeWeeklyEmailOptIn } from "../../../lib/pendingDownload";
-import { PORTAL_HOME, safeNextPath, takePortalNext } from "../../../lib/portal";
+import {
+  PORTAL_HOME,
+  langFromNextPath,
+  portalLoginPath,
+  portalSetPasswordPath,
+  safeNextPath,
+  takePortalNext,
+} from "../../../lib/portal";
 import { writePortalAccessCookie } from "../../../lib/portalAuth";
 import { getSupabaseBrowser } from "../../../lib/supabaseBrowser";
-import { useSiteLang } from "../../../lib/useSiteLang";
 import { saveWeeklyEmailOptIn } from "../../../lib/weeklyEmail";
+import styles from "../../../components/accountAuth.module.css";
 
 function readCallbackNext() {
   const params = new URLSearchParams(window.location.search);
@@ -25,38 +33,14 @@ const COPY = {
     missing: "Sign-in is not connected yet. Please try again shortly.",
     failed: "We could not finish signing you in. Please return to sign in and try again.",
     back: "Return to sign in",
-    recoverTitle: "Choose a new password",
-    recoverLead: "Enter a new password for your free CatholicProjects.org account.",
-    password: "New password",
-    save: "Save password",
-    saving: "Saving…",
-    saved: "Your password is saved. Opening your account…",
   },
   es: {
     working: "Terminando tu inicio de sesión…",
     missing: "El inicio de sesión aún no está conectado. Inténtalo de nuevo en un momento.",
     failed: "No pudimos completar el ingreso. Vuelve al inicio de sesión e inténtalo de nuevo.",
     back: "Volver al inicio de sesión",
-    recoverTitle: "Elige una contraseña nueva",
-    recoverLead: "Escribe una contraseña nueva para tu cuenta gratuita de CatholicProjects.org.",
-    password: "Nueva contraseña",
-    save: "Guardar contraseña",
-    saving: "Guardando…",
-    saved: "Tu contraseña quedó guardada. Abriendo tu cuenta…",
   },
 } as const;
-
-function readAuthError() {
-  const params = new URLSearchParams(window.location.search);
-  const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
-  return (
-    params.get("error_description") ||
-    hash.get("error_description") ||
-    params.get("error") ||
-    hash.get("error") ||
-    ""
-  );
-}
 
 function isRecoveryUrl() {
   const params = new URLSearchParams(window.location.search);
@@ -64,14 +48,16 @@ function isRecoveryUrl() {
   return hash.get("type") === "recovery" || params.get("type") === "recovery";
 }
 
+function callbackLang(next: string): "en" | "es" {
+  if (isSetPasswordPath(next)) return next.startsWith("/es/") ? "es" : "en";
+  return langFromNextPath(next);
+}
+
 export default function AuthCallback() {
-  const lang = useSiteLang();
+  const [lang, setLang] = useState<"en" | "es">("en");
   const t = COPY[lang];
-  const [message, setMessage] = useState<string>(t.working);
+  const [message, setMessage] = useState<string>(COPY.en.working);
   const [failed, setFailed] = useState(false);
-  const [recovery, setRecovery] = useState(false);
-  const [password, setPassword] = useState("");
-  const [saving, setSaving] = useState(false);
   const [nextPath, setNextPath] = useState(PORTAL_HOME);
 
   useEffect(() => {
@@ -79,20 +65,24 @@ export default function AuthCallback() {
     let redirected = false;
     let recovered = isRecoveryUrl();
     const next = readCallbackNext();
+    const resolvedLang = callbackLang(next);
+    setLang(resolvedLang);
+    setMessage(COPY[resolvedLang].working);
     setNextPath(next);
 
     const supabase = getSupabaseBrowser();
     if (!supabase) {
       setFailed(true);
-      setMessage(COPY[lang].missing);
+      setMessage(COPY[resolvedLang].missing);
       return;
     }
 
     const go = (session: { access_token?: string } | null) => {
       if (cancelled || redirected || !session) return;
-      if (recovered || isRecoveryUrl()) {
+      if (recovered || isRecoveryUrl() || isSetPasswordPath(next)) {
         recovered = true;
-        setRecovery(true);
+        redirected = true;
+        window.location.replace(isSetPasswordPath(next) ? next : portalSetPasswordPath(resolvedLang));
         return;
       }
       redirected = true;
@@ -110,7 +100,7 @@ export default function AuthCallback() {
       if (cancelled) return;
       if (event === "PASSWORD_RECOVERY") {
         recovered = true;
-        setRecovery(true);
+        if (session) go(session);
         return;
       }
       if ((event === "SIGNED_IN" || session) && session) go(session);
@@ -132,13 +122,13 @@ export default function AuthCallback() {
           go(beforeExchange.session);
           if (redirected || recovered) return;
         } else {
-          const { error } = await supabase.auth.exchangeCodeForSession(code);
+          await supabase.auth.exchangeCodeForSession(code);
           if (cancelled) return;
           const { data: afterExchange } = await supabase.auth.getSession();
           if (afterExchange.session) {
             go(afterExchange.session);
             if (redirected || recovered) return;
-          } else if (!error) {
+          } else {
             const { data: retry } = await supabase.auth.getSession();
             if (retry.session) {
               go(retry.session);
@@ -157,14 +147,13 @@ export default function AuthCallback() {
         return;
       }
 
-      if (recovered || isRecoveryUrl()) {
-        setRecovery(true);
+      if (recovered || isRecoveryUrl() || isSetPasswordPath(next)) {
+        window.location.replace(isSetPasswordPath(next) ? next : portalSetPasswordPath(resolvedLang));
         return;
       }
 
-      const detail = readAuthError();
       setFailed(true);
-      setMessage(detail ? `${COPY[lang].failed} ${detail}` : COPY[lang].failed);
+      setMessage(COPY[resolvedLang].failed);
     }
 
     finish();
@@ -172,92 +161,35 @@ export default function AuthCallback() {
       cancelled = true;
       listener.subscription.unsubscribe();
     };
-  }, [lang]);
+  }, []);
 
-  async function onSavePassword(event: FormEvent) {
-    event.preventDefault();
-    if (saving) return;
-    const supabase = getSupabaseBrowser();
-    if (!supabase) {
-      setFailed(true);
-      setMessage(t.missing);
-      return;
-    }
-    setSaving(true);
-    const { error } = await supabase.auth.updateUser({ password });
-    if (error) {
-      setSaving(false);
-      setFailed(true);
-      setMessage(error.message);
-      return;
-    }
-    setMessage(t.saved);
-    const session = (await supabase.auth.getSession()).data.session;
-    writePortalAccessCookie(session?.access_token ?? null);
-    window.location.replace(nextPath);
-  }
+  const loginHref = `${portalLoginPath(lang)}?next=${encodeURIComponent(nextPath)}`;
 
   return (
-    <main
-      style={{
-        minHeight: "100svh",
-        display: "grid",
-        placeItems: "center",
-        background: "#FFFFFF",
-        color: "#1A1410",
-        fontFamily: 'var(--font-dm-sans), "DM Sans", system-ui, sans-serif',
-        padding: 24,
-      }}
-    >
-      <div style={{ width: "min(420px, 100%)", textAlign: "center" }}>
-        <Image src={CROSS} alt="" width={80} height={80} priority style={{ width: 72, height: 72, objectFit: "contain" }} />
-        {recovery ? (
-          <form onSubmit={onSavePassword} style={{ marginTop: 20, textAlign: "left" }}>
-            <h1 style={{ fontFamily: 'var(--font-cormorant), "Cormorant Garamond", Georgia, serif', fontWeight: 600 }}>{t.recoverTitle}</h1>
-            <p>{t.recoverLead}</p>
-            <label style={{ display: "grid", gap: 6 }}>
-              {t.password}
-              <input
-                type="password"
-                required
-                minLength={8}
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                style={{ minHeight: 44, padding: "0 12px", border: "1px solid #E8E3DC" }}
-              />
-            </label>
-            <button
-              type="submit"
-              disabled={saving}
-              aria-busy={saving}
-              style={{
-                marginTop: 14,
-                minHeight: 46,
-                width: "100%",
-                border: "1px solid #6E1926",
-                background: "#6E1926",
-                color: "#FFFFFF",
-                fontWeight: 700,
-                cursor: saving ? "wait" : "pointer",
-                opacity: saving ? 0.78 : 1,
-              }}
-            >
-              {saving ? t.saving : t.save}
-            </button>
-          </form>
-        ) : (
-          <>
-            <p style={{ marginTop: 18, fontFamily: 'var(--font-cormorant), "Cormorant Garamond", Georgia, serif', fontSize: 22 }}>{message}</p>
-            {failed ? (
-              <p>
-                <a href={`/portal/login?next=${encodeURIComponent(nextPath)}`} style={{ color: "#6E1926", fontWeight: 700 }}>
-                  {t.back}
-                </a>
-              </p>
-            ) : null}
-          </>
-        )}
-      </div>
-    </main>
+    <div className={styles.page}>
+      <main className={styles.main}>
+        <section className={styles.card} style={{ textAlign: "center", marginTop: 48 }}>
+          <Image
+            src={CROSS}
+            alt=""
+            width={80}
+            height={80}
+            priority
+            className={styles.cross}
+            style={{ width: 56, height: 56, margin: "0 auto 16px" }}
+          />
+          <p className={styles.subtitle} style={{ marginBottom: 0 }}>
+            {message}
+          </p>
+          {failed ? (
+            <p className={styles.switchRow}>
+              <a href={loginHref} className={styles.textBtn}>
+                {t.back}
+              </a>
+            </p>
+          ) : null}
+        </section>
+      </main>
+    </div>
   );
 }

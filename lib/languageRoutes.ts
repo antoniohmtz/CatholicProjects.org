@@ -52,6 +52,14 @@ export function languageSwitchHref(pathname: string, next: SiteLang): string {
     return next === "es" ? "/es/privacidad" : "/privacy";
   }
 
+  if (path === "/portal/login" || path === "/es/portal/login") {
+    return next === "es" ? "/es/portal/login" : "/portal/login";
+  }
+
+  if (path === "/portal/set-password" || path === "/es/portal/set-password") {
+    return next === "es" ? "/es/portal/set-password" : "/portal/set-password";
+  }
+
   if (path === "/catholic-saint-stories") {
     return next === "es" ? SAINT_PATHS.es : SAINT_PATHS.en;
   }

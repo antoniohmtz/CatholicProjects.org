@@ -4,7 +4,10 @@ export const PORTAL_ONBOARDING = "/portal/onboarding";
 export const PORTAL_FEEDBACK = "/portal/feedback";
 export const PORTAL_ADMIN = "/portal/admin";
 export const PORTAL_LOGIN = "/portal/login";
+export const PORTAL_LOGIN_ES = "/es/portal/login";
 export const PORTAL_CALLBACK = "/auth/callback";
+export const PORTAL_SET_PASSWORD = "/portal/set-password";
+export const PORTAL_SET_PASSWORD_ES = "/es/portal/set-password";
 export const PORTAL_SUPPORT = "/catholic-saint-stories/support";
 export const PORTAL_SAINT_STORIES = "/catholic-saint-stories/saints";
 
@@ -292,7 +295,12 @@ export function safeNextPath(value: string | null | undefined, fallback = PORTAL
     return fallback;
   }
   if (!next.startsWith("/") || next.startsWith("//") || next.includes("://")) return fallback;
-  if (next.startsWith("/portal/login") || next.startsWith("/login") || next.startsWith("/auth/")) {
+  if (
+    next.startsWith("/portal/login") ||
+    next.startsWith("/es/portal/login") ||
+    next.startsWith("/login") ||
+    next.startsWith("/auth/")
+  ) {
     return fallback;
   }
   if (!PORTAL_LIBRARY_LAUNCHED && isResourcesPath(next.split("?")[0] || next)) {
@@ -301,8 +309,26 @@ export function safeNextPath(value: string | null | undefined, fallback = PORTAL
   return next;
 }
 
-export function portalLoginHref(nextPath: string) {
-  return `${PORTAL_LOGIN}?next=${encodeURIComponent(safeNextPath(nextPath))}`;
+export function portalLoginPath(lang: "en" | "es" = "en") {
+  return lang === "es" ? PORTAL_LOGIN_ES : PORTAL_LOGIN;
+}
+
+export function portalSetPasswordPath(lang: "en" | "es" = "en") {
+  return lang === "es" ? PORTAL_SET_PASSWORD_ES : PORTAL_SET_PASSWORD;
+}
+
+export function langFromNextPath(path: string): "en" | "es" {
+  return path === "/es" || path.startsWith("/es/") ? "es" : "en";
+}
+
+export function portalLoginHref(nextPath: string, lang?: "en" | "es") {
+  const next = safeNextPath(nextPath);
+  const resolved = lang ?? langFromNextPath(next);
+  return `${portalLoginPath(resolved)}?next=${encodeURIComponent(next)}`;
+}
+
+export function portalCreateAccountHref(nextPath: string, lang: "en" | "es" = "en") {
+  return `${portalLoginPath(lang)}?tab=create&next=${encodeURIComponent(safeNextPath(nextPath, nextPath))}`;
 }
 
 export function rememberPortalNext(path: string) {

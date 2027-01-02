@@ -4,7 +4,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import {
+  AUTH_COPY,
+  authErrorText,
+  classifyAuthError,
+  isExistingAccountSignup,
+  portalSetPasswordPath,
+  type AuthErrorKind,
+} from "../../../lib/accountAuth";
+import {
   PORTAL_HOME,
+  langFromNextPath,
   portalCallbackUrl,
   rememberPortalNext,
   safeNextPath,
@@ -19,106 +28,30 @@ import { languageSwitchHref } from "../../../lib/languageRoutes";
 import { useSiteLang, type Lang } from "../../../lib/useSiteLang";
 import BusyLabel from "../../../components/BusyLabel";
 import GoogleMark from "../../../components/GoogleMark";
-import styles from "./portalLogin.module.css";
+import styles from "../../../components/accountAuth.module.css";
 
 const CROSS = "/brand/catholicprojects-crucifix.png";
 
-const COPY = {
-  en: {
-    language: "Language",
-    mode: "Account",
-    signInTab: "Sign in",
-    createTab: "Create free account",
-    signInTitle: "Sign in",
-    createTitle: "Create a free account",
-    resetTitle: "Reset password",
-    subtitle: "Free Catholic printables for catechists, parishes, and families.",
-    email: "Email",
-    password: "Password",
-    showPassword: "Show",
-    hidePassword: "Hide",
-    showPasswordAria: "Show password",
-    hidePasswordAria: "Hide password",
-    forgot: "Forgot password?",
-    sendReset: "Send reset link",
-    cancelReset: "Back to sign in",
-    signIn: "Sign in",
-    create: "Create free account",
-    google: "Continue with Google",
-    magic: "Email me a sign-in link",
-    magicSent: "Check your email for the sign-in link.",
-    passwordToggle: "Use a password instead",
-    linkToggle: "Use a sign-in link instead",
-    optIn: "Send me a weekly note on the Church year. Optional.",
-    or: "or",
-    working: "Please wait…",
-    confirm: "Check your email to confirm your free account.",
-    resetSent: "If that email has an account, a reset link is on its way.",
-    signedIn: "You are signed in. Opening your account…",
-    missing: "Sign-in is being connected. Please try again shortly.",
-    invalidEmail: "Please enter a valid email address.",
-    shortPassword: "Please use a password of at least 8 characters.",
-    badLogin: "That email or password did not match. Please try again.",
-    exists: "That email already has an account. Please sign in.",
-    generic: "Something went quiet on our side. Please try again.",
-  },
-  es: {
-    language: "Idioma",
-    mode: "Cuenta",
-    signInTab: "Iniciar sesión",
-    createTab: "Crear cuenta gratis",
-    signInTitle: "Iniciar sesión",
-    createTitle: "Crear una cuenta gratis",
-    resetTitle: "Restablecer contraseña",
-    subtitle: "Materiales católicos gratuitos para imprimir, para catequistas, parroquias y familias.",
-    email: "Correo electrónico",
-    password: "Contraseña",
-    showPassword: "Mostrar",
-    hidePassword: "Ocultar",
-    showPasswordAria: "Mostrar contraseña",
-    hidePasswordAria: "Ocultar contraseña",
-    forgot: "¿Olvidaste la contraseña?",
-    sendReset: "Enviar enlace",
-    cancelReset: "Volver a iniciar sesión",
-    signIn: "Iniciar sesión",
-    create: "Crear cuenta gratis",
-    google: "Continuar con Google",
-    magic: "Envíenme un enlace para entrar",
-    magicSent: "Revisa tu correo para el enlace de acceso.",
-    passwordToggle: "Usar una contraseña",
-    linkToggle: "Usar un enlace de acceso",
-    optIn: "Envíenme una nota semanal sobre el año de la Iglesia. Opcional.",
-    or: "o",
-    working: "Espera un momento…",
-    confirm: "Revisa tu correo para confirmar tu cuenta gratuita.",
-    resetSent: "Si ese correo tiene una cuenta, el enlace de restablecimiento ya va en camino.",
-    signedIn: "Ya iniciaste sesión. Abriendo tu cuenta…",
-    missing: "El inicio de sesión se está conectando. Inténtalo de nuevo en un momento.",
-    invalidEmail: "Escribe un correo electrónico válido.",
-    shortPassword: "Usa una contraseña de al menos 8 caracteres.",
-    badLogin: "Ese correo o esa contraseña no coinciden. Inténtalo de nuevo.",
-    exists: "Ese correo ya tiene una cuenta. Inicia sesión.",
-    generic: "Algo se detuvo de nuestro lado. Inténtalo de nuevo.",
-  },
-} as const;
-
 type Tab = "signin" | "create";
+type Screen = "form" | "reset" | "resetSent" | "checkEmail";
 
 export default function PortalLogin() {
-  const lang = useSiteLang();
-  const t = COPY[lang];
+  const pathLang = useSiteLang();
   const googleEnabled = isGoogleAuthEnabled();
   const [tab, setTab] = useState<Tab>("signin");
+  const [screen, setScreen] = useState<Screen>("form");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [resetMode, setResetMode] = useState(false);
-  const [usePassword, setUsePassword] = useState(false);
   const [optIn, setOptIn] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [errorKind, setErrorKind] = useState<AuthErrorKind | "">("");
   const [notice, setNotice] = useState("");
   const [nextPath, setNextPath] = useState(PORTAL_HOME);
+  const [pendingEmail, setPendingEmail] = useState("");
+
+  const lang: Lang = pathLang;
+  const t = AUTH_COPY[lang];
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -126,6 +59,7 @@ export default function PortalLogin() {
     setNextPath(next);
     rememberPortalNext(next);
     if (params.get("tab") === "create") setTab("create");
+    if (params.get("reset") === "1") setScreen("reset");
   }, []);
 
   useEffect(() => {
@@ -134,7 +68,7 @@ export default function PortalLogin() {
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) {
         writePortalAccessCookie(data.session.access_token);
-        setNotice(COPY[lang].signedIn);
+        setNotice(AUTH_COPY[lang].signedIn);
         window.location.replace(safeNextPath(new URLSearchParams(window.location.search).get("next"), PORTAL_HOME));
       }
     });
@@ -142,7 +76,8 @@ export default function PortalLogin() {
 
   const chooseLang = (next: Lang) => {
     const destination = languageSwitchHref(window.location.pathname, next);
-    if (destination !== window.location.pathname) window.location.assign(destination);
+    const search = window.location.search || "";
+    if (destination !== window.location.pathname) window.location.assign(`${destination}${search}`);
   };
 
   const redirectTo = useMemo(() => {
@@ -150,14 +85,23 @@ export default function PortalLogin() {
     return portalCallbackUrl(nextPath);
   }, [nextPath]);
 
-  const formTitle = resetMode ? t.resetTitle : tab === "create" ? t.createTitle : t.signInTitle;
+  const clearMessages = () => {
+    setErrorKind("");
+    setNotice("");
+  };
+
+  const switchTab = (next: Tab) => {
+    setTab(next);
+    setScreen("form");
+    setPassword("");
+    clearMessages();
+  };
 
   async function continueWithGoogle() {
-    setError("");
-    setNotice("");
+    clearMessages();
     const supabase = getSupabaseBrowser();
     if (!supabase) {
-      setError(t.missing);
+      setErrorKind("missing");
       return;
     }
     setBusy(true);
@@ -170,24 +114,48 @@ export default function PortalLogin() {
     });
     if (oauthError) {
       setBusy(false);
-      setError(oauthError.message || t.generic);
+      setErrorKind(classifyAuthError(oauthError, "signin"));
     }
+  }
+
+  async function resendConfirmation(address = pendingEmail || normalizeEmail(email)) {
+    clearMessages();
+    if (!isValidEmail(address)) {
+      setErrorKind("invalidEmail");
+      return;
+    }
+    const supabase = getSupabaseBrowser();
+    if (!supabase) {
+      setErrorKind("missing");
+      return;
+    }
+    setBusy(true);
+    const { error } = await supabase.auth.resend({
+      type: "signup",
+      email: address,
+      options: { emailRedirectTo: redirectTo || portalCallbackUrl(nextPath) },
+    });
+    setBusy(false);
+    if (error) {
+      setErrorKind(classifyAuthError(error, "resend"));
+      return;
+    }
+    setNotice(t.resent);
   }
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
-    setError("");
-    setNotice("");
+    clearMessages();
 
     const address = normalizeEmail(email);
     if (!isValidEmail(address)) {
-      setError(t.invalidEmail);
+      setErrorKind("invalidEmail");
       return;
     }
 
     const supabase = getSupabaseBrowser();
     if (!supabase) {
-      setError(t.missing);
+      setErrorKind("missing");
       return;
     }
 
@@ -195,38 +163,22 @@ export default function PortalLogin() {
     rememberPortalNext(nextPath);
     rememberWeeklyEmailOptIn(optIn);
     try {
-      if (!usePassword && !resetMode) {
-        const { error: otpError } = await supabase.auth.signInWithOtp({
-          email: address,
-          options: {
-            emailRedirectTo: redirectTo || portalCallbackUrl(nextPath),
-            shouldCreateUser: true,
-            data: { weekly_liturgical_email: optIn },
-          },
-        });
-        if (otpError) {
-          setError(otpError.message || t.generic);
-          return;
-        }
-        setNotice(t.magicSent);
-        return;
-      }
-
-      if (resetMode) {
-        rememberPortalNext(nextPath);
+      if (screen === "reset") {
+        const setPasswordPath = portalSetPasswordPath(langFromNextPath(nextPath) === "es" || lang === "es" ? "es" : "en");
         const { error: resetError } = await supabase.auth.resetPasswordForEmail(address, {
-          redirectTo: portalCallbackUrl(nextPath),
+          redirectTo: portalCallbackUrl(setPasswordPath),
         });
         if (resetError) {
-          setError(resetError.message || t.generic);
+          setErrorKind(classifyAuthError(resetError, "reset"));
           return;
         }
-        setNotice(t.resetSent);
+        setPendingEmail(address);
+        setScreen("resetSent");
         return;
       }
 
       if (password.length < 8) {
-        setError(t.shortPassword);
+        setErrorKind("shortPassword");
         return;
       }
 
@@ -236,7 +188,7 @@ export default function PortalLogin() {
           password,
         });
         if (signInError) {
-          setError(t.badLogin);
+          setErrorKind(classifyAuthError(signInError, "signin"));
           return;
         }
         setNotice(t.signedIn);
@@ -257,8 +209,12 @@ export default function PortalLogin() {
       });
 
       if (signUpError) {
-        const message = signUpError.message.toLowerCase();
-        setError(message.includes("already") ? t.exists : signUpError.message || t.generic);
+        setErrorKind(classifyAuthError(signUpError, "signup"));
+        return;
+      }
+
+      if (isExistingAccountSignup(data.user)) {
+        setErrorKind("exists");
         return;
       }
 
@@ -270,16 +226,37 @@ export default function PortalLogin() {
         return;
       }
 
-      setNotice(t.confirm);
+      setPendingEmail(address);
+      setScreen("checkEmail");
     } finally {
       setBusy(false);
     }
   }
 
+  const showTabs = screen === "form";
+  const formTitle =
+    screen === "reset" || screen === "resetSent"
+      ? screen === "resetSent"
+        ? t.resetSentTitle
+        : t.resetTitle
+      : screen === "checkEmail"
+        ? t.checkTitle
+        : tab === "create"
+          ? t.createTitle
+          : t.signInTitle;
+  const formLead =
+    screen === "reset"
+      ? t.resetLead
+      : screen === "checkEmail" || screen === "resetSent"
+        ? ""
+        : tab === "create"
+          ? t.createLead
+          : t.signInLead;
+
   return (
     <div className={styles.page}>
       <header className={styles.top}>
-        <Link href="/" className={styles.brand}>
+        <Link href={lang === "es" ? "/es" : "/"} className={styles.brand}>
           <Image src={CROSS} alt="" width={48} height={48} priority className={styles.cross} />
           <span>
             CatholicProjects<span className={styles.gold}>.org</span>
@@ -308,19 +285,14 @@ export default function PortalLogin() {
 
       <main className={styles.main}>
         <section className={styles.card} aria-labelledby="portal-form-title">
-          {!resetMode ? (
+          {showTabs ? (
             <div className={styles.tabs} role="tablist" aria-label={t.mode}>
               <button
                 type="button"
                 role="tab"
                 aria-selected={tab === "signin"}
                 className={tab === "signin" ? styles.tabOn : styles.tab}
-                onClick={() => {
-                  setTab("signin");
-                  setResetMode(false);
-                  setError("");
-                  setNotice("");
-                }}
+                onClick={() => switchTab("signin")}
               >
                 {t.signInTab}
               </button>
@@ -329,12 +301,7 @@ export default function PortalLogin() {
                 role="tab"
                 aria-selected={tab === "create"}
                 className={tab === "create" ? styles.tabOn : styles.tab}
-                onClick={() => {
-                  setTab("create");
-                  setResetMode(false);
-                  setError("");
-                  setNotice("");
-                }}
+                onClick={() => switchTab("create")}
               >
                 {t.createTab}
               </button>
@@ -344,120 +311,164 @@ export default function PortalLogin() {
           <h1 id="portal-form-title" className={styles.title}>
             {formTitle}
           </h1>
-          <p className={styles.subtitle}>{t.subtitle}</p>
+          {formLead ? <p className={styles.subtitle}>{formLead}</p> : null}
 
-          {tab === "create" && !resetMode ? (
+          {screen === "checkEmail" ? (
+            <div>
+              <p className={styles.checkBody}>{t.checkLead}</p>
+              <p className={styles.checkEmail}>{pendingEmail}</p>
+              <p className={styles.checkBody}>{t.checkBody}</p>
+              <div className={styles.checkActions}>
+                <button type="button" className={styles.textBtn} onClick={() => resendConfirmation()} disabled={busy}>
+                  {busy ? t.working : t.resend}
+                </button>
+                <button
+                  type="button"
+                  className={styles.textBtn}
+                  onClick={() => {
+                    setScreen("form");
+                    setTab("create");
+                    clearMessages();
+                  }}
+                >
+                  {t.wrongEmail}
+                </button>
+              </div>
+              <p className={styles.free}>{t.alwaysFree}</p>
+            </div>
+          ) : null}
+
+          {screen === "resetSent" ? (
+            <div>
+              <p className={styles.checkBody}>{t.resetSent}</p>
+              <div className={styles.checkActions}>
+                <button
+                  type="button"
+                  className={styles.textBtn}
+                  onClick={() => {
+                    setScreen("form");
+                    setTab("signin");
+                    clearMessages();
+                  }}
+                >
+                  {t.cancelReset}
+                </button>
+              </div>
+            </div>
+          ) : null}
+
+          {screen === "form" && googleEnabled ? (
+            <>
+              <button type="button" className={styles.google} onClick={continueWithGoogle} disabled={busy} aria-busy={busy}>
+                <GoogleMark />
+                {busy ? t.working : t.google}
+              </button>
+              <p className={styles.or}>
+                <span>{t.or}</span>
+              </p>
+            </>
+          ) : null}
+
+          {screen === "form" || screen === "reset" ? (
+            <form className={styles.form} onSubmit={onSubmit} aria-busy={busy}>
+              <label className={styles.field}>
+                <span>{t.email}</span>
+                <input
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  inputMode="email"
+                  required
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                />
+              </label>
+
+              {screen === "form" ? (
+                <>
+                  <div className={styles.field}>
+                    <span className={styles.labelRow}>
+                      <label htmlFor="portal-password">{t.password}</label>
+                      {tab === "signin" ? (
+                        <button
+                          type="button"
+                          className={styles.forgot}
+                          onClick={() => {
+                            setScreen("reset");
+                            clearMessages();
+                          }}
+                        >
+                          {t.forgot}
+                        </button>
+                      ) : null}
+                    </span>
+                    <span className={styles.passwordWrap}>
+                      <input
+                        id="portal-password"
+                        type={showPassword ? "text" : "password"}
+                        name="password"
+                        autoComplete={tab === "create" ? "new-password" : "current-password"}
+                        required
+                        minLength={8}
+                        value={password}
+                        onChange={(event) => setPassword(event.target.value)}
+                      />
+                      <button
+                        type="button"
+                        className={styles.reveal}
+                        aria-label={showPassword ? t.hidePasswordAria : t.showPasswordAria}
+                        aria-pressed={showPassword}
+                        onClick={() => setShowPassword((value) => !value)}
+                      >
+                        {showPassword ? t.hidePassword : t.showPassword}
+                      </button>
+                    </span>
+                  </div>
+                  {tab === "create" ? <p className={styles.hint}>{t.passwordHint}</p> : null}
+                </>
+              ) : null}
+
+              <button type="submit" className={styles.submit} disabled={busy} aria-busy={busy}>
+                {busy ? <BusyLabel label={t.working} /> : screen === "reset" ? t.sendReset : tab === "create" ? t.create : t.signIn}
+              </button>
+            </form>
+          ) : null}
+
+          {screen === "form" && tab === "create" ? (
             <label className={styles.optIn}>
               <input type="checkbox" checked={optIn} onChange={(event) => setOptIn(event.target.checked)} />
               <span>{t.optIn}</span>
             </label>
           ) : null}
 
-          <form className={styles.form} onSubmit={onSubmit} aria-busy={busy}>
-            <label className={styles.field}>
-              <span>{t.email}</span>
-              <input
-                type="email"
-                name="email"
-                autoComplete="email"
-                inputMode="email"
-                required
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-              />
-            </label>
+          {screen === "form" ? <p className={styles.free}>{t.alwaysFree}</p> : null}
 
-            {usePassword && !resetMode ? (
-              <label className={styles.field}>
-                <span>{t.password}</span>
-                <span className={styles.passwordWrap}>
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    name="password"
-                    autoComplete={tab === "create" ? "new-password" : "current-password"}
-                    required
-                    minLength={8}
-                    value={password}
-                    onChange={(event) => setPassword(event.target.value)}
-                  />
-                  <button
-                    type="button"
-                    className={styles.reveal}
-                    aria-label={showPassword ? t.hidePasswordAria : t.showPasswordAria}
-                    aria-pressed={showPassword}
-                    onClick={() => setShowPassword((value) => !value)}
-                  >
-                    {showPassword ? t.hidePassword : t.showPassword}
-                  </button>
-                </span>
-              </label>
-            ) : null}
-
-            {tab === "signin" && usePassword && !resetMode ? (
+          {screen === "form" ? (
+            <p className={styles.switchRow}>
               <button
                 type="button"
-                className={styles.forgot}
-                onClick={() => {
-                  setResetMode(true);
-                  setError("");
-                  setNotice("");
-                }}
+                className={styles.textBtn}
+                onClick={() => switchTab(tab === "create" ? "signin" : "create")}
               >
-                {t.forgot}
+                {tab === "create" ? t.haveAccount : t.needAccount}
               </button>
-            ) : null}
+            </p>
+          ) : null}
 
-            <button type="submit" className={styles.submit} disabled={busy} aria-busy={busy}>
-              {busy
-                ? <BusyLabel label={t.working} />
-                : resetMode
-                  ? t.sendReset
-                  : usePassword
-                    ? tab === "create"
-                      ? t.create
-                      : t.signIn
-                    : t.magic}
-            </button>
-
-            {!resetMode ? (
+          {screen === "reset" ? (
+            <p className={styles.switchRow}>
               <button
                 type="button"
-                className={styles.forgot}
+                className={styles.textBtn}
                 onClick={() => {
-                  setUsePassword((value) => !value);
-                  setError("");
-                  setNotice("");
-                }}
-              >
-                {usePassword ? t.linkToggle : t.passwordToggle}
-              </button>
-            ) : null}
-
-            {resetMode ? (
-              <button
-                type="button"
-                className={styles.forgot}
-                onClick={() => {
-                  setResetMode(false);
-                  setError("");
-                  setNotice("");
+                  setScreen("form");
+                  setTab("signin");
+                  clearMessages();
                 }}
               >
                 {t.cancelReset}
               </button>
-            ) : null}
-          </form>
-
-          {!resetMode && googleEnabled ? (
-            <>
-              <p className={styles.or}>
-                <span>{t.or}</span>
-              </p>
-              <button type="button" className={styles.google} onClick={continueWithGoogle} disabled={busy} aria-busy={busy}>
-                <GoogleMark />
-                {busy ? t.working : t.google}
-              </button>
-            </>
+            </p>
           ) : null}
 
           {notice ? (
@@ -465,9 +476,25 @@ export default function PortalLogin() {
               {notice}
             </p>
           ) : null}
-          {error ? (
+          {errorKind ? (
             <p className={styles.error} role="alert">
-              {error}
+              {authErrorText(errorKind, lang)}
+              {errorKind === "exists" ? (
+                <button
+                  type="button"
+                  className={styles.errorAction}
+                  onClick={() => {
+                    switchTab("signin");
+                  }}
+                >
+                  {t.existsAction}
+                </button>
+              ) : null}
+              {errorKind === "unconfirmed" ? (
+                <button type="button" className={styles.errorAction} onClick={() => resendConfirmation()} disabled={busy}>
+                  {t.unconfirmedAction}
+                </button>
+              ) : null}
             </p>
           ) : null}
         </section>

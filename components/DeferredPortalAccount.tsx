@@ -32,7 +32,7 @@ export default function DeferredPortalAccount(props: Props) {
   if (!Account) {
     if (props.variant === "sheet") return null;
     return (
-      <a className="cpn-portalLink" href="/portal/login?next=/portal">
+      <a className="cpn-portalLink" href={props.lang === "es" ? "/es/portal/login?next=/portal" : "/portal/login?next=/portal"}>
         {props.lang === "es" ? "Iniciar sesión" : "Sign In"}
       </a>
     );
