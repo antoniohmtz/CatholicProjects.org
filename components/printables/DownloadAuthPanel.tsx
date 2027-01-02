@@ -3,6 +3,13 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import BusyLabel from "../BusyLabel";
 import GoogleMark from "../GoogleMark";
+import {
+  AUTH_COPY,
+  authErrorText,
+  classifyAuthError,
+  isExistingAccountSignup,
+  type AuthErrorKind,
+} from "../../lib/accountAuth";
 import { isGoogleAuthEnabled } from "../../lib/googleAuth";
 import { isValidEmail, normalizeEmail } from "../../lib/parishForms";
 import { trackFunnel } from "../../lib/funnelTrack";
@@ -12,14 +19,14 @@ import {
   rememberWeeklyEmailOptIn,
   type PendingDownload,
 } from "../../lib/pendingDownload";
-import { portalCallbackUrl, rememberPortalNext } from "../../lib/portal";
+import { portalCallbackUrl, portalLoginPath, rememberPortalNext } from "../../lib/portal";
 import { writePortalAccessCookie } from "../../lib/portalAuth";
 import { saveWeeklyEmailOptIn } from "../../lib/weeklyEmail";
 import { getSupabaseBrowser } from "../../lib/supabaseBrowser";
 import type { ResourceLang, ResourceVariant } from "../../lib/resources";
 import styles from "./printables.module.css";
 
-const COPY = {
+const PANEL_COPY = {
   en: {
     back: "← Back",
     colorEyebrow: "Color Version PDF",
@@ -27,30 +34,6 @@ const COPY = {
     title: "Create your free account to download",
     signInTitle: "Sign in to download",
     lead: "Every worksheet, in English and Spanish.",
-    alwaysFree: "Always free.",
-    google: "Continue with Google",
-    or: "or",
-    email: "Email",
-    magic: "Email me a sign-in link",
-    magicSent: "Check your email for the sign-in link. After you open it, this worksheet will be ready to download.",
-    passwordToggle: "Use a password instead",
-    hidePasswordForm: "Use a sign-in link instead",
-    password: "Password",
-    showPassword: "Show",
-    hidePassword: "Hide",
-    create: "Create free account",
-    signIn: "Sign in",
-    haveAccount: "Already have an account? Sign in",
-    needAccount: "Need an account? Create one free",
-    optIn: "Send me a weekly note on the Church year. Optional.",
-    working: "Please wait…",
-    confirm: "Check your email to confirm your free account. After you confirm, this worksheet will be ready to download.",
-    missing: "Sign-in is being connected. Please try again shortly.",
-    invalidEmail: "Please enter a valid email address.",
-    shortPassword: "Please use a password of at least 8 characters.",
-    badLogin: "That email or password did not match. Please try again.",
-    exists: "That email already has an account. Please sign in.",
-    generic: "Something went quiet on our side. Please try again.",
   },
   es: {
     back: "← Volver",
@@ -59,34 +42,11 @@ const COPY = {
     title: "Crea tu cuenta gratis para descargar",
     signInTitle: "Inicia sesión para descargar",
     lead: "Todas las hojas, en español e inglés.",
-    alwaysFree: "Siempre gratis.",
-    google: "Continuar con Google",
-    or: "o",
-    email: "Correo electrónico",
-    magic: "Envíenme un enlace para entrar",
-    magicSent: "Revisa tu correo para el enlace de acceso. Al abrirlo, esta hoja quedará lista para descargar.",
-    passwordToggle: "Usar una contraseña",
-    hidePasswordForm: "Usar un enlace de acceso",
-    password: "Contraseña",
-    showPassword: "Mostrar",
-    hidePassword: "Ocultar",
-    create: "Crear cuenta gratis",
-    signIn: "Iniciar sesión",
-    haveAccount: "¿Ya tienes cuenta? Inicia sesión",
-    needAccount: "¿Necesitas una cuenta? Créala gratis",
-    optIn: "Envíenme una nota semanal sobre el año de la Iglesia. Opcional.",
-    working: "Espera un momento…",
-    confirm: "Revisa tu correo para confirmar tu cuenta gratuita. Al confirmar, esta hoja quedará lista para descargar.",
-    missing: "El inicio de sesión se está conectando. Inténtalo de nuevo en un momento.",
-    invalidEmail: "Escribe un correo electrónico válido.",
-    shortPassword: "Usa una contraseña de al menos 8 caracteres.",
-    badLogin: "Ese correo o esa contraseña no coinciden. Inténtalo de nuevo.",
-    exists: "Ese correo ya tiene una cuenta. Inicia sesión.",
-    generic: "Algo se detuvo de nuestro lado. Inténtalo de nuevo.",
   },
 } as const;
 
 type Mode = "create" | "signin";
+type Screen = "form" | "checkEmail";
 
 type Props = {
   lang: ResourceLang;
@@ -96,23 +56,25 @@ type Props = {
 };
 
 function eyebrowFor(lang: ResourceLang, variant: ResourceVariant) {
-  const t = COPY[lang];
+  const t = PANEL_COPY[lang];
   return variant === "bw" ? t.bwEyebrow : t.colorEyebrow;
 }
 
 export default function DownloadAuthPanel({ lang, pending, onClose, onSignedIn }: Props) {
-  const t = COPY[lang];
+  const t = AUTH_COPY[lang];
+  const panel = PANEL_COPY[lang];
   const googleEnabled = isGoogleAuthEnabled();
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const [mode, setMode] = useState<Mode>("create");
+  const [screen, setScreen] = useState<Screen>("form");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [usePassword, setUsePassword] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [optIn, setOptIn] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [errorKind, setErrorKind] = useState<AuthErrorKind | "">("");
   const [notice, setNotice] = useState("");
+  const [pendingEmail, setPendingEmail] = useState("");
 
   const returnPath = downloadReturnPath(pending.path, pending.variant);
 
@@ -141,13 +103,17 @@ export default function DownloadAuthPanel({ lang, pending, onClose, onSignedIn }
     onSignedIn();
   };
 
-  async function continueWithGoogle() {
-    setError("");
+  const clearMessages = () => {
+    setErrorKind("");
     setNotice("");
+  };
+
+  async function continueWithGoogle() {
+    clearMessages();
     trackFunnel({ event: "auth_method_selected", path: pending.path, lang, label: "google" });
     const supabase = getSupabaseBrowser();
     if (!supabase) {
-      setError(t.missing);
+      setErrorKind("missing");
       return;
     }
     persistIntent();
@@ -158,60 +124,52 @@ export default function DownloadAuthPanel({ lang, pending, onClose, onSignedIn }
     });
     if (oauthError) {
       setBusy(false);
-      setError(oauthError.message || t.generic);
+      setErrorKind(classifyAuthError(oauthError, "signin"));
     }
   }
 
-  async function sendMagicLink(event: FormEvent) {
-    event.preventDefault();
-    setError("");
-    setNotice("");
-    const address = normalizeEmail(email);
+  async function resendConfirmation(address = pendingEmail || normalizeEmail(email)) {
+    clearMessages();
     if (!isValidEmail(address)) {
-      setError(t.invalidEmail);
+      setErrorKind("invalidEmail");
       return;
     }
-    trackFunnel({ event: "auth_method_selected", path: pending.path, lang, label: "magic" });
     const supabase = getSupabaseBrowser();
     if (!supabase) {
-      setError(t.missing);
+      setErrorKind("missing");
       return;
     }
     persistIntent();
     setBusy(true);
-    const { error: otpError } = await supabase.auth.signInWithOtp({
+    const { error } = await supabase.auth.resend({
+      type: "signup",
       email: address,
-      options: {
-        emailRedirectTo: portalCallbackUrl(returnPath),
-        shouldCreateUser: true,
-        data: { weekly_liturgical_email: optIn },
-      },
+      options: { emailRedirectTo: portalCallbackUrl(returnPath) },
     });
     setBusy(false);
-    if (otpError) {
-      setError(otpError.message || t.generic);
+    if (error) {
+      setErrorKind(classifyAuthError(error, "resend"));
       return;
     }
-    setNotice(t.magicSent);
+    setNotice(t.resent);
   }
 
   async function submitPassword(event: FormEvent) {
     event.preventDefault();
-    setError("");
-    setNotice("");
+    clearMessages();
     const address = normalizeEmail(email);
     if (!isValidEmail(address)) {
-      setError(t.invalidEmail);
+      setErrorKind("invalidEmail");
       return;
     }
     if (password.length < 8) {
-      setError(t.shortPassword);
+      setErrorKind("shortPassword");
       return;
     }
     trackFunnel({ event: "auth_method_selected", path: pending.path, lang, label: "password" });
     const supabase = getSupabaseBrowser();
     if (!supabase) {
-      setError(t.missing);
+      setErrorKind("missing");
       return;
     }
     persistIntent();
@@ -223,7 +181,7 @@ export default function DownloadAuthPanel({ lang, pending, onClose, onSignedIn }
           password,
         });
         if (signInError) {
-          setError(t.badLogin);
+          setErrorKind(classifyAuthError(signInError, "signin"));
           return;
         }
         const session = (await supabase.auth.getSession()).data.session;
@@ -241,8 +199,11 @@ export default function DownloadAuthPanel({ lang, pending, onClose, onSignedIn }
         },
       });
       if (signUpError) {
-        const message = signUpError.message.toLowerCase();
-        setError(message.includes("already") ? t.exists : signUpError.message || t.generic);
+        setErrorKind(classifyAuthError(signUpError, "signup"));
+        return;
+      }
+      if (isExistingAccountSignup(data.user)) {
+        setErrorKind("exists");
         return;
       }
       if (data.session) {
@@ -250,148 +211,178 @@ export default function DownloadAuthPanel({ lang, pending, onClose, onSignedIn }
         await finishSignedIn(true);
         return;
       }
-      setNotice(t.confirm);
+      setPendingEmail(address);
+      setScreen("checkEmail");
     } finally {
       setBusy(false);
     }
   }
 
+  const forgotHref = `${portalLoginPath(lang)}?reset=1&next=${encodeURIComponent(returnPath)}`;
+
   return (
     <div className={styles.authPanel} role="region" aria-labelledby="download-auth-title">
       <button type="button" className={styles.authBack} data-auth-back="" onClick={onClose}>
-        {t.back}
+        {panel.back}
       </button>
       <p className={styles.authEyebrow}>{eyebrowFor(lang, pending.variant)}</p>
       <h2 id="download-auth-title" ref={headingRef} tabIndex={-1}>
-        {mode === "signin" ? t.signInTitle : t.title}
+        {screen === "checkEmail" ? t.checkTitle : mode === "signin" ? panel.signInTitle : panel.title}
       </h2>
-      <p className={styles.authLead}>{t.lead}</p>
-      <p className={styles.authFree}>{t.alwaysFree}</p>
 
-      {googleEnabled ? (
-        <button
-          type="button"
-          className={styles.googleBtn}
-          onClick={continueWithGoogle}
-          disabled={busy}
-          aria-busy={busy}
-          data-track="cta:Continue with Google"
-        >
-          <GoogleMark />
-          {busy ? t.working : t.google}
-        </button>
-      ) : null}
-
-      {googleEnabled ? (
-        <p className={styles.authOr}>
-          <span>{t.or}</span>
-        </p>
-      ) : null}
-
-      {!usePassword ? (
-        <form className={styles.authForm} onSubmit={sendMagicLink} aria-busy={busy}>
-          <label className={styles.authField}>
-            <span>{t.email}</span>
-            <input
-              type="email"
-              name="email"
-              autoComplete="email"
-              inputMode="email"
-              required
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-            />
-          </label>
-          <button type="submit" className={styles.authSubmit} disabled={busy} aria-busy={busy}>
-            {busy ? <BusyLabel label={t.working} /> : t.magic}
-          </button>
-        </form>
+      {screen === "checkEmail" ? (
+        <>
+          <p className={styles.authLead}>{t.checkLead}</p>
+          <p className={styles.authEmail}>{pendingEmail}</p>
+          <p className={styles.authLead}>{t.checkBody}</p>
+          <p className={styles.authLead}>{t.checkDownload}</p>
+          <div className={styles.authQuietRow}>
+            <button type="button" className={styles.authSwitch} onClick={() => resendConfirmation()} disabled={busy}>
+              {busy ? t.working : t.resend}
+            </button>
+            <button
+              type="button"
+              className={styles.authSwitch}
+              onClick={() => {
+                setScreen("form");
+                setMode("create");
+                clearMessages();
+              }}
+            >
+              {t.wrongEmail}
+            </button>
+          </div>
+        </>
       ) : (
-        <form className={styles.authForm} onSubmit={submitPassword} aria-busy={busy}>
-          <label className={styles.authField}>
-            <span>{t.email}</span>
-            <input
-              type="email"
-              name="email"
-              autoComplete="email"
-              inputMode="email"
-              required
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-            />
-          </label>
-          <label className={styles.authField}>
-            <span>{t.password}</span>
-            <span className={styles.passwordWrap}>
-              <input
-                type={showPassword ? "text" : "password"}
-                name="password"
-                autoComplete={mode === "create" ? "new-password" : "current-password"}
-                required
-                minLength={8}
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-              />
-              <button
-                type="button"
-                className={styles.reveal}
-                onClick={() => setShowPassword((value) => !value)}
-              >
-                {showPassword ? t.hidePassword : t.showPassword}
-              </button>
-            </span>
-          </label>
-          <button type="submit" className={styles.authSubmit} disabled={busy} aria-busy={busy}>
-            {busy ? <BusyLabel label={t.working} /> : mode === "create" ? t.create : t.signIn}
-          </button>
-        </form>
-      )}
+        <>
+          <p className={styles.authLead}>{panel.lead}</p>
+          <p className={styles.authFree}>{t.alwaysFree}</p>
 
-      <div className={styles.authQuietRow}>
-        <button
-          type="button"
-          className={styles.authSwitch}
-          onClick={() => {
-            setUsePassword((value) => !value);
-            setError("");
-            setNotice("");
-          }}
-        >
-          {usePassword ? t.hidePasswordForm : t.passwordToggle}
-        </button>
-        <button
-          type="button"
-          className={styles.authSwitch}
-          onClick={() => {
-            setMode((value) => (value === "create" ? "signin" : "create"));
-            setUsePassword(true);
-            setError("");
-            setNotice("");
-          }}
-        >
-          {mode === "create" ? t.haveAccount : t.needAccount}
-        </button>
-      </div>
+          {googleEnabled ? (
+            <button
+              type="button"
+              className={styles.googleBtn}
+              onClick={continueWithGoogle}
+              disabled={busy}
+              aria-busy={busy}
+              data-track="cta:Continue with Google"
+            >
+              <GoogleMark />
+              {busy ? t.working : t.google}
+            </button>
+          ) : null}
+
+          {googleEnabled ? (
+            <p className={styles.authOr}>
+              <span>{t.or}</span>
+            </p>
+          ) : null}
+
+          <form className={styles.authForm} onSubmit={submitPassword} aria-busy={busy}>
+            <label className={styles.authField}>
+              <span>{t.email}</span>
+              <input
+                type="email"
+                name="email"
+                autoComplete="email"
+                inputMode="email"
+                required
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+              />
+            </label>
+            <div className={styles.authField}>
+              <span className={styles.authLabelRow}>
+                <label htmlFor="download-password">{t.password}</label>
+                {mode === "signin" ? (
+                  <a className={styles.authForgot} href={forgotHref}>
+                    {t.forgot}
+                  </a>
+                ) : null}
+              </span>
+              <span className={styles.passwordWrap}>
+                <input
+                  id="download-password"
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  autoComplete={mode === "create" ? "new-password" : "current-password"}
+                  required
+                  minLength={8}
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                />
+                <button
+                  type="button"
+                  className={styles.reveal}
+                  aria-label={showPassword ? t.hidePasswordAria : t.showPasswordAria}
+                  aria-pressed={showPassword}
+                  onClick={() => setShowPassword((value) => !value)}
+                >
+                  {showPassword ? t.hidePassword : t.showPassword}
+                </button>
+              </span>
+            </div>
+            {mode === "create" ? <p className={styles.authHint}>{t.passwordHint}</p> : null}
+            <button type="submit" className={styles.authSubmit} disabled={busy} aria-busy={busy}>
+              {busy ? <BusyLabel label={t.working} /> : mode === "create" ? t.create : t.signIn}
+            </button>
+          </form>
+
+          {mode === "create" ? (
+            <label className={styles.optIn}>
+              <input
+                type="checkbox"
+                checked={optIn}
+                onChange={(event) => setOptIn(event.target.checked)}
+              />
+              <span>{t.optIn}</span>
+            </label>
+          ) : null}
+
+          <div className={styles.authQuietRow}>
+            <button
+              type="button"
+              className={styles.authSwitch}
+              onClick={() => {
+                setMode((value) => (value === "create" ? "signin" : "create"));
+                setPassword("");
+                clearMessages();
+              }}
+            >
+              {mode === "create" ? t.haveAccount : t.needAccount}
+            </button>
+          </div>
+        </>
+      )}
 
       {notice ? (
         <p className={styles.authNotice} role="status">
           {notice}
         </p>
       ) : null}
-      {error ? (
+      {errorKind ? (
         <p className={styles.authError} role="alert">
-          {error}
+          {authErrorText(errorKind, lang)}
+          {errorKind === "exists" ? (
+            <button
+              type="button"
+              className={styles.authErrorAction}
+              onClick={() => {
+                setMode("signin");
+                setScreen("form");
+                clearMessages();
+              }}
+            >
+              {t.existsAction}
+            </button>
+          ) : null}
+          {errorKind === "unconfirmed" ? (
+            <button type="button" className={styles.authErrorAction} onClick={() => resendConfirmation()} disabled={busy}>
+              {t.unconfirmedAction}
+            </button>
+          ) : null}
         </p>
       ) : null}
-
-      <label className={styles.optIn}>
-        <input
-          type="checkbox"
-          checked={optIn}
-          onChange={(event) => setOptIn(event.target.checked)}
-        />
-        <span>{t.optIn}</span>
-      </label>
     </div>
   );
 }

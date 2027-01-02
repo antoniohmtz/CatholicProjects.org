@@ -585,6 +585,36 @@
   line-height: 1.4;
 }
 
+.authEmail {
+  margin: 0;
+  color: var(--charcoal);
+  font-size: 1.02rem;
+  font-weight: 650;
+  word-break: break-word;
+}
+
+.authHint {
+  margin: -8px 0 0;
+  color: var(--sub);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.authLabelRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.authForgot {
+  color: var(--crimson);
+  font-size: 0.84rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
 .optIn {
   display: flex;
   align-items: flex-start;
@@ -689,11 +719,13 @@
 .reveal {
   position: absolute;
   top: 50%;
-  right: 10px;
+  right: 4px;
   transform: translateY(-50%);
+  min-width: 44px;
+  min-height: 44px;
   border: 0;
   background: none;
-  padding: 6px 4px;
+  padding: 6px 8px;
   color: var(--crimson);
   font-size: 0.78rem;
   font-weight: 700;
@@ -730,6 +762,7 @@
 .authSwitch {
   margin: 0;
   padding: 0;
+  min-height: 44px;
   border: 0;
   background: none;
   color: var(--crimson);
@@ -737,6 +770,20 @@
   font-size: 0.88rem;
   font-weight: 650;
   text-align: left;
+  cursor: pointer;
+}
+
+.authErrorAction {
+  display: inline;
+  margin-left: 6px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--crimson);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
   cursor: pointer;
 }
 

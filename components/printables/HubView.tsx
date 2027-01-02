@@ -207,7 +207,7 @@ export function PrintablesCategoryView({ lang, category, printables, populatedCa
 
             <aside className={styles.convertCard} aria-label={editorial.accountTitle}>
               <h2 className={styles.convertTitle}>{editorial.accountTitle}</h2>
-              <Link href={categoryAccountHref()} className={styles.ctaPrimary}>
+              <Link href={categoryAccountHref(lang)} className={styles.ctaPrimary}>
                 {editorial.accountCta}
               </Link>
               {category !== "prayers" ? (
@@ -239,7 +239,7 @@ export function PrintablesCategoryView({ lang, category, printables, populatedCa
         {hasWorksheets ? (
           <aside className={styles.convertCard} aria-label={editorial.accountTitle}>
             <h2 className={styles.convertTitle}>{editorial.accountTitle}</h2>
-            <Link href={categoryAccountHref()} className={styles.ctaPrimary}>
+            <Link href={categoryAccountHref(lang)} className={styles.ctaPrimary}>
               {editorial.accountCta}
             </Link>
           </aside>

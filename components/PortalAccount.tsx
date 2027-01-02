@@ -59,7 +59,7 @@ export default function PortalAccount({
     return (
       <Link
         className={variant === "sheet" ? "cpn-sheetRow" : "cpn-portalLink"}
-        href={portalLoginHref(PORTAL_HOME)}
+        href={portalLoginHref(PORTAL_HOME, lang)}
         onClick={onNavigate}
       >
         {t.signIn}
