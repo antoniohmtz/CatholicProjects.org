@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import type { EmailOtpType } from "@supabase/supabase-js";
 import { isSetPasswordPath } from "../../../lib/accountAuth";
 import { takeWeeklyEmailOptIn } from "../../../lib/pendingDownload";
 import {
@@ -21,23 +22,40 @@ function readCallbackNext() {
   const params = new URLSearchParams(window.location.search);
   const raw = params.get("next");
   if (raw) return safeNextPath(raw, PORTAL_HOME);
+  const redirectTo = params.get("redirect_to");
+  if (redirectTo) {
+    try {
+      const inner = new URL(redirectTo, window.location.origin).searchParams.get("next");
+      if (inner) return safeNextPath(inner, PORTAL_HOME);
+    } catch {}
+  }
   return takePortalNext(PORTAL_HOME);
 }
 
 const CROSS = "/brand/catholicprojects-crucifix.png";
 const GRACE_MS = 3000;
+const EMAIL_LINK_TYPES: EmailOtpType[] = ["email", "signup", "recovery", "email_change", "invite", "magiclink"];
+
+function readEmailLink() {
+  const params = new URLSearchParams(window.location.search);
+  const tokenHash = params.get("token_hash");
+  const type = EMAIL_LINK_TYPES.find((value) => value === params.get("type"));
+  return tokenHash && type ? { tokenHash, type } : null;
+}
 
 const COPY = {
   en: {
     working: "Finishing your sign-in…",
     missing: "Sign-in is not connected yet. Please try again shortly.",
     failed: "We could not finish signing you in. Please return to sign in and try again.",
+    expired: "This link has expired or was already used. If you already confirmed your email, just sign in.",
     back: "Return to sign in",
   },
   es: {
     working: "Terminando tu inicio de sesión…",
     missing: "El inicio de sesión aún no está conectado. Inténtalo de nuevo en un momento.",
     failed: "No pudimos completar el ingreso. Vuelve al inicio de sesión e inténtalo de nuevo.",
+    expired: "Este enlace venció o ya se usó. Si ya confirmaste tu correo, solo inicia sesión.",
     back: "Volver al inicio de sesión",
   },
 } as const;
@@ -65,6 +83,8 @@ export default function AuthCallback() {
     let redirected = false;
     let recovered = isRecoveryUrl();
     const next = readCallbackNext();
+    const emailLink = readEmailLink();
+    let verifying = emailLink !== null;
     const resolvedLang = callbackLang(next);
     setLang(resolvedLang);
     setMessage(COPY[resolvedLang].working);
@@ -97,7 +117,7 @@ export default function AuthCallback() {
     };
 
     const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
-      if (cancelled) return;
+      if (cancelled || verifying) return;
       if (event === "PASSWORD_RECOVERY") {
         recovered = true;
         if (session) go(session);
@@ -107,6 +127,22 @@ export default function AuthCallback() {
     });
 
     async function finish() {
+      if (emailLink) {
+        const { data, error } = await supabase.auth.verifyOtp({
+          type: emailLink.type,
+          token_hash: emailLink.tokenHash,
+        });
+        verifying = false;
+        if (cancelled) return;
+        if (!error && data.session) {
+          go(data.session);
+          return;
+        }
+        setFailed(true);
+        setMessage(COPY[resolvedLang].expired);
+        return;
+      }
+
       const { data: existing } = await supabase.auth.getSession();
       if (cancelled) return;
       if (existing.session) {
